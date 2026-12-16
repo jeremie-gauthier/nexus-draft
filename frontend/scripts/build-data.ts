@@ -1,0 +1,59 @@
+// Builds src/data/hots.json, the data the app ships with, from the scraped Icy Veins files in ../data.
+// Usage: npm run build-data
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import type { Hero, HotsData, Mode } from '../src/model.ts'
+
+type Guide = {
+  slug: string
+  name: string
+  synergies_and_counters: { synergies: { heroes: string[] } }
+  maps: { stronger: string[]; weaker: string[] }
+}
+// The scrape names Quick Match "quick-match"; the app uses Mode keys.
+type TierRow = { mode: string; tier: string; role: string; slug: string; position: number }
+
+const root = new URL('../../data/', import.meta.url)
+const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(path, root), 'utf8'))
+
+const guides = readdirSync(new URL('heroes/', root))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => read<Guide>(`heroes/${f}`))
+const slugByName = new Map(guides.map((g) => [g.name, g.slug]))
+
+const heroes: Hero[] = guides
+  .map((g) => ({
+    slug: g.slug,
+    name: g.name,
+    // Stronger maps minus weaker maps: a map-agnostic tie-breaker.
+    map_score: g.maps.stronger.length - g.maps.weaker.length,
+    ranks: {},
+  }))
+  .toSorted((a, b) => a.name.localeCompare(b.name))
+const bySlug = new Map(heroes.map((h) => [h.slug, h]))
+
+// Best tier first, so a hero's rank in a mode takes its best tier; roles keep that order.
+const TIERS = 'SABCD'
+const rows = read<TierRow[]>('tier-lists.json').toSorted(
+  (a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || a.position - b.position,
+)
+for (const { slug, tier, role, ...row } of rows) {
+  const mode = row.mode.replace('-', '_') as Mode
+  const hero = bySlug.get(slug)
+  if (!hero) throw new Error(`tier-lists.json: unknown hero ${slug}`)
+  const rank = (hero.ranks[mode] ??= { tier, roles: [] })
+  if (!rank.roles.includes(role)) rank.roles.push(role)
+}
+
+const synergies = guides
+  .flatMap((g) =>
+    g.synergies_and_counters.synergies.heroes.map((name): [string, string] => {
+      const partner = slugByName.get(name)
+      if (!partner) throw new Error(`${g.slug}: unknown synergy hero ${name}`)
+      return [g.slug, partner]
+    }),
+  )
+  .toSorted(([a1, b1], [a2, b2]) => a1.localeCompare(a2) || b1.localeCompare(b2))
+
+const data: HotsData = { heroes, synergies }
+writeFileSync(new URL('../src/data/hots.json', import.meta.url), `${JSON.stringify(data, null, 2)}\n`)
+console.log(`src/data/hots.json: ${heroes.length} heroes, ${synergies.length} synergies`)

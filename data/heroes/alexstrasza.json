@@ -1,0 +1,100 @@
+{
+  "slug": "alexstrasza",
+  "name": "Alexstrasza",
+  "url": "https://www.icy-veins.com/heroes/alexstrasza-build-guide",
+  "overview": [
+    "Alexstrasza is a Healer who provides raw healing power but does not have access to hard crowd control.",
+    "She is particularly efficient if protected by a solid frontline, since she does not have any real escape mechanism.",
+    "During important team fights, she uses Dragonqueen to improve her Abilities."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Good waveclear",
+      "High healing output",
+      "Relatively low Mana consumption compared to other Healers",
+      "Dragonqueen gives a huge advantage during team fights"
+    ],
+    "weaknesses": [
+      "Limited self-healing capabilities",
+      "Lack of crowd-control",
+      "Underwhelming mobility",
+      "Weak while Dragonqueen is not available",
+      "No access to Cleanse or similar tools to remove crowd-control effects",
+      "Unable to provide Unstoppable frames"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Blaze",
+        "Kael'thas",
+        "Azmodan"
+      ],
+      "text": [
+        "Alexstrasza has an affinity with Heroes that have high maximum Health (such as Diablo) because Abundance baseline, Life-Binder at Level 10, and Life Unbound at Level 13 provide percent-based healing.",
+        "As she lack crowd control, she should be played together with a few Heroes who can provide that (such as Kael'thas thanks to Gravity Lapse), in addition to similar effects provided by the main Tank of your team to peel for her."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Yrel",
+        "Junkrat",
+        "Sylvanas",
+        "Ana"
+      ],
+      "text": [
+        "Alexstrasza offers a lot of raw healing and barely any utility, therefore she struggles against enemey Heroes that have access to healing reduction effects (such as Deckard Cain with Emerald at Level 7).",
+        "She suffers against area of effect Abilities (such as Concussion Mine by Junkrat) and/or burst damage (for example Flamestrike by Kael'thas) used on Abundance's location.",
+        "Heroes that can stick to Alexstrasza and interrupt (such as Yrel) Dragonqueen and/or Cleansing Flame can put serious pressure on her.",
+        "Dragonqueen can be countered by making Alexstrasza unable to act (for example Cocoon by Anub'arak) or by forcing a disengage (like Mighty Gust by Falstad)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Infernal Shrines"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Hanamura Temple",
+      "Haunted Mines"
+    ],
+    "text": [
+      "Alexstrasza heavily prefers Maps that feature a static Objectives with a long cooldown, a single location, and a moderate duration (notably Infernal Shrines) because Dragonqueen can unfold its full potential for a team fight that, if won, will directly translate to taking down a Fort or even a Keep.",
+      "The worst Maps for Alexstrasza are the ones where having good sustain healing during the early game is extremely important (in particular Braxis Holdout, but also any other 2-lane Map)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Gift of Life costs a percentage of your current Health instead of Mana. Try to keep your Health high for more powerful heals. If you are being targeted, avoid casting it.",
+    "Abundance should be positioned trying to predict how your team will move in the next 3 seconds and without putting them in danger to receive its healing.",
+    "Flame Buffet costs a lot of Mana, unless you hit the same target multiple times in a row. If your Mana is getting low, avoid casting this Ability just for dealing damage.",
+    "Life-Binder should be used on a Hero who has low Health when Alexstrasza has high Health or on a Hero who has high Health when Alexstrasza has low Health, but not when they have a similar percentage of Health.",
+    "Cleansing Flame can not only be used for healing and dealing damage at the same time but also as a form of escape or, in rare circumstances, as a global when far away allied Heroes need help.",
+    "Dragonqueen is an important Ability that must be used strategically, when the enemy team cannot disengage because they are committed or because there is an Objective to contest.",
+    "Breath of Life costs no Health and no Mana, so you should usually cast it on cooldown while in Dragonqueen Form.",
+    "Preservation should be positioned trying to predict how your team will move in the next 3 seconds and without putting them in danger to receive its healing.",
+    "Wing Buffet can be used to peel, interrupt, or disengage while in Dragonqueen Form.",
+    "Life-Binder has more range while in Dragonqueen Form, allowing you to help allied Heroes who are farther away.",
+    "Cleansing Flame has no cast time while in Dragonqueen Form and can be used to pause its duration.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Alexstrasza is usually played as a solo Healer and shines on Maps with static Objectives (such as Infernal Shrines) where she can easily get value from Dragonqueen.",
+    "As the majority of her power comes from her Trait, you have to use it strategically in order to get an edge over the enemy team. Start team fights only when Dragonqueen is available and avoid them when it is on cooldown, basically the same strategy most Heroes use for their Heoric Abilities as they usually have a long cooldown. If the enemy team invades one of your Mercenary Camps, just mitigate the loss and wait patiently for the next Objective to unleash your power."
+  ]
+}

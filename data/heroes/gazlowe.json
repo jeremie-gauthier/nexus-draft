@@ -1,0 +1,94 @@
+{
+  "slug": "gazlowe",
+  "name": "Gazlowe",
+  "url": "https://www.icy-veins.com/heroes/gazlowe-build-guide",
+  "overview": [
+    "Gazlowe is a Bruiser that excels at controlling the space around him, sieging, and painlessly claiming Mercenary Camps. With decent survivability provided by Talents, Gazlowe can easily survive dives while also creating many turrets, being a nuisance for the enemy team. However, his abilities have a delay to be applied, so he will be better in a chaotic situation, where enemies cannot properly predict and react to Xplodium Charge and Grav-O-Bomb 3000."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Outstanding zoning potential",
+      "Decent sieging capabilities",
+      "Situationally high sustain damage",
+      "May safely solo claim any Mercenary Camp",
+      "Strong combo potential with Grav-O-Bomb 3000",
+      "Great self-sustain if not under crowd control",
+      "Good follow up to Tanks with Xplodium Charge"
+    ],
+    "weaknesses": [
+      "Very little target-focused damage",
+      "Requires setup to maximise damage",
+      "Particularly weak versus ranged damage dealers",
+      "Unique playstyle around which teammates must play",
+      "Cannot properly engage for his team"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Diablo",
+        "E.T.C.",
+        "Jaina",
+        "Johanna",
+        "Kael'thas",
+        "Malfurion"
+      ],
+      "text": [
+        "Gazlowe is at his best when coupled with Heroes that have the means of setting up for or following up on his Grav-O-Bomb 3000- Xplodium Charge combo. Otherwise, his Turrets and Xplodium Charge remain useful for hindering opponents from attacking vulnerable backline teammates, making him relatively versatile in this regard."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Raynor",
+        "Lunara",
+        "Gul'dan",
+        "Chromie",
+        "Hanzo",
+        "Li-Ming"
+      ],
+      "text": [
+        "Gazlowe's short-range nature makes him ineffective against anything that can outrange him and his Turrets. Lacking a reliable Movement Speed reduction effect also makes him prone to being kited."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Braxis Holdout",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Tomb of the Spider Queen"
+    ],
+    "weaker": [
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Towers of Doom"
+    ],
+    "text": [
+      "Gazlowe's static nature makes him thrive on Maps with fixed Objectives that allow him to get scrap through Big Game Hunter, like Infernal Shrines and Sky Temple. Conversely, he tends to be weaker in maps that require more initiative during the objective, like in Hanamura Temple and Towers of Doom."
+    ]
+  },
+  "tips_and_tricks": [
+    "Wait for enemies to line up or to be controlled before using Deth Lazor, so you get more healing.",
+    "Use Rock-It! Turret to soak damage from Structures and Mercenaries, as needed.",
+    "Rock-It! Turret will block skillshots going towards you. It is excellent to use them to protect yourself against premeditated abilities, like Stitches's Hook or Muradin's Storm Bolt.",
+    "Combo Grav-O-Bomb 3000 and Xplodium Charge together for a powerful AoE crowd control effect.",
+    "During important fights it will be better to hold Xplodium Charge until a teammate stuns or root someone, so you can use it as a follow up ability, guaranteeing the hit.",
+    "With Rock It Sock It you should not use all your turrets instantly, since the shields will overlap, reducing your effective health. Only use a turret if the shield from previous one has already been destroyed or has expired.",
+    "Due to how low Rock-It! Turret's damage is, turrets can be used to dismount and scout enemy rotations, instead of using it in the wave.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Gazlowe is a Bruiser with good self-sustain and great follows for his team. He should not be played with allies that cannot properly set up for his Abilities. Since Gazlowe is very dependent on his Level 4 and 7 Talents, we recommend releasing Mercenaries during the early game (make sure to warn your teammates, so they can collect the Experience from your lane).",
+    "By nature, Gazlowe is adept at disputing static Objectives, such as the ones in Infernal Shrines and Volskaya Foundry, whereas he has a harder time playing more aggressively, such as around strategies that rely upon killing a specific target. This relatively uncommon property makes Gazlowe one of the more unique Heroes in the roster, and one of the more difficult ones to play as, and to play around for an unprepared team. Still, he tends to do extremely well against team compositions that rely on diving strategies, as they must also deal with his Turrets and general crowd control."
+  ]
+}

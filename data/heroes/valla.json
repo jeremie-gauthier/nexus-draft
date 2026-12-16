@@ -1,0 +1,87 @@
+{
+  "slug": "valla",
+  "name": "Valla",
+  "url": "https://www.icy-veins.com/heroes/valla-build-guide",
+  "overview": [
+    "Valla is a highly versatile and flexible ranged damage dealer. Her strong points are her exceptional single-target damage and on-demand area of effect burst damage. However, her relative fragility makes her a high priority target for the enemy."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Very high single-target and area of effect damage",
+      "Good waveclear",
+      "Good poke",
+      "Strong in all phases of the game",
+      "Flexible Talents that allow her to adapt to many different situations"
+    ],
+    "weaknesses": [
+      "Dependent on good positioning",
+      "Low base Health",
+      "Vulnerable to crowd control"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Arthas",
+        "Garrosh",
+        "Auriel",
+        "Uther"
+      ],
+      "text": [
+        "Valla is at her best when something stands between her and her enemies. Large, Healthy Tanks are particularly desirable as they draw attention away from Valla, and often provide their own form of crowd control for potential follow-ups. Otherwise, anything that can protect Valla is also desirable. Shielding effects are particularly impactful due to her limited Health pool."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Greymane",
+        "Illidan",
+        "Nova",
+        "The Butcher",
+        "Valeera",
+        "Zeratul"
+      ],
+      "text": [
+        "As a frail Ranged Assassin, Valla tends to naturally struggle against other high-damage Assassins who have the ability to effectively gap close past her Vault's range or otherwise sneak up on her (such has Zeratul). With little in the way of self-peeling, make sure to stay near your Healer when possible against such Heroes, and make no bold attempts at outplaying your opponents."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "weaker": [],
+    "text": [
+      "As a well-rounded Ranged Assassin, Valla is not particularly weak on any Maps. In general, it is better for her to remain accompanied while laning due to her relative frailty, something that should not be an issue for most Maps. Since she is good in long teamfights, she is excellent in maps that feature those, like Infernal Shrines, or Volskaya Foundry. A special mention should be made for Battlefield of Eternity, where her Hungering Arrow build really shines."
+    ]
+  },
+  "tips_and_tricks": [
+    "Hatred empowers Valla's Basic Attacks and increases her Movement Speed; try and attack something at least once every 5 seconds so that your stacks do not fall off.",
+    "Hungering Arrow has a high Mana cost and will home unto undesirable targets, such as Minions and Summons; avoid using the Ability unless it is going to deal useful damage.",
+    "Multishot is your main waveclearing tool. Its wide area of effect also makes it excellent for checking hidden areas, revealing Stealthed Heroes, and dismounting opponents.",
+    "Vault can be used offensively, as a gap-closer, and defensively, to create space between yourself and opponents and dodge Abilities. Limit your offensive use of the Ability, as it leaves you vulnerable.",
+    "Strafe's reliability goes up as opponents use up their crowd control Abilities; keep track of their Cooldowns, and remain on the move so as to minimise the chance you will be interrupted.",
+    "Rain of Vengeance is better used as a follow-up or as a self-peeling tool than merely for dealing damage.",
+    "With Fire At Will, in teamfights Gloom can be always used before using Multishot, as it will instantly restack most of the consumed Hatred.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Valla's outstanding single-target sustain damage allows her to put an extreme amount of pressure on anything within her Basic Attack range. Her on-demand area of effect damage and poke allow her to reliably deal damage in all situations. A high baseline Movement Speed, Vault, and Frost Shot grant her respectable options for self-peeling, though they do not help her against crowd control.",
+    "Valla is extremely strong against Healer-heavy metas, as such Heroes do not typically have the tools to force her to play defensively to reduce her effectiveness. Picking her early during drafts may incite opposing players to choose dive-oriented Heroes, which must rely on playing aggressively and on very good coordination to succeed against her. Picking her later in a draft may leave her completely uncountered and able to freely deal her damage."
+  ]
+}

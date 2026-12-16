@@ -1,0 +1,94 @@
+{
+  "slug": "orphea",
+  "name": "Orphea",
+  "url": "https://www.icy-veins.com/heroes/orphea-build-guide",
+  "overview": [
+    "Orphea is an odd caster with above-average survivability and high damage output potential but limited access to crowd control. Given that all of Orphea's Abilities have a cast time or delay, they can all be avoided by prepared opponents... unless you are better prepared."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Powerful burst damage",
+      "High sustain damage potential for a caster",
+      "Excellent waveclear",
+      "Great follow up capacities",
+      "Relatively high survivability"
+    ],
+    "weaknesses": [
+      "All Abilities have a short cast time or delay, making them avoidable",
+      "Very limited access to crowd control",
+      "Relatively short range on most Abilities",
+      "Unable to efficiently claim Mercenary Camps",
+      "Easy to counter, as the main healing source can be countered by having blinds or physical armor",
+      "Particularly weak when playing from behind"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Blaze",
+        "Johanna",
+        "Maiev",
+        "Mal'Ganis",
+        "Varian",
+        "Xul"
+      ],
+      "text": [
+        "Since Orphea depends highly on skillshots to deal damage, she works well with any Hero that can provide reliable crowd control. Her frailty also makes her dependent on other Heroes to peel for her against melee Assassins particularly; Tanks tend to fulfill these two needs, though other Hero types can too."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Chen",
+        "Genji",
+        "Johanna",
+        "Lunara",
+        "Muradin"
+      ],
+      "text": [
+        "Since Orphea relies heavily on skillshots with a cast time to deal damage and on hitting her charged Basic Attacks to heal herself, she is countered by many heroes. Her damage and survivability can be significantly reduced by canceling her abilities, blinding or evading her basic attacks, dashing out of her abilities, chaining crowd control, or using very high range attacks."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Braxis Holdout",
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Haunted Mines",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Hanamura Temple"
+    ],
+    "text": [
+      "Orphea is a strong pick on snowball maps. She excels on maps with important bosses, like Sky Temple and Tomb of the Spider Queen, because her Eternal Feast is excellent in these situations. However, her lack of single-target PvE damage makes her a poor choice on maps like Battlefield of Eternity. As long as another hero can claim Mercenary Camps, she remains a reasonable pick on most maps."
+    ]
+  },
+  "tips_and_tricks": [
+    "Each enemy Hero hit by Overflowing Chaos generates one Chaos, making area hits key to improving your survivability.",
+    "Shadow Waltz may be tempting to use on-Cooldown, but using it to avoid dangerous skillshots is paramount.",
+    "Shadow Waltz does not require Orphea to instantly dash after hitting an enemy, the dash can be used after a delay to avoid a skillshot or to wait for her next ability to be ready.",
+    "Shadow Waltz's dash can be used to dodge certain player created walls, such as Leoric's Entomb or Tassadar's Force Wall.",
+    "Chomp synergises naturally with Shadow Waltz; use the latter to dash to your intended target.",
+    "Both Dread's initial wave and eruption can hit a given target, so it is better to aim slightly behind an immobilized or slowed target.",
+    "Before having Dead Magic, it is better to not waste Orphea's empowered Basic Attack on an armored enemy, as it would greatly reduce her healing output.",
+    "After reaching Level 20 with Crushing Jaws and picking Engulfing Oblivion, Orphea should not hesitate to use it on a tank enemy, as the -50 armor debuff is enough to burst anyone down.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Compared to most other casters, Orphea provides higher-than-average on-demand burst damage and decent sustain damage. On the other hand, she lacks much crowd control, making it necessary to pick her along Heroes who can provide it. As with many Heroes who provide little more than damage, Orphea's popularity depends entirely on her power level resulting from game balance. Regardless, building a team composition that aims to stay ahead of one's opponents in terms of Experience is the best way of exploiting Orphea's strength as a snowballing Hero.",
+    "Due to her reliance on crowd control, Orphea is at her best when part of a roaming group of Heroes. She can hold her own in the offlane as well against most melee Heroes, but must be careful when rotating and may need help clearing out large Mercenary Camps."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "anubarak",
+  "name": "Anub'arak",
+  "url": "https://www.icy-veins.com/heroes/anubarak-build-guide",
+  "overview": [
+    "Anub'arak is an aggressive anti-caster Tank. His strongest points are his long-range disruption and powerful on-demand resistance to Ability-based damage. Although considered an archetypal Tank, Anub'arak's Health pool is considerably lower than that of other Tanks. He relies on opportunism and teamwork to survive, exemplifying the adage \"the best defence is a good offence.\""
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Excellent initiator",
+      "Access to Cocoon, a valuable Heroic Ability",
+      "Several long-range interruption Abilities"
+    ],
+    "weaknesses": [
+      "Fragile for a Tank",
+      "Limited damage output and waveclear",
+      "Main Abilities are skillshots that can be avoided"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Greymane",
+        "Jaina",
+        "Kael'thas",
+        "Kerrigan",
+        "Rehgar",
+        "The Butcher"
+      ],
+      "text": [
+        "Anub'arak's aggressive crowd control-oriented Ability set makes him particularly useful to any Hero who is able to follow up on said crowd control with their own Ability combo."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Leoric",
+        "Malthael",
+        "Tracer",
+        "Valla",
+        "Varian",
+        "Zul'jin"
+      ],
+      "text": [
+        "Anub'arak's aggressive game plan is difficult to execute against Heroes that have ways of avoiding his skillshot or becoming immune to crowd control on-demand."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "Anub'arak can be played without major issues on most Maps because he has access to powerful engage and peeling tools.",
+      "His best Map is Alterac Pass because, by using his Trait to keep Guards busy, he can capture the enemy Objective all by himself as long as the enemy Heroes are busy somewhere else.",
+      "Maps where aggressive plays are rewarded (notably Dragon Shire) are great for Anub'arak because, when the enemy team is split into small groups, he can make high-risk high-reward plays to gain an advantage.",
+      "He does not excel on Maps where the Tank has to posture in vision for long (for example Braxis Holdout) because Anub'arak is not that durable against Basic Attacks or where those Heroes are popular."
+    ]
+  },
+  "tips_and_tricks": [
+    "Burrow Charge is your only way out, so you should choose wisely when to use it aggressively.",
+    "Impale is your primary engage tool but it can also be used for peeling.",
+    "Try to hold Harden Carapace for when you will be hit by enemy Abilities.",
+    "Exploit Scarab Host Beetles to gain vision, intercept skillshots, or tank Structures and Mercenaries (especially Bosses).",
+    "Use Locust Swarm before your Health becomes too low because the healing it provides is not instant.",
+    "Be creative with Cocoon: use it to setup engages or to isolate powerful enemy Heroes.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Anub'arak is a unique Tank that sacrifices raw durability for powerful on-demand initiations. In general, Anub'arak players are expected to look for opportunities to lock down isolated targets (through Impale and Burrow Charge) to allow their teammates to follow up.",
+    "In the early stages of the game, Anub'arak is well-suited for roaming and protecting teammates in lanes. Burrow Charge lets him effectively scout with very little danger. This task is just as important as initiating throughout the entire game. As Heroic Abilities become available, Cocoon is the expected choice to catch and aggressively collapse on rotating opponents on top of being generally useful."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "tyrande",
+  "name": "Tyrande",
+  "url": "https://www.icy-veins.com/heroes/tyrande-build-guide",
+  "overview": [
+    "Tyrande is a ranged Healer that offers an exceptional amount of utility. She is capable of providing vision for the rest of her team, healing wounded teammates, and disrupting enemy Heroes by Stunning and Slowing them. Tyrande is a very versatile Hero which allows her to adapt to the course of the game very well. Her strong crowd control and her ability to keep track of the enemy team's movements make up for her low Health pool and lack of mobility."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Sentinel is a useful scouting Ability",
+      "Lunar Flare works incredibly well with other crowd control Abilities",
+      "Hunter's Mark significantly increases her team's damage when focusing on a single enemy target",
+      "Great single target healing",
+      "Access to a low-cooldown cleanse effect at Level 16",
+      "Is the only hero that can reliably increase Basic Attack Damage of allies"
+    ],
+    "weaknesses": [
+      "Lacks any form of escape ability",
+      "Bad waveclear",
+      "High learning curve",
+      "Requires a lot of map awareness",
+      "very susceptible to dives"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Diablo",
+        "E.T.C.",
+        "Varian",
+        "Anub'arak",
+        "Li-Ming",
+        "Greymane",
+        "Raynor",
+        "Hanzo"
+      ],
+      "text": [
+        "Tyrande synergizes very well with Tanks like Diablo, E.T.C., or Varian, whose initiation Abilities lay a perfect foundation for Lunar Flare's Stun effect. Burst-oriented Assassins can easily capitalize on Hunter's Mark Armor Reduction, while Basic Attack-heavy Heroes benefit from Trueshot Aura's 40% damage increase for 5 seconds."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Muradin",
+        "Zeratul",
+        "Maiev",
+        "Fenix",
+        "Lunara"
+      ],
+      "text": [
+        "Tyrande struggles against heavy dive Heroes, that can easily reach her, such as Anub'arak or Maiev. Despite that, since Tyrande lacks AoE healing, she also suffers against Heroes like Fenix or Lunara, that can damage all of her team at the same time."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Dragon Shire",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [],
+    "text": [
+      "Tyrande is great on smaller maps like Dragon Shire or Tomb of the Spider Queen that focus a lot on early game rotations. These frequent skirmishes also help her stack Lunar Flare's Quest early. Thanks to Hunter's Mark and Lunar Flare, she excels at taking down enemy Heroes with other crowd control abilities.",
+      "Hunter's Mark can also be applied to non-Heroic targets, such as Bosses, Immortals, or Punishers, which makes Tyrande a powerful pick on Battlefield of Eternity. When combined with Trueshot Aura, your team can quickly burn these high-Health targets during the 40% extra damage window. She is also excellent on maps where Objectives keep Minions nearby, allowing safer cooldown refunds while healing her team, such as Infernal Shrines or Tomb of the Spider Queen."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use Sentinel as frequently as possible. The vision it provides helps your team in making better decisions.",
+    "Always mind your positioning when playing Tyrande. If caught by surprise, she is an easy Hero to get taken down.",
+    "Shadowstalk is an incredibly versatile Heroic Ability. Use it to ambush the enemy team or to cover your retreat.",
+    "Landing Lunar Flare on moving targets requires practice and experience. Try to anticipate their movement paths and aim accordingly.",
+    "When low on Mana, use Lunar Flare on Minions or other nearby targets, as hitting 3 or more enemies restores more Mana than the Ability costs.",
+    "Hunter's Mark can be used on non-Heroic targets, such as Bosses, Immortals, or Punishers, in order to kill them faster.",
+    "To make the most out of your healing, you should be always using basic attacks. In many situations it will be dangerous to do so, and you should be waiting for enemy tank to use his Abilities to start delivering Basic Attacks.",
+    "Starfall will greatly reduce Light of Elune's Cooldown. Be ready to use it quickly to not waste any healing.",
+    "All of Light of Elune's charges are refilled together, so you can have 1 charge left and start attacking. Use it right before the Cooldown comes back again, giving you 3 uses of the Ability. This is mostly useful against burst damage to surprise your enemies.",
+    "Since Sentinel resets on a kill, it is excellent to use it on dying or fleeing targets, being even better after hitting 20 enemies with her Lunar Flare, as you can hit an enemy several times in a fight with its pierce.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Tyrande's potent defensive and offensive skills make her one of the most flexible Heroes in the game that fits into many team compositions. Although she does not have the strongest of early game healing, Light of Elune provides a useful low-cooldown healing Ability that will assist your allies in need, while Lunar Flare is a very nice follow-up Stun that can be chained with other crowd control Abilities.",
+    "Tyrande, furthermore, thrives against team compositions that rely on crowd control, since her Celestial Attunement Talent at Level 16 can be used to quickly remove impairing effects and thus has outstanding saving potential when death timers become dangerously long. Besides, Sentinel greatly improves your team's vision which is useful on every Maps in order to act and react to your enemies' movements. Another aspect that makes Tyrande a very strong pick is her ability to increase all damage dealt to a single enemy Hero by 15% for 4 seconds using Hunter's Mark. This allows her and her teammates to focus and kill priority targets (whether it is an enemy Hero or a neutral Objective) a lot faster, especially if her team has good communication."
+  ]
+}

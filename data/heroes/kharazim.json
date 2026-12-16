@@ -1,0 +1,92 @@
+{
+  "slug": "kharazim",
+  "name": "Kharazim",
+  "url": "https://www.icy-veins.com/heroes/kharazim-build-guide",
+  "overview": [
+    "Kharazim is a hybrid character who fits into the role of both a melee Assassin and a Healer. He combines deadly Basic Attacks with great mobility in order to either damage his foes or assist his allies. There is hardly any other Hero in the game that compares to Kharazim's dynamic playstyle. It is important to mention, however, that he does require strong mechanics and a lot of experience in order to unfold his true potential, which is why we consider Kharazim to be one of the harder Heroes to truly master.."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Great utility",
+      "Very mobile",
+      "Can be played as either Healer or melee Assassin",
+      "High damage against single targets",
+      "2 viable Heroic Abilities",
+      "Great chase potential",
+      "Has one of the best cleanses in the game",
+      "Good against Heroes reliant on Basic Attacks, due to Earth Ally"
+    ],
+    "weaknesses": [
+      "Weak against blinds",
+      "Healing power is very dependent on Talents",
+      "No crowd control",
+      "Fairly high learning curve",
+      "Both Heroic Abilities require experience to be properly used"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Garrosh",
+        "E.T.C.",
+        "Anub'arak",
+        "Genji"
+      ],
+      "text": [
+        "Kharazim thrives if paired with a frontline that benefits of his Movement Speed buffs. Heroes that can easily displace an enemy Hero are also a great option with him—because Seven-Sided Strike can be used to kill the target—like Garrosh or E.T.C.. Heroes focused on diving enemies can be good with Kharazim, because they can easily kill any backliner together. If, however, the team composition features too many backliners, Kharazim will usually struggle to keep them all alive and should not be considered as a pick."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Johanna",
+        "Auriel",
+        "Medivh",
+        "Uther"
+      ],
+      "text": [
+        "Kharazim's Attack Speed plays an important role in both of his playstyles. Thus, Heroes like Johanna or Auriel who can either blind him or push him away during Deadly Reach can greatly reduce his effectiveness. Furthermore, Heroes who can easily peel their teammates from Kharazim are also very hard to deal with, like Uther or Medivh."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Dragon Shire",
+      "Hanamura Temple",
+      "Sky Temple"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Braxis Holdout",
+      "Haunted Mines",
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "Kharazim is a solid pick on most maps with Braxis Holdout and Tomb of the Spider Queen being the two major exceptions. The most important reason why we do not recommend Kharazim on those maps is his utter lack of waveclear. On Battlefield of Eternity, however, his strong single-target damage and the ability to heal without using a lot of Mana make him a valuable asset to his team composition.",
+      "Kharazim excels at speeding up Mercenaries. Maps like Sky Temple, Dragon Shire, or Hanamura Temple are also good options for him, since Mercenaries are excellent on those maps."
+    ]
+  },
+  "tips_and_tricks": [
+    "Radiant Dash can be used on your Elemental Allies (even over Walls and other unpassable terrain) in order to escape pursuing enemies.",
+    "Avoid smashing your Q-button too quickly when playing Kharazim, as it may cause Radiant Dash to use both charges on the same target.",
+    "Do not use any healing or shielding abilities on the target you used Divine Palm on before it gets triggered.",
+    "During team fights, especially in the later stages of the game, it is often better to use Radiant Dash on allies in order to heal them and reposition yourself.",
+    "It is incredibly important to wait for the right moment before you use Seven-Sided Strike. Ideally, you want to focus its damage on one enemy only to unfold all its damage on the same target. It is good to wait for the target to be immobile to dash towards a point in which your ult will only hit that specific target.",
+    "Use your Earth Ally very early into the fight, since it has a long duration and will mitigate much damage.",
+    "Both Quicksilver and Cleansing Touch can be used either as a peeling Ability, or as an engage tool. By dashing towards your tank, you will be enabling an unstoppable Garrosh with extra Movement Speed to catch an enemy.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Kharazim's potent defensive and offensive skills make him one of the most flexible Heroes in the game, which causes him to fit into a variety of team compositions, even if your team already has a Healer. Although he does not always have an easy time at keeping an entire team alive on his own, Breath of Heaven provides a useful low-cooldown healing spell that is capable of healing and accelerating several allies at the same time. If you team lacks damage, a Radiant Dash centric Talent Build turns Kharazim into a dangerous brawler, capable of wreaking havoc within the enemy ranks.",
+    "We find Kharazim to be a rather situational pick in competitive play, depending on what your team composition needs you to be. What makes Kharazim a very interesting choice as well is the fact that his talent tree is incredibly versatile. Talents such as Spirit Ally, Earth Ally, or Spell Shield allow him to adapt to nearly any situation."
+  ]
+}

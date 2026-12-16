@@ -1,0 +1,79 @@
+{
+  "slug": "nazeebo",
+  "name": "Nazeebo",
+  "url": "https://www.icy-veins.com/heroes/nazeebo-build-guide",
+  "overview": [
+    "Nazeebo is a Mage able to deal a good amount of burst damage and a decent amount of sustained damage from the distance, provided with some crowd control and a high Health pool. While his damage looks decent at any stage of the game, Nazeebo becomes a real threat only in the late game."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Decent sustain damage",
+      "Good burst damage",
+      "Zoning potential",
+      "Unique crowd control via Zombie Wall",
+      "High maximum Health",
+      "Access to Ice Block"
+    ],
+    "weaknesses": [
+      "Weak early game",
+      "Zero mobility"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Raynor",
+        "Stukov"
+      ],
+      "text": [
+        "In order to make Nazeebo work, we recommend picking a Marksman (such as Sylvanas) to guarantee your team a good damage output when your Abilities are on cooldown and a Tank who can provide crowd control (such as Mal'Ganis) that Nazeebo will be able to follow up with Zombie Wall. There are also some Healers who can get value from Zombie Wall after it spawns, usually by adding crowd control (for example Auriel using Detainment Strike)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Sylvanas"
+      ],
+      "text": [
+        "Nazeebo is countered by Heroes who can punish his weak early game (such as Sylvanas that can enable her team to push by using Haunting Arrows to disable Structures) and he is rendered almost useless by Heroes who can easily get out from Zombie Wall and eventually dodge his other Abilities (for example E.T.C. can use Face Melt to Knockback the Zombies surrounding himself or a nearby allied Hero)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Dragon Shire",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Sky Temple"
+    ],
+    "text": [
+      "Nazeebo requires to rotate between two lanes in order to gather stacks for Voodoo Ritual as quickly as possible and eventually unlock Vile Infection at Level 20. As a consequence, he is good on Maps where it is fast and safe to rotate between lanes (such as rotating mid-top on Tomb of the Spider Queen) and he should not be picked on Maps where it is impossible to rotate because there are only 2 lanes (like Braxis Holdout), where it is slow and/or dangerous to rotate between lanes (for example Cursed Hollow), or on mid-game Maps where there is a low chance to reach Level 20 (such as Sky Temple)."
+    ]
+  },
+  "tips_and_tricks": [
+    "If you last-hit a Minion with Corpse Spiders, the Spiders can potentially run towards a nearby Hero.",
+    "Zombie Wall can be used to tank Structures.",
+    "Considering that Plague of Toads can be difficult to hit, use it on enemy Heroes coming towards you.",
+    "When the Objective is not active, focus on Voodoo Ritual to unlock Vile Infection in the late game.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Nazeebo is the Mage with the second highest maximum Health (only second to Azmodan), able to deal solid amount of burst damage and some good but avoidable poke damage during team fights while also having high waveclear for the laning phase. A well-placed Zombie Wall can be a lethal crowd control effect against many Heroes who do not have any Ability to counter it, especially if their allied Heroes have the same weakness."
+  ]
+}

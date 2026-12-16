@@ -1,0 +1,89 @@
+{
+  "slug": "muradin",
+  "name": "Muradin",
+  "url": "https://www.icy-veins.com/heroes/muradin-build-guide",
+  "overview": [
+    "Muradin is a generalist Tank that excels at disrupting the enemy team, dealing damage, and surviving kill attempts. His versatile kit allows him to do many things, from peeling to diving, from scouting to ganking.",
+    "During the laning phase, he can focus on giving vision as well as messing up enemy rotations by dismounting and chunking down enemy Heroes. Dwarf Toss allows him to easily escape from most situations. Second Wind denies all damage he received. Meanwhile, he farms stack for his Baseline Quest which empowers Storm Bolt.",
+    "During team fights, he can either play defensively or offensively. The choice depends on the situation, your team composition, and the enemy team composition. When playing defensively, he mainly focuses on peeling and/or counter-engaging for his team. When playing offensively, he primarily focuses on engaging and/or diving vulnerable enemy Heroes."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Strong self-sustain",
+      "Decent crowd control",
+      "Good mobility"
+    ],
+    "weaknesses": [
+      "Not able to peel from high mobility Heroes (like Tracer)",
+      "Weak to crowd control that can stop Dwarf Toss"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Blaze",
+        "Kerrigan",
+        "Kael'thas",
+        "Hanzo",
+        "Malfurion"
+      ],
+      "text": [
+        "Being able to follow up on Muradin's Storm Bolt with a devastating burst damage combo is what makes Mages (for example Li-Ming) his ideal partners.",
+        "Chaining crowd control Abilities one after another is so valuable in this game that having another Hero who can provide this kind of effects from another Role (such as Blaze played as Offlaner) in your team will make Muradin a real threat for the enemy team."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Thrall",
+        "Raynor",
+        "Jaina",
+        "Malfurion"
+      ],
+      "text": [
+        "Heroes who can deal percent-based damage (such as Tychus via Minigun) can shred Muradin's Health very quickly, especially while in Avatar.",
+        "When played quick enough, crowd control Abilities (for example Face Melt by E.T.C.) puts a lot of pressure on him because they can stop Dwarf Toss, his only form of escape."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Dragon Shire",
+      "Hanamura Temple"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Braxis Holdout",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "In the hand of experienced players, Muradin is good on Maps where he can use his innate resilience and mobility to harass enemy Heroes and enable plays for his entire team by aggressively but safely invading the enemy side of the Map during the early game (such as Hanamura Temple).",
+      "On the other hand, he is bad on Maps where the Objective takes a long period of time (for example Braxis Holdout) because he will eventually run out of Mana, effectively denying his Trait value."
+    ]
+  },
+  "tips_and_tricks": [
+    "Storm Bolt should be used with patience and combined with the Slow provided by Thunder Clap when possible.",
+    "Thunder Clap is a decent peeling tool, especially against melee Heroes who rely on Basic Attacks.",
+    "Dwarf Toss allows you to disengage when low Health, but be careful when the enemy Heroes have crowd control.",
+    "Avatar is a maximum Health boost that protects you from burst damage but makes you vulnerable to percent-based damage.",
+    "Haymaker should mostly be used for peeling away enemy Heroes rather than to engage by pushing enemy Heroes towards your team.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Muradin is a well-rounded Tank that can provide vision, engage, and peeling to his team.",
+    "Thanks to Dwarf Toss allowing him to quickly escape when in danger, Muradin can easily scout the enemy side of the battlefield to give his team a vision advantage, but only if the enemy team does not have tools to easily stop Dwarf Toss during its animation.",
+    "During team fights, Storm Bolt and Thunder Clap are decent crowd control tools that can be used to either engage enemy Heroes or peel for allied Heroes."
+  ]
+}

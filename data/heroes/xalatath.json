@@ -1,0 +1,93 @@
+{
+  "slug": "xalatath",
+  "name": "Xal'atath",
+  "url": "https://www.icy-veins.com/heroes/xalatath-build-guide",
+  "overview": [
+    "Xal'atath is a Ranged Assassin who can deal burst damage by hitting an enemy Hero with the center of Shadow Mark and detonating Dark Heart Ritual on them. Unlike many mages, she can Basic Attack while moving. Her attacks deal substantial Physical Damage even to frontline Heroes and charge Void Volley, so she can keep dealing damage between Ability casts.",
+    "Xal'atath is very fragile and has only Void Step to escape. Its long, telegraphed teleport sequence gives enemies time to react, while she must keep using Basic Attacks to charge Void Volley. Although she is difficult to play safely, her mix of good Physical Damage from Basic Attacks and burst damage from Void Volley and her other Abilities is hard for enemies to mitigate, making her rewarding when played well."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Great burst damage",
+      "Has great area of effect damage",
+      "Excellent late game scaling",
+      "Can reposition with Void Step",
+      "Can stall channeled Objectives with Dark Heart Ritual"
+    ],
+    "weaknesses": [
+      "Very fragile",
+      "Vulnerable to hard engages",
+      "Steep learning curve",
+      "Burst depends on landing delayed skillshots",
+      "Struggles against highly mobile Heroes"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Zeratul",
+        "Maiev",
+        "Anub'arak",
+        "E.T.C.",
+        "Diablo"
+      ],
+      "text": [
+        "Allied crowd control gives Xal'atath a window to land Shadow Mark's center and several Void Volley projectiles. It also gives the Dark Heart time to reach a Marked target. Void Prison and Containment Disc let Xal'atath charge Void Eruption in advance."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Genji",
+        "Tracer",
+        "Zeratul",
+        "Sonya",
+        "Hanzo",
+        "Alarak"
+      ],
+      "text": [
+        "Shadow Mark travels slowly, and Void Volley's projectiles launch over time, giving mobile enemies a chance to avoid both. Xal'atath has low Health, little self-peel, and only Void Step to escape. Hard engages such as Dragon's Arrow or Leap can catch her before she can reposition, especially if she has already used Void Step."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Dragon Shire",
+      "Infernal Shrines",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Tomb of the Spider Queen",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Hanamura Temple",
+      "Sky Temple"
+    ],
+    "text": [
+      "Xal'atath benefits from Maps that bring teams together for frequent fights. They give her more chances to stack Void Volley, while narrow areas make her area-of-effect skillshots easier to land. Infernal Shrines, Volskaya Foundry, and Towers of Doom have contested spaces that make Dark Heart Ritual and Shadow Mark harder to avoid.",
+      "She struggles on Maps where enemies can flank from several directions. Her low Health and predictable Void Step make it hard to escape once surrounded."
+    ]
+  },
+  "tips_and_tricks": [
+    "Activate Void Step while a Basic Attack is already traveling toward an enemy to give that attack the first 15% damage bonus when it lands.",
+    "With Void Acolyte, cast a charged Void Volley before Void Step, then fire the free, 25%-stronger Volley after Void Step ends.",
+    "Hit ranged Minions with Shadow Mark before placing Dark Heart Ritual in the wave. This helps the Dark Heart get the last hits so you can leave without collecting Experience Globes.",
+    "When escaping with Void Step, reactivate it as soon as you reach a safe position. Ending the teleport sequence early lets you move again sooner.",
+    "With Void Acolyte, complete Void Step at the Hall of Storms before heading back to a lane. The free Void Volley remains available as long as you do not Basic Attack an enemy.",
+    "If Void Volley is charged before a rotation, cast it at an enemy Hero or a nearby Tower just before mounting. The charge would otherwise expire.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "In the early game, Xal'atath should clear waves while working toward Void Volley's first 20 Quest stacks. Stay near your Tank until reaching that milestone, since dying before it loses all Void Volley stacks.",
+    "At 20 stacks, Void Volley gains range, making enemy Heroes easier to hit and giving Xal'atath more freedom to follow allied crowd control or look for a gank. Dying now costs at most 6 stacks without removing the milestone. From Level 7, following that crowd control with Shadow Mark's center also applies Toxic Mark's Armor reduction, greatly increasing the team's burst damage.",
+    "The extra range does not protect you from flanks. If enemies are hunting you, keep Void Step ready to escape instead of spending it to follow an engage, and let your Tank peel when they turn on you."
+  ]
+}

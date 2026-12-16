@@ -1,0 +1,95 @@
+{
+  "slug": "malfurion",
+  "name": "Malfurion",
+  "url": "https://www.icy-veins.com/heroes/malfurion-build-guide",
+  "overview": [
+    "Malfurion is a ranged Healer that specialises in highly efficient healing-over-time and strong debuffs. When paired with Heroes that can properly protect him and cover his damage deficiency, his healing is a natural way to sway any extensive battle in his favour."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Outstanding healing over time with Regrowth and Tranquility",
+      "Very strong area of effect crowd control through Entangling Roots",
+      "Innervate is valuable to Mana-hungry allied Heroes",
+      "Extremely versatile Talent choices to adapt to a broad variety of situations"
+    ],
+    "weaknesses": [
+      "Struggles against burst damage",
+      "Vulnerable to dive",
+      "Low waveclear",
+      "Unable to dispel Silence effects",
+      "Unable to provide Unstoppable frames"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Blaze",
+        "Chromie",
+        "Gul'dan",
+        "Jaina",
+        "Kael'thas",
+        "Kel'Thuzad",
+        "Li-Ming",
+        "Nazeebo",
+        "Ragnaros"
+      ],
+      "text": [
+        "Innervate makes Malfurion a natural ally to any Hero that heavily relies on cooldowns or Mana. Entangling Roots also makes him excellent at following up on anything that can provide their own source of reliable crowd control."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Alarak",
+        "Anub'arak",
+        "Artanis",
+        "Jaina",
+        "Kerrigan",
+        "Li-Ming",
+        "Tracer"
+      ],
+      "text": [
+        "Although not particularly vulnerable to any specific Hero himself, Malfurion tends to struggle against burst damage. His sub-par waveclear can also be problematic if your team composition does not make up for this weakness somewhere else."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Sky Temple"
+    ],
+    "text": [
+      "Malfurion tends to do well on Maps that feature many choke points, as he can easily get value from Entangling Roots there, and on Maps where team fights are not extremely long, as he would end up having Mana issues.",
+      "In general, however, his versatility makes him a solid pick on most Maps. Team compositions should be the most important factor to consider when drafting Malfurion because not having any protection from allied Heroes may be a problem."
+    ]
+  },
+  "tips_and_tricks": [
+    "Innervate on Mana-hungry Heroes, notably, casters such as Kael'thas or Jaina, who can not function without Mana.",
+    "Keep Regrowth on multiple high-priority Heroes, even if they are at full Health.",
+    "Moonfire is useful for quickly checking bushes, dismounting or revealing opponents, and clearing Zagara's Creep Tumors.",
+    "Entangling Roots is much easier to land on targets that have already been crowd controlled.",
+    "Keep your Tranquility for heated team fights, where several teammates may require healing.",
+    "Twilight Dream is an excellent counter-initiating tool, especially against multiple melee Heroes.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Malfurion's very distinct Abilities make him a versatile Healer. Although he lacks damage, he has several tools at his disposal that make him useful during all stages of the game. His Trait, Innervate, has the unique ability to provide an allied Hero with additional Mana. Entangling Roots is one of the game's strongest follow-up crowd control Abilities around, and Moonfire is a cheap and reliable poke that temporarily reveals Stealthed entities.",
+    "Malfurion's main healing Abilities, Regrowth and Tranquility, have high raw healing outputs to make up for the fact that they do not instantly heal. Moonfire can situationally provide some burst healing, though this depends directly on the Malfurion Player's skill level. This makes Malfurion a natural counter to team compositions that lack single-target burst damage. He is thus commonly picked against teams that run two or fewer Assassins, or as part of a composition that is resilient enough to survive large amounts of upfront burst damage."
+  ]
+}

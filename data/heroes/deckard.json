@@ -1,0 +1,92 @@
+{
+  "slug": "deckard",
+  "name": "Deckard Cain",
+  "url": "https://www.icy-veins.com/heroes/deckard-build-guide",
+  "overview": [
+    "Deckard is a Healer specialized in single-target healing, with the possibility to prepare Healing Potion on the ground for later usage, and crowd control, usually used as follow-up to your Tank's engage."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Strong and efficient single-target healing output",
+      "Powerful area of effect crowd control",
+      "Access to Emerald for healing reduction"
+    ],
+    "weaknesses": [
+      "Weak against burst damage",
+      "No access to Cleanse or similar tools to remove crowd-control effects",
+      "Struggles when facing high-mobility Heroes",
+      "Unable to provide Unstoppable frames"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Blaze",
+        "Sgt. Hammer",
+        "Jaina"
+      ],
+      "text": [
+        "Scroll Of Sealing makes Deckard excellent at following up on Heroes that can provide their own source of reliable crowd control (for example Johanna) and similarly good at setting up enemy Heroes for allied skillshot-based Abilities (such as Kel'Thuzad).",
+        "Healing Potion is extremely easy to use for healing allied Heroes without mobility, so they are great to have on Deckard's side. For the same reason, you should avoid picking high-mobility Heroes and/or dive Heroes."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Johanna",
+        "Deathwing",
+        "Tracer",
+        "Li-Ming",
+        "Malfurion"
+      ],
+      "text": [
+        "With little in the way of mobility, Deckard struggles against Heroes who can easily engage on him, especially if they are ranged.",
+        "Heroes who have access to Unstoppable effects have easy life against Deckard as they can ignore all his offensive Abilities. Similarly, Cleanse effects (for example Intercession by Whitemane) are good against Deckard because they basically deny his main strength: crowd control.",
+        "Deckard can make up for his weakness to burst damage by taking short fights, however, the enemy team will usually still have an edge during them."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Haunted Mines",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Hanamura Temple",
+      "Sky Temple",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Deckard tends to do well on Maps that feature many choke points, where he is able to get value from Scroll Of Sealing and his Heroic Ability: Stay Awhile and Listen or Lorenado. Battlegrounds with a lot of wide areas (such as Hanamura Temple) will obviously make this characteristic harder to exploit.",
+      "The way Healing Potion works is particularly good when contesting powerful Objectives that take a long time to be secured (for example Shrines on Infernal Shrines). Having to move too much on the battlefield means you will get less value out of the potion-stocking aspect."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use Healing Potion to place some Healing Potions in lane, near the next Objective, or wherever you think the next team fight is going to happen.",
+    "Horadric Cube has a short flight time, but can still hit enemies running directly away from Deckard if the targeting reticle is centered.",
+    "Due to its slow animation, Scroll Of Sealing should be used after any crowd control effect.",
+    "Use Stay Awhile and Listen from a safe position or from where the enemy team cannot see you (ideally from behind impassable-terrain).",
+    "Lorenado can be used for peeling, to contest a Capture Point, or to prevent enemy Heroes from escaping.",
+    "Activate Sapphire at Level 1 to engage for your team and/or as a setup for Scroll Of Sealing.",
+    "Activate Ruby at Level 4 to spawn multiple Lesser Healing Potions for melee Heroes a few seconds before they will need healing.",
+    "Activate Emerald at Level 7 to immediately apply a healing reduction debuff on the enemy Hero that your team is trying to kill.",
+    "Activate Ancient Blessings at Level 13 whenever a team fight starts, to boost your team's damage and indirectly increase your healing output.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Deckard's multiple crowd control Abilities give him a niche as a Healer who thrives in aggressive team compositions that have the ability to follow up with heavy loads of burst damage, especially if accompanied by Heroes who can setup for him.",
+    "Deckard's only healing Ability, Healing Potion, has the unique ability to be thrown on the ground instead of being only usable on Heroes, allowing allied Heroes to pick them whenever they want. Being able to set up some of them ahead of time is useful to mitigate his weakness against burst damage."
+  ]
+}

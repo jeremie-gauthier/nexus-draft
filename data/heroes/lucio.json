@@ -1,0 +1,90 @@
+{
+  "slug": "lucio",
+  "name": "Lúcio",
+  "url": "https://www.icy-veins.com/heroes/lucio-build-guide",
+  "overview": [
+    "Lúcio is a very mobile Healer, who is capable of boosting his allies' Movement Speed and healing them over time. His unique Trait, called Wall Ride, allows him to skate along impassable terrain, causing him to become a very elusive Hero for the enemy team to catch."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Outstanding mobility",
+      "Strong late game healing",
+      "Attacks while moving",
+      "Good at dodging skillshots",
+      "Can disrupt most tanks with correct use of Soundwave",
+      "Excellent against AoE damage"
+    ],
+    "weaknesses": [
+      "Very poor waveclear",
+      "Low health pool makes him susceptible to Stuns and Slows",
+      "Requires good multitasking and map awareness",
+      "Hard to play",
+      "Requires an aggressive playstyle, which can result in dying before a fight",
+      "Low Healing output during the early game"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Arthas",
+        "Diablo",
+        "Greymane",
+        "Valla"
+      ],
+      "text": [
+        "Lucio performs very well with low-mobility Heroes as he can provide useful Movement Speed to them, who will have a much easier time sticking to their targets. This characteristic, combined with the fact that Lúcio has 2 powerful Heroic Abilities, makes him one of the best dive Healers in the game."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Deckard Cain",
+        "Malfurion",
+        "Sgt. Hammer",
+        "Raynor"
+      ],
+      "text": [
+        "Since Lúcio relies heavily on his High Five to save allies, Heroes with persistent cc abilities on the ground like Entangling Roots or Stay Awhile and Listen are effective against him, as he often gets caught in these when trying to help teammates. Lúcio also struggles against Heroes with long range and single-target damage, like Raynor or Sgt. Hammer."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Cursed Hollow",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Warhead Junction"
+    ],
+    "weaker": [],
+    "text": [
+      "Lucio does well on almost every Map, but he excels on Maps where having a decent waveclear is not a priority. Since Lúcio should be constantly dismounting or getting vision of enemy team, he will not be able to speed his team up in the early game. Furthermore, he is an excellent pick in Battlefield of Eternity, due to the quantity of corridors created by impassable terrain around Objective and the capability to knock someone towards an Immortal's Stun, just like Alarak does."
+    ]
+  },
+  "tips_and_tricks": [
+    "Frequently switch between Crossfade - Healing Boost and Crossfade - Speed Boost according to the situation you find yourself in.",
+    "When an ally is chased by enemies, Crossfade - Speed Boost is the better choice to guarantee their survival.",
+    "While chasing or retreating, make sure to use Lúcio's Wall Ride Trait to your advantage, as it provides a significant Movement Speed bonus.",
+    "While rotating from one lane to another, combine Amp It Up and Crossfade - Speed Boost.",
+    "Soundwave is a great Ability to disrupt enemy momentum. It should be used when a melee enemy uses an offensive Ability, like when a Thrall uses Windfury, or when Greymane uses Darkflight. Due to Lúcio's small healing potential in the early game, doing this is crucial to protect your teammates against these Heroes.",
+    "Push Off can be either used offensively or defensively; try to only use it forward when you have other Abilities to peel yourself after it.",
+    "Use High Five on a safe Hero before using it on an advanced ally, so you do not get Stunned before saving the ally Hero in danger.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Due to his outstanding mobility that allows him to harass enemies or accelerate the rotation speed of his allies, Lúcio is a good choice on most Maps. He excels against area of effect damage, due to his passive and sustain healing to all allies. However, we do want to highlight the high skill ceiling when it comes to playing Lúcio efficiently. He requires good game sense to determine when to play aggressively and when to remain defensive.",
+    "Lúcio maintains a fairly even power level throughout the game, which makes him a decent Hero during the early, mid, and late game. After acquiring his Level 16 and Level 20 Talents, he becomes one of the most solid late-game Healers with incredible healing numbers.",
+    "Due to the way his kit works, Lúcio is strong at enabling his fellow team members. Thus, we recommend being a team player at all times in order to unleash his true potential. Experienced Lúcio players will spend most of their time in the early game being annoying to the opposing team, by either dismounting, using Soundwave, or just by getting vision of them."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "ana",
+  "name": "Ana",
+  "url": "https://www.icy-veins.com/heroes/ana-build-guide",
+  "overview": [
+    "Ana is a Healer who excels at manipulating the course of battle from a safe distance. She is particularly efficient if protected by a solid frontline, since she does not have any real escape mechanism. Consequently, knowing how to position Ana during a team fight is crucial when it comes to staying clear of danger, but also when it comes to healing allied targets from the right angle."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Relatively low Mana consumption",
+      "Counters other Healers",
+      "Synergizes with Mages",
+      "Provides crowd control"
+    ],
+    "weaknesses": [
+      "Weak against dive",
+      "Underwhelming mobility",
+      "Struggles to heal high-mobility allied Heroes",
+      "Unable to dispel Silence effects",
+      "Unable to provide Unstoppable frames"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "E.T.C.",
+        "Li-Ming"
+      ],
+      "text": [
+        "Nano Boost possesses outstanding synergy with Mages (such as Mephisto) or, more in general, Heroes who deal the majority of their damage with Abilities and not Basic Attacks.",
+        "Even if they can also be used on their own, Sleep Dart and Biotic Grenade benefit from allied Heroes who can provide reliable crowd control with their Basic Abilities (like E.T.C.) that will make them impossible to miss."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Zeratul",
+        "Hanzo",
+        "Lúcio"
+      ],
+      "text": [
+        "Since her self-healing is limited, Ana usually struggles against Heroes who can ignore her team and dive her instead (such as Chen with Storm, Earth, Fire).",
+        "Abilities that can isolate an enemy Hero (like Cocoon by Anub'arak) or disengage (like Mighty Gust by Falstad) can be used to counter Nano Boost in two different ways.",
+        "While not as effective as the counters that have been mentioned above, poke is also a decent tool against her, but only if you can actually do considerable damage to her from high distance (such as Hanzo).",
+        "There are no Healers who can counter Ana, however, you might prefer going for a Hero who offers utility instead of raw healing (like Lúcio that can count on Sound Barrier to support his team without actually healing them)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Hanamura Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Sky Temple",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Ana performs better on Maps where the team fight cannot evolve on different fronts because she suffers from flank and dive strategies a lot."
+    ]
+  },
+  "tips_and_tricks": [
+    "Due to her limited survivability, Ana needs to pay special attention on where she positions herself during a team fight.",
+    "Healing Dart briefly gives vision on its trajectory, so it can be used to check bushes.",
+    "A well-timed offensive Biotic Grenade can easily make a difference between killing an enemy Hero and failing to do so.",
+    "Use Sleep Dart to engage, peel, or interrupt when needed.",
+    "Activate Shrike when you need Healing Dart or Sleep Dart to pierce.",
+    "When a team fight starts, do not wait too much for casting Nano Boost because it lasts 8 seconds.",
+    "Before casting Eye of Horus, make sure to be in a safe position otherwise you will have to cancel it early to run away.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Ana is a main Healer that fits into a variety of team compositions, but make sure to have a good target for Nano Boost to get the most value out of her, usually a Mage (such as Li-Ming).",
+    "Biotic Grenade has the power to heavily counter most Healers and even some Heroes that belong to different Roles (for example Arthas with Army of the Dead)."
+  ]
+}

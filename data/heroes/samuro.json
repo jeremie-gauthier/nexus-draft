@@ -1,0 +1,97 @@
+{
+  "slug": "samuro",
+  "name": "Samuro",
+  "url": "https://www.icy-veins.com/heroes/samuro-build-guide",
+  "overview": [
+    "Samuro is a Melee Assassin who can Stealth and create Images of himself on demand. His Mirror Images can confuse his enemies, causing them to waste resources and cooldowns. Samuro is an excellent Offlaner. With proper micro, his clones become a great nuisance for the enemy team, while Samuro will shred through any target."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Has very good DPS if he is free to hit",
+      "Has 2 different cleanses for DoTs or debuffs",
+      "Can tank many skillshots with clones",
+      "Can quickly clear Minions, Mercenaries or Monsters with Bladestorm",
+      "Has a very high skill ceiling",
+      "Can distract and confuse enemy Heroes with Illusion Master",
+      "Easily escape from any gank attempts",
+      "Has good self-sustain with Wind Walk"
+    ],
+    "weaknesses": [
+      "Weak early game",
+      "Images can help enemies complete Quests",
+      "Vulnerable if Revealed",
+      "Vulnerable to peel and Knockbacks",
+      "Hard to play",
+      "No crowd control as a Bruiser"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Abathur",
+        "Deckard Cain",
+        "Malfurion",
+        "Sylvanas"
+      ],
+      "text": [
+        "Samuro does well with Heroes who can increase the stats of his Images, or that can heal him from afar, like Malfurion and Deckard can. He also excels with Abathur, the only thing better than Three Blade Style is Six Blade Style. You, improved."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Lúcio",
+        "Yrel",
+        "Cassia",
+        "Orphea",
+        "Medivh",
+        "Diablo",
+        "Stukov"
+      ],
+      "text": [
+        "As Samuro has a hard time dealing with Knockbacks, Heroes like Lúcio and E.T.C. can greatly reduce his effectiveness by pushing him away at every possible aggression. He also suffers against Heroes that can easily kill his images, like Jaina, Orphea or Cassia with Surge of Light. Furthermore, Heroes that benefit from hitting clones can be a problem, such as Medivh, or Diablo.",
+        "Stukov is exceptional against Samuro because of Biotic Armor and Flailing Swipe, which can greatly reduce Samuro's damage."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Sky Temple",
+      "Towers of Doom"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Cursed Hollow",
+      "Hanamura Temple",
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "Samuro does very well on maps dependent on point capture, like Dragon Shire or Braxis Holdout, because he can easily beat almost every hero after Level 7. He is also very good on big maps where you need to channel objectives, due to his great stall capabilities and great duel potential during them. Samuro excels on maps with many different flank angles, where you can chase enemies or hit them from behind during objectives."
+    ]
+  },
+  "tips_and_tricks": [
+    "Clones' initial focus or movement can be controlled prior to Level 10, by using an Attack-Move command in the same moment they are created (This can be done by holding the button during the Mirror Image usage).",
+    "Use Mirror Image to tank tower shots while ganking, or to damage structures without a friendly minion wave.",
+    "Critical Strike resets your Basic Attacks; activate it immediately after delivering a Critical Strike for optimal effect.",
+    "Wind Walk can be used to quickly approach enemies, or to help you escape dangerous situations. Remember the cooldown starts ticking as soon as the ability is activated",
+    "Use Bladestorm to clear waves or to deal some AoE damage in fights, when enemy has no crowd controls available.",
+    "The Movement Speed provided by Image Transmission can be used not only to chase, but to dodge or to disengage from combat as well.",
+    "Activate Image Transmission to engage on a Hero near one of your Images, or to reposition to safety when you are in danger.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Samuro fits well into team compositions that need a Melee Assassin and Offlaner, but that also does not require extra peeling for the most vulnerable Heroes in the team. Samuro can be a liability against certain Heroes because his Images can help enemies to quickly finish quests, or to enhance Healing dependent on hitting Heroes, like Malfurion and Diablo have.",
+    "Despite all of Samuro's Weaknesses, an excellent player can have great impact playing as him in all situations, due to his high skill ceiling. With Illusion Master, Samuro should be constantly harassing enemy backline, being aware of when they spend their Abilities, to use Image Transmission and kill them."
+  ]
+}

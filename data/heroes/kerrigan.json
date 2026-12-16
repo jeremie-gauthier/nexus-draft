@@ -1,0 +1,94 @@
+{
+  "slug": "kerrigan",
+  "name": "Kerrigan",
+  "url": "https://www.icy-veins.com/heroes/kerrigan-build-guide",
+  "overview": [
+    "Kerrigan is a Melee Assassin that utilizes a devestating combo of Primal Grasp and Impaling Blades to Stun and damage groups of enemies. Kerrigan is able to deal very high burst damage to her target, although she is vulnerable to burst damage herself due to her low Health pool and lack of defensive Abilities. One of Kerrigan's greatest strengths is her Ability to roam the battlefield in search of ganks, as simply one or two successful picks will provide her team a significant Experience lead that can many times snowball into an easy victory."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Excellent burst damage and crowd-control",
+      "Strong inititaition by means of Ravage",
+      "Excels at ganking opponents right from the get-go",
+      "Deceptively tanky due to Assimilation and Assimilation-related Talents",
+      "Great against Spell Damage dealers because of Psionic Barrier"
+    ],
+    "weaknesses": [
+      "Incredibly vulnerable to crowd-control",
+      "Very reliant on Ability cooldowns",
+      "High skill cap and learning curve",
+      "No means of escape (without Psionic Shift)",
+      "Very dependent on completing the first part of Ravage's Quest",
+      "High mana cost for low cooldown Abilities"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Tyrael",
+        "Uther",
+        "Medivh",
+        "Tyrande"
+      ],
+      "text": [
+        "Kerrigan works best with allies who are able to prevent her from being immediately killed by the enemy after engaging onto a target with Ravage. Also, Heroes that are able to followup on her Primal Grasp/Impaling Blades combo with additional crowd-control and burst damage are always a bonus."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Tyrael",
+        "E.T.C.",
+        "Garrosh",
+        "Uther",
+        "Medivh",
+        "Auriel",
+        "Lúcio"
+      ],
+      "text": [
+        "Kerrigan is countered by Heroes who are able to prevent her target of focus from being immediately killed, which most often will leave her vulnerable and without means of escape deep within the enemy backline. She will also struggle against teams with multiple sources of strong crowd-control that will lock her up after she initiates."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Battlefield of Eternity",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Sky Temple",
+      "Towers of Doom",
+      "Haunted Mines",
+      "Hanamura Temple"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Kerrigan is best suited for smaller Battlegrounds that are oriented primarily around team fighting, as that is where she excels most. She also thrives on these Maps because shorter rotations allow her to stack Ravage's Quest quickly through frequent wave clears and skirmishes. Maps that contain multiple bushes with paths that lead behind the enemy team will more easily allow Kerrigan to flank her opponents. Kerrigan should avoid larger Maps where fights are rarer and it is harder to keep her Quest progress consistent."
+    ]
+  },
+  "tips_and_tricks": [
+    "Kerrigan should always use her Basic Abilities wisely in order to conserve Mana.",
+    "In fights, always use Impaling Blades and Primal Grasp together. Use Primal Grasp to pull enemies into Impaling Blades' area-of-effect.",
+    "Primal Grasp will always pull enemies the same distance. Take this into account when placing Impaling Blades.",
+    "Ravage can be used on enemy Structures or Summons to close the gap between enemy Heroes or to retreat from a compromised position.",
+    "Kerrigan excels with allied Heroes that can follow-up on her burst damage and crowd-control, however is weak against enemy teams with a strong frontline and lots of lockdown.",
+    "Attempt to flank enemies whenever possible to take advantage of an enemy Hero's poor positioning.",
+    "Enemies will usually attempt to avoid Kerrigan's Primal Grasp/ Impaling Blades combo by side-stepping it preemptively. Use this to your advantage when pursuing them by holding onto Kerrigan's combo until her target puts themselves in a bad position, making her combo unavoidable.",
+    "Only use Primal Grasp and Ravage when clearing waves, since Impaling Blades is not necessary and costs more mana.",
+    "When clearing waves, it is better to focus on getting 7 Ravage stacks, rather than trying to clear the wave as fast as possible. To do this, focus on the Ranged Minions first, while keeping an eye on the Melee Minions' Health.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Kerrigan is heavily dependent on completing the first part of Ravage's Quest as soon as possible. For that reason, she performs best when rotating with her team, as she can gain stacks from Minion waves while also threatening pickoffs. Pair her with aggressive Heroes who can follow up on her engages, help secure takedowns, and protect her when she commits. If Kerrigan is being countered early and rotations are too risky, she can become a weak asset until the first part of the Quest is completed. In that case, it is often better to split-push or Double Soak during Objectives to accelerate Quest completion. Once the first part is completed, Kerrigan becomes a major threat, as her Ravage damage is already excellent and she can quickly punish exposed targets. However, she should still focus on completing the second part of it, to guarantee her late-game relevance.",
+    "Kerrigan benefits the most on smaller Maps, where rotations are shorter and it is easier to collect Quest stacks while staying near your team, such as Dragon Shire, Tomb of the Spider Queen, and Braxis Holdout. On larger Maps, it is harder to rotate safely and keep up constant pressure, so prioritize waveclear and efficient lane coverage to keep Ravage's Quest progressing, then look for team rotations once you have reached the first milestone."
+  ]
+}

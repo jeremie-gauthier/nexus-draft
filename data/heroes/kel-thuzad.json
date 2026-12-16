@@ -1,0 +1,95 @@
+{
+  "slug": "kel-thuzad",
+  "name": "Kel'Thuzad",
+  "url": "https://www.icy-veins.com/heroes/kel-thuzad-build-guide",
+  "overview": [
+    "Kel'Thuzad is a combo-oriented ranged damage dealer with outstanding area of effect crowd control and burst damage potential. Relying on skillshot Abilities to grow through Master of the Cold Dark makes him weak in the early stages of the game and harder than most Heroes to play, let alone master."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Extremely potent crowd control chain",
+      "Powerful situational burst damage",
+      "Potent sieger",
+      "Global presence through Shadow Fissure"
+    ],
+    "weaknesses": [
+      "Very vulnerable to mobile Heroes",
+      "Difficult to play due to all Basic Abilities being skillshots",
+      "Limited defensive Talent options and general mobility",
+      "Weak in the early game"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Anduin",
+        "Arthas",
+        "Johanna",
+        "Malfurion",
+        "The Butcher",
+        "Valeera",
+        "Varian",
+        "Xul"
+      ],
+      "text": [
+        "Since Kel'Thuzad depends highly on skillshots to deal damage, he naturally works well with any Hero that can provide reliable crowd control against a kill target for him to follow up. His frailty also makes him dependent on other Heroes to peel for him; Tanks tend to fulfill these two needs, though other Hero types can too."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Chen",
+        "Genji",
+        "Nova",
+        "Samuro",
+        "Tracer",
+        "Valeera",
+        "Zeratul"
+      ],
+      "text": [
+        "Since Kel'Thuzad relies chiefly on skillshots to deal damage, he does particularly poorly against Heroes that have ways of quickly dodging his Abilities. Furthermore, his frailty and lack of self-peel makes him vulnerable to high-damage, nimble Heroes that can quickly reach him."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Towers of Doom"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Alterac Pass",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Maps that promote early skirmishes are optimal for the purpose of quickly completing Master of the Cold Dark."
+    ]
+  },
+  "tips_and_tricks": [
+    "Generating Master of the Cold Dark stacks is of the utmost importance early on; the faster you complete this Quest, the more likely you are to snowball.",
+    "When targeting two Heroes, Chains of Kel'Thuzad Pulls them towards the middle point between the two Heroes. Cast Frost Nova there.",
+    "When targeting a Hero and a Glacial Spike, Chains of Kel'Thuzad Pulls the Hero to the Spike.",
+    "Using Chains of Kel'Thuzad against a frontline Hero is useful to then hit a more vulnerable backline Hero without being blocked.",
+    "Upon hitting a Hero with Chains of Kel'Thuzad, use Glacial Spike, wait 0.5 seconds, then recast Chains of Kel'Thuzad towards the Spike for an easy hit.",
+    "Frost Nova should be used as a follow up to Chains of Kel'Thuzad or allied crowd control.",
+    "Frost Blast can be negated through effects that render your target Invulnerable, such as Ice Block; pick your target accordingly.",
+    "Shadow Fissure combos particularly well with a center Frost Nova hit due to the Rooting effect.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Kel'Thuzad has a niche role as a counterpick to immobile team compositions. Due to his stacking nature, he also does well on Maps that feature constant brawls, notably 2-lane Maps such as Braxis Holdout and Battlefield of Eternity. Under such circumstances, Kel'Thuzad players are expected to exploit his powerful mid-game to snowball the game with excellent burst damage.",
+    "His particular vulnerability to highly mobile Heroes makes drafting a Tank with reliable peel essential to ensure Kel'Thuzad's survival. The crowd control provided by most popular Tanks also doubles up as an offensive tool to ease hitting with Kel'Thuzad's powerful yet avoidable Abilities."
+  ]
+}

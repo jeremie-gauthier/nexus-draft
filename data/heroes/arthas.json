@@ -1,0 +1,99 @@
+{
+  "slug": "arthas",
+  "name": "Arthas",
+  "url": "https://www.icy-veins.com/heroes/arthas-build-guide",
+  "overview": [
+    "Arthas is a Tank who relies on Roots and Slows to peel for his team or to stop enemy Heroes from retreating. This type of crowd-control is great against melee Heroes that rely on Basic Attacks and lack mobility."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Powerful crowd control",
+      "Good self-sustain",
+      "Counters melee Heroes that rely on Basic Attacks",
+      "Solid damage output",
+      "Durable against burst damage"
+    ],
+    "weaknesses": [
+      "Weak engage with Howling Blast",
+      "No mobility",
+      "Weak to Displacement effects",
+      "Consumes a lot of Mana with Frozen Tempest",
+      "Suffers against healing reduction effects",
+      "Weak to kite"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Diablo",
+        "Tyrael",
+        "Maiev",
+        "Greymane",
+        "Raynor",
+        "Chromie",
+        "Zarya",
+        "Stukov",
+        "Rehgar"
+      ],
+      "text": [
+        "Arthas pairs well with Heroes who can either follow-up on his crowd control (such as Chromie with A Proper Greeting) or initiate with their own (for example Maiev), especially if your main Tank does not provide enough crowd control for peeling (Stitches comes to mind).",
+        "Heroes who can give him some mobility (for example Zarya with Speed Barrier at Level 4) and/or help him survive through burst damage definitely help (such as Medivh)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Garrosh",
+        "Sonya",
+        "Tracer",
+        "Raynor",
+        "Jaina",
+        "Ana"
+      ],
+      "text": [
+        "Arthas, due to his lack of mobility gets easily countered by Displacement effects (such as Wrecking Ball by Garrosh).",
+        "He also suffers against burst damage usually coming from Mages (for example Kel'Thuzad), healing reduction effects (such as Emerald by Deckard Cain), high range (Hanzo comes to mind), Slow effects (for example Jaina), and high mobility (such as Zeratul played correctly)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Garden of Terror"
+    ],
+    "text": [
+      "Due to Frozen Tempest being heavy on Mana consumption, Arthas suffers on Maps where he needs to stay active for long periods of time (with Braxis Holdout being the major offender) and does not shine on Maps where it is highly preferred to have your Offlaner take care of 2 lanes by double soaking (for example top-mid on Towers of Doom).",
+      "While being decent at it, Arthas does not excel at capturing Camps and/or defending enemy Mercenaries in lane, making him a suboptimal pick on Maps where macro is important (for example Garden of Terror)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Death Coil can be used on enemies to damage them or on Arthas to heal him, something that can be done faster by using the Self Cast Modifier [Alt] rather than by mouse-hovering Arthas.",
+    "Howling Blast being a slow projectile requires you to predict the movements of enemy Heroes.",
+    "Frozen Tempest reduces both Movement Speed and Attack Speed of enemy Heroes, making it particularly effective against melee Heroes who rely on Basic Attacks.",
+    "Frostmourne Hungers resets the cooldown of your Basic Attack, so try to use it immediately after a Basic Attack goes off.",
+    "Army of the Dead can heal you on cooldown if you press R to cast it, then press and hold R for its duration.",
+    "Summon Sindragosa disables enemy Structures, excluding Healing Fountains, which can make it a very potent ability to use during pushes.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Arthas can be played either as a Tank or as an Offlaner. In either case, he is being drafted to shut down melee Heroes with low mobility and to punish enemy Heroes who have a way to engage but not to get out.",
+    "As a Tank, he is quite durable and excels in prolonged team fights against melee Heroes but cannot interrupt enemy casts. He can use Roots and Slows to peel for his team or to stop enemy Heroes from retreating.",
+    "As an Offlaner, he has good waveclear and self-sustain but cannot capture Mercenary Camps. He can use Roots and Slows to punish melee Heroes who get too close to him in lane."
+  ]
+}

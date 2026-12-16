@@ -1,0 +1,90 @@
+{
+  "slug": "zagara",
+  "name": "Zagara",
+  "url": "https://www.icy-veins.com/heroes/zagara-build-guide",
+  "overview": [
+    "Zagara is a Ranged Assassin who relies on Zerg summons to wreak havoc on her opponents. Creep Tumor is a strong ability, providing not only buffs to several of her attributes, including attack range and movement speed, but also supplying precious vision throughout the Battleground. Zagara is capable of tearing down enemy defenses from afar and, when left alone for even a small duration, will turn the strongest enemy fortifications into nothing more than heaps of rubble."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Excellent long range, sustain damage",
+      "Great waveclear",
+      "Strong sieging power",
+      "Creep Tumor provides a massive amount of vision throughout the entire battlefield",
+      "Able to solo Mercenary Camps with ease"
+    ],
+    "weaknesses": [
+      "Quite vulnerable to crowd control",
+      "Zero mobility, except on Creep",
+      "Mana hungry",
+      "Low burst damage",
+      "Her only form of hard crowd control is Devouring Maw"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "E.T.C.",
+        "Jaina",
+        "Deckard Cain"
+      ],
+      "text": [
+        "Due to her lack of mobility, Zagara is best when paired with one or two Tanks who can provide her a strong frontline. Those with reliable crowd-control can also set up devastating combos with Zagara's Devouring Maw."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Illidan",
+        "Falstad",
+        "Chen",
+        "Zeratul"
+      ],
+      "text": [
+        "Zagara is counterd in lane by high mobility Assassins like Illidan, who can outsustain her and stick to her even while on Creep. Furthermore, global range Heroes like Falstad or Dehaka can drastically limit her efficiency while split-pushing."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Sky Temple",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Haunted Mines",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Hanamura Temple"
+    ],
+    "text": [
+      "Zagara's push power is more valuable on larger Maps (such as Sky Temple) because the enemy team will not always have time to respond, giving her more time to damage enemy Structures in the side lanes, alone or with allied Heroes.",
+      "Creep Tumor can provide vision on specific areas of the battlefield (for example the turn-in location on Tomb of the Spider Queen), giving your whole team a strategic advantage if the enemy team does not quickly clear it.",
+      "Due to her lack of mobility and survivability tools, Zagara does poorly on Maps where the laning phase and most team fights tend to happen too far from allied Structures (notably Hanamura Temple)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Baneling Barrage should be used primarily for waveclear to conserve valuable mana.",
+    "When using Baneling Barrage on Minion Waves, try using it from a 90 degree angle. Aim at the Wizard Minion to maximize splash damage.",
+    "Use Hunter Killer to zone enemies from team fights or lane.",
+    "Always use Infested Drop when it is available to deal damage safely and provide vision. Infested Drop can also be used to tank Mercenary Camps and interrupt channeling of objectives (like Tributes on Cursed Hollow).",
+    "Do not try to force Devouring Maw and instead wait for enemies to come into range.",
+    "Place Nydus Worms provided by Nydus Network in spots clear of heavy foot-traffic to prevent them from being immediately destroyed.",
+    "Always use all available Creep Tumors. Place them inside bushes and at other out-of-the-way locations to prevent the enemy from accidentally destroying them with AoE abilities.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Zagara is currently played as Ranged Assassin to pressure the enemy frontline with Summons in the early game and deal heavy damage to them in the late game. When needed, she can also hold a lane, however, she is extremely weak to ganks.",
+    "When fighting on a widespread area of Creep Tumor, Zagara is a powerful duelist and bully thanks to the Attack Range and Movement Speed provided combined with the relentless single-target damage of Hunter Killer. She is easily able to kite enemies in pursuit of her as well as chase those down who may have regretfully overstepped their boundary.",
+    "The vision that Creep Tumor provides is extremely powerful to play around enemy ganks, the best way to counter her when she goes in the enemy part of the battlefield to get value from her pushing power."
+  ]
+}

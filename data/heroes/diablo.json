@@ -1,0 +1,87 @@
+{
+  "slug": "diablo",
+  "name": "Diablo",
+  "url": "https://www.icy-veins.com/heroes/diablo-build-guide",
+  "overview": [
+    "Diablo is an aggressive Tank. With multiple crowd control Abilities that also displace his opponents, he excels at setting up and peeling for his teammates, and punishing poor positioning. Due to how Shadow Charge works, Diablo is particularly strong when enemy Heroes have impassable terrain right behind them."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Powerful engage",
+      "Very large Health pool",
+      "Excellent at body blocking",
+      "May respawn very quickly upon death through Black Soulstone",
+      "Good self-sustain",
+      "High damage against enemy Heroes"
+    ],
+    "weaknesses": [
+      "Limited and conditional mobility",
+      "Low waveclear",
+      "Requires impassable terrain to shine"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Thrall",
+        "Tassadar",
+        "Medivh",
+        "Tyrande"
+      ],
+      "text": [
+        "Since Diablo provides reliable means of initiating, it follows naturally that he would work well with Heroes that have a strong and reliable way of playing off and following up said initiating. Any Hero that Stuns, Roots or otherwise hinders the movement of intended targets is preferred, but Heroic Abilities that synergise with Apocalypse make for particularly effective combos."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Garrosh",
+        "Leoric",
+        "Malthael",
+        "Raynor",
+        "Tychus"
+      ],
+      "text": [
+        "As a Tank with a large amount of Health, Diablo is naturally vulnerable to Heroes that deal percent-based damage. His reliance on being able to engage to be impactful also makes him lackluster against some of the more resilient backline Assassins who have tools to avoid or otherwise nullify his Shadow Charge + Overpower combo."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Dragon Shire",
+      "Haunted Mines",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Hanamura Temple"
+    ],
+    "text": [
+      "Diablo does great on Maps where the early game is not that important (such as Garden of Terror) and where findining opportunities to use Shadow Charge near impassable terrain is easy, resulting into a Stun and thus extra damage.",
+      "Diablo does poorly on Maps with wide areas, where he cannot get value from impassable terrain, and on Maps where the early game is important (notably Braxis Holdout) because he is too weak before Level 7 and without Souls for Black Soulstone."
+    ]
+  },
+  "tips_and_tricks": [
+    "Sometimes it is better to use Shadow Charge on an enemy Minion and then cast Overpower on an enemy Hero, so they do not get pushed first.",
+    "Fire Stomp can hit any given target up to five times in melee range. Cast it in the direction that is going to result in the highest amount of hits.",
+    "Use Overpower right after Shadow Charge to move opponents towards your teammates, so that they can follow-up.",
+    "Be careful right after reviving through Black Soulstone because you will not have 30% bonus maximum Health.",
+    "In some rare situations it may be useful to cast Lightning Breath just to become Unstoppable for a moment.",
+    "Cast Apocalypse, then use Shadow Charge, and then cast Overpower to put an enemy Hero on the rune that is below them.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Diablo's main strengths lie in his notorious Shadow Charge plus Overpower combo, which can unconditionally displace and control a target of his choosing, and very strong zoning Heroic Ability choices. Since his ability to waveclear, siege, and claim Mercenary Camps is limited by his low damage output, Diablo is often picked for his ability to reliably initiate and counter team compositions that rely on one key damage dealer or Healer. As Diablo is widely recognised as one of the best initiators in the game, Diablo players are expected to position aggressively and look for ganking opportunities or Heroes who are out of position all while interrupting key channeled Abilities."
+  ]
+}

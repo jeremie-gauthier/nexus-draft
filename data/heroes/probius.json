@@ -1,0 +1,91 @@
+{
+  "slug": "probius",
+  "name": "Probius",
+  "url": "https://www.icy-veins.com/heroes/probius-build-guide",
+  "overview": [
+    "Probius is a Ranged Assassin who excels at zone control by means of setting up and activating a plethora of structures and abilities. When given the opportunity, Probius is able to craft a devastating gauntlet that will cripple the entire enemy team. His bread and butter ability combo ( Disruption Pulse/ Warp Rift) can deal massive amounts of AoE damage to multiple enemies, while Photon Cannon will chip away at any and all who stray too close. At Level 10, Probius is able to chose between damage ( Pylon Overcharge) and utility ( Null Gate), either of which will greatly aid his allies in combat."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Good area of effect burst damage",
+      "Great zoning potential",
+      "Excellent waveclear",
+      "Great staying power, impressive Mana regen via Warp In Pylon",
+      "Able to contest Objectives for a long duration",
+      "Very high skill ceiling"
+    ],
+    "weaknesses": [
+      "Very low Healthpool",
+      "Vulnerable to crowd-control",
+      "No reliable hard crowd-control like stuns or roots",
+      "Hard learning curve",
+      "Unreliable damage"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "E.T.C.",
+        "Diablo",
+        "Anub'arak",
+        "Arthas",
+        "Malfurion"
+      ],
+      "text": [
+        "Probius works best with Heroes that provide a strong frontline he is able to seek refuge behind, as well as supports who can assist in peeling away enemies attempting to dive him. These Heroes also should have some reliable source of hard crowd-control since Probius unfortunately does not have any himself until Level 10 with Null Gate."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Kerrigan",
+        "Alarak",
+        "Zeratul",
+        "Tracer"
+      ],
+      "text": [
+        "Probius is countered by high mobility Assassins with large amounts of burst damage and crowd-control. Probius' lack of a gap-closer may regularly be capitalized on by more agile opponents."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Braxis Holdout",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Sky Temple",
+      "Warhead Junction",
+      "Hanamura Temple"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Haunted Mines"
+    ],
+    "text": [
+      "Probius performs best on larger Battlegrounds that revolve heavily around objectives that he is able to have ample time to set up for. Probius has incredible staying power and is able to easily prevent enemies from capturing certain objectives (such as Altars on Towers of Doom) with his ranged abilities and Photon Cannons. Battlegrounds with lots of narrow spaces and chokepoints give Probius many places to hide Pylons and force enemy Heroes through the effected area of his Warp Rifts."
+    ]
+  },
+  "tips_and_tricks": [
+    "Unlike mounts, Worker Rush may be used in combat. Keep in mind that ALL damage (including damage-over-time such as poisons) will immediately break the effect.",
+    "Place Pylons from Warp In Pylon within brush or behind terrain or allied fortification to protect them from being immediately destroyed.",
+    "Do not be afraid to poke enemies with Disruption Pulse when unable to set up or waiting on the cooldown of Warp Rift.",
+    "Warp Rift is most effective when used in narrow corridors and chokepoints that force enemies to travel through its AoE.",
+    "Photon Cannon is great for zoning as well as soaking damage from Minions, Mercenaries, and enemy structures.",
+    "Save Pylon Overcharge for teamfights surrounding important Battleground objectives. This will force the enemy to either stay within its range or give up the objective to disengage, either of which are good for Probius and his allies.",
+    "Instead of simply placing Null Gate across a pathway to block it off, Null Gate can be angled slightly (depending on the space) to maximize the distance an enemy will be forced to travel through it.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Probius is a very situational Hero, which makes it a rather weak choice overall. Admittedly, its laning phase is decent, however, not outstanding. There are several Heroes that can pressure Probius off lane. He is mostly picked for his insane waveclear and zoning for Objective control. Unfortunately, he suffers against any Hero that can reach him, so he requires very good positioning to be useful.",
+    "Probius provides his team with a healthy mix of teamfight damage, zone control, and pushing power. During the early game, Probius does well in a offlane. His unlimited Mana regen from Warp In Pylon gives him incredibly staying power and he is able to easily clear waves of Minions with a single combo of Disruption Pulse and Warp Rift. Probius should often favor split-pushing over team fights, except when it comes to potentially game-deciding Objectives, such as the third Tribute on Cursed Hollow, for instance. Also, Probius should ensure he has ample time to set up his Pylons, Photon Cannons, and Warp Rifts when a teamfight is looming. Because of this, knowing each Map (such as Objective's timers and locations) is important for effective Probius gameplay.",
+    "During teamfights Probius should play similarly to most other Ranged Assassins, staying safe behind the allied frontline while casting his Abilities. When considering Hero options to pair with Probius, make sure to include Heroes with reliable crowd-control, as this is something Probius is severely lacking (aside from Null Gate at Level 10 should it be taken)."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "chromie",
+  "name": "Chromie",
+  "url": "https://www.icy-veins.com/heroes/chromie-build-guide",
+  "overview": [
+    "Chromie is a Ranged Assassin with outstanding burst damage and poke potential. Her strong burst Abilities allow her to inflict heavy damage onto her targets, while both of her Heroic Abilities provide her with decent crowd control during team fights. When playing Chromie, it is of utmost importance to anticipate your target's movement path, since both Sand Blast and Dragon's Breath come with a short delay. Ultimately, Chromie is a Hero that requires good game sense and quick reflexes in order to shine, however, if played well, she is one of the most dangerous Ranged Assassins in the game."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Outstanding poke",
+      "Extremely long range",
+      "Both Slowing Sands and Temporal Loop are viable Heroic Abilities",
+      "High burst damage output"
+    ],
+    "weaknesses": [
+      "Susceptible to crowd control",
+      "Low health pool",
+      "High learning curve",
+      "Below average mobility",
+      "Requires good positioning"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Ana",
+        "Malfurion"
+      ],
+      "text": [
+        "One of Chromie's favorite Healers has to be Malfurion. His Innervate Trait provides her with precious Mana regeneration and cooldown reduction, while his Regrowth allows Chromie to stay in battle for a long period of time. Another Healer that works wonders with Chromie is Ana, whose Nano Boost greatly empowers Chromie's damage for a short period of time."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Illidan",
+        "Diablo",
+        "Zeratul",
+        "Tracer"
+      ],
+      "text": [
+        "Chromie struggles against two kinds of Heroes: the ones that are too beefy for her to take down quickly and the ones that are too fast for her to reliably land her Basic Abilities. As such, Heroes like Illidan or Tracer can become quite dangerous."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Braxis Holdout",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "weaker": [],
+    "text": [
+      "Chromie performs decent on most maps. Her current best maps are Volskaya Foundry and Braxis Holdout. This is due to the nature of the maps allowing her to poke into the objective zone. Chromie does not really have any weak maps as her poke is a threat on any map where there is an objective area both teams need to be on."
+    ]
+  },
+  "tips_and_tricks": [
+    "Time Trap can sometimes be manually activated to prevent damage on allied Heroes as well.",
+    "Slowing Sands is most efficient on narrow choke points, especially near Map Objectives.",
+    "Do not be afraid to miss Sand Blast. It is better to cast this ability too often rather than to wait too long.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Chromie requires decent positioning to make up for her lack of innate mobility. Ideally, she is put in a team with a strong frontline, usually consisting of one Tank and one Bruiser with high survivability and preferably crowd control. This will guarantee her enough protection to unleash her damaging Abilities, notably Sand Blast and Dragon's Breath from a safe distance.",
+    "During team fights, good Chromie players always keep an eye on their target's movement path and aim their Abilities accordingly. Both of her Heroic Abilities, Slowing Sands and Temporal Loop provide crucial ccrowd control effects to assist her in that regard. Chromie should keep a healthy distance between herself and the enemy team at all times, since her low Health pool and limited mobility make her a priority target for enemy hard engage."
+  ]
+}

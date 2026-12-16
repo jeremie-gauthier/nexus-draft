@@ -1,0 +1,89 @@
+{
+  "slug": "rexxar",
+  "name": "Rexxar",
+  "url": "https://www.icy-veins.com/heroes/rexxar-build-guide",
+  "overview": [
+    "Rexxar is a Bruiser followed by his bear companion, named Misha, who fights alongside him and offers him support in various ways throughout the game. Compared to most other Heroes, playing Rexxar is a unique experience since you have to control both him and Misha at the same time."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Hard to gank if played properly",
+      "Misha can hold Capture Points for Objectives",
+      "Good crowd control"
+    ],
+    "weaknesses": [
+      "No mobility",
+      "Not a real Hero when Misha is dead",
+      "Mana management can be crucial to win the solo lane sometimes"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Jaina",
+        "Malfurion"
+      ],
+      "text": [
+        "Rexxar pairs very well with Heroes who add additional crowd control to combine with Misha, Charge! in no particular order (such as Johanna that can group enemy Heroes for you or Malfurion that can make your engage last longer).",
+        "Mages will easily benefit from the additional crowd control provided by Misha, Charge! and by Unleash the Boars to a lesser extent (like Jaina that deals way more damage if her target is standing still or it is being Slowed down more than she can do on her own)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Tyrael",
+        "Illidan",
+        "Qhira",
+        "Zeratul",
+        "Kharazim"
+      ],
+      "text": [
+        "When laning, Rexxar is weak against Heroes who have a gap-closer to reach Rexxar behind Misha, damage to pressure Misha to death or kill Rexxar, and self-sustain to make good trades.",
+        "In team fights, Rexxar suffers from Heroes who can dive him and dodge his crowd control thanks to their high mobility (such as Zeratul)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Braxis Holdout",
+      "Dragon Shire"
+    ],
+    "average": [
+      "Tomb of the Spider Queen"
+    ],
+    "weaker": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Rexxar excels on Braxis Holdout and Dragon Shire because he can get a lot of value from having 2 bodies: Rexxar can safely take care of Minions while Misha stays on the Capture Point of the Objective.",
+      "Rexxar does well on Tomb of the Spider Queen because he can safely collect Gems with Misha and he cannot lose Gems when only Misha dies."
+    ]
+  },
+  "tips_and_tricks": [
+    "Spirit Swoop can be used to Slow enemy Heroes, making it easier to hit them with Basic Attacks and Misha, Charge!.",
+    "Misha, Charge! is great for peeling. Use [Alt + W] to cast Misha, Charge! towards Rexxar without having to aim with your mouse cursor.",
+    "Mend Pet costs a lot of Mana, so you should avoid using it when Misha is almost full Health and a Regeneration Globe is enough for healing her.",
+    "Bestial Wrath is more effective when enemy Heroes cannot easily disengage or when there is a valuable Objective or Capture Point to contest.",
+    "Unleash the Boars can be used to Slow enemy Heroes, making it easier to hit them with Basic Attacks and Misha, Charge!.",
+    "Misha, Focus! allows you to move Misha around. Use [Alt + D] to self-cast Misha, Focus! and quickly call Misha to your side without having to aim with your mouse cursor.",
+    "Misha can be an excellent tool to intercept skillshot Abilities that were originally aimed at Rexxar or a vulnerable allied Hero nearby.",
+    "Misha always spawn behind Rexxar. You can use this to your advantage by quickly turning away as soon as she is about to spawn, to have her spawn closer to enemy Heroes and/or block a skillshot Ability.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Rexxar is currently one of the best Offlaners in the game when it comes to contesting a Capture Point because Misha be on it while Rexxar safely takes care of enemy Minions.",
+    "Misha's strong crowd control makes Rexxar a valuable asset during team fights as well, both for engaging and for peeling, unless Misha is dead.",
+    "Rexxar requires good micro management in order to unfold his maximum potential and, as such, he sometimes can feel quite overwhelming to newer players. Controlling Misha feels challenging at first, however, once the initial learning curve has been overcome, Rexxar's strong chasing and kiting capabilities and the ability to Stun multiple foes at the same time make him a force to be reckoned with."
+  ]
+}

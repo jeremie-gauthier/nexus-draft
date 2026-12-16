@@ -1,0 +1,87 @@
+{
+  "slug": "alarak",
+  "name": "Alarak",
+  "url": "https://www.icy-veins.com/heroes/alarak-build-guide",
+  "overview": [
+    "Alarak is a melee Assassin who controls the battlefield by manipulating the positioning of his enemies. He can sacrifice raw damage for increased utility through Sadism, allowing him to deal with each challenge differently. Telekinesis allows him to push himself and enemies in any direction, while Discord Strike can render them completely helpless afterward. It is recommended to play him alongside tanks and assassins. He excels at displacing enemies into dangerous positions, enabling easy follow-ups from teammates, securing takedowns. Reliably landing Discord Strike and Telekinesis can be difficult, and requires practice. Putting in the time to get comfortable with these Abilities is essential in leveraging his great potential."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Can Silence enemies often by using Discord Strike",
+      "Can reposition enemies or himself with Telekinesis",
+      "Great potential to setup takedowns",
+      "Strong burst damage",
+      "Very high skill ceiling"
+    ],
+    "weaknesses": [
+      "Poor waveclear",
+      "Cannot solo Mercenary Camps effectively",
+      "Discord Strike's delay and shape can make it a relatively difficult skillshot",
+      "Difficult to master"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Raynor",
+        "Jaina",
+        "E.T.C.",
+        "Garrosh"
+      ],
+      "text": [
+        "Alarak has terrible waveclear, but excels at displacing enemies, while silencing them. Therefore, Assassins with decent waveclear and good damage to follow his combo are excellent with him, such as Jaina or Raynor. E.T.C. and Garrosh are also decent with Alarak, since their displacement and crowdcontrol are good for following his combo, or to setup for it."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Johanna",
+        "Deathwing",
+        "Medivh"
+      ],
+      "text": [
+        "Alarak is countered by crowd control. Johanna and E.T.C. are a threat, since their stuns will not allow Counter-Strike or Telekinesis to be used, turning him into an easy kill. Medivh is also a nuisance, since his Force of Will may protect against Discord Strike, and Poly Bomb is a great follow up to kill you. Deathwing can ignore Alarak, since he is constantly unstoppable and will not be displaced or silenced."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Towers of Doom"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple"
+    ],
+    "text": [
+      "Alarak is not able to deal large amounts of damage to non-Heroic entities during PvE encounters with his Abilities; however, he can be effective during team fights that occur during map objectives. He is better on maps that are oriented around team fighting, rather than those that require strong Minion or Mercenary clearing. Narrow choke points can help him land his Abilities on multiple enemy Heroes at the same time.",
+      "Alarak is an excellent pick in Battlefield of Eternity, considering he can use Telekinesis to displace enemies into Immortal stun. Be aware this can be done in other maps as well, such as Hanamura Temple, or Tomb of The Spider Queen. You can use it to Displace your enemies into Sentinel's AoE slash, or towards Webweavers' Death Wave."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use Discord Strike to Silence and damage your enemies, leaving them vulnerable.",
+    "You can self cast Telekinesis to propel yourself forward, into the direction Alarak is facing. Use this to confirm a kill, or push yourself to safety.",
+    "Lightning Surge has low mana cost, and is a great way to recover small amounts of Health as needed. Always try to hit enemies with the center of its beam for extra damage.",
+    "Deadly Charge can be channeled for a small duration, allowing you to use it quickly in a teamfight, but still dealing all the damage. This is recommended to be done when enemies can easily punish you after you dive in, considering you will not lunge to the middle of enemy team by using it quickly.",
+    "Be aware that you will lose all your Sadism on death, so even though a game is looking easy, it can easily backfire if you lose your stacks. In many situations it might be better to just abandon allies in a bad situation, instead of trying to help them and risking your own life.",
+    "Make whatever choices will help you establish dominance; even if that means sacrificing some of Sadism's bonus damage for utility options.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Alarak works best on a team that can reliably follow up when he forces an enemy out of position or silences them. Alarak forces enemies to respect his area of influence, as getting too close can quickly result in death. His kit is composed of powerful skillshots, which can be extremely rewarding when combinations are executed flawlessly.",
+    "Alarak is stronger when close to his team, and should be played following them. He is dependent on stacking his Sadism, and Show of Force or Negatively Charged, which is easier to be done against four possible targets, instead of one."
+  ]
+}

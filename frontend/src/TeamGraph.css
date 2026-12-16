@@ -1,0 +1,179 @@
+.team-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.team-graph [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+
+.team-graph .score {
+  font:
+    400 220px 'Marcellus',
+    serif;
+  fill: var(--text);
+  opacity: 0.22;
+  text-anchor: middle;
+}
+.team-graph .score-label {
+  font:
+    600 18px 'Barlow Semi Condensed',
+    sans-serif;
+  fill: var(--muted);
+  opacity: 0.8;
+  text-anchor: middle;
+}
+
+.team-graph .edge {
+  stroke: var(--nexus);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px var(--nexus));
+  transition: opacity 0.2s;
+}
+.team-graph .edge.mutual {
+  stroke-width: 7;
+  filter: drop-shadow(0 0 8px var(--nexus));
+}
+.team-graph .edge.cut {
+  opacity: 0.12;
+}
+.team-graph .preview-edge {
+  stroke: var(--ember);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+.team-graph .tether {
+  stroke: var(--ember);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+/* Team slots */
+.team-graph .hero .disc {
+  fill: var(--panel);
+  stroke: var(--arcane);
+  stroke-width: 2.5;
+}
+.team-graph .hero .frame {
+  fill: none;
+  stroke: var(--arcane);
+  stroke-width: 3;
+  transition: stroke 0.15s;
+}
+.team-graph .hero:hover .frame,
+.team-graph .hero:focus-visible .frame {
+  stroke: var(--gold);
+}
+.team-graph .hero.ghost .frame {
+  stroke: var(--ember);
+  stroke-dasharray: 8 5;
+}
+.team-graph .hero .name {
+  font:
+    400 17px 'Marcellus',
+    serif;
+  fill: var(--text);
+  text-anchor: middle;
+}
+.team-graph .hero .name-pill {
+  fill: var(--panel);
+  stroke: var(--arcane);
+  stroke-width: 1.5;
+}
+.team-graph .hero .hint {
+  font:
+    500 13px 'Barlow Semi Condensed',
+    sans-serif;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+.team-graph .hero.empty .disc {
+  fill: #0c0e2a;
+  stroke: var(--nexus);
+  stroke-dasharray: 5 6;
+}
+.team-graph .hero.empty .name {
+  fill: var(--nexus);
+  font-size: 16px;
+}
+.team-graph .hero.empty:hover .disc,
+.team-graph .hero.empty:focus-visible .disc {
+  stroke: var(--gold);
+}
+.team-graph .gem {
+  fill: var(--muted);
+}
+.team-graph .gem.t-S {
+  fill: var(--gold);
+}
+.team-graph .gem.t-A {
+  fill: var(--nexus);
+}
+.team-graph .gem.t-C,
+.team-graph .gem.t-D {
+  fill: #8a6f9e;
+}
+.team-graph .gem-text {
+  font:
+    700 14px 'Barlow Semi Condensed',
+    sans-serif;
+  fill: var(--abyss);
+  text-anchor: middle;
+}
+
+/* Quick remove button on a picked hero */
+.team-graph .remove {
+  visibility: hidden;
+}
+.team-graph .slot:hover .remove,
+.team-graph .slot:focus-within .remove {
+  visibility: visible;
+}
+.team-graph .remove rect {
+  fill: var(--panel);
+  stroke: var(--arcane);
+  stroke-width: 1.5;
+  transition: stroke 0.15s;
+}
+.team-graph .remove path {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.15s;
+}
+.team-graph .remove:hover rect,
+.team-graph .remove:focus-visible rect,
+.team-graph .remove:hover path,
+.team-graph .remove:focus-visible path {
+  stroke: var(--danger);
+}
+
+/* Suggestion bubbles */
+.team-graph .bubble .ring {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 2;
+  transition: stroke-width 0.15s;
+}
+.team-graph .bubble:hover .ring,
+.team-graph .bubble:focus-visible .ring,
+.team-graph .bubble.active .ring {
+  stroke-width: 5;
+}
+.team-graph .bubble .pill {
+  fill: var(--ember);
+}
+.team-graph .bubble .bgain {
+  font:
+    700 13px 'Barlow Semi Condensed',
+    sans-serif;
+  fill: var(--abyss);
+  text-anchor: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-graph * {
+    transition: none !important;
+  }
+}

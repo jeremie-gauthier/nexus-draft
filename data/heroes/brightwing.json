@@ -1,0 +1,88 @@
+{
+  "slug": "brightwing",
+  "name": "Brightwing",
+  "url": "https://www.icy-veins.com/heroes/brightwing-build-guide",
+  "overview": [
+    "Brightwing is a ranged Healer with strong global presence. She is capable of continually healing nearby allies without using Mana and protect them against enemy crowd control effects, due to her Soothing Mist Trait. Her ability to teleport to an allied Hero across the entire map makes Brightwing a very mobile Hero that excels on large battlegrounds, like Cursed Hollow."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Great split-pushing potential",
+      "Soothing Mist does not require any Mana",
+      "Strong disengage thanks to Emerald Wind",
+      "Reliable crowd control with Polymorph",
+      "Built-in Cleanse that breaks Stuns, Slows, Roots, and Silences every 75 seconds",
+      "Allows a variety of talent builds depending on the game situation"
+    ],
+    "weaknesses": [
+      "Cannot use a mount",
+      "Requires a lot of map awareness",
+      "Her burst or sustained healing takes time or channeling to be applied",
+      "Fairly high skill cap compared to other Healers",
+      "Requires good positioning"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Diablo",
+        "Cho",
+        "Stitches",
+        "Tracer",
+        "Genji"
+      ],
+      "text": [
+        "Since Brightwing's Phase Shift heals based on the target's maximum Health, she is excellent with high-health Heroes, like Diablo, Stitches, or Cho. Furthermore, through her global mobility she provides good support for dives, being a good pick with Heroes that excel at that, like Genji or Tracer."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Johanna",
+        "E.T.C."
+      ],
+      "text": [
+        "Brightwing gets countered by crowd control heavy Tanks that cannot have their engages canceled by Polymorph, such as Anub'arak, Johanna, or E.T.C.."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Sky Temple",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Infernal Shrines",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Haunted Mines",
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "Brightwing does particularly well on larger Maps like Towers of Doom or Warhead Junction, on which she can use her global mobility to great effect. On rotation-heavy maps like Tomb of the Spider Queen, Brightwing's inability to use a mount can often slow her down, making her a liability against aggressive pushing compositions."
+    ]
+  },
+  "tips_and_tricks": [
+    "Phase Shift allows Brightwing to split-soak experience very efficiently while also allowing her to join team fights in time.",
+    "Blink Heal can be used to juke enemy Heroes and abilities.",
+    "Arcane Flare's casting range is larger than the shooting range of enemy Towers, Forts, and Keeps. Always follow Polymorph with it; the slow can guarantee the hit.",
+    "Pixie Dust becomes a crucial ability against Assassins like Jaina or Kael'thas to reduce their spell damage potential. Considering Pixie Dust's low cooldown, it is recommended to use it to mitigate spell damage at the start of the fight, because you will still have it available at the end.",
+    "Against dive heroes like Zeratul or Genji, hold Polymorph until they dive towards an ally, since it will greatly reduce their effectiveness. However, it can also be used to guarantee kills of tanks with mobility, like on Muradin before he jumps out or on Anub'arak before he uses Burrow Charge to flee.",
+    "Even though Soothing Mist's range relatively small, try to not be very close to your teammates to heal them. Always stay in a position in which the target you want to heal is close to the edge of your healing range, so you do not get damaged or controlled with them.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Brightwing is the only Healer that is capable of joining a team fight from any location on the battlefield, thanks to Phase Shift. This allows Brightwing to separate herself from the rest of her team and soak more Experience in lane than any other Healer. What also makes Brightwing stand out are her unique healing mechanics. Brightwing does not actively heal her allies with Abilities. Instead, Soothing Mist heals nearby teammates for a small amount every four seconds. In terms of crowd control, Polymorph poses a serious threat to enemy Heroes, especially on Heroes that rely on their mobility (such as Zeratul) to stay alive while dealing damage. Combined with the Critterize Talent at Level 16, Polymorph allows your team to focus fire a single target very efficiently.",
+    "Because of her strong Talent Tree, Brightwing's power level increases the longer the game lasts. This makes her a particularly valuable pick on larger Maps like Cursed Hollow, Sky Temple, or Dragon Shire. The correct usage of your mobility and crowd control Abilities enables you to heavily influence the outcome of a game, which makes Brightwing a force to be reckoned with."
+  ]
+}

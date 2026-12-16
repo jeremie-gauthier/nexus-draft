@@ -1,0 +1,119 @@
+:root {
+  --abyss: #0d0f2e;
+  --panel: #181c55;
+  --arcane: #7b5cff;
+  --nexus: #36d6ff;
+  --gold: #e8c46a;
+  --ember: #ff9a4d;
+  --text: #eae6ff;
+  --muted: #9a96c8;
+  --danger: #ff6b8b;
+  color-scheme: dark;
+  color: var(--text);
+  font:
+    500 17px/1.5 'Barlow Semi Condensed',
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, #3a2a9a 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, #0f3a6b 0%, transparent 70%), var(--abyss);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible,
+[role='button']:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  transition: margin 0.25s;
+}
+.picker-open main {
+  margin-right: 420px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+h1 {
+  font:
+    400 32px/1.1 'Marcellus',
+    serif;
+  margin: 0;
+}
+
+.modes {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #0008;
+  border: 1px solid #ffffff1a;
+  border-radius: 999px;
+}
+.modes button {
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+.modes button[aria-pressed='true'] {
+  color: var(--abyss);
+  background: var(--nexus);
+  font-weight: 700;
+}
+
+.status {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  min-height: 1.5em;
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+.status .missing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--danger);
+}
+.role-mask {
+  width: 34px;
+  height: 34px;
+  background: var(--danger);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+@media (max-width: 900px) {
+  .picker-open main {
+    margin-right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main {
+    transition: none;
+  }
+}

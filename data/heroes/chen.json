@@ -1,0 +1,88 @@
+{
+  "slug": "chen",
+  "name": "Chen",
+  "url": "https://www.icy-veins.com/heroes/chen-build-guide",
+  "overview": [
+    "Chen is a durable Bruiser and a strong duelist as he can trade exceptionally well against many Heroes thanks to his solid damage output and high self-sustain, making him one of the best Offlaners in the game when played correctly."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Good survivability",
+      "Decent mobility",
+      "Solid damage output, especially against Heroes"
+    ],
+    "weaknesses": [
+      "Low baseline waveclear",
+      "Struggle against interrupts",
+      "Conditional mobility"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Tyrael",
+        "Greymane",
+        "Li-Ming",
+        "Abathur",
+        "Rehgar"
+      ],
+      "text": [
+        "Chen likes to play together with Heroes that can empower his dive (such as Tyrael), dive with him (for example Abathur), provide waveclear (like Rehgar), clear Mercenary Camps (for example Greymane), and/or offer crowd control (such as Johanna)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Yrel",
+        "Raynor",
+        "Li-Ming",
+        "The Lost Vikings",
+        "Lúcio"
+      ],
+      "text": [
+        "Whether team fighting or dueling, Chen struggles against Heroes who have access to crowd control effects that can interrupt Fortifying Brew (for example E.T.C. with either Powerslide or Face Melt) because, without channeling it for at least 1 second due to a quick interrupt, he will not have enough Brew to use some of his Basic Abilities.",
+        "Speaking about team fights in particular, anything that can protect his target from a dive attempt makes Chen's plan more difficult to execute (for example a well-timed Sanctification by Tyrael or even a Sound Barrier by Lúcio).",
+        "If we consider the macro aspect of the game, primarily due to his low waveclear, Chen has a hard time when the enemy team has access to Heroes who can completely warp the game and allow the enemy team to play in a different way than usual (such as Abathur and The Lost Vikings)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Hanamura Temple",
+      "Sky Temple"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Dragon Shire",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Chen performs better on Maps where he needs to take care of a single lane, the Boss Camp is a strong win condition, and macro is not that important.",
+      "Due to his mediocre waveclear, Chen is not that good on Maps where double soaking is important (such as Towers of Doom), even if he can still provide good value in team fights thanks to his Heroic Abilities.",
+      "Chen does not excel on big Maps (like Garden of Terror) because, when it comes to macro, he cannot compete with Heroes who can quickly clear Minions or do Mercenary Camps alone."
+    ]
+  },
+  "tips_and_tricks": [
+    "Flying Kick can be used on any enemy unit, so you can target Minions or Walls to quickly go from danger to safety.",
+    "Always land a Basic Attack between Keg Smash and Breath of Fire to maximize your damage output.",
+    "The damage over time from Stagger can be mitigated with the Shield provided by Fortifying Brew or completely negated by Storm, Earth, Fire.",
+    "Other than to escape from danger and contest a Control Point, Wandering Keg can be used to push a single enemy Hero towards your team and/or to push multiple enemy Heroes away from your team.",
+    "Immediately after casting Storm, Earth, Fire, you can quickly use Storm and Fire to empower Earth for a strong engage.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Chen is a Bruiser that is mainly being played as an Offlaner when his low waveclear is not a problem. In lane, he is a strong duelist with good sustain, capable of split-pushing. In fight, he is a strong diver when the opponents have crowd control. If your strategy relies on Boss Camps, then you can use Wandering Keg to secure them."
+  ]
+}

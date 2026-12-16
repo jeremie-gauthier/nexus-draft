@@ -1,0 +1,88 @@
+{
+  "slug": "cassia",
+  "name": "Cassia",
+  "url": "https://www.icy-veins.com/heroes/cassia-build-guide",
+  "overview": [
+    "Cassia is a ranged Assassin who deals increased damage to Blinded enemies. Blinding Light makes her exceptionally strong against melee Heroes who are reliant on Basic Attacks as a primary damage source. Although she has strong all-in potential with Ball Lightning and Fend, her kit lacks escape options once she is committed. While Cassia can fit into many different team compositions, she gets very squishy when against crowd control."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Decent waveclear with Fend if Minions are Blinded",
+      "Great against melee Heroes due to Charged Strikes",
+      "Strong against Basic Attack oriented Heroes thanks to Blinding Light",
+      "Gets more value from Healing, due to having innate armor from Avoidance"
+    ],
+    "weaknesses": [
+      "No escapes",
+      "Very mana intensive",
+      "Fend can be interrupted",
+      "Any debuff that stops movement will greatly reduce her survivability",
+      "Small range",
+      "Dependent on Level 13 and 16 talents"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Li Li",
+        "Johanna",
+        "Artanis",
+        "Thrall",
+        "Jaina"
+      ],
+      "text": [
+        "Cassia greatly benefits from allied Heroes who can Blind enemies, because she deals increased damage to Blinded targets. If her allies can also Slow enemies, she can get additional value from Martial Law."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Kael'thas",
+        "Xul",
+        "Imperius",
+        "E.T.C.",
+        "Mal'Ganis",
+        "Johanna"
+      ],
+      "text": [
+        "Cassia has no escapes, limited self-sustain and small range. Powerful backline Heroes can win trades with her at range, and punish her brutally if she dives in with Fend. Reliable crowd controls are also excellent against her, since Avoidance is only active when Cassia is moving."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [],
+    "text": [
+      "Cassia can perform well on any map. She has good waveclear, excellent siege damage at gates, is an effective duelist, and contributes high single-target damage against Boss type map objectives. Her viability is more dependent on team compositions than battlegrounds."
+    ]
+  },
+  "tips_and_tricks": [
+    "Cast Lightning Fury perpendicularly toward enemy Gates to damage all of the Structures connected to the Gate.",
+    "Use Fend to assist with waveclear, execute low Health enemies, or to follow up Ball Lightning.",
+    "Use Ball Lightning to duel enemy Heroes in melee range, or during team fights when enemies are clumped together.",
+    "Avoidance will benefit you any time you are moving, and will persist while stutter stepping.",
+    "Valkyrie is a great tool for pickoffs or interrupting channeled Heroic Abilities, due to its very low cooldown.",
+    "War Matron can be used to mitigate some premeditated Abilities, like Flamestrike or Pyroblast, use Fend on a nearby minion to protect yourself.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Cassia works best as a the main ranged assassin of a composition, or to shut down enemy Heroes who are reliant on Basic Attacks for damage. She can be picked at any point of the draft, due to her strong damage and resistance. Cassia is excellent with a single target supports, since her armor greatly increases heals' effectiveness. Cassia can be picked with other Heroes that apply blinds to the enemies, slightly increasing her damage. However, the enemy team composition should be the factor between picking or not her, instead of your own.",
+    "Due to Cassia's builds variety, she can be picked either as a poke damage Hero (with Lightning Fury Build), or as a consistent damage dealer (with Charged Strikes). If the opposing team has many different sources of Basic Attack damage, it is still better to wait for one of them to commit to a fight before using the blind, or they will be able to just press backwards and your blind will be wasted."
+  ]
+}

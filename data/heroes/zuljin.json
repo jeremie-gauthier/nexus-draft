@@ -1,0 +1,91 @@
+{
+  "slug": "zuljin",
+  "name": "Zul'jin",
+  "url": "https://www.icy-veins.com/heroes/zuljin-build-guide",
+  "overview": [
+    "Zul'jin is a Ranged Assassin who can be utilized as either a Marksman or a pseudo-Mage His play style is ultimately dependent on the way in which Zul'jin is talented. Berserker upgrades tends to shift Zul'jin toward Attack Damage, while Twin Cleave upgrades combined with Guillotine make for exceptional burst damage. Much like other Ranged Assassins, learning how to effectively position within the allied backline is integral to Zul'jin's success; as many times he will end up being the enemy team's primary target of focus.",
+    "\"You Want Axe?\" is a Baseline Quest that can be broken down into 3 components. Every 5 Basic Attacks against Heroes will increase Zul'jin's Attack Damage by 1. Although not quite as important for Zul'jin when utilizing a Twin Cleave Build, the damage granted by this portion of the quest can add up fast and should always be \"farmed\" by striking over-extended Heroes with Basic Attacks whenever possible. The second portion of the Quest is completed once Zul'jin has struck enemy Heroes with 75 Basic Attacks. This grants Zul'jin 1.1 additional Basic Attack range which is incredibly important for either of Zul'jin's two builds. The bonus range will allow Zul'jin to either deal Attack Damage from a safer position during fights, or more quickly generate the remaining stacks of the \"You Want Axe?\" Quest in order to obtain the Twin Cleave upgrade. Once Zul'jin has landed 150 Basic Attacks on enemy Heroes, his Twin Cleave will revolve around twice (which is an integral component for a Twin Cleave Build).",
+    "Although at first glance the Warlord of the Amani might seem relatively easy to master, his Trait Berserker adds some interesting depth the stereotypically straightforward Ranged Assassin pick. Players will constantly need to determine when to sacrifice Zul'jin's very own Health for a massive bonus to his damage output. The ability to balance this mechanic will quickly separate the good Zul'jin players and the great."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Incredibly high single-target damage output via Basic Attacks",
+      "Good burst damage from Twin Cleave combined with Guillotine",
+      "Multiple sources of bonus Attack Range makes effective positioning easier than similar Ranged Assassins",
+      "Regeneration adds nice self-sustain in lane and between teamfights",
+      "Taz'dingo! provides a decent means of survivability to the otherwise squishy Hero",
+      "Can fill multiple roles to accommodate a multitude of team compositions and match-ups",
+      "Twin Cleave Build grants impressive waveclear"
+    ],
+    "weaknesses": [
+      "No gap-closer; very susceptible to enemy ganks and Heroes with dive potential",
+      "Overuse of Berserker will result in needlessly low Health",
+      "Vulnerable to crowd-control and focus-fire",
+      "Effectively useless when Blinded while running the Basic Attack build",
+      "Very difficult to play effectively with a fairly high learning-curve"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Tyrael",
+        "E.T.C.",
+        "Tassadar",
+        "Uther",
+        "Medivh",
+        "Arthas"
+      ],
+      "text": [
+        "Zul'jin performs best with Heroes who are able to provide him a strong frontline as well as Healers who can help him manage his Health drain. Uther and Tyrael work particularly well with Zul'jin as Divine Shield and Sanctification can be overlapped with Taz'dingo! for a phenomenal results."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Dehaka",
+        "Diablo",
+        "Garrosh",
+        "Uther"
+      ],
+      "text": [
+        "Zul'jin is heavily countered by enemy Heroes that can dive him, disable him via Stuns or Silences, and burst him down, especially before he is able to activate Taz'dingo!. Heroes with reliable Blinds (such as Li Li's Blinding Wind) also severely hinder Zul'jin's effectiveness in battle."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [],
+    "average": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Warhead Junction",
+      "Hanamura Temple",
+      "Volskaya Foundry",
+      "Alterac Pass"
+    ],
+    "weaker": [],
+    "text": [
+      "Zul'jin's role as a Basic Attack focused Ranged Assassin makes him a viable pick for most occasions. Nothing about his kit makes him particularly good or bad or any specific map and his viablity in a match should be centered more around the team's composition and it's needs as opposed to the map selection."
+    ]
+  },
+  "tips_and_tricks": [
+    "The damage caused to Zul'jin by activating Berserker can be used to help him attain his bonus attack speed much faster, however try to never abuse Berserker to the point of leaving Zul'jin with low health in a potentially compromising position.",
+    "Grievous Throw will only strike and mark the first two enemies it comes into contact with. When intending to hit an enemy Hero, Zul'jin should avoid casting Grievous Throw at Heroes buried behind enemy minions, mercenaries, or structures.",
+    "Because Twin Cleave always travels the same distance in a circular motion, Zul'jin can cast it at an angle to strike enemies close to him who would otherwise avoid its pathing.",
+    "Make sure to find a safe stop to take cover before channeling Regeneration as damage will interrupt it's effect (this includes aggro on those pesky lane minions!)",
+    "Although Zul'jin will get the most value from casting Taz'dingo! at low Health, it may sometimes be a wiser play to cast Taz'dingo preemptively to avoid enemy ability combos that would otherwise result in certain death.",
+    "There is a slight delay when casting Guillotine, therefore Zul'jin should keep an eye the target's movement path and aim the ability accordingly.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Zul'jin is a solid pick for most team compositions as he will readily fill the need for a Ranged Assassin who can either deal a large amount of sustain or burst damage. Zul'jin is very susceptible to enemy Heroes who are able to dive onto him and disable him with Stuns or Silences. This is why it is imperative that Zul'jin be accompanied by a strong frontline comprised of Heroes who will be able to peel for him as he dishes out an endless volley of Basic Attacks or a heavy-hitting cast of Twin Cleave. He is also at his best when paired up with a solid Healer or two who can keep his Health up as he drains it for the bonus Attack Speed and thus extra damage of Berserker's active. Healers who have means to boost his Movement Speed or to cleanse allies (such as Intercession by Whitemane) away Stuns, Slows, or Roots are definitely a bonus as his lack or reliable gap-closer may result in him being easily cornered by the enemy team."
+  ]
+}

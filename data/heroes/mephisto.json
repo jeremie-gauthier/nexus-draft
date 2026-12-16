@@ -1,0 +1,88 @@
+{
+  "slug": "mephisto",
+  "name": "Mephisto",
+  "url": "https://www.icy-veins.com/heroes/mephisto-build-guide",
+  "overview": [
+    "Mephisto is a ranged Assassin who excels at following up allies' ability-chains. In other words, he works well in team compositions that are designed for \"wombo combo\". Mephisto can be devastating to the enemy team when his attacks are carefully planned. However, poor positioning and hasty use of Shade of Mephisto are easily punished by enemy Heroes who have had enough of the Lord of Hatred."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Lord Of Hatred allows for liberal use of Basic Abilities",
+      "Decent waveclear from Basic Abilities",
+      "Has great follow-up",
+      "Can secure takedowns on enemy Heroes globally with Consume Souls",
+      "Can secure takedowns on fleeing enemies with Shade of Mephisto"
+    ],
+    "weaknesses": [
+      "Somewhat reliant on allies for set-up",
+      "Shade of Mephisto is easy to punish if enemies can see initial cast location",
+      "Poor ability to solo-capture Mercenary Camps",
+      "Susceptible to burst damage",
+      "Susceptible to ganks when solo-laning"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Deckard Cain",
+        "E.T.C.",
+        "Zarya",
+        "Diablo"
+      ],
+      "text": [
+        "Both of Mephisto's Heroics are excellent follow-ups, and can be devastating to enemies caught by setup Heroics like E.T.C.'s Mosh Pit, Zarya's Graviton Surge, Deckard's Stay Awhile and Listen, and Diablo's Apocalypse. Mephisto's Basic Abilities also greatly benefit from strong crowd-control."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Kael'thas",
+        "Kel'Thuzad",
+        "Junkrat",
+        "Stitches",
+        "Anub'arak"
+      ],
+      "text": [
+        "Mephisto can be countered by Heroes who can quickly close into melee range, as they will avoid taking damage from Lightning Nova. The most effective counters will be able to survive some damage from Mephisto's teammates if they attempt to help him. Other heroes such as Kael'thas or Kel'thuzad can use their abilities on the shade right before Mephisto returns. Junkrat is able to place a mine on the shade and Displace you back to where you teleported. Stitches and Anub'arak are able to either Gorge or Cocoon after you cast Shade of Mephisto, negating the return teleport."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Infernal Shrines",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom"
+    ],
+    "weaker": [
+      "Warhead Junction"
+    ],
+    "text": [
+      "Mephisto does well on maps that force teams to fight for objectives in confined areas. These maps make it very easy for him to land his Abilities on enemy Heroes. Mephisto may struggle on maps with wide open areas, where enemies can freely reposition to avoid a lot of Mephisto's damage. Mephisto is rather unremarkable with regard to his interaction with Battlegrounds. He is not capable of solo capturing Mercenary Camps efficiently, but he does have an acceptable amount of waveclear."
+    ]
+  },
+  "tips_and_tricks": [
+    "Remember that Lord Of Hatred will reduce your cooldowns when planning Ability use.",
+    "Cast Skull Missile toward enemies with impaired mobility.",
+    "Keep in mind that Lightning Nova's radius is the same as Mephisto's Basic Attack range.",
+    "Carefully plan Shade of Mephisto use; you will return to the initial cast location after a short time.",
+    "Consume Souls should be channelled from a safe distance, so that it can not be interrupted.",
+    "Cast Durance of Hate toward enemy Heroes who cannot move, to ensure that it will land.",
+    "Watch for opportunities to follow-up your allies.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Mephisto fits well into team compositions that are designed to wombo-combo, as most of his Abilities provide exceptional follow-up damage. He performs best with the assistance of his allies, and may struggle against strong duelists when solo-laning. Mephisto has an adequate capability to waveclear, but it is not strong enough for him to be drafted for that purpose."
+  ]
+}

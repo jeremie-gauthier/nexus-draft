@@ -1,0 +1,82 @@
+{
+  "slug": "rehgar",
+  "name": "Rehgar",
+  "url": "https://www.icy-veins.com/heroes/rehgar-build-guide",
+  "overview": [
+    "Rehgar is a Healer with solid waveclear, the ability to clear Mercenary Camps on his own, and a powerful Trait to counter crowd control effects: Purge."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Capable of clearing Mercenary Camps on his own very quickly",
+      "High waveclear",
+      "Option to use Ghost Wolf for in-combat mobility"
+    ],
+    "weaknesses": [
+      "Lack of single-target sustain healing",
+      "No access to hard crowd control and interrupts",
+      "Low range on Purge to save allied Heroes without risk"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Sonya",
+        "Illidan",
+        "Greymane"
+      ],
+      "text": [
+        "Rehgar is a strong enabler for Bruisers (such as Sonya) and Melee Assassins (for example Illidan) because they benefit a lot from his whole kit: Lightning Shield is great on them, Ancestral Healing can be used to keep them alive, and Bloodlust provides them mobility, damage, and survivability."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Muradin",
+        "Varian",
+        "Ana",
+        "Tracer"
+      ],
+      "text": [
+        "Due to his limited single-target sustain healing, Rehgar is not that good against poke compositions who can whittle down a single target (usually the Tank) with constant damage.",
+        "Although he is great against burst-compositions, some of them will have access to healing reduction effects (notably Biotic Grenade by Ana), which can partially or completely shut down his main anti-burst tool when timed correctly: Ancestral Healing."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Sky Temple",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Dragon Shire",
+      "Infernal Shrines",
+      "Towers of Doom"
+    ],
+    "weaker": [
+      "Braxis Holdout",
+      "Hanamura Temple",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "text": [
+      "Rehgar is particularly good on Maps where macro is important (such as Sky Temple) as he can capture most Mercenary Camps on his own.",
+      "Due to his limited amount of sustain healing, especially when the damage is concentrated on a single target, Rehgar does suffer on Maps where there is constant action (notably Braxis Holdout)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Rehgar is surprisingly good at clearing Mercenary Camps all by himself.",
+    "Lightning Shield can be cast on Earthbind Totem to damage Minion waves from a safe distance.",
+    "Using Ghost Wolf's empowered Basic Attacks while fighting enemy Heroes or clearing Mercenary Camps increases your damage output significantly.",
+    "It is better to cast Ancestral Healing too early than too late. The more the enemy focuses on killing a single target of your team, the earlier you should cast Ancestral Healing on them.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Rehgar is a Healer with solid waveclear and the powerful ability within his Role to clear Mercenary Camps on his own.",
+    "Most of his power in team fights comes from his Heroic Ability: Ancestral Healing or Bloodlust. For this reason, he does not excel in skirmishes between consecutive Objectives during the early game."
+  ]
+}

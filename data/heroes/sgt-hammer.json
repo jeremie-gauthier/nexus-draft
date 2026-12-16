@@ -1,0 +1,89 @@
+{
+  "slug": "sgt-hammer",
+  "name": "Sgt. Hammer",
+  "url": "https://www.icy-veins.com/heroes/sgt-hammer-build-guide",
+  "overview": [
+    "Sgt. Hammer is a Ranged Assassin that excels at dealing large amounts of sustained damage from a very long range. Her unique playstyle, relative lack of mobility, and her fragility mean that her allies must adopt a patient playstyle in order to get the most out of her."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Very high single-target sustain damage",
+      "Good area of effect sustain damage",
+      "Solid waveclear",
+      "High-range poke",
+      "Outstanding PvE damage"
+    ],
+    "weaknesses": [
+      "Exceedingly dependent on proper positioning",
+      "Vulnerable to skillshots",
+      "Very limited out-of-combat mobility due to not having a regular Mount",
+      "Limited team fighting utility",
+      "Peculiar playstyle around which your team must play"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "E.T.C.",
+        "Johanna",
+        "Lt. Morales",
+        "Ana"
+      ],
+      "text": [
+        "Protect the Hammer! Sgt. Hammer's binary design makes her depend on Heroes who have ways of keeping opponents away from her to thrive."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Artanis",
+        "Chromie",
+        "Kel'Thuzad",
+        "Li-Ming",
+        "Stitches"
+      ],
+      "text": [
+        "Since Sgt. Hammer needs to stand still to get the most out of her Abilities, she is naturally vulnerable to Heroes that use dangerous skillshots, particularly those that can displace her."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Infernal Shrines"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Tomb of the Spider Queen",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Sgt. Hammer's static nature makes her thrive on Maps with fixed Objectives that allows her to threaten Heroes from range. Conversely, she tends to be of limited usefulness where quick group rotations are required."
+    ]
+  },
+  "tips_and_tricks": [
+    "Be careful with Siege Mode; although its damage increase may be tempting, it also leaves you very vulnerable to area of effect Abilities.",
+    "Use Thrusters sparingly; they are your only reliable method of escaping opponents.",
+    "Use Spider Mines on-Cooldown to protect your flanks. Keep them away from Minions to preserve them.",
+    "Concussive Blast deals very little damage; use it to push enemies away from you or teammates.",
+    "Neosteel Plating should be used to avoid Ability-based burst damage such as an impending Pyroblast hit.",
+    "Napalm Strike is useful for quickly checking bushes, dismounting or revealing opponents, and clearing Zagara's Creep Tumors.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Sgt. Hammer's primary goal is to inflict damage to whatever is in sight. The main difference between her and regular Ranged Assassins, however, is that she does not possess a regular Mount, greatly limiting her Map presence. The trade-off is that she has Thrusters, which innately grant her a strong and very useful but Cooldown-gated speed boost. She can also enter Siege Mode, which makes her unable to move but nearly doubles her attack range. This makes her, as the Ability's name implies, an excellent sieger.",
+    "Since Heroes of the Storm is a game that is defined by the rotations that its various map objectives call for, having such an immobile Hero as part of any team composition requires very specific adaptations from the part of any team that is willing to pick her. Sgt. Hammer players must also be very critical of their own ability to predict necessary rotations ahead of time, so that they are rarely out of position and unable to assist their teammates.",
+    "In general, Sgt. Hammer simply does well against team compositions that lack hard-engages, and as part of teams that can properly protect her, allowing her to freely decimate her foes and safely take down Structures."
+  ]
+}

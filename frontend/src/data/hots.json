@@ -1,0 +1,4557 @@
+{
+  "heroes": [
+    {
+      "slug": "abathur",
+      "name": "Abathur",
+      "map_score": 0,
+      "ranks": {
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Support"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Support"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Support"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "alarak",
+      "name": "Alarak",
+      "map_score": -2,
+      "ranks": {
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "alexstrasza",
+      "name": "Alexstrasza",
+      "map_score": -4,
+      "ranks": {
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "ana",
+      "name": "Ana",
+      "map_score": -2,
+      "ranks": {
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "D",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "anduin",
+      "name": "Anduin",
+      "map_score": 3,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "anubarak",
+      "name": "Anub'arak",
+      "map_score": 1,
+      "ranks": {
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "artanis",
+      "name": "Artanis",
+      "map_score": 0,
+      "ranks": {
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "arthas",
+      "name": "Arthas",
+      "map_score": -2,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Tank",
+            "Offlaner"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Tank",
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "auriel",
+      "name": "Auriel",
+      "map_score": 1,
+      "ranks": {
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "azmodan",
+      "name": "Azmodan",
+      "map_score": 2,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "blaze",
+      "name": "Blaze",
+      "map_score": 2,
+      "ranks": {
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Offlaner",
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Offlaner",
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "brightwing",
+      "name": "Brightwing",
+      "map_score": 3,
+      "ranks": {
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "cassia",
+      "name": "Cassia",
+      "map_score": 0,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "chen",
+      "name": "Chen",
+      "map_score": -1,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "cho",
+      "name": "Cho",
+      "map_score": 2,
+      "ranks": {
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "chromie",
+      "name": "Chromie",
+      "map_score": 2,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "dva",
+      "name": "D.Va",
+      "map_score": -1,
+      "ranks": {
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "deathwing",
+      "name": "Deathwing",
+      "map_score": 0,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "deckard",
+      "name": "Deckard Cain",
+      "map_score": 2,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "dehaka",
+      "name": "Dehaka",
+      "map_score": 6,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "diablo",
+      "name": "Diablo",
+      "map_score": 2,
+      "ranks": {
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "e-t-c",
+      "name": "E.T.C.",
+      "map_score": -3,
+      "ranks": {
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Tank",
+            "Offlaner"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Tank",
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "falstad",
+      "name": "Falstad",
+      "map_score": 4,
+      "ranks": {
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "fenix",
+      "name": "Fenix",
+      "map_score": 3,
+      "ranks": {
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "gall",
+      "name": "Gall",
+      "map_score": 2,
+      "ranks": {
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "garrosh",
+      "name": "Garrosh",
+      "map_score": 0,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "gazlowe",
+      "name": "Gazlowe",
+      "map_score": 3,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Offlaner"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "genji",
+      "name": "Genji",
+      "map_score": 4,
+      "ranks": {
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "greymane",
+      "name": "Greymane",
+      "map_score": 5,
+      "ranks": {
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "guldan",
+      "name": "Gul'dan",
+      "map_score": 7,
+      "ranks": {
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "hanzo",
+      "name": "Hanzo",
+      "map_score": 4,
+      "ranks": {
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "hogger",
+      "name": "Hogger",
+      "map_score": 7,
+      "ranks": {
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "illidan",
+      "name": "Illidan",
+      "map_score": 1,
+      "ranks": {
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "imperius",
+      "name": "Imperius",
+      "map_score": -1,
+      "ranks": {
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin",
+            "Offlaner"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin",
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "jaina",
+      "name": "Jaina",
+      "map_score": 6,
+      "ranks": {
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "johanna",
+      "name": "Johanna",
+      "map_score": 2,
+      "ranks": {
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Tank",
+            "Offlaner"
+          ]
+        },
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Tank",
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "junkrat",
+      "name": "Junkrat",
+      "map_score": 11,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "kaelthas",
+      "name": "Kael'thas",
+      "map_score": 5,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "kel-thuzad",
+      "name": "Kel'Thuzad",
+      "map_score": 1,
+      "ranks": {
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "kerrigan",
+      "name": "Kerrigan",
+      "map_score": 4,
+      "ranks": {
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "kharazim",
+      "name": "Kharazim",
+      "map_score": 1,
+      "ranks": {
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "leoric",
+      "name": "Leoric",
+      "map_score": 2,
+      "ranks": {
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "li-li",
+      "name": "Li Li",
+      "map_score": 2,
+      "ranks": {
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "li-ming",
+      "name": "Li-Ming",
+      "map_score": 3,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "lt-morales",
+      "name": "Lt. Morales",
+      "map_score": 0,
+      "ranks": {
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "lucio",
+      "name": "Lúcio",
+      "map_score": 5,
+      "ranks": {
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "lunara",
+      "name": "Lunara",
+      "map_score": 0,
+      "ranks": {
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "maiev",
+      "name": "Maiev",
+      "map_score": 3,
+      "ranks": {
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "malganis",
+      "name": "Mal'Ganis",
+      "map_score": 3,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "malfurion",
+      "name": "Malfurion",
+      "map_score": 0,
+      "ranks": {
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "D",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "malthael",
+      "name": "Malthael",
+      "map_score": 5,
+      "ranks": {
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "medivh",
+      "name": "Medivh",
+      "map_score": 0,
+      "ranks": {
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Support"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Support"
+          ]
+        },
+        "general": {
+          "tier": "D",
+          "roles": [
+            "Support"
+          ]
+        },
+        "quick_match": {
+          "tier": "D",
+          "roles": [
+            "Support"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "mei",
+      "name": "Mei",
+      "map_score": -3,
+      "ranks": {
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "mephisto",
+      "name": "Mephisto",
+      "map_score": 4,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "muradin",
+      "name": "Muradin",
+      "map_score": 0,
+      "ranks": {
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "murky",
+      "name": "Murky",
+      "map_score": -1,
+      "ranks": {
+        "general": {
+          "tier": "D",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "D",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "nazeebo",
+      "name": "Nazeebo",
+      "map_score": -1,
+      "ranks": {
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "nova",
+      "name": "Nova",
+      "map_score": -2,
+      "ranks": {
+        "general": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "orphea",
+      "name": "Orphea",
+      "map_score": 2,
+      "ranks": {
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "probius",
+      "name": "Probius",
+      "map_score": 3,
+      "ranks": {
+        "general": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "qhira",
+      "name": "Qhira",
+      "map_score": 3,
+      "ranks": {
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "ragnaros",
+      "name": "Ragnaros",
+      "map_score": 2,
+      "ranks": {
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "raynor",
+      "name": "Raynor",
+      "map_score": 5,
+      "ranks": {
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "rehgar",
+      "name": "Rehgar",
+      "map_score": 2,
+      "ranks": {
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "rexxar",
+      "name": "Rexxar",
+      "map_score": -10,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "samuro",
+      "name": "Samuro",
+      "map_score": 3,
+      "ranks": {
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "sgt-hammer",
+      "name": "Sgt. Hammer",
+      "map_score": -3,
+      "ranks": {
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "sonya",
+      "name": "Sonya",
+      "map_score": 1,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "stitches",
+      "name": "Stitches",
+      "map_score": 0,
+      "ranks": {
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "stukov",
+      "name": "Stukov",
+      "map_score": 2,
+      "ranks": {
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "sylvanas",
+      "name": "Sylvanas",
+      "map_score": 2,
+      "ranks": {
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tassadar",
+      "name": "Tassadar",
+      "map_score": 2,
+      "ranks": {
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "the-butcher",
+      "name": "The Butcher",
+      "map_score": 4,
+      "ranks": {
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "the-lost-vikings",
+      "name": "The Lost Vikings",
+      "map_score": 2,
+      "ranks": {
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Support"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "thrall",
+      "name": "Thrall",
+      "map_score": 1,
+      "ranks": {
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tracer",
+      "name": "Tracer",
+      "map_score": 4,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tychus",
+      "name": "Tychus",
+      "map_score": 1,
+      "ranks": {
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tyrael",
+      "name": "Tyrael",
+      "map_score": 2,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Tank"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "tyrande",
+      "name": "Tyrande",
+      "map_score": 4,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "uther",
+      "name": "Uther",
+      "map_score": -1,
+      "ranks": {
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "valeera",
+      "name": "Valeera",
+      "map_score": 4,
+      "ranks": {
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "master": {
+          "tier": "D",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "D",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "valla",
+      "name": "Valla",
+      "map_score": 4,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "varian",
+      "name": "Varian",
+      "map_score": 5,
+      "ranks": {
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Tank",
+            "Melee Assassin",
+            "Bruiser"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Tank",
+            "Melee Assassin",
+            "Offlaner"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Tank",
+            "Melee Assassin",
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Tank",
+            "Melee Assassin",
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "whitemane",
+      "name": "Whitemane",
+      "map_score": -4,
+      "ranks": {
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "xalatath",
+      "name": "Xal'atath",
+      "map_score": 2,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "xul",
+      "name": "Xul",
+      "map_score": 2,
+      "ranks": {
+        "aram": {
+          "tier": "B",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "yrel",
+      "name": "Yrel",
+      "map_score": 4,
+      "ranks": {
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "master": {
+          "tier": "S",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Bruiser"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "zagara",
+      "name": "Zagara",
+      "map_score": 7,
+      "ranks": {
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "zarya",
+      "name": "Zarya",
+      "map_score": 1,
+      "ranks": {
+        "aram": {
+          "tier": "A",
+          "roles": [
+            "Support"
+          ]
+        },
+        "general": {
+          "tier": "C",
+          "roles": [
+            "Support"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Support"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Support"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "zeratul",
+      "name": "Zeratul",
+      "map_score": 2,
+      "ranks": {
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "master": {
+          "tier": "A",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Melee Assassin"
+          ]
+        },
+        "aram": {
+          "tier": "C",
+          "roles": [
+            "Melee Assassin"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "zuljin",
+      "name": "Zul'jin",
+      "map_score": 0,
+      "ranks": {
+        "aram": {
+          "tier": "S",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "master": {
+          "tier": "C",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      }
+    }
+  ],
+  "synergies": [
+    [
+      "abathur",
+      "genji"
+    ],
+    [
+      "abathur",
+      "greymane"
+    ],
+    [
+      "abathur",
+      "illidan"
+    ],
+    [
+      "abathur",
+      "malthael"
+    ],
+    [
+      "abathur",
+      "sonya"
+    ],
+    [
+      "abathur",
+      "tracer"
+    ],
+    [
+      "abathur",
+      "yrel"
+    ],
+    [
+      "abathur",
+      "zeratul"
+    ],
+    [
+      "alarak",
+      "e-t-c"
+    ],
+    [
+      "alarak",
+      "garrosh"
+    ],
+    [
+      "alarak",
+      "jaina"
+    ],
+    [
+      "alarak",
+      "raynor"
+    ],
+    [
+      "alexstrasza",
+      "azmodan"
+    ],
+    [
+      "alexstrasza",
+      "blaze"
+    ],
+    [
+      "alexstrasza",
+      "johanna"
+    ],
+    [
+      "alexstrasza",
+      "kaelthas"
+    ],
+    [
+      "ana",
+      "e-t-c"
+    ],
+    [
+      "ana",
+      "li-ming"
+    ],
+    [
+      "anduin",
+      "alarak"
+    ],
+    [
+      "anduin",
+      "blaze"
+    ],
+    [
+      "anduin",
+      "genji"
+    ],
+    [
+      "anduin",
+      "johanna"
+    ],
+    [
+      "anduin",
+      "sylvanas"
+    ],
+    [
+      "anduin",
+      "the-butcher"
+    ],
+    [
+      "anubarak",
+      "greymane"
+    ],
+    [
+      "anubarak",
+      "jaina"
+    ],
+    [
+      "anubarak",
+      "kaelthas"
+    ],
+    [
+      "anubarak",
+      "kerrigan"
+    ],
+    [
+      "anubarak",
+      "rehgar"
+    ],
+    [
+      "anubarak",
+      "the-butcher"
+    ],
+    [
+      "artanis",
+      "arthas"
+    ],
+    [
+      "artanis",
+      "lunara"
+    ],
+    [
+      "artanis",
+      "malfurion"
+    ],
+    [
+      "artanis",
+      "medivh"
+    ],
+    [
+      "arthas",
+      "chromie"
+    ],
+    [
+      "arthas",
+      "diablo"
+    ],
+    [
+      "arthas",
+      "greymane"
+    ],
+    [
+      "arthas",
+      "maiev"
+    ],
+    [
+      "arthas",
+      "raynor"
+    ],
+    [
+      "arthas",
+      "rehgar"
+    ],
+    [
+      "arthas",
+      "stukov"
+    ],
+    [
+      "arthas",
+      "tyrael"
+    ],
+    [
+      "arthas",
+      "zarya"
+    ],
+    [
+      "auriel",
+      "diablo"
+    ],
+    [
+      "auriel",
+      "leoric"
+    ],
+    [
+      "auriel",
+      "tassadar"
+    ],
+    [
+      "auriel",
+      "valla"
+    ],
+    [
+      "azmodan",
+      "jaina"
+    ],
+    [
+      "azmodan",
+      "johanna"
+    ],
+    [
+      "azmodan",
+      "maiev"
+    ],
+    [
+      "azmodan",
+      "malfurion"
+    ],
+    [
+      "blaze",
+      "arthas"
+    ],
+    [
+      "blaze",
+      "kerrigan"
+    ],
+    [
+      "blaze",
+      "maiev"
+    ],
+    [
+      "blaze",
+      "malfurion"
+    ],
+    [
+      "brightwing",
+      "cho"
+    ],
+    [
+      "brightwing",
+      "diablo"
+    ],
+    [
+      "brightwing",
+      "genji"
+    ],
+    [
+      "brightwing",
+      "stitches"
+    ],
+    [
+      "brightwing",
+      "tracer"
+    ],
+    [
+      "cassia",
+      "artanis"
+    ],
+    [
+      "cassia",
+      "jaina"
+    ],
+    [
+      "cassia",
+      "johanna"
+    ],
+    [
+      "cassia",
+      "li-li"
+    ],
+    [
+      "cassia",
+      "thrall"
+    ],
+    [
+      "chen",
+      "abathur"
+    ],
+    [
+      "chen",
+      "greymane"
+    ],
+    [
+      "chen",
+      "li-ming"
+    ],
+    [
+      "chen",
+      "rehgar"
+    ],
+    [
+      "chen",
+      "tyrael"
+    ],
+    [
+      "cho",
+      "alexstrasza"
+    ],
+    [
+      "cho",
+      "ana"
+    ],
+    [
+      "cho",
+      "auriel"
+    ],
+    [
+      "cho",
+      "blaze"
+    ],
+    [
+      "cho",
+      "brightwing"
+    ],
+    [
+      "cho",
+      "yrel"
+    ],
+    [
+      "chromie",
+      "ana"
+    ],
+    [
+      "chromie",
+      "johanna"
+    ],
+    [
+      "chromie",
+      "malfurion"
+    ],
+    [
+      "deathwing",
+      "arthas"
+    ],
+    [
+      "deathwing",
+      "e-t-c"
+    ],
+    [
+      "deathwing",
+      "johanna"
+    ],
+    [
+      "deathwing",
+      "muradin"
+    ],
+    [
+      "deckard",
+      "blaze"
+    ],
+    [
+      "deckard",
+      "jaina"
+    ],
+    [
+      "deckard",
+      "johanna"
+    ],
+    [
+      "deckard",
+      "sgt-hammer"
+    ],
+    [
+      "dehaka",
+      "anubarak"
+    ],
+    [
+      "dehaka",
+      "hanzo"
+    ],
+    [
+      "dehaka",
+      "jaina"
+    ],
+    [
+      "dehaka",
+      "maiev"
+    ],
+    [
+      "diablo",
+      "medivh"
+    ],
+    [
+      "diablo",
+      "tassadar"
+    ],
+    [
+      "diablo",
+      "thrall"
+    ],
+    [
+      "diablo",
+      "tyrande"
+    ],
+    [
+      "dva",
+      "deckard"
+    ],
+    [
+      "dva",
+      "falstad"
+    ],
+    [
+      "dva",
+      "garrosh"
+    ],
+    [
+      "dva",
+      "maiev"
+    ],
+    [
+      "e-t-c",
+      "alarak"
+    ],
+    [
+      "e-t-c",
+      "blaze"
+    ],
+    [
+      "e-t-c",
+      "greymane"
+    ],
+    [
+      "e-t-c",
+      "kaelthas"
+    ],
+    [
+      "e-t-c",
+      "uther"
+    ],
+    [
+      "falstad",
+      "arthas"
+    ],
+    [
+      "falstad",
+      "e-t-c"
+    ],
+    [
+      "falstad",
+      "tassadar"
+    ],
+    [
+      "falstad",
+      "uther"
+    ],
+    [
+      "fenix",
+      "diablo"
+    ],
+    [
+      "fenix",
+      "johanna"
+    ],
+    [
+      "fenix",
+      "maiev"
+    ],
+    [
+      "fenix",
+      "thrall"
+    ],
+    [
+      "gall",
+      "alexstrasza"
+    ],
+    [
+      "gall",
+      "ana"
+    ],
+    [
+      "gall",
+      "auriel"
+    ],
+    [
+      "gall",
+      "blaze"
+    ],
+    [
+      "gall",
+      "brightwing"
+    ],
+    [
+      "gall",
+      "yrel"
+    ],
+    [
+      "garrosh",
+      "hanzo"
+    ],
+    [
+      "garrosh",
+      "jaina"
+    ],
+    [
+      "garrosh",
+      "malfurion"
+    ],
+    [
+      "garrosh",
+      "zarya"
+    ],
+    [
+      "gazlowe",
+      "diablo"
+    ],
+    [
+      "gazlowe",
+      "e-t-c"
+    ],
+    [
+      "gazlowe",
+      "jaina"
+    ],
+    [
+      "gazlowe",
+      "johanna"
+    ],
+    [
+      "gazlowe",
+      "kaelthas"
+    ],
+    [
+      "gazlowe",
+      "malfurion"
+    ],
+    [
+      "genji",
+      "e-t-c"
+    ],
+    [
+      "genji",
+      "jaina"
+    ],
+    [
+      "genji",
+      "uther"
+    ],
+    [
+      "greymane",
+      "abathur"
+    ],
+    [
+      "greymane",
+      "e-t-c"
+    ],
+    [
+      "greymane",
+      "garrosh"
+    ],
+    [
+      "greymane",
+      "malthael"
+    ],
+    [
+      "greymane",
+      "rehgar"
+    ],
+    [
+      "greymane",
+      "tyrael"
+    ],
+    [
+      "greymane",
+      "uther"
+    ],
+    [
+      "guldan",
+      "auriel"
+    ],
+    [
+      "guldan",
+      "e-t-c"
+    ],
+    [
+      "guldan",
+      "malfurion"
+    ],
+    [
+      "hanzo",
+      "blaze"
+    ],
+    [
+      "hanzo",
+      "diablo"
+    ],
+    [
+      "hanzo",
+      "e-t-c"
+    ],
+    [
+      "hanzo",
+      "johanna"
+    ],
+    [
+      "hanzo",
+      "malganis"
+    ],
+    [
+      "hanzo",
+      "zeratul"
+    ],
+    [
+      "hogger",
+      "diablo"
+    ],
+    [
+      "hogger",
+      "hanzo"
+    ],
+    [
+      "hogger",
+      "li-ming"
+    ],
+    [
+      "hogger",
+      "sonya"
+    ],
+    [
+      "hogger",
+      "stukov"
+    ],
+    [
+      "illidan",
+      "abathur"
+    ],
+    [
+      "illidan",
+      "medivh"
+    ],
+    [
+      "illidan",
+      "rehgar"
+    ],
+    [
+      "illidan",
+      "tyrael"
+    ],
+    [
+      "illidan",
+      "uther"
+    ],
+    [
+      "illidan",
+      "zarya"
+    ],
+    [
+      "imperius",
+      "blaze"
+    ],
+    [
+      "imperius",
+      "e-t-c"
+    ],
+    [
+      "imperius",
+      "fenix"
+    ],
+    [
+      "imperius",
+      "jaina"
+    ],
+    [
+      "imperius",
+      "malganis"
+    ],
+    [
+      "imperius",
+      "rehgar"
+    ],
+    [
+      "imperius",
+      "yrel"
+    ],
+    [
+      "jaina",
+      "e-t-c"
+    ],
+    [
+      "jaina",
+      "johanna"
+    ],
+    [
+      "jaina",
+      "maiev"
+    ],
+    [
+      "jaina",
+      "malfurion"
+    ],
+    [
+      "jaina",
+      "muradin"
+    ],
+    [
+      "jaina",
+      "varian"
+    ],
+    [
+      "jaina",
+      "xul"
+    ],
+    [
+      "johanna",
+      "blaze"
+    ],
+    [
+      "johanna",
+      "deckard"
+    ],
+    [
+      "johanna",
+      "hanzo"
+    ],
+    [
+      "johanna",
+      "jaina"
+    ],
+    [
+      "johanna",
+      "maiev"
+    ],
+    [
+      "junkrat",
+      "e-t-c"
+    ],
+    [
+      "junkrat",
+      "garrosh"
+    ],
+    [
+      "junkrat",
+      "malfurion"
+    ],
+    [
+      "junkrat",
+      "uther"
+    ],
+    [
+      "junkrat",
+      "zeratul"
+    ],
+    [
+      "kaelthas",
+      "arthas"
+    ],
+    [
+      "kaelthas",
+      "e-t-c"
+    ],
+    [
+      "kaelthas",
+      "malfurion"
+    ],
+    [
+      "kaelthas",
+      "uther"
+    ],
+    [
+      "kel-thuzad",
+      "anduin"
+    ],
+    [
+      "kel-thuzad",
+      "arthas"
+    ],
+    [
+      "kel-thuzad",
+      "johanna"
+    ],
+    [
+      "kel-thuzad",
+      "malfurion"
+    ],
+    [
+      "kel-thuzad",
+      "the-butcher"
+    ],
+    [
+      "kel-thuzad",
+      "valeera"
+    ],
+    [
+      "kel-thuzad",
+      "varian"
+    ],
+    [
+      "kel-thuzad",
+      "xul"
+    ],
+    [
+      "kerrigan",
+      "medivh"
+    ],
+    [
+      "kerrigan",
+      "tyrael"
+    ],
+    [
+      "kerrigan",
+      "tyrande"
+    ],
+    [
+      "kerrigan",
+      "uther"
+    ],
+    [
+      "kharazim",
+      "anubarak"
+    ],
+    [
+      "kharazim",
+      "e-t-c"
+    ],
+    [
+      "kharazim",
+      "garrosh"
+    ],
+    [
+      "kharazim",
+      "genji"
+    ],
+    [
+      "leoric",
+      "diablo"
+    ],
+    [
+      "leoric",
+      "orphea"
+    ],
+    [
+      "leoric",
+      "stukov"
+    ],
+    [
+      "li-li",
+      "blaze"
+    ],
+    [
+      "li-li",
+      "hanzo"
+    ],
+    [
+      "li-li",
+      "johanna"
+    ],
+    [
+      "li-li",
+      "kaelthas"
+    ],
+    [
+      "li-li",
+      "uther"
+    ],
+    [
+      "li-ming",
+      "arthas"
+    ],
+    [
+      "li-ming",
+      "e-t-c"
+    ],
+    [
+      "li-ming",
+      "johanna"
+    ],
+    [
+      "li-ming",
+      "malfurion"
+    ],
+    [
+      "li-ming",
+      "valeera"
+    ],
+    [
+      "li-ming",
+      "varian"
+    ],
+    [
+      "li-ming",
+      "xul"
+    ],
+    [
+      "lt-morales",
+      "johanna"
+    ],
+    [
+      "lt-morales",
+      "raynor"
+    ],
+    [
+      "lucio",
+      "arthas"
+    ],
+    [
+      "lucio",
+      "diablo"
+    ],
+    [
+      "lucio",
+      "greymane"
+    ],
+    [
+      "lucio",
+      "valla"
+    ],
+    [
+      "lunara",
+      "arthas"
+    ],
+    [
+      "lunara",
+      "jaina"
+    ],
+    [
+      "lunara",
+      "muradin"
+    ],
+    [
+      "maiev",
+      "blaze"
+    ],
+    [
+      "maiev",
+      "deckard"
+    ],
+    [
+      "maiev",
+      "e-t-c"
+    ],
+    [
+      "maiev",
+      "jaina"
+    ],
+    [
+      "maiev",
+      "malfurion"
+    ],
+    [
+      "maiev",
+      "tassadar"
+    ],
+    [
+      "malfurion",
+      "blaze"
+    ],
+    [
+      "malfurion",
+      "chromie"
+    ],
+    [
+      "malfurion",
+      "guldan"
+    ],
+    [
+      "malfurion",
+      "jaina"
+    ],
+    [
+      "malfurion",
+      "kaelthas"
+    ],
+    [
+      "malfurion",
+      "kel-thuzad"
+    ],
+    [
+      "malfurion",
+      "li-ming"
+    ],
+    [
+      "malfurion",
+      "nazeebo"
+    ],
+    [
+      "malfurion",
+      "ragnaros"
+    ],
+    [
+      "malganis",
+      "jaina"
+    ],
+    [
+      "malganis",
+      "malfurion"
+    ],
+    [
+      "malganis",
+      "zeratul"
+    ],
+    [
+      "malthael",
+      "ana"
+    ],
+    [
+      "malthael",
+      "e-t-c"
+    ],
+    [
+      "malthael",
+      "garrosh"
+    ],
+    [
+      "malthael",
+      "greymane"
+    ],
+    [
+      "malthael",
+      "malfurion"
+    ],
+    [
+      "malthael",
+      "medivh"
+    ],
+    [
+      "malthael",
+      "tychus"
+    ],
+    [
+      "medivh",
+      "diablo"
+    ],
+    [
+      "medivh",
+      "genji"
+    ],
+    [
+      "medivh",
+      "greymane"
+    ],
+    [
+      "medivh",
+      "illidan"
+    ],
+    [
+      "medivh",
+      "stitches"
+    ],
+    [
+      "medivh",
+      "tracer"
+    ],
+    [
+      "mei",
+      "deckard"
+    ],
+    [
+      "mei",
+      "jaina"
+    ],
+    [
+      "mei",
+      "lunara"
+    ],
+    [
+      "mei",
+      "xul"
+    ],
+    [
+      "mephisto",
+      "deckard"
+    ],
+    [
+      "mephisto",
+      "diablo"
+    ],
+    [
+      "mephisto",
+      "e-t-c"
+    ],
+    [
+      "mephisto",
+      "zarya"
+    ],
+    [
+      "muradin",
+      "blaze"
+    ],
+    [
+      "muradin",
+      "hanzo"
+    ],
+    [
+      "muradin",
+      "kaelthas"
+    ],
+    [
+      "muradin",
+      "kerrigan"
+    ],
+    [
+      "muradin",
+      "malfurion"
+    ],
+    [
+      "murky",
+      "brightwing"
+    ],
+    [
+      "murky",
+      "johanna"
+    ],
+    [
+      "murky",
+      "zarya"
+    ],
+    [
+      "nazeebo",
+      "johanna"
+    ],
+    [
+      "nazeebo",
+      "raynor"
+    ],
+    [
+      "nazeebo",
+      "stukov"
+    ],
+    [
+      "nova",
+      "blaze"
+    ],
+    [
+      "nova",
+      "johanna"
+    ],
+    [
+      "nova",
+      "stukov"
+    ],
+    [
+      "nova",
+      "sylvanas"
+    ],
+    [
+      "orphea",
+      "blaze"
+    ],
+    [
+      "orphea",
+      "johanna"
+    ],
+    [
+      "orphea",
+      "maiev"
+    ],
+    [
+      "orphea",
+      "malganis"
+    ],
+    [
+      "orphea",
+      "varian"
+    ],
+    [
+      "orphea",
+      "xul"
+    ],
+    [
+      "probius",
+      "anubarak"
+    ],
+    [
+      "probius",
+      "arthas"
+    ],
+    [
+      "probius",
+      "diablo"
+    ],
+    [
+      "probius",
+      "e-t-c"
+    ],
+    [
+      "probius",
+      "malfurion"
+    ],
+    [
+      "qhira",
+      "abathur"
+    ],
+    [
+      "qhira",
+      "anubarak"
+    ],
+    [
+      "qhira",
+      "rehgar"
+    ],
+    [
+      "qhira",
+      "uther"
+    ],
+    [
+      "ragnaros",
+      "ana"
+    ],
+    [
+      "ragnaros",
+      "e-t-c"
+    ],
+    [
+      "ragnaros",
+      "hanzo"
+    ],
+    [
+      "ragnaros",
+      "kaelthas"
+    ],
+    [
+      "raynor",
+      "e-t-c"
+    ],
+    [
+      "raynor",
+      "garrosh"
+    ],
+    [
+      "raynor",
+      "lt-morales"
+    ],
+    [
+      "raynor",
+      "thrall"
+    ],
+    [
+      "rehgar",
+      "greymane"
+    ],
+    [
+      "rehgar",
+      "illidan"
+    ],
+    [
+      "rehgar",
+      "sonya"
+    ],
+    [
+      "rexxar",
+      "jaina"
+    ],
+    [
+      "rexxar",
+      "johanna"
+    ],
+    [
+      "rexxar",
+      "malfurion"
+    ],
+    [
+      "samuro",
+      "abathur"
+    ],
+    [
+      "samuro",
+      "deckard"
+    ],
+    [
+      "samuro",
+      "malfurion"
+    ],
+    [
+      "samuro",
+      "sylvanas"
+    ],
+    [
+      "sgt-hammer",
+      "ana"
+    ],
+    [
+      "sgt-hammer",
+      "e-t-c"
+    ],
+    [
+      "sgt-hammer",
+      "johanna"
+    ],
+    [
+      "sgt-hammer",
+      "lt-morales"
+    ],
+    [
+      "sonya",
+      "jaina"
+    ],
+    [
+      "sonya",
+      "medivh"
+    ],
+    [
+      "sonya",
+      "muradin"
+    ],
+    [
+      "sonya",
+      "rehgar"
+    ],
+    [
+      "sonya",
+      "tracer"
+    ],
+    [
+      "stitches",
+      "blaze"
+    ],
+    [
+      "stitches",
+      "falstad"
+    ],
+    [
+      "stitches",
+      "kaelthas"
+    ],
+    [
+      "stitches",
+      "malfurion"
+    ],
+    [
+      "stukov",
+      "e-t-c"
+    ],
+    [
+      "stukov",
+      "raynor"
+    ],
+    [
+      "stukov",
+      "sgt-hammer"
+    ],
+    [
+      "sylvanas",
+      "blaze"
+    ],
+    [
+      "sylvanas",
+      "diablo"
+    ],
+    [
+      "sylvanas",
+      "e-t-c"
+    ],
+    [
+      "sylvanas",
+      "genji"
+    ],
+    [
+      "sylvanas",
+      "maiev"
+    ],
+    [
+      "sylvanas",
+      "malfurion"
+    ],
+    [
+      "sylvanas",
+      "malthael"
+    ],
+    [
+      "tassadar",
+      "e-t-c"
+    ],
+    [
+      "tassadar",
+      "genji"
+    ],
+    [
+      "tassadar",
+      "johanna"
+    ],
+    [
+      "tassadar",
+      "maiev"
+    ],
+    [
+      "tassadar",
+      "zeratul"
+    ],
+    [
+      "the-butcher",
+      "abathur"
+    ],
+    [
+      "the-butcher",
+      "tyrael"
+    ],
+    [
+      "the-butcher",
+      "tyrande"
+    ],
+    [
+      "the-butcher",
+      "uther"
+    ],
+    [
+      "the-lost-vikings",
+      "garrosh"
+    ],
+    [
+      "the-lost-vikings",
+      "raynor"
+    ],
+    [
+      "the-lost-vikings",
+      "sgt-hammer"
+    ],
+    [
+      "the-lost-vikings",
+      "sylvanas"
+    ],
+    [
+      "the-lost-vikings",
+      "zarya"
+    ],
+    [
+      "thrall",
+      "chromie"
+    ],
+    [
+      "thrall",
+      "diablo"
+    ],
+    [
+      "thrall",
+      "fenix"
+    ],
+    [
+      "thrall",
+      "rehgar"
+    ],
+    [
+      "tracer",
+      "abathur"
+    ],
+    [
+      "tracer",
+      "anduin"
+    ],
+    [
+      "tracer",
+      "guldan"
+    ],
+    [
+      "tracer",
+      "jaina"
+    ],
+    [
+      "tracer",
+      "kaelthas"
+    ],
+    [
+      "tracer",
+      "malfurion"
+    ],
+    [
+      "tracer",
+      "tassadar"
+    ],
+    [
+      "tychus",
+      "dehaka"
+    ],
+    [
+      "tychus",
+      "e-t-c"
+    ],
+    [
+      "tychus",
+      "garrosh"
+    ],
+    [
+      "tychus",
+      "uther"
+    ],
+    [
+      "tyrael",
+      "alarak"
+    ],
+    [
+      "tyrael",
+      "blaze"
+    ],
+    [
+      "tyrael",
+      "illidan"
+    ],
+    [
+      "tyrael",
+      "lt-morales"
+    ],
+    [
+      "tyrael",
+      "sgt-hammer"
+    ],
+    [
+      "tyrande",
+      "anubarak"
+    ],
+    [
+      "tyrande",
+      "diablo"
+    ],
+    [
+      "tyrande",
+      "e-t-c"
+    ],
+    [
+      "tyrande",
+      "greymane"
+    ],
+    [
+      "tyrande",
+      "hanzo"
+    ],
+    [
+      "tyrande",
+      "li-ming"
+    ],
+    [
+      "tyrande",
+      "raynor"
+    ],
+    [
+      "tyrande",
+      "varian"
+    ],
+    [
+      "uther",
+      "e-t-c"
+    ],
+    [
+      "uther",
+      "illidan"
+    ],
+    [
+      "uther",
+      "kerrigan"
+    ],
+    [
+      "uther",
+      "malfurion"
+    ],
+    [
+      "uther",
+      "the-butcher"
+    ],
+    [
+      "uther",
+      "zuljin"
+    ],
+    [
+      "valeera",
+      "abathur"
+    ],
+    [
+      "valeera",
+      "e-t-c"
+    ],
+    [
+      "valeera",
+      "garrosh"
+    ],
+    [
+      "valeera",
+      "jaina"
+    ],
+    [
+      "valeera",
+      "thrall"
+    ],
+    [
+      "valla",
+      "arthas"
+    ],
+    [
+      "valla",
+      "auriel"
+    ],
+    [
+      "valla",
+      "garrosh"
+    ],
+    [
+      "valla",
+      "uther"
+    ],
+    [
+      "varian",
+      "blaze"
+    ],
+    [
+      "varian",
+      "e-t-c"
+    ],
+    [
+      "varian",
+      "li-ming"
+    ],
+    [
+      "varian",
+      "tyrande"
+    ],
+    [
+      "whitemane",
+      "cassia"
+    ],
+    [
+      "whitemane",
+      "chromie"
+    ],
+    [
+      "whitemane",
+      "hanzo"
+    ],
+    [
+      "whitemane",
+      "johanna"
+    ],
+    [
+      "whitemane",
+      "sonya"
+    ],
+    [
+      "xalatath",
+      "anubarak"
+    ],
+    [
+      "xalatath",
+      "diablo"
+    ],
+    [
+      "xalatath",
+      "e-t-c"
+    ],
+    [
+      "xalatath",
+      "maiev"
+    ],
+    [
+      "xalatath",
+      "zeratul"
+    ],
+    [
+      "xul",
+      "falstad"
+    ],
+    [
+      "xul",
+      "li-ming"
+    ],
+    [
+      "xul",
+      "medivh"
+    ],
+    [
+      "xul",
+      "tyrande"
+    ],
+    [
+      "yrel",
+      "garrosh"
+    ],
+    [
+      "yrel",
+      "sgt-hammer"
+    ],
+    [
+      "yrel",
+      "whitemane"
+    ],
+    [
+      "yrel",
+      "zarya"
+    ],
+    [
+      "zagara",
+      "deckard"
+    ],
+    [
+      "zagara",
+      "e-t-c"
+    ],
+    [
+      "zagara",
+      "jaina"
+    ],
+    [
+      "zarya",
+      "garrosh"
+    ],
+    [
+      "zarya",
+      "malfurion"
+    ],
+    [
+      "zarya",
+      "sonya"
+    ],
+    [
+      "zarya",
+      "valla"
+    ],
+    [
+      "zeratul",
+      "abathur"
+    ],
+    [
+      "zeratul",
+      "diablo"
+    ],
+    [
+      "zeratul",
+      "garrosh"
+    ],
+    [
+      "zeratul",
+      "hanzo"
+    ],
+    [
+      "zeratul",
+      "jaina"
+    ],
+    [
+      "zeratul",
+      "junkrat"
+    ],
+    [
+      "zeratul",
+      "kharazim"
+    ],
+    [
+      "zeratul",
+      "li-ming"
+    ],
+    [
+      "zeratul",
+      "malfurion"
+    ],
+    [
+      "zuljin",
+      "arthas"
+    ],
+    [
+      "zuljin",
+      "e-t-c"
+    ],
+    [
+      "zuljin",
+      "medivh"
+    ],
+    [
+      "zuljin",
+      "tassadar"
+    ],
+    [
+      "zuljin",
+      "tyrael"
+    ],
+    [
+      "zuljin",
+      "uther"
+    ]
+  ]
+}

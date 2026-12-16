@@ -1,0 +1,93 @@
+{
+  "slug": "uther",
+  "name": "Uther",
+  "url": "https://www.icy-veins.com/heroes/uther-build-guide",
+  "overview": [
+    "Uther is a Healer whose strongest points are his single-target burst healing and reliable crowd control, but his Mana costs are prohibitive for extended team fights and the inability to keep multiple allied Heroes healthy."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Strong burst healing",
+      "When healing allied Heroes, provides Armor to them",
+      "Reliable crowd control",
+      "High healing output right after dying (see Devotion)"
+    ],
+    "weaknesses": [
+      "Poor sustain healing and low Mana efficiency",
+      "Weak waveclear",
+      "Lack of mobility"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "E.T.C.",
+        "Kerrigan",
+        "Illidan",
+        "The Butcher",
+        "Zul'jin",
+        "Malfurion"
+      ],
+      "text": [
+        "Uther's high instantaneous healing and reliable means of providing Armor make him particularly potent with aggressive melee Heroes that can provide their own self-sustain but may otherwise need help against burst damage. You can get even more value from Armor by pairing Uther with a sustain Healer (such as Malfurion).",
+        "Divine Shield enables some of the game's most dangerous combos by allowing certain Heroes to play aggressively without fear of retaliation (for example Kerrigan). Similarly, it can be used to protect channeled Abilities (notably Mosh Pit by E.T.C.) from enemy interrupts."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Gul'dan",
+        "Lunara",
+        "Malthael",
+        "Nazeebo",
+        "Sylvanas",
+        "Zagara"
+      ],
+      "text": [
+        "Although not particularly vulnerable to any specific Hero himself, Uther tends to struggle against sustain damage, particularly over an area of effect, as his healing is powerful, but ultimately inefficient. His sub-par waveclear can also be problematic if your team composition does not make up for this weakness somewhere else."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Infernal Shrines"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Braxis Holdout",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Thanks to his burst healing, Uther prefers Maps where it is possible to secure the Objective after winning a quick team fight (such as Infernal Shrines) and that always get to the late game when he can shine more.",
+      "Due to his poor Mana efficiency and lack of area of effect healing, Uther does not perform well on Maps that involve long battles that expose his team to poke damage, especially during the early game (such as Braxis Holdout)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Having high cooldown and Mana cost, Holy Light should preferably be used to save allied Heroes currently being focused down.",
+    "Considering it pierces, Holy Radiance gives more value when used to hit multiple allied and/or enemy Heroes at the same time.",
+    "Use Hammer of Justice on high-priority targets to help your team kill them and/or on dangerous enemy Heroes to peel for your team.",
+    "Although being a powerful saving tool, Divine Shield truly shines when used to enable an allied Hero with high damage output to play aggressively.",
+    "Divine Storm, in conjuction with Hammer of Justice, can be used to lock an enemy Hero in place for almost 3 seconds.",
+    "Ideally, once all your Abilities are on cooldown, you should position as aggressively as possible and hope to be killed in order to heal your teammates with Devotion.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Uther is a Healer that can give Armor to any allied Hero and save them from huge amounts of burst damage. Besides helping the team with healing and defensive tools, Uther provides a considerable amount of crowd control that can be used to engage, follow up, or peel.",
+    "Considering that his power comes at the cost of high Mana consumption, avoid drafting Uther as solo Healer when you expect prolonged team fights, when sustain healing is important to keep your team alive, else you will not be able to handle the enemy poke and sustain damage.",
+    "In addition to being played as solo Healer, Uther can also be played alongside another Healer to make up for his lack of sustain healing and huge Mana consumption. In those cases, he will be played as Support, in the Flex slot of the draft composition (meaning that you will have only one Ranged Assassin).",
+    "Although he used to be occasionally played as Tank in the past, the fact Uther now gets 15 rather than 25 Armor from Devotion means he is way easier to take down. In coordinated play you may see him being deployed as an enabler for unconventional Tank replacements (for example Kerrigan or Maiev), but no longer as main Tank.",
+    "Last but not the least, we do not recommend playing Uther as Offlaner because he lacks waveclear and he struggles to defend Mercenary Camps as well. Doing this would be a huge weakness for your team composition, even on 2-lane Maps."
+  ]
+}

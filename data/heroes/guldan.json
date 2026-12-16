@@ -1,0 +1,82 @@
+{
+  "slug": "guldan",
+  "name": "Gul'dan",
+  "url": "https://www.icy-veins.com/heroes/guldan-build-guide",
+  "overview": [
+    "Gul'dan is a Ranged Assassin with a good ability to siege, waveclear and teamfight. This unique Hero possesses the ability to replenish Mana using Life Tap at the cost of his own Health. Life Tap combined with Drain Life allows Gul'dan to have some of the best overall self-sustain in the game, as he can very quickly rise back to full Health after having spent a large portion of it to restore Mana. It is very important when playing Gul'dan to maintain a reasonable balance of Health and Mana, as to not end up Life Tapping yourself into a compromising situation. Despite his lack of readily available utility, Gul'dan's massive raw damage output makes him a valuable asset to most team compositions and a serious force to be reckoned with."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Incredible self-sustain by means of Life Tap and Drain Life",
+      "Fel Flame provides good waveclear",
+      "High multi-target damage output",
+      "Horrify provides great utility despite its relatively long cooldown"
+    ],
+    "weaknesses": [
+      "Health and Mana pools require constant monitoring due to their unique co-dependent relationship",
+      "Incredibly vulnerable to crowd control",
+      "No gap-closer or utility in Basic Abilities",
+      "Requires great positioning during skirmishes and teamfights"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "E.T.C.",
+        "Malfurion",
+        "Auriel"
+      ],
+      "text": [
+        "Like most ranged assassins, Gul'dan performs best with a sturdy frontline to provide him with reliable peel, and a support to keep his Health topped-off as he will need to use it to Life Tap for Mana."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Illidan",
+        "Greymane",
+        "Kerrigan",
+        "Tracer"
+      ],
+      "text": [
+        "Gul'dan's lack of gap-closer causes him to struggle most against highly mobile assassins, primarily those with a reliable form of crowd-control to interupt his channel of Drain Life."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry",
+      "Alterac Pass"
+    ],
+    "average": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Towers of Doom",
+      "Warhead Junction",
+      "Haunted Mines",
+      "Hanamura Temple"
+    ],
+    "weaker": [],
+    "text": [
+      "Gul'dan is a good overall pick and performs well in most, if not all maps. However, he excels in maps that have 3 lanes where you would need to rotate between two lanes. Thanks to his Fel Flame ability, Gul'dan is able to clear waves faster than most other heroes. His team fighting potential is also strong enough to make him a viable option on any map when a team composition is in need of a dependable ranged assassin."
+    ]
+  },
+  "tips_and_tricks": [
+    "Try to avoid putting Gul'dan in vulnerable situations with low Health by over using Life Tap. Health can always be tapped for Mana, but once it has been there is no sure way of getting it back; particularly when Drain Life is on cooldown.",
+    "Fel Flame's short cooldown allows it to be used in quick succession; take advantage of this to burn down waves of minions and your opponents.",
+    "Drain Life is most effective when cast on an enemy Hero under the effects of crowd control as it will be harder for them to escape its cast range.",
+    "Corruption is incredibly effective when cast on opponents traveling through a choke-point.",
+    "Horrify can be used to split and isolate enemy opponents. Try to target the epicenter between your target of focus and the remainder of their team.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Although considered a ranged assassin, Gul'dan rarely should have to shy away from an enemy who may overstep their boundary. Fel Flame and Drain Life will put out massive amounts of quick damage to close proximity targets. To offset this strength, both abilities have been given rather modest cast ranges. Because of this, effectively utilizing Gul'dan requires excellent positioning. Players will need to be close enough to land their onslaught of Fel Flames and to channel Drain Life fully, but far enough away to prevent becoming the enemies' target of focus.",
+    "Gul'dan tends to fit well in generic teams of a “standard” composition. This includes a stable frontline and at least one reliable healer. Fel Flame provides great poke and waveclear while both Life Tap and Drain Life give Gul'dan ample sustain. During teamfights Gul'dan should not shy away from repeatably casting Fel Flame on any target available, as it has a very short cooldown. He may also require peeling from his teammates so do not hesitate to make this known to them. This is particularly important when facing off against Heroes with gap-closers such as Illidan or Greymane as they will try to capitalize on Gul'dan's lack of escapes."
+  ]
+}

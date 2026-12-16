@@ -1,0 +1,88 @@
+{
+  "slug": "xul",
+  "name": "Xul",
+  "url": "https://www.icy-veins.com/heroes/xul-build-guide",
+  "overview": [
+    "Xul is a high damage Bruiser that abuses his strong AoE damage from his abilities to quickly clear any minion wave, which then allows him to create many Skeletal Warriors thanks to Raise Skeleton, letting him become a major threat to towers and, by extension, making the wave much harder to clear. Xul also excels against melee compositions, given he can easily land Cursed Strikes into many targets, reducing their attack speed and making him really hard to deal without crowd control."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Exceptional waveclear",
+      "Excellent AoE damage",
+      "Decent self-sustain thanks to Bone Armor and Harvest Vitality",
+      "Mortal Wound counters healing abilities",
+      "Good crowd control for team to follow up thanks to Bone Prison",
+      "Able to apply lots of debuffs on attack speed, damage, healing and armor"
+    ],
+    "weaknesses": [
+      "Very susceptible to crowd control",
+      "Weak against compositions featuring many ranged or poke-centric heroes",
+      "Really hard to play when facing counters",
+      "Susceptible to gank attempts",
+      "Requires good positioning"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Tyrande",
+        "Medivh",
+        "Li-Ming",
+        "Falstad"
+      ],
+      "text": [
+        "Xul sinergizes very well with Heroes that are able to protect him while he receives burst damage or crowd control like Medivh. He also excels with good follow up for Bone Prison, like Tyrande with Lunar Flare, Falstad with Hinterland Blast or Li-Ming with all her Abilities."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Johanna",
+        "Jaina",
+        "Sgt. Hammer",
+        "Auriel"
+      ],
+      "text": [
+        "Due to not having mobility, Xul suffers a lot from displacement effects or crowd control in general, making Heroes such as E.T.C. huge threats, while Johanna is able to Blind him during Cursed Strikes, reducing his effectiveness. Xul also struggles against Heroes with long range or with high burst damage that allows them to follow up the crowd control, like Jaina and Sgt. Hammer."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Dragon Shire",
+      "Towers of Doom",
+      "Warhead Junction",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Haunted Mines",
+      "Hanamura Temple"
+    ],
+    "text": [
+      "Xul shines in maps with nearby lanes, as he will be able to easily abuse his waveclear and Skeletal Warriors, making him excellent on Blackheart's Bay, Tomb of the Spider Queen, and Infernal Shrines. He will also be decent on big maps where the Objective will be very time consuming, allowing him to get a great experience lead through split-pushing, like in Sky Temple, Garden of Terror, or Cursed Hollow. However, Xul does not perform as well in 2-lane maps, given he cannot abuse his fast waveclear to spawn skeletons and go to another lane, which he normally would in a bigger map."
+    ]
+  },
+  "tips_and_tricks": [
+    "Cursed Strikes is one of the best waveclear Abilities in the game, so you should always be attempting to clear a wave and instantly Mount up and rotate to another lane, getting maximum value out of Raise Skeleton.",
+    "Since Xul does not have a strong early game, sometimes it is better to (in some maps) avoid fighting for the first Objective (Infernal Shrines and Cursed Hollow can be good examples), and instead proceed to the opposite lane in order to split-push between the other 2 lanes. A good practice is to warn your team before doing this, given they will be having a numerical disadvantage in the fight, and will have to play it safe.",
+    "Keep in mind Xul has limited mobility, so during fights it is a good idea to wait for your tank to engage, or for enemy heroes to spend their crowd control before going in, given you will struggle to enter and escape fights.",
+    "A good way to use Bone Prison is on a tank just after they spent their defensive skills, a Johanna without Iron Skin or an Anub'arak without Burrow Charge often turn out to be an easy kill, given they will be rooted in the same place for 2 seconds.",
+    "Since Bone Prison has a tiny range, it is recommended to always stay mounted so you can easily find a way to engage your desired target.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Each minion wave spawns every 30 seconds (starting from 00:00); this has the same cooldown as Bone Armor, which allows you to ignore the enemy Bruiser every time you step up to clear the wave. Thanks to this, Xul will always be ahead of his enemies, enabling him to move towards the closest lane to either gank or clear it.",
+    "Since Xul is slightly dependent on talents to be really impactful in fights, it is better to focus on clearing waves between two lanes during the early game. After you get your main talent for the build ( Harvest Vitality for Cursed Strikes Build, Amplify Damage for Bone Prison Build, and Decrepify for Spectral Scythe Build) start looking for fights—Xul will be extremely good in them."
+  ]
+}

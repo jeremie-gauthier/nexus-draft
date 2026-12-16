@@ -1,0 +1,90 @@
+{
+  "slug": "artanis",
+  "name": "Artanis",
+  "url": "https://www.icy-veins.com/heroes/artanis-build-guide",
+  "overview": [
+    "Artanis is an aggressive Bruiser that excels at fighting for prolonged periods of time thanks to Shield Overload and its related Talents making him difficult to kill without the use of crowd control and burst damage together."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Phase Prism can be used during Blade Dash to pull enemy Heroes",
+      "Shield Overload can make Artanis difficult to kill using sustain damage only",
+      "Heroic Abilities with unlimited range, allowing him to contribute to team fights on the other side of the battlefield"
+    ],
+    "weaknesses": [
+      "Limited and conditional mobility",
+      "Weak to kite",
+      "Struggles against Knockbacks",
+      "Weak to crowd control",
+      "Reliant on Shield Overload to survive longer"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Arthas",
+        "Lunara",
+        "Medivh",
+        "Malfurion"
+      ],
+      "text": [
+        "Artanis pairs extremely well with Healers who can provide sustained healing (such as Malfurion) to gradually replenish his Health while his own Shields guarantee him protection against burst damage.",
+        "Artanis can get more value when paired with Heroes who can easily and consistently keep enemy Heroes at melee distance with their crowd-control effects (for example Arthas with his Root and Slow).",
+        "After a successful Blade Dash plus Phase Prism combo, it is nice to have a follow-up crowd-control effect to keep the target enemy Hero in place (like Kael'thas with Gravity Lapse).",
+        "Heroes who can mitigate his lack of mobility (such as Zarya with Speed Barrier at Level 4) can be very helpful to help Artanis stick on enemy Heroes, thus getting more cooldown reduction for Shield Overload."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Arthas",
+        "Samuro",
+        "Tychus",
+        "Lunara",
+        "Auriel"
+      ],
+      "text": [
+        "While laning, Artanis does poorly against Heroes with high waveclear (for example Xul), that can easily poke him from the distance, or that can win trades against him.",
+        "Blinds, crowd-control effects, and distance hinder Artanis's ability to deal damage and reduce Shield Overload's cooldown. Knocbacks (such as Face Melt by E.T.C.) can be used to put Artanis in an unwanted position by stopping Blade Dash mid-animation.",
+        "Heroes who can deal burst damage in the form of percent-based damage and/or bonus damage to Shields (notably Varian with Shattering Throw at Level 13) are very good at killing Artanis before he can get another Shield from Shield Overload."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Hanamura Temple"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Sky Temple",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Towers of Doom"
+    ],
+    "text": [
+      "Artanis is good on Maps where he can get value from Amateur Opponent at Level 1 to take down a big Monster at the Objective (such as the Immortal on Battlefield of Eternity) or for a strong Mercenary Camp (for example the Sentinel on Hanamura Temple) but he suffers on Maps where it is important that the Offlaner has waveclear (such as Towers of Doom)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use Blade Dash to reduce the cooldown of Shield Overload, to finish off enemy Heroes, or to deal damage when affected by Blind.",
+    "Do not spam Twin Blades because it is your only gap-closer and your main tool to reduce the cooldown of Shield Overload.",
+    "Use Phase Prism during Blade Dash to surprise an enemy Hero with this displacement combo.",
+    "Actively watch the cooldown of Shield Overload to decide when to use Twin Blades, Blade Dash, or just Basic Attacks.",
+    "Use Suppression Pulse just as you enter a large team fight to reduce the damage that you and your allied Heroes will take.",
+    "Use Purifier Beam on enemy Heroes with low mobility, else it goes wasted.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Artanis is a Bruiser and therefore should be played as an Offlaner. He shines in extended combat, as long he is able to consistently use Basic Attacks on a nearby target, something that cannot be easy due to his low mobility. In order for Artanis to reach and be able to stick on enemy Heroes, assistance from his team is usually required, so be sure that your team has enough crowd control when you want to play him. Additionally, crowd control counters Artanis hard, as he needs to use Basic Attacks to keep up his shields from Shield Overload."
+  ]
+}

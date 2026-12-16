@@ -1,0 +1,90 @@
+{
+  "slug": "e-t-c",
+  "name": "E.T.C.",
+  "url": "https://www.icy-veins.com/heroes/e-t-c-build-guide",
+  "overview": [
+    "E.T.C. is a disruptive but moderately durable Tank. Teammates will find his outstanding ability to engage and peel valuable, however, his limited damage output means that E.T.C. players must work well with allied Heroes in order to secure kills."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Ability to engage from medium distance",
+      "Some mobility to get out of danger",
+      "Huge amount of crowd control",
+      "Opportunity to become global at Level 10"
+    ],
+    "weaknesses": [
+      "Relatively low damage output",
+      "Not as durable as most Tanks",
+      "Low waveclear"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Blaze",
+        "Alarak",
+        "Greymane",
+        "Kael'thas",
+        "Uther"
+      ],
+      "text": [
+        "E.T.C.'s aggressive crowd control-oriented Ability set makes him particularly useful to any Hero who is able to follow up on said crowd control with powerful damaging and/or crowd controlling Abilities.",
+        "If you pair E.T.C. with a Hero who, like him, is capable of playing as either Tank and Offlaner, you can keep E.T.C. in the 4-man until Stage Dive gets unlocked and then swap.",
+        "Healers who can provide Unstoppable during Mosh Pit (such as Kharazim with Cleansing Touch) are great to deny enemy interrupts which will otherwise shut it down."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Johanna",
+        "Deathwing",
+        "Raynor",
+        "Kael'thas",
+        "Brightwing"
+      ],
+      "text": [
+        "E.T.C. struggles against Heroes who can easily dodge, quickly interrupt, or completely ignore his crowd control Abilities."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "text": [
+      "Having a well-rounded Ability set, E.T.C. works well on most Maps but performs better where he can flank—to Face Melt and then Powerslide as a safe engage—or fight near choke points—where he can easily hit enemy Heroes with Powerslide and his Heroic Abilities.",
+      "Battlefield of Eternity is particularly interesting for E.T.C. because he can knockback and Stun enemy Heroes right below the allied Immortal to make it impossible for them to dodge his Abilities.",
+      "While it is not necessarily a huge problem depending on the rest of your draft, E.T.C. is not that good for Maps where the Objective takes extremely long to be secured because, even if he has some self-sustain, he will struggle to be alive for long due to his below-average durability."
+    ]
+  },
+  "tips_and_tricks": [
+    "When dangerous to go forward, use Powerslide from the side of the enemy Hero you intend to Stun, possibly more towards allied Heroes than enemy Heroes.",
+    "Face Melt is a great tool to peel or interrupt stationary-channeled Abilities.",
+    "Guitar Solo is the least important Ability at your disposal, thus being great for triggering Rockstar to mitigate incoming damage.",
+    "Mentally track of enemy crowd control Abilities so that Mosh Pit does not get interrupted.",
+    "Stage Dive allows you to quickly join your team when playing E.T.C. as Offlaner and/or to dive together with other allied Heroes.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "E.T.C. is a disruptive Tank as he provides a huge amount of crowd control which can be used to peel or engage. Thanks to his versatile kit, E.T.C. can be used as either an aggressive or defensive Tank, depending on the draft and based on the situation.",
+    "Not being extremely durable, E.T.C. has to be careful when going for aggressive plays, making sure that his team is ready to follow-up and being confident that the chosen move will translate to an advantage, otherwise he may end up dying for no reason and thus leaving his team without a key component for multiple seconds.",
+    "If your team drafted accordingly, E.T.C. can be played as an Offlaner. Even better, if the main Tank is capable of solo laning, you may put E.T.C. in the 4-man until Level 10 and then switch them once Stage Dive gets unlocked."
+  ]
+}

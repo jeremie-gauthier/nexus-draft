@@ -1,0 +1,100 @@
+{
+  "slug": "tyrael",
+  "name": "Tyrael",
+  "url": "https://www.icy-veins.com/heroes/tyrael-build-guide",
+  "overview": [
+    "Tyrael is a melee Tank, whose great mobility allows him to get in and out of combat very quickly. With his unique kit, he can support allied Heroes in various ways: Shielding them, giving them Movement Speed, and more. On the other hand, compared to his counterparts, Tyrael lacks crowd control and thus cannot easily punish enemy Heroes who are out of position."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Supports allied Heroes with Movement Speed and Shields",
+      "Exceptional mobility",
+      "Reduces enemy waveclear, especially with Justice for All",
+      "Good engage with Judgment",
+      "Great protection for allied Heroes with Sanctification",
+      "Good waveclear with Burning Halo",
+      "Able to secure Capture Points with Holy Ground",
+      "High damage output for his Role, augmentable with dedicated Talents"
+    ],
+    "weaknesses": [
+      "Lack of crowd control",
+      "Extremely Mana dependent throughout the game",
+      "Weak engage outside of Judgment",
+      "Time Stop can nullify Sanctification"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Blaze",
+        "Illidan",
+        "Alarak",
+        "Sgt. Hammer",
+        "Lt. Morales"
+      ],
+      "text": [
+        "Tyrael has synergy with allied Heroes who want to dive (such as Kerrigan), lack mobility (like Alarak), or want to constantly hit enemy Heroes with Basic Attacks (for example Valla).",
+        "Due to his lack of crowd control outside of Judgment, we suggest pairing Tyrael with Heroes who have some crowd control for helping to engage and/or peel. You can play without too, however, it is easier with.",
+        "Together with Lt. Morales, Tyrael is a fundamental piece of the famous Juice Pirates team composition. This backdoor strategy relies on Medivac Dropships to quickly reach enemy Structures as a team and Sanctification to push uncontested, unless they have a counter for it."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Arthas",
+        "Blaze",
+        "Zeratul",
+        "Medivh",
+        "Brightwing"
+      ],
+      "text": [
+        "Tyrael with Judgment is countered by Heroes who can protect the targeted Hero with Shields and similar effects (notably Medivh with Force of Will), who can quickly deny the dive with disengage tools (for example Mighty Gust by Falstad), or who have access to cleanse effects (such as Purge by Rehgar).",
+        "Tyrael with Sanctification is countered by Heroes who can interrupt it, protect Heroes during it (for example Bunker Drop by Blaze), or nullify it by using Time Stop on the Heroes protected by it (only Medivh, Mei, and Zeratul can do it, with Ley Line Seal, Ice Wall, and Void Prison respectively).",
+        "Tyrael with Holy Ground is countered by displacement effects (notably Mighty Gust by Falstad) as it will mainly be used to secure Boss Camp by standing on the Capture Point uncontested. For obvious reasons, this part is only relevant on Maps where Boss Camps are a win condition."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Tomb of the Spider Queen",
+      "Towers of Doom"
+    ],
+    "weaker": [
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Volskaya Foundry"
+    ],
+    "text": [
+      "Thanks to Holy Ground at Level 13 being usable to block the path of enemy Heroes, Tyrael excels on Maps where Boss Camps are a win condition and does well on Maps with narrow corridors around the Objective.",
+      "Tyrael's Heroic Abilities are extremely powerful in team fights. Considering that both Judgment and Sanctification have a relatively long cooldown, Tyrael does better on Maps where team fights do not happen too often, so that he has time to get them back before fighting again."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use your Abilities wisely while laning. If you are not careful, Tyrael will run out of Mana very quickly.",
+    "El'druin's Might can be used to juke opponents while Tyrael is on the retreat.",
+    "Righteousness should be used right before Tyrael, allied Heroes, Minions, or Mercenaries are being hit.",
+    "Smite can be used to deal damage and/or to increase the Movement Speed of allied Heroes when needed.",
+    "Judgment is great for diving but can also be used to interrupt powerful Heroic Abilities.",
+    "If you play with Sanctification, use it when diving with your team or save it for the enemy team's most dangerous Abilities.",
+    "Upon dying, you will trigger Archangel's Wrath. Stick on top of enemy Heroes to reduce their damage done and for hitting them with the explosion.",
+    "After picking Swift Retribution at Level 7, you should mainly use Smite on allied Heroes to buff them.",
+    "Holy Ground at Level 13 can help you secure Mercenary Camps (especially Boss Camps) if El'druin's Might is aimed at the very center of the Capture Point.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Tyrael is a Tank that excels at enabling allied Heroes who want to dive, lack mobility, or want to constantly hit enemy Heroes with Basic Attacks.",
+    "He has access to powerful Heroic Abilities that do completely different things: Judgment can be used either for diving or as an interrupt when your team is lacking them; Sanctification can be used for diving, peeling, enabling a strong push with allied Heroes, or countering specific Abilities.",
+    "Thanks to Holy Ground at Level 13, Tyrael is one of the best Heroes for securing Capture Points. This is quite strong on Maps where Boss Camps are a win condition. Sanctification also helps with that because it is great when fighting in a static position."
+  ]
+}

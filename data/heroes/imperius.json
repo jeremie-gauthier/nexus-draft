@@ -1,0 +1,94 @@
+{
+  "slug": "imperius",
+  "name": "Imperius",
+  "url": "https://www.icy-veins.com/heroes/imperius-build-guide",
+  "overview": [
+    "Imperius is a durable Bruiser with extraordinary burst damage potential in close combat and a kit that provides his team powerful crowd control Abilities but lacks waveclear."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Outstanding self-healing",
+      "Strong burst damage",
+      "Decent in lane",
+      "Good late game",
+      "Can be played as a Melee Assassin or an Offlaner",
+      "Great follow up for crowd controls"
+    ],
+    "weaknesses": [
+      "Dependent on hitting Celestial Charge",
+      "Limited mobility",
+      "Has no peeling mechanics until Level 20",
+      "Can be kited easily by enemies with high range",
+      "Mediocre waveclear",
+      "Weak against knockbacks, Roots, and Slows"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Jaina",
+        "Fenix",
+        "Rehgar",
+        "Mal'Ganis",
+        "E.T.C.",
+        "Yrel",
+        "Blaze"
+      ],
+      "text": [
+        "Imperius's mobility is one of his greatest weaknesses, consequently, he pairs extremely well with Heroes like Jaina or Fenix that can slow enemies, so Imperius can catch them up with Celestial Charge. On the other hand, Heroes like Mal'Ganis or E.T.C. that can keep enemies in place are even better, because Imperius is very dependent on hitting his Charge, and a sleeping or stunned enemy is a guaranteed hit. Furthermore, as a tank, Imperius requires another resistant Hero in the frontline that can compensate for his lack of peel, like Yrel or Blaze."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Jaina",
+        "Raynor",
+        "Sgt. Hammer",
+        "Zul'jin",
+        "E.T.C.",
+        "Lúcio"
+      ],
+      "text": [
+        "Imperius has limited mobility, and can be easily punished by ranged Heroes if he cannot hit Celestial Charge. For this reason, slows and knockbacks are very good against him, since they greatly facilitate the kiting against Imperius and can be used to interrupt Celestial Charge."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Hanamura Temple"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Garden of Terror",
+      "Sky Temple",
+      "Towers of Doom"
+    ],
+    "text": [
+      "Imperius falls slightly behind other Offlaners when it comes to waveclear and capturing Mercenary Camps, however, he excels in team fights due to his high damage and sustain. For those reasons, Imperius performs better on Maps where it is not possible to double soak and there are not too many Mercenary Camps."
+    ]
+  },
+  "tips_and_tricks": [
+    "The closer your target is from you, the easier it is to hit Celestial Charge. If you aim Celestial charge very close to Imperius, it will hit enemies much sooner, because there will be no time spent moving towards the enemy.",
+    "In combat, use Solarion's Fire right before Celestial Charge or Wrath of the Angiris. In lane, use Solarion's Fire when the enemy Minions are lined up in a straight line.",
+    "Molten Armor can be activated while Imperius is impaling enemies with Celestial Charge, ideally on isolated enemy Heroes to maximize his damage output.",
+    "Use Angelic Armaments to increase your survivability in combat. If the Shield does not get destroyed, reactivate it to launch 6 swords that deal damage to the first enemy hit.",
+    "Due to its cast time, Wrath of the Angiris should ideally be cast as a follow-up to another crowd control effect.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Imperius is a high-damage melee Bruiser that can be either played as Melee Assassin in the 4-man or Offlaner, depending if you build him for damage or waveclear respectively.",
+    "With access to a variety of self-healing and survivability mechanisms, he is a strong duelist as well as a powerful combatant in team fights. Due to his limited waveclear, he does not excel at clearing Minions and he is not capable of double soaking when needed.",
+    "To get the most out of his kit, you should draft Imperius with Heroes who can engage for him and against Heroes who cannot easily interrupt Celestial Charge, otherwise its Stun ends pre-emptively."
+  ]
+}

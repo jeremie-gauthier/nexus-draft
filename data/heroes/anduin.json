@@ -1,0 +1,92 @@
+{
+  "slug": "anduin",
+  "name": "Anduin",
+  "url": "https://www.icy-veins.com/heroes/anduin-build-guide",
+  "overview": [
+    "Anduin is a ranged Healer that excels at saving his allies, not only by healing them. Notably, Anduin can save allied Heroes in need by using Leap of Faith, which makes them Unstoppable and Pulls them towards Anduin. Mastering Anduin's arsenal of protective and offensive tools provides your team with a powerful Healer in the backline that can contribute a great deal during team fights. Unlike some of the other Healers, Anduin possesses quite some play-making potential utilizing various crowd control and utility effects."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Strong burst healing",
+      "Access to crowd control",
+      "Powerful late game",
+      "Baseline cleanse effect"
+    ],
+    "weaknesses": [
+      "Low area of effect healing",
+      "Standing still to channel",
+      "No mobility"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Blaze",
+        "The Butcher",
+        "Alarak",
+        "Genji",
+        "Sylvanas"
+      ],
+      "text": [
+        "Chastise is not that easy to land, therefore Heroes with reliable crowd control can help Anduin with doing so. For this reason, you should draft Anduin together with a Tank with a Stun, Root, or a powerful Slow. On a similar note, Stitches is a unique Hero who can also help you with that, given you are ready to cast Chastise right after Hook goes off, without waiting to see if it will hit or not, otherwise the projectile will end up being late.",
+        "The utility that Anduin offers with Leap of Faith can help allied Heroes who lack mobility (such as Raynor) to get away from danger or even enable more aggressive plays from Heroes that lack escape tools (for example Diablo, to save his Souls).",
+        "You can pair Lightbomb with a lot of Abilities (for example Wind Rush by Thrall) to execute powerful and quick engages that the enemy team will struggle to play against or simply use it as a follow-up to other crowd control effects (such as Blessed Shield by Johanna)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Varian",
+        "Sonya",
+        "Lunara",
+        "Kael'thas",
+        "Stukov"
+      ],
+      "text": [
+        "Anduin cannot rely on Leap of Faith to save allied Heroes from enemy Heroes that can engage multiple times per minute (for example E.T.C. with Powerslide).",
+        "A strong dive Hero (such as Sonya) can heavily pressure Anduin, to the point that he will not be able to heal the rest of his team anymore, in addition to rendering Leap of Faith useless.",
+        "Poke damage is annoying for Anduin because he lacks area of effect sustain healing to keep everyone healthy during prolonged team fights."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Cursed Hollow",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Braxis Holdout"
+    ],
+    "text": [
+      "Anduin excels on Maps that feature static Objectives where team fights do not last too long (such as Shrines on Dragon Shire). Choke points can make for great locations for Divine Star to get value from as well as to catch enemy Heroes with Lightbomb.",
+      "All in all, Anduin's well-rounded kit leaves him with no real Map vulnerabilities, except for a moderate disadvantage on Maps where the Objective takes too much time to be won that his Mana eventually expires (for example Braxis Holdout) and where there are good paths for flanking."
+    ]
+  },
+  "tips_and_tricks": [
+    "Cancelling Flash Heal's channel does not put the Ability on cooldown, which allows Anduin to re-position himself and immediately start casting again.",
+    "To output more healing with it, Divine Star should be used towards enemy Heroes and then caught near allied Heroes while stepping back and repositioning.",
+    "Chastise has an extremely slow projectile, therefore it should mainly be used as a follow-up to other crowd control effects.",
+    "Safe positioning is key when playing Anduin, as he lacks any form of escape mechanism and he needs to be in a safe area when using Leap of Faith to save allied Heroes.",
+    "Leap of Faith can be used on allies already impaired by enemy crowd control or pre-emptively to prevent them from taking damage.",
+    "To make up for its delay, Lightbomb can be used in combo with Heroes with mobility or as a follow-up to other crowd control effects.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Anduin is a healing powerhouse that combines moderate area of effect healing and single target protection. As such, he is a decent pick against all sorts of damage types on the enemy team and a powerful choice against team compositions who want to burst down a single target. Since he lacks mobility to escape, positioning is key when playing Anduin. Keep an eye out for engaging Tanks and Bruisers that can use crowd control to lock him down.",
+    "One of the main reasons to have Anduin in your team composition is Leap of Faith, one of the best saving tools in the entire game. With the proper timing and positioning, it can deny kills to the enemy team and turn the tides of the battle in your favor. Another good reason to pick Anduin is Lightbomb, a powerful but delayed crowd control effect that can be cast on allied Heroes with mobility (for example Muradin with Dwarf Toss) to take opponents off guard or as a follow-up, to make sure it connects despite its effect not being instant."
+  ]
+}

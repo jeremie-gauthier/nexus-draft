@@ -1,0 +1,91 @@
+{
+  "slug": "johanna",
+  "name": "Johanna",
+  "url": "https://www.icy-veins.com/heroes/johanna-build-guide",
+  "overview": [
+    "Johanna is a low-mobility, extremely resilient Tank, capable of Blinding, Slowing, Stunning, and briefly Pulling enemies. She excels at creating chaos and disruption in the midst of the enemy team for extended periods of time while also peeling for her allies. Johanna is one of the handful of Heroes in the game with no direct counters, and is able to fit into nearly any team composition."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "High durability",
+      "Solid crowd control",
+      "Good waveclear",
+      "Access to Blinds",
+      "Capable of interrupting",
+      "On-demand Unstoppable"
+    ],
+    "weaknesses": [
+      "Low damage",
+      "No tools to handle high-mobility Heroes",
+      "Low mobility",
+      "Reliant on Iron Skin to survive longer"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Blaze",
+        "Maiev",
+        "Hanzo",
+        "Jaina",
+        "Deckard Cain"
+      ],
+      "text": [
+        "Johanna pairs extremely well with Heroes that can follow up her slow but powerful engage with any kind of area of effect Ability to deal burst damage to enemy Heroes and/or to crowd control them.",
+        "Due to her weak engage when her Heroic Ability is not available, Johanna greatly benefits from Heroes that can help her with that in the 4-man (such as Maiev) and/or from the offlane (for example Leoric with Entomb at Level 10)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Varian",
+        "Leoric",
+        "Hanzo",
+        "Jaina",
+        "Zeratul"
+      ],
+      "text": [
+        "Johanna can be countered by constantly depleting her Health with sustain damage, targeting her while Iron Skin is on cooldown, or using high-mobility Heroes to target her backline.",
+        "Varian, due to Shattering Throw at Level 13, can completely destroy Johanna's main defensive tools: Iron Skin baseline and either Indestructible or Blinded By The Light at Level 20."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Sky Temple"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Hanamura Temple",
+      "Haunted Mines"
+    ],
+    "text": [
+      "Johanna performs better on medium-sized Battlegrounds that favor early-game rotations with tons of waveclear (such as Tomb of the Spider Queen) or on Battlegrounds where it is easy to reach the late game (for example Warhead Junction). On the other hand, she is lackluster on most 2-lane Maps as well as Maps with wide empty areas (such as Hanamura Temple)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Try to damage and Slow adjacent enemy Heroes with Punish, usually after casting Condemn to group them.",
+    "Condemn can interrupt animations (such as Dwarf Toss by Muradin) or channelling Abilities (for example Mosh Pit by E.T.C.).",
+    "Use Shield Glare to Blind enemies that deal significant damage with Basic Attacks.",
+    "Use Blessed Shield to engage, buy time to flee, or to interrupt enemies that are channelling Abilities (such as Holy Word: Salvation by Anduin).",
+    "Use Iron Skin just prior to an enemy using crowd control on you and/or to mitigate incoming burst damage.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Johanna's survivability, disruption, waveclear, and crowd control make her a very solid Hero overall, and a good fit for nearly any team composition.",
+    "Johanna can be played either defensively, by blocking enemy Heroes approaching her team, or offensively, by walking towards enemy Heroes and disrupting their moves. Iron Skin, with its potential 4 seconds of Unstoppable, makes Johanna very effective versus teams with a lot of crowd control.",
+    "Last but not the least, Johanna can be played as either main Tank or Offlaner. Just makes sure to choose the appropriate Talents based on your Role in the team, otherwise you will lack important features on your Hero."
+  ]
+}

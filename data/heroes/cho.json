@@ -1,0 +1,101 @@
+{
+  "slug": "cho",
+  "name": "Cho",
+  "url": "https://www.icy-veins.com/heroes/cho-build-guide",
+  "overview": [
+    "Cho is half of the entity controlled by two players known as Cho'gall. The player in charge of Cho has the burden of controlling the entity's movement and Basic Attacks, whereas the second player, in control of Gall, acts as a \"turret\" that uses Abilities from Cho's physical position. Cho's strongest points are his area of effect disruption, outstanding resilience, and ability to safely position Gall, whom can deal high levels of sustain damage, right into the midst of combat. Should Cho be killed, Gall will die with him, instantly yielding two kills worth of Experience to opponents.",
+    "Given the highly unusual nature of Cho, we highly recommend that you use this guide along with our guide for Gall, so as to get a better understanding of the Hero."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Good waveclear",
+      "Humongous Health pool",
+      "Outstanding duelist",
+      "Permanently tied to Gall, an Assassin, making coordination easy",
+      "Strongest late game in Heroes of the Storm",
+      "Good escape with Shove",
+      "Provides vision for his team with Eye of Kilrogg"
+    ],
+    "weaknesses": [
+      "Weak early game",
+      "Requires a dedicated Healer",
+      "Vulnerable to percent-based damage",
+      "Easily countered during drafts",
+      "Deaths are twice as punishing, as they mean losing two Heroes",
+      "Only allows a team to have 4 Heroes, reducing overall Map presence",
+      "Very reliant on Heroic Abilities to significantly impact team fights"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Alexstrasza",
+        "Ana",
+        "Auriel",
+        "Brightwing",
+        "Yrel",
+        "Blaze"
+      ],
+      "text": [
+        "Cho'gall's nature makes him thrive when teamed up with a strong Healer, particularly those who possesses great single target healing, like Alexstrasza's Life-Binder, Brightwing's Phase Shift, or Ana's constant Healing. Furthermore, a good bruiser or tank to be with Cho in the frontline is a great addition to the composition."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Garrosh",
+        "Greymane",
+        "Imperius",
+        "Kharazim",
+        "Leoric",
+        "Maiev",
+        "Malthael",
+        "Raynor"
+      ],
+      "text": [
+        "Cho'gall's nature makes him particularly vulnerable to most forms of crowd control, strong single-target damage, and percent-based damage sources. Fortunately, Cho'gall has plenty of Talent choices and maneuvers that allow him to adapt to a variety of less-than-ideal situations. However, Anub'arak's Cocoon or Maiev's Containment Disc can turn the fight into a 5v3, and are a major threat to Cho'gall."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Sky Temple",
+      "Towers of Doom"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Since Cho'gall is completely dependent on late game Talents, he excels on maps which will mostly reach Levels 16 and 20. He is extremely weak in snowball maps, like Battlefield of Eternity and Warhead Junction."
+    ]
+  },
+  "tips_and_tricks": [
+    "Surging Fist can be interrupted; be careful when casting it near opponents with crowd control.",
+    "Consuming Blaze heals for each enemy hit; hit as many as possible with the Ability, and then try and attack an ignited target to gain even more healing.",
+    "Rune Bomb's slow travel time makes it much more effective at short range. Be sure to call out your cast for Gall to detonate the bomb.",
+    "Upheaval has a short cast time, and Displaces opponents behind your position; be sure to account for these factors.",
+    "Hammer of Twilight is an excellent tool for quickly interrupting opponents.",
+    "Ogre Hide should be active whenever you are about to take a significant amount of damage.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Cho, differently from all the other Heroes in the game, occupies 2 slots in a composition, greatly reducing the flexibility in the draft. Even though he is mentioned as a Tank in the game, he performs better being the only Assassin of a composition. Due to how Cho'gall requires a personal Healer, having a fragile damage dealer in the composition might be a burden for his teammates. Cho'gall excels with a resistant frontline, a good resilient Bruiser with waveclear to compensates for his lacking macro play, and a personal Healer with good single-target healing, as mentioned in the Synergies Section.",
+    "Cho'gall has a large Health pool and several defensive Talents, being a unique ranged Bruiser-like Hero that exploits Gall's damage to safely poke several opponents before following up on the crowd control of teammates or initiating with a double Heroic Ability chain so as to brute-force kills.",
+    "Given the nature of Cho'gall, communication is extremely important between the two players that are sharing the Hero, but also, with the remaining members of the team that must deal with the unusual situation of playing with only four total bodies.",
+    "Cho'gall may be the best hero in the game after Level 16 or 20, due to the combination of Gall's Dread Orb's Talents. As long as you reach those levels and play the fight carefully without dying early, game will be very easy. However, Cho'gall's 2 bodies debility and his dependence on Talents greatly reduces his early-game effectiveness. Since the opposing team can get good leads during the beginning of the match, it is better to maximize soak with your team, than to contest the first objectives. A match might become snowbally if you die during an objective and lose it due to Cho'gall's nature."
+  ]
+}

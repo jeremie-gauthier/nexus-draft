@@ -1,0 +1,92 @@
+{
+  "slug": "stitches",
+  "name": "Stitches",
+  "url": "https://www.icy-veins.com/heroes/stitches-build-guide",
+  "overview": [
+    "Stitches is a Tank whose signature move is Hook, a unique Ability that can be used to pull enemy Heroes from the distance and allow allied Heroes to follow up with crowd control and burst damage."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Solid waveclear",
+      "Powerful high-range pull effect",
+      "High maximum Health",
+      "Good self-sustain",
+      "Decent damage"
+    ],
+    "weaknesses": [
+      "Low crowd control",
+      "Lack of mobility",
+      "Weak peeling"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Blaze",
+        "Falstad",
+        "Kael'thas",
+        "Malfurion"
+      ],
+      "text": [
+        "Stitches works well with Heroes who can quickly respond to any successful Hook by locking the target enemy Hero in place with crowd control (for example Malfurion with Entangling Roots) and that have access to burst damage to get a kill before the enemy team can react (such as Jaina).",
+        "To compensate his lack of peeling, Stitches likes to be in team with Heroes that have access to crowd control. We recommend an Offlaner who can act as a secondary Tank during team fights (for example Blaze).",
+        "If your team has access to a disengage tool (such as Mighty Gust), they can use it either to save you from danger or to knock the rest of the enemy team away right after you Hook someone."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Johanna",
+        "Malthael",
+        "Greymane",
+        "Tychus",
+        "Anduin"
+      ],
+      "text": [
+        "Because so much of Stitches's ability to impact a match is baked into Hook, he can be challenged by frontline Heroes who are bad targets for it as they may use Unstoppable on demand, put a Summon on the trajectory, easily dodge the skillshot, or run away right after. Heroes who can save the target right after they get caught are good counters as well.",
+        "Due to his high Health pool and lack of mobility, Stitches is also susceptible to percent-based damage (for example Leoric with Drain Hope and Entomb)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Sky Temple",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Stitches prefers Maps where Hook can easily be used through impassable terrain and/or near choke points while teams tend to group. This way your team gets the opportunity to quickly take down an enemy Hero before their team is able to respond.",
+      "The high amount of waveclear he provides makes Stitches a good pick on 3-lane Maps where the metagame strategy is to rotate between two lanes (for example Volskaya Foundry).",
+      "Due to his lack of mobility to escape himself and peeling to protect the rest of his team, Stitches does not like Maps where the enemy team can easily gank him or flank his team before he can even get a chance to use Hook from the distance."
+    ]
+  },
+  "tips_and_tricks": [
+    "Hook can be used to interrupt any kind of channeling.",
+    "Helping Hand shares its cooldown with Hook, but it will be halved when hitting allied Heroes.",
+    "Slam is a great tool for dismounting enemy Heroes and for waveclearing.",
+    "Devour should not be used when Stitches has more than 80% of his maximum Health, else you will waste part of its effect, unless you want to use it to secure a kill.",
+    "Shambling Horror increases your Movement Speed, in addition to making it impossible to be reduced below that value.",
+    "Putrid Bile helps you to engage, peel, or disengage.",
+    "Gorge can be used to bring enemy Heroes behind your Gates, resulting in easy kills with the help of your Structures shooting at them.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Stitches prefers to be played as main Tank in a burst composition, so in a team that can provide both crowd control and burst damage right after his Hook.",
+    "Due to his one-dimensional design, Stitches should not be drafted too early in order to avoid that the enemy team will exploit his lack of crowd control by picking high-mobility Heroes."
+  ]
+}

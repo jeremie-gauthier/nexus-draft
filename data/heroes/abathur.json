@@ -1,0 +1,97 @@
+{
+  "slug": "abathur",
+  "name": "Abathur",
+  "url": "https://www.icy-veins.com/heroes/abathur-build-guide",
+  "overview": [
+    "Abathur plays differently from every other Hero in the game. With extremely low health and negligible Basic Attack damage, he needs to avoid direct confrontations with enemy Heroes. He instead applies pressure to the map through use of his global Abilities, and participates in team fights by empowering his allies with Symbiote. Abathur is very dependent on good strategy, and can greatly benefit from (or suffer on) certain maps and team compositions."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Can soak multiple lanes at once, creating an XP lead",
+      "Excellent synergy with specific Heroes",
+      "One of the best split-pushing Heroes in the game",
+      "Can teleport anywhere on the map (provided there is vision) using Deep Tunnel",
+      "Toxic Nest is excellent at spotting and dismounting enemies attempting to gank allies or sneak objectives"
+    ],
+    "weaknesses": [
+      "Weak early game",
+      "Cannot solo a lane by himself",
+      "Body is extremely vulnerable if found",
+      "Requires very good multitasking and map awareness",
+      "Team must adapt to Abathur's unique gameplay style in order to succeed",
+      "Viability is very dependent on the map and team compositions"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Illidan",
+        "Zeratul",
+        "Tracer",
+        "Greymane",
+        "Genji",
+        "Malthael",
+        "Yrel",
+        "Sonya"
+      ],
+      "text": [
+        "Abathur is strong with Heroes who serve as ideal Symbiote hosts, or who are good targets for Ultimate Evolution. Ideal Symbiote hosts are Heroes that naturally position themselves in melee range, or with mobile assassins, that can easily abuse Symbiote to kill squishy targets."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Dehaka",
+        "Falstad",
+        "Ragnaros",
+        "Zarya",
+        "Sylvanas",
+        "Sgt. Hammer"
+      ],
+      "text": [
+        "Abathur's Symbiote and Locusts help him to deny the enemy team experience when objectives spawn, when most Heroes will need to vacate lanes in order to rotate. This tactic is directly countered by Heroes who can travel globally, and who waveclear very efficiently. He is also very weak against compositions that can join as four to push down a lane. Heroes like Sylvanas, Zarya or Sgt. Hammer are great for that purpose, and for this reason are a big threat for Abathur's team."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Sky Temple",
+      "Towers of Doom"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Dragon Shire",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Hanamura Temple",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "text": [
+      "Abathur's win condition is to be more places at once than his enemy, and overwhelm the other team with a constant stream of subtle pressure. Abathur is very strong on large maps that feature frequent objective spawns, which allow him to be somewhat ignored for some of the match. These maps allow him to either soak an advantage, or force the enemy team to split. His strength, however, is also his weakness. Abathur gets very little value on small maps that feature fewer lanes, team fights near lanes, or objectives that do not require immediate rotations. Abathur is excellent on Sky Temple due to Calldown: MULE denying most of objective's shots."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use Symbiote to soak Experience from distant lanes, making sure your team does not lose any Experience from lanes they are not present.",
+    "Place Toxic Nests around the battlefield to provide vision, deal damage, and dismount enemies who are rotating. Using them on enemy Mercenary Camps is a great way to spot enemies frequently, allowing your team to invade it or to push somewhere else.",
+    "After getting Soma Transference it is better to only use Spike Burst when there are many enemies inside the area of effect, since you should be always trying to maximize sustain healing in your empowered ally.",
+    "Ultimate Evolution should be used as team fights start.",
+    "When using Ultimate Evolution, the Monstrosity can use Deep Tunnel on its own separate cooldown to move to an empty side lane, or to return to the Hall of Storms to heal.",
+    "Use Deep Tunnel to quickly traverse the battlefield and get out of harm's way.",
+    "Deep Tunnel should be used towards empty lanes when enemies cannot reach them, so you will be soaking Experience for your team with Abathur's body, while also assisting them with Symbiote.",
+    "Calldown: MULE should be used when ready on any damaged lane to maximize its value.",
+    "You should be careful about body position when playing against Heroes that can easily hunt you down, such as Zeratul, Medivh, or Genji. In those scenarios it might even be better to not be in lane at all while you do not know where they are.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Abathur's biggest strength is being able to contest map objectives while soaking experience. This is done by moving Abathur within range of Minions and then using Symbiote or Ultimate Evolution to assist your team. This creates an experience advantage over the enemy team. If the enemy team has one of their Heroes soak a lane to try to catch up, then your team is at a significant advantage in any team fight that occurs during that time.",
+    "Due to the specific nature of his strengths and weaknesses, Abathur's place in the meta will likely remain situational. He can be extremely powerful with the right team composition, or can struggle to provide value because of a map's mechanics. Even in drafts where you have a good team composition and map for Abathur, you should make sure your team is comfortable with the pick. Abathur requires your team to play differently than normal, and you will have the most success when your teammates understand this."
+  ]
+}

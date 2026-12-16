@@ -1,0 +1,86 @@
+{
+  "slug": "ragnaros",
+  "name": "Ragnaros",
+  "url": "https://www.icy-veins.com/heroes/ragnaros-build-guide",
+  "overview": [
+    "Ragnaros is a Bruiser whose main strengths are self-sustain and waveclear, however, he can dish out a solid amount of damage during team fights as well."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Solid waveclear",
+      "High self-sustain",
+      "Structures defense with Molten Core"
+    ],
+    "weaknesses": [
+      "Lack of mobility",
+      "Extremely weak to kite"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "E.T.C.",
+        "Hanzo",
+        "Kael'thas",
+        "Ana"
+      ],
+      "text": [
+        "Ragnaros is at his best when coupled with Heroes that feature some form of reliable crowd control (such as E.T.C.)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Garrosh",
+        "Chen",
+        "Lunara",
+        "Jaina",
+        "Stukov"
+      ],
+      "text": [
+        "Due to his lack of crowd control, Ragnaros will not be able to pressure Heroes whose Basic Abilities are weak to interrupts (such as Sonya).",
+        "Ragnaros is also particularly weak to kite because he does not have access to any tool that can help him playing around enemy displacement effects (such as Garrosh and Raynor) and Slows (such as Jaina)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Blackheart's Bay",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Towers of Doom"
+    ],
+    "text": [
+      "Ragnaros excels on Maps where he can double soak with ease (such as Infernal Shrines), especially if he can get value from Molten Core to win the Objective or defend after losing it.",
+      "The worst Maps for Ragnaros are the ones where it is important to control a Capture Point, especially if it is impossible for him to double soak as an alternative strategy (such as Braxis Holdout), or where the Objective can be too far from Forts that Molten Core cannot be used during it (such as Towers of Doom)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Empower Sulfuras resets your Basic Attack, so use it immediately after a Basic Attack to maximize your damage output.",
+    "Living Meteor works best against Heroes that are running in a specific direction, such as during chases or escapes.",
+    "Blast Wave can be used on allied Heroes to help them disengage when in danger or even engage when appropriate.",
+    "To hit enemy Heroes with its center, Sulfuras Smash should be used as a follow up to any crowd control effect.",
+    "Generally speaking, Lava Wave should be used around x:22 or x:52 minutes to catch the Experience of enemy Minions that will spawn near the enemy Core as it gets there. You can find more details in our Lava Wave Timings guide.",
+    "After losing a Boss or an Objective, Molten Core should not be used to absorb damage directed towards your Structures because it would decrease its duration, but to deal damage to the enemies before they can even hit you.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Ragnaros is mostly played as an Offlaner because he has good self-sustain and solid waveclear thanks to Empower Sulfuras.",
+    "On some Maps, Molten Core can be used to defend Structures from Bosses and lost Objectives, as well as to poke enemy Heroes while they are contesting the Objective.",
+    "Last but not the least, Ragnaros is not that hard to take down when focused by the enemy team, so be careful with your positioning during team fights. Rather than engaging as first, wait for your Tank to create a good opportunity for you to deal damage without being exposed that much."
+  ]
+}

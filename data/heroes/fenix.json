@@ -1,0 +1,87 @@
+{
+  "slug": "fenix",
+  "name": "Fenix",
+  "url": "https://www.icy-veins.com/heroes/fenix-build-guide",
+  "overview": [
+    "Fenix is a ranged Assassin who can modify the range and performance of his weapon systems during battle. This allows him to excel at a variety of damage-related tasks, and to adapt to different battlefield situations accordingly. Shield Capacitor allows Fenix to trade damage favourably, but he must retreat from combat in order to regenerate his shields."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Good AoE poke",
+      "Great waveclear from a safe distance",
+      "Can solo capture Mercenary Camps efficiently",
+      "Strong self-sustain via Shield Capacitor",
+      "Can reposition with Warp as needed"
+    ],
+    "weaknesses": [
+      "Large hitbox; easy to hit with skillshots",
+      "Must retreat in order to self-sustain with Shield Capacitor",
+      "Escape requires channel and can be interrupted",
+      "Healers cannot restore baseline Shield Capacitor",
+      "Lacks hard crowd-control"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Maiev",
+        "Thrall",
+        "Diablo"
+      ],
+      "text": [
+        "The effectiveness of Fenix's AoE damage can be amplified by bringing enemy Heroes closer together, or by keeping them close together. This makes him strong with Heroes that can Pull enemies together (such as Johanna with Condemn). Fenix also does well with Heroes who can easily slow entire the enemy team, allowing Purification Salvo to deal maximum damage in teamfights. Thrall with Earthquake or Diablo with Lightning Breath are good setups for Purification Salvo."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Varian",
+        "E.T.C.",
+        "Genji",
+        "Zeratul",
+        "Lúcio"
+      ],
+      "text": [
+        "Fenix relies on Shield Capacitor in order to trade damage efficiently. Varian has Shattering Throw that can obliterate shields, making it hard for Fenix to deal damage safely at all. He can also be countered by Heroes who can follow him when he uses Warp to escape, especially if those Heroes can get back out safely after diving him, like Zeratul or Genji. Fenix is also very punished by crowd control. Tanks with many stuns and knockbacks are a threat; you have to play very safely when against E.T.C.. Lúcio is also a concern, considering he can use Sound Barrier to counter Purification Salvo, and his Soundwave will often cancel your Warp."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Braxis Holdout",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [],
+    "text": [
+      "Fenix is best on Maps where the Objective involves large numbers of units. This is due to his sustain area of effect damage, which will help to defend against such objectives. Fenix is also a relatively strong Offlaner. With strong waveclear, PvE damage, and solo-lane capability, Fenix is able to be somewhat effective on all Maps."
+    ]
+  },
+  "tips_and_tricks": [
+    "Cast Plasma Cutter liberally, and always try to follow it up with Basic Attacks.",
+    "Stutter-step to keep enemies near your maximum range.",
+    "Use Shield Capacitor to trade damage with enemy Heroes. Your shields will regenerate, but their health will not.",
+    "Use Weapon Mode: Repeater Cannon on isolated targets like Boss Mercenaries, Forts, or enemies who are out of position.",
+    "Save Warp to escape or reposition as needed.",
+    "Cast Purification Salvo when enemies are slowed by Plasma Cutter for maximum damage.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Fenix deals excellent sustain area of effect damage, and is able to do so from range. He is efficient against Heroes, is able to clear Minions and Mercenaries quickly, and deals impressive damage to Structures when his team is pushing. This versatility makes him a good fit for most team compositions.",
+    "Because Fenix is able to adapt his weapon use to accomplish a variety of tasks, he can perform well on most Maps. His sustain area of effect capabilities will stand out on Maps that have Objectives that involve many units, such as Braxis Holdout and Tomb of the Spider Queen. Fenix is, at the very least, adequate on all Maps. He can fit well into almost any draft as a Ranged Assassin."
+  ]
+}

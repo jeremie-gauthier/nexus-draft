@@ -1,0 +1,81 @@
+{
+  "slug": "lunara",
+  "name": "Lunara",
+  "url": "https://www.icy-veins.com/heroes/lunara-build-guide",
+  "overview": [
+    "Lunara is a Ranged Assassin who relies on her high Movement Speed and damage over time abilities to fight her enemies from a large distance. She combines the ability to grant vision to her team with strong Basic Attacks and outstanding maneuverability, especially during the later stages of the game. As most ranged Assassins, she requires good positioning and map awareness in order to unfold her true strength. Lunara is a challenging Hero to master, however, she is a very rewarding Assassin, capable of having a massive impact on team fights and skirmishes."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Strong sustain DPS in teamfights",
+      "Good PvE ability with dedicated Talents",
+      "Very mobile due to Trait"
+    ],
+    "weaknesses": [
+      "Susceptible to crowd control",
+      "Fairly high learning curve",
+      "No real burst damage",
+      "Requires good positioning"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Arthas",
+        "Muradin",
+        "Jaina"
+      ],
+      "text": [
+        "Lunara works with a variety of different Heroes and team compositions, however, she truly shines if paired with crowd control heavy Heroes such as Arthas, Jaina, or Muradin who all provide plenty of Slow for Lunara's Unfair Advantage talent at Level 16 to get value from."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Illidan",
+        "Genji",
+        "Malfurion",
+        "Stukov"
+      ],
+      "text": [
+        "Lunara gets countered by two things: mobile Assassins like Illidan or Genji that can chase her down even after she used Leaping Strike and strong AoE healing provided by Healers like Malfurion or Stukov who can shut down Nature's Toxin's poison damage."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Alterac Pass"
+    ],
+    "weaker": [
+      "Warhead Junction"
+    ],
+    "text": [
+      "Lunara performs quite well on most maps with the exception of Warhead Junction where the fact that Lunara cannot use a mount causes her to feel very clunky and slow. On Battlefield of Eternity, however, Lunara feels even more powerful than on other battlegrounds thanks to her Level 4 talent Nature's Culling, which allows her to inflict heavy damage onto enemy Immortals."
+    ]
+  },
+  "tips_and_tricks": [
+    "The fact that Lunara cannot use a mount is a both blessing and curse. In team fights, make sure to use your increased Movement Speed to kite enemy Heroes. Out of combat, do not forget about informing your allies about your position during rotations if you are falling behind.",
+    "Leaping Strike is a great escape mechanism against hard-engaging Tanks and melee Assassins like Illidan or Muradin.",
+    "Lunara's efficiency sometimes depends on the type of Healer Hero the enemy team chose during draft. While she counters single-target Healers like Lt. Morales or Uther, her AoE damage over time gets countered by strong AoE Healers like Stukov or Malfurion.",
+    "On larger maps, Hippity Hop allows Lunara to rotate as fast as any mounted Hero, which greatly helps her to stay close to her allies.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Lunara shines when she is able to stack and spread Nature's Toxin on multiple targets undisturbed. Thus, keeping her poison active should become her primary goal. Fortunately, abilities like Noxious Blossom and Crippling Spores can help out greatly in that regard. Crippling Spores, in particular, can be used to instantly refresh the duration of Nature's Toxin and also slows each affected enemy.",
+    "Although Lunara's Heroic Abilities are quite easy to understand, it is extremely important to know when to use them. Thornwood Vine adds a fairly reliable source of additional AoE damage and also allows Lunara to control her Nature's Toxin stacks more efficiently. Leaping Strike, on the other hand, focuses more on mobility and repositioning. As such, you should carefully assess your own and the enemy team composition and then decide which ability to pick at Level 10."
+  ]
+}

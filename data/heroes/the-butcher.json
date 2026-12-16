@@ -1,0 +1,89 @@
+{
+  "slug": "the-butcher",
+  "name": "The Butcher",
+  "url": "https://www.icy-veins.com/heroes/the-butcher-build-guide",
+  "overview": [
+    "The Butcher is a Melee Assassin who utilizes his Fresh Meat mechanic to grow drastically in power as a match progresses. The early part of the match should consist of The Butcher trying to complete the quest portion of Fresh Meat as soon as possible. This increase in Attack Damage and Attack Speed provide a huge power spike to The Butcher. His Basic Attacks hit incredibly hard, providing him with very high sustain damage. With the help of Furnace Blast however, he is also able to deal extremely high area of effect burst damage. Crowd control and focus fire from the enemy team pose the biggest threats, since both inhibit his ability to heal with Butcher's Brand, his only defensive Ability."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Extremely high sustain damage",
+      "Can recover massive amounts of Health with Butcher's Brand",
+      "Strong duelist",
+      "Exceptional burst damage with Furnace Blast",
+      "Ruthless Onslaught allows for easy engages and ganks"
+    ],
+    "weaknesses": [
+      "Extremely vulnerable to burst damage and crowd control, including Blinds",
+      "Multiple ways for enemy Heroes to negate both of his Heroic Abilities",
+      "If he is unable to use Basic Attacks on the target marked with Butcher's Brand, he will fall very quickly in team fights",
+      "Losing Fresh Meat on death can make it difficult to recover",
+      "Usually requires a team composition to be built around him"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Abathur",
+        "Tyrande",
+        "Uther",
+        "Tyrael"
+      ],
+      "text": [
+        "The Butcher performs best with allies who are able to provide him with bonus means of survival after he charges into the enemy team. This is because often times The Butcher will become the primary target of focusfire after engaging with Ruthless Onslaught. Allies with some form of hard crowd-control who can followup on Ruthless Onslaught are also a welcomed addition."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Johanna",
+        "E.T.C.",
+        "Brightwing",
+        "Uther"
+      ],
+      "text": [
+        "The Butcher's \"all-in\" play style tends to suffer against Heroes who are able to completely shut down his damage output through mitigation or hard crowd-control. Blinds, Silences, Stuns, and Invulnerability work well to keep The Butcher at bay."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Dragon Shire",
+      "Garden of Terror",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Warhead Junction",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Hanamura Temple"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout"
+    ],
+    "text": [
+      "One of The Butcher's greatest strength lies in his ganking potential as he roams the Battleground, particularly during the early portion of the match. This is why he is most valuable on maps with 3 lanes that require a heavy amount of rotation. This constant rotation will often times result in enemy Heroes being isolated as they try to soak experience or push in lanes. The Butcher and his allies should try to capitalize on this mis-positioning and take down over-extended enemies."
+    ]
+  },
+  "tips_and_tricks": [
+    "Butcher's Brand should be used wisely, as it is The Butcher's only source of survivability. Do not use it as a source of damage.",
+    "The Butcher can target enemy minions or mercenaries with Ruthless Onslaught to escape enemy Heroes.",
+    "Ruthless Onslaught should be used primarily as a gap-closer, rather than as damage or crowd control.",
+    "Ruthless Onslaught makes The Butcher Unstoppable while charging. If timed correctly, he can avoid or negate key enemy abilities.",
+    "Accumulate as much Fresh Meat as possible, but not at the expense of missing team fights or Battleground objectives.",
+    "Cast Furnace Blast early so that it explodes just as The Butcher reaches his target, giving the enemy team less time to react.",
+    "Do not use Lamb to the Slaughter on Heroes that have abilities that can easily remove the chain.",
+    "Roam as much as possible early in the match. This will help The Butcher quickly accumulate stacks of Fresh Meat.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "The Butcher can be a strong pick in the current meta, although he usually requires a team to be built around him. This is because he is very susceptible to crowd control effects and burst damage, due to his lack of mobility and defensive tools. The Butcher will be the enemy team's highest priority the moment he engages and is within range, so attacking the right target at the right time is key. The Butcher excels in pick compositions, where the objective is to immediately kill one enemy Hero when they are out of position. Tyrande pairs excellently with The Butcher, as she can Hunter's Mark a target and then follow up on Ruthless Onslaught with a Lunar Flare that is guaranteed to land. This makes The Butcher's already strong early game ganks even more deadly.",
+    "The Butcher falls into the odd category of being a burst damage Hero, even though he has excellent sustain damage. While this is not a problem, it is something that is important to be aware of. The Butcher should be used in gank-heavy teams, rather than ones that focus on longer, more sustain fights, since he is very vulnerable, despite his large Health pool. He should also be avoided in games where the enemy team has lots of crowd control, including Heroes with Blinds, like Johanna. The Butcher is definitely a viable Hero, but he also should not be picked blindly and regardless of the enemies' team composition."
+  ]
+}

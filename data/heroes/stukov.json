@@ -1,0 +1,84 @@
+{
+  "slug": "stukov",
+  "name": "Stukov",
+  "url": "https://www.icy-veins.com/heroes/stukov-build-guide",
+  "overview": [
+    "Stukov is a high utility solo Healer, who provides excellent zone control. His exceptional healing is reliant on well timed use of Bio-Kill Switch. While his Abilities are very powerful, their use needs to be carefully planned to achieve maximum effect. Stukov has limited mobility, and should not roam by himself. He is designed to assist his allies, and will not perform well without them nearby."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Can Silence enemies with Lurking Arm",
+      "Capable of exceptional multitarget healing via Bio-Kill Switch and Healing Pathogen",
+      "Very strong Basic Attack",
+      "Can remove an enemy from team fight range with Massive Shove",
+      "Very high skill ceiling, but easy to start learning"
+    ],
+    "weaknesses": [
+      "No mobility",
+      "Long cooldown on Bio-Kill Switch",
+      "No access to Cleanse or similar tools to remove crowd-control effects",
+      "Unable to provide Unstoppable frames"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Raynor",
+        "E.T.C.",
+        "Sgt. Hammer"
+      ],
+      "text": [
+        "Stukov is strong with Heroes who teamfight near their allies, as opposed to those that will dive out of range of Healing Pathogen. He is also strong with Heroes who have access to some form of Executioner, because he is capable of liberally applying slows."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Genji",
+        "Uther"
+      ],
+      "text": [
+        "Stukov is countered by high mobility Heroes who can circumvent his zone control. Lacking any form of Cleanse, Heroes with access to multiple crowd control Abilities are also effective against him."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Haunted Mines"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity"
+    ],
+    "text": [
+      "Stukov is great on maps that feature many choke points, and on maps with two lanes. Lurking Arm provides a lot of zone control in tight areas, while Healing Pathogen excells at healing large groups of allies. Stukov does not perform poorly on many maps."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use Bio-Kill Switch primarily to heal allies affected by Healing Pathogen.",
+    "Cast Healing Pathogen onto Heroes who will spread it to as many allies as possible.",
+    "Weighted Pustule is useful for harassment and light disengage. It can also secure kills on fleeing enemies.",
+    "Channel Lurking Arm onto choke points, or use it to cancel channeled enemy Heroics.",
+    "Massive Shove can be used to push enemies far away from team fights, or simply to Stun them against nearby terrain.",
+    "Use Flailing Swipe to peel and disengage if a fight is not looking favourable for your team.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Stukov is great on teams that want to zone enemies away from essential allies and objectives. He performs very well with teams that strive to protect their backline damage dealers, because such team compositions usually stay grouped within Healing Pathogen spread range.",
+    "Stukov has the ability to apply slows almost constantly, can channel an area of effect Silence indefinitely, and can single handedly remove an enemy Hero from a team fight. Despite being heavily armed with monstrous amounts of utility, he is still a viable solo healer for most team compositions."
+  ]
+}

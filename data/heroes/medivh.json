@@ -1,0 +1,85 @@
+{
+  "slug": "medivh",
+  "name": "Medivh",
+  "url": "https://www.icy-veins.com/heroes/medivh-build-guide",
+  "overview": [
+    "Medivh is a ranged Support with an exceptional amount of utility, which makes him one of the most flexible and adaptable Heroes in the game. His Force of Will possesses incredible synergy with Tanks and melee Assassins, in particular, Portal can be used to execute deadly ganks or tricky escape manoeuvres. One of Medivh's greatest strengths is his ability to scout the battlefield with his Raven Form. Doing so gathers valuable information for his team, which allows them to always be one step ahead of their opponents. With all the utility Medivh provides, he also requires a lot of game knowledge and experience to unleash his full potential. However, if played well, Medivh can single-handedly influence the outcome of a game in his team's favour."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Powerful crowd control Abilities",
+      "Exceptional scouting capabilities",
+      "Synergises extremely well with Melee Assassins and Bruisers",
+      "Flexible playstyle",
+      "Superior utility"
+    ],
+    "weaknesses": [
+      "Relatively low damage output",
+      "High skill curve",
+      "Portal placement requires some practice"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Illidan",
+        "Greymane",
+        "Genji",
+        "Tracer",
+        "Diablo",
+        "Stitches"
+      ],
+      "text": [
+        "Medivh is a very powerful enabler of aggressive hard-engaging Assassins. Allowing those Heroes to become Invulnerable for 1.5 seconds can help them go for the big plays and escape dangerous situations. A very popular combo with Medivh is the Stitches Gorge into Portal or the Ley-line Seal into Diablo Apocalypse"
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Gul'dan",
+        "Lunara",
+        "Garrosh",
+        "Malfurion"
+      ],
+      "text": [
+        "Medivh does not have any natural counters per se, however, he is generally susceptible to damage over time. Poison damage continues to tick after Force of Will expires and as such the Ability loses some of its value. Crowd control effects, such as Malfurion's Entangling Roots can be placed at the entrance of a Portal, preventing allies or Medivh to move, so when playing against those Heroes, use Portals with caution."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Cursed Hollow",
+      "Sky Temple"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Braxis Holdout"
+    ],
+    "text": [
+      "Medivh thrives on battlegrounds that allow him to scout the enemy team's rotations. Consequently, Cursed Hollow or Sky Temple are great choices for him to be deployed. Make sure to use Portal to allow allied Heroes to surprise enemies and keep your team informed on their moves. Mercenary and Boss Camps, in particular, are important to track, as they allow your allies to either contest them or rotate accordingly to take them out swiftly."
+    ]
+  },
+  "tips_and_tricks": [
+    "Raven Form is a formidable scouting tool that can allow your team to intercept enemy Heroes.",
+    "Portal can be used aggressively to chase down enemy Heroes and initate team fights from an unexpected angle. It can also be used defensively to help allied Heroes escape.",
+    "Ley Line Seal can be the ideal foundation for other AoE abilities to follow up on. It can also be used to steal Mercenary or Boss Camps if all enemy Heroes are trapped inside.",
+    "Poly Bomb can be a great tool to punish aggressive enemy Assassins, such as Tracer or Genji.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Medivh has the rare ability to make allies Invulnerable for a short period of time using Force of Will. This makes him an ideal match with aggressive Assassins and Bruisers, such as Illidan, Tracer, or Sonya.",
+    "Raven Form proves to be an incredibly useful scouting tool, as enemy Heroes cannot attack Medivh while he is in that form. This allows him to gather intel on enemy movement and rotations, however, he should not separate himself too far from his teammates, since the Raven's Movement Speed is slower than that of normal mounts. Furthermore, Medivh can wreak havoc within the enemy lines due to the exceptional crowd control effects provided by both of his Heroic Abilities, Poly Bomb and Ley Line Seal."
+  ]
+}

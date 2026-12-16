@@ -1,0 +1,14 @@
+#!/bin/sh
+# Code hygiene gate: typecheck, oxlint, oxfmt --check and tests on the frontend.
+# Enabled by `npm install` in frontend/ (its prepare script sets core.hooksPath to .githooks).
+# Skip once with `git commit --no-verify`.
+set -e
+
+# Nothing to check when the commit does not touch the frontend.
+git diff --cached --quiet -- frontend && exit 0
+
+cd "$(git rev-parse --show-toplevel)/frontend"
+if ! npm run --silent check; then
+  echo >&2 "pre-commit: checks failed. Fix them (formatting: npm run fmt) or commit with --no-verify."
+  exit 1
+fi

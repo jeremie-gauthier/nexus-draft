@@ -1,0 +1,2634 @@
+[
+  {
+    "mode": "general",
+    "tier": "S",
+    "role": "Tank",
+    "slug": "johanna",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "S",
+    "role": "Offlaner",
+    "slug": "blaze",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "S",
+    "role": "Offlaner",
+    "slug": "hogger",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "S",
+    "role": "Offlaner",
+    "slug": "yrel",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "falstad",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "sylvanas",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "S",
+    "role": "Healer",
+    "slug": "rehgar",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "S",
+    "role": "Healer",
+    "slug": "whitemane",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "arthas",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "garrosh",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "malganis",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "tyrael",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Offlaner",
+    "slug": "chen",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Offlaner",
+    "slug": "dehaka",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Offlaner",
+    "slug": "rexxar",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Offlaner",
+    "slug": "sonya",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "deathwing",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "maiev",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "qhira",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "thrall",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "cassia",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "chromie",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "guldan",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "mephisto",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "nazeebo",
+    "position": 4
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "tracer",
+    "position": 5
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "valla",
+    "position": 6
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "xalatath",
+    "position": 7
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "anduin",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "auriel",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "brightwing",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "tyrande",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "anubarak",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "cho",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "diablo",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "e-t-c",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "varian",
+    "position": 4
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "artanis",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "arthas",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "dva",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "e-t-c",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "illidan",
+    "position": 4
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "johanna",
+    "position": 5
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "leoric",
+    "position": 6
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "ragnaros",
+    "position": 7
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "samuro",
+    "position": 8
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "the-lost-vikings",
+    "position": 9
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "xul",
+    "position": 10
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "alarak",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "imperius",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "kerrigan",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "the-butcher",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "zeratul",
+    "position": 4
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "azmodan",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "fenix",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "gall",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "genji",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "greymane",
+    "position": 4
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "hanzo",
+    "position": 5
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "jaina",
+    "position": 6
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "junkrat",
+    "position": 7
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "kaelthas",
+    "position": 8
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "li-ming",
+    "position": 9
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "orphea",
+    "position": 10
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "raynor",
+    "position": 11
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "tassadar",
+    "position": 12
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "tychus",
+    "position": 13
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "zagara",
+    "position": 14
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "zuljin",
+    "position": 15
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "alexstrasza",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "deckard",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "lucio",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "malfurion",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "stukov",
+    "position": 4
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "mei",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "muradin",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "stitches",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Offlaner",
+    "slug": "gazlowe",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Offlaner",
+    "slug": "imperius",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Offlaner",
+    "slug": "malthael",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Offlaner",
+    "slug": "varian",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Melee Assassin",
+    "slug": "valeera",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Melee Assassin",
+    "slug": "varian",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "kel-thuzad",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "lunara",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "sgt-hammer",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Support",
+    "slug": "abathur",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Support",
+    "slug": "zarya",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "ana",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "kharazim",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "li-li",
+    "position": 2
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "lt-morales",
+    "position": 3
+  },
+  {
+    "mode": "general",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "uther",
+    "position": 4
+  },
+  {
+    "mode": "general",
+    "tier": "D",
+    "role": "Tank",
+    "slug": "blaze",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "D",
+    "role": "Offlaner",
+    "slug": "murky",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "nova",
+    "position": 0
+  },
+  {
+    "mode": "general",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "probius",
+    "position": 1
+  },
+  {
+    "mode": "general",
+    "tier": "D",
+    "role": "Support",
+    "slug": "medivh",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Tank",
+    "slug": "johanna",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Offlaner",
+    "slug": "blaze",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Offlaner",
+    "slug": "hogger",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Offlaner",
+    "slug": "yrel",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Melee Assassin",
+    "slug": "maiev",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "falstad",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "hanzo",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "sylvanas",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Healer",
+    "slug": "brightwing",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Healer",
+    "slug": "lucio",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Healer",
+    "slug": "rehgar",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "S",
+    "role": "Healer",
+    "slug": "whitemane",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "arthas",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "garrosh",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "malganis",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "tyrael",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Offlaner",
+    "slug": "chen",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Offlaner",
+    "slug": "dehaka",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Offlaner",
+    "slug": "leoric",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Offlaner",
+    "slug": "the-lost-vikings",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "qhira",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "thrall",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "zeratul",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "cassia",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "chromie",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "genji",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "guldan",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "junkrat",
+    "position": 4
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "li-ming",
+    "position": 5
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "mephisto",
+    "position": 6
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "orphea",
+    "position": 7
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "sgt-hammer",
+    "position": 8
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "tracer",
+    "position": 9
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "valla",
+    "position": 10
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "xalatath",
+    "position": 11
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Support",
+    "slug": "medivh",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "anduin",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "auriel",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "malfurion",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "tyrande",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "anubarak",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "diablo",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "e-t-c",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "varian",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "artanis",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "dva",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "illidan",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "johanna",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "malthael",
+    "position": 4
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "ragnaros",
+    "position": 5
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "rexxar",
+    "position": 6
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "sonya",
+    "position": 7
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Offlaner",
+    "slug": "xul",
+    "position": 8
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "alarak",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "deathwing",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "imperius",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "kerrigan",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "greymane",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "jaina",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "lunara",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "tychus",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "zagara",
+    "position": 4
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "ana",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "deckard",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "stukov",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "cho",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "muradin",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "stitches",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Offlaner",
+    "slug": "arthas",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Offlaner",
+    "slug": "e-t-c",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Offlaner",
+    "slug": "imperius",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Offlaner",
+    "slug": "samuro",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Offlaner",
+    "slug": "varian",
+    "position": 4
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Melee Assassin",
+    "slug": "varian",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "fenix",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "gall",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "kel-thuzad",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "nazeebo",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "raynor",
+    "position": 4
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "tassadar",
+    "position": 5
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "zuljin",
+    "position": 6
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Support",
+    "slug": "abathur",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Support",
+    "slug": "zarya",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "alexstrasza",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "kharazim",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "lt-morales",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "uther",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Tank",
+    "slug": "blaze",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Tank",
+    "slug": "mei",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Offlaner",
+    "slug": "gazlowe",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Offlaner",
+    "slug": "murky",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Melee Assassin",
+    "slug": "the-butcher",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Melee Assassin",
+    "slug": "valeera",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "azmodan",
+    "position": 0
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "kaelthas",
+    "position": 1
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "nova",
+    "position": 2
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "probius",
+    "position": 3
+  },
+  {
+    "mode": "master",
+    "tier": "D",
+    "role": "Healer",
+    "slug": "li-li",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Tank",
+    "slug": "johanna",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Bruiser",
+    "slug": "chen",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Bruiser",
+    "slug": "gazlowe",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Bruiser",
+    "slug": "yrel",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "azmodan",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "chromie",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "falstad",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "junkrat",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "kaelthas",
+    "position": 4
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "li-ming",
+    "position": 5
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "mephisto",
+    "position": 6
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "nazeebo",
+    "position": 7
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "valla",
+    "position": 8
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "xalatath",
+    "position": 9
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "zuljin",
+    "position": 10
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Healer",
+    "slug": "anduin",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "S",
+    "role": "Healer",
+    "slug": "deckard",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "arthas",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "garrosh",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "malganis",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "stitches",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "tyrael",
+    "position": 4
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "artanis",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "deathwing",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "hogger",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "imperius",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "thrall",
+    "position": 4
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "alarak",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "maiev",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "qhira",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "cassia",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "guldan",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "tassadar",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "zagara",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Support",
+    "slug": "zarya",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "auriel",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "rehgar",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "stukov",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "whitemane",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "e-t-c",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "varian",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Bruiser",
+    "slug": "dehaka",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Bruiser",
+    "slug": "xul",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "hanzo",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "jaina",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "kel-thuzad",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "lunara",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "orphea",
+    "position": 4
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "raynor",
+    "position": 5
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "sylvanas",
+    "position": 6
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "tychus",
+    "position": 7
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "alexstrasza",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "brightwing",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "malfurion",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "anubarak",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "blaze",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "diablo",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "mei",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "muradin",
+    "position": 4
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Bruiser",
+    "slug": "dva",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Bruiser",
+    "slug": "malthael",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Bruiser",
+    "slug": "ragnaros",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Bruiser",
+    "slug": "sonya",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Bruiser",
+    "slug": "varian",
+    "position": 4
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Melee Assassin",
+    "slug": "kerrigan",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Melee Assassin",
+    "slug": "varian",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Melee Assassin",
+    "slug": "zeratul",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "fenix",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "genji",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "tracer",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Support",
+    "slug": "medivh",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "ana",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "li-li",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "lt-morales",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "lucio",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "tyrande",
+    "position": 4
+  },
+  {
+    "mode": "aram",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "uther",
+    "position": 5
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Bruiser",
+    "slug": "rexxar",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Melee Assassin",
+    "slug": "illidan",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Melee Assassin",
+    "slug": "murky",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Melee Assassin",
+    "slug": "samuro",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Melee Assassin",
+    "slug": "the-butcher",
+    "position": 3
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Melee Assassin",
+    "slug": "valeera",
+    "position": 4
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "greymane",
+    "position": 0
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "nova",
+    "position": 1
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "probius",
+    "position": 2
+  },
+  {
+    "mode": "aram",
+    "tier": "D",
+    "role": "Healer",
+    "slug": "kharazim",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Tank",
+    "slug": "johanna",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Bruiser",
+    "slug": "hogger",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Bruiser",
+    "slug": "yrel",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Melee Assassin",
+    "slug": "alarak",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Melee Assassin",
+    "slug": "zeratul",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "falstad",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "nazeebo",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Ranged Assassin",
+    "slug": "sylvanas",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Support",
+    "slug": "abathur",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "S",
+    "role": "Healer",
+    "slug": "rehgar",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "arthas",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "garrosh",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "malganis",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Tank",
+    "slug": "tyrael",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "chen",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "deathwing",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "dehaka",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "dva",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "rexxar",
+    "position": 4
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "sonya",
+    "position": 5
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Bruiser",
+    "slug": "thrall",
+    "position": 6
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "maiev",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "qhira",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Melee Assassin",
+    "slug": "samuro",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "cassia",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "chromie",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "guldan",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "mephisto",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "sgt-hammer",
+    "position": 4
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "tracer",
+    "position": 5
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "valla",
+    "position": 6
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Ranged Assassin",
+    "slug": "xalatath",
+    "position": 7
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "anduin",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "auriel",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "brightwing",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "deckard",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "A",
+    "role": "Healer",
+    "slug": "whitemane",
+    "position": 4
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "anubarak",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "blaze",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "cho",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "diablo",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "e-t-c",
+    "position": 4
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Tank",
+    "slug": "varian",
+    "position": 5
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Bruiser",
+    "slug": "artanis",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Bruiser",
+    "slug": "leoric",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Bruiser",
+    "slug": "ragnaros",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Bruiser",
+    "slug": "xul",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "illidan",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "kerrigan",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Melee Assassin",
+    "slug": "the-butcher",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "azmodan",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "fenix",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "gall",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "genji",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "greymane",
+    "position": 4
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "jaina",
+    "position": 5
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "junkrat",
+    "position": 6
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "li-ming",
+    "position": 7
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "orphea",
+    "position": 8
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "raynor",
+    "position": 9
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "tassadar",
+    "position": 10
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "tychus",
+    "position": 11
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "zagara",
+    "position": 12
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Ranged Assassin",
+    "slug": "zuljin",
+    "position": 13
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "alexstrasza",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "lucio",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "stukov",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "B",
+    "role": "Healer",
+    "slug": "tyrande",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "mei",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "muradin",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Tank",
+    "slug": "stitches",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Bruiser",
+    "slug": "gazlowe",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Bruiser",
+    "slug": "imperius",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Bruiser",
+    "slug": "malthael",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Bruiser",
+    "slug": "varian",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Melee Assassin",
+    "slug": "valeera",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Melee Assassin",
+    "slug": "varian",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "hanzo",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "kaelthas",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "kel-thuzad",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Ranged Assassin",
+    "slug": "lunara",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Support",
+    "slug": "the-lost-vikings",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Support",
+    "slug": "zarya",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "kharazim",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "li-li",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "lt-morales",
+    "position": 2
+  },
+  {
+    "mode": "quick-match",
+    "tier": "C",
+    "role": "Healer",
+    "slug": "uther",
+    "position": 3
+  },
+  {
+    "mode": "quick-match",
+    "tier": "D",
+    "role": "Melee Assassin",
+    "slug": "murky",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "nova",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "D",
+    "role": "Ranged Assassin",
+    "slug": "probius",
+    "position": 1
+  },
+  {
+    "mode": "quick-match",
+    "tier": "D",
+    "role": "Support",
+    "slug": "medivh",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "D",
+    "role": "Healer",
+    "slug": "ana",
+    "position": 0
+  },
+  {
+    "mode": "quick-match",
+    "tier": "D",
+    "role": "Healer",
+    "slug": "malfurion",
+    "position": 1
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "slug": "zarya",
+  "name": "Zarya",
+  "url": "https://www.icy-veins.com/heroes/zarya-build-guide",
+  "overview": [
+    "Zarya is a Support who combines protective tools with strong offensive capabilities. She has a unique Basic Attack that allows her to hit multiple enemy targets at the same time. She can cast a Shield on herself or provide a Shield to allied Heroes, get Energy based on the damage absorbed by any of her Shields, and deal additional damage based on how much Energy has been stored, however, her Energy will slowly decay over time. As a consequence, in order to play Zarya effectively, it is important to predict incoming damage to cast Shields at the right moment, a move that will allow you to maximize both damage mitigation and Energy generation."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "High survivability",
+      "Good damage output at high Energy",
+      "Shields for allied Heroes",
+      "Abilities are free"
+    ],
+    "weaknesses": [
+      "Relatively low waveclear",
+      "Lack of crowd control when Heroic Abilities are not available",
+      "No mobility",
+      "Vulnerable to displacement effects, especially in the early game",
+      "Weak against sustain damage because her Shields have a short duration"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Garrosh",
+        "Sonya",
+        "Valla",
+        "Malfurion"
+      ],
+      "text": [
+        "As she can provide powerful Shields to allied Heroes, Zarya is good when paired with Heroes who suffer against burst damage: most Marskmen (notably Valla) and sustain Healers (such as Malfurion).",
+        "Heroes who lack mobility like to have Zarya on their side because she can give them Movement Speed thanks to Speed Barrier at Level 4.",
+        "A team featuring Zarya should prefer an Offlaner who has enough self-sustain to not need any help from their team and survive to enemy ganks (for example Yrel) when playing on any Map and that can also double soak (such as Leoric) when playing on 3-lane Maps."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Garrosh",
+        "Yrel",
+        "Lunara",
+        "Maiev",
+        "Auriel"
+      ],
+      "text": [
+        "Zarya is an easy target for enemy Heroes who can abuse her lack of mobility with displacement effects (such as Wrecking Ball by Garrosh), kiting (like Lunara), and skillshots (for example Maiev).",
+        "Considering that her Shields expire after few seconds, Zarya struggles against Heroes who can deal a constant amount of damage, either because they do not rely on their offensive Basic Abilities that much (such as Raynor) or because their Basic Abilities to deal damage have low cooldown (like Chromie).",
+        "Blinds are quite effective against Zarya because a good portion of her damage comes from Basic Attacks. Heroes who can deal high damage to Shields (notably Varian with Shattering Throw at Level 13) are also powerful against Zarya because, when playing against them, she is less durable and cannot easily save allied Heroes from burst damage.",
+        "When facing Zarya, your Offlaner needs to be able to mitigate a push made by 3-4 enemy Heroes while the reinforcements are coming. The best tools for doing so are waveclear and/or crowd control (for example Yrel)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Hanamura Temple",
+      "Haunted Mines"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Dragon Shire",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Warhead Junction"
+    ],
+    "text": [
+      "The fact that Zarya does not use Mana is great during the early game, therefore she is a fantastic pick on Maps where a good start can make the difference between a win and a loss (notably Braxis Holdout).",
+      "If your team has an Offlaner who can double soak (such as Xul), you can basically play Zarya on 3-lane Maps like when you are playing on 2-lane Maps, so just focus on a side lane and pressure the enemy team as much as you can."
+    ]
+  },
+  "tips_and_tricks": [
+    "Particle Grenade should be fired when at high Energy to deal more damage or to interrupt enemies who are channeling an Objective.",
+    "Personal Barrier can be used to absorb damage from Structures in order to quickly fill your Energy.",
+    "Try to anticipate incoming damage when using Shield Ally and Personal Barrier to maximize your Energy gain.",
+    "You can use Expulsion Zone to block an enemy Hero in a corner.",
+    "Graviton Surge requires you to predict how enemy Heroes move, else it will miss them.",
+    "Zarya lacks mobility, therefore it is important to have a good position when enemy Heroes are nearby or missing.",
+    "Zarya's Basic Attacks hit all enemies in a straight line and therefore should be used to hit multiple Minions or Mercenaries when possible.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Zarya is a hybrid Hero with the survivability of a Bruiser, the potential to deal as much damage as a Ranged Assassin when high on Energy, and the utility of a Support.",
+    "When drafting her, make sure that your team composition will not lack a main Tank, a solid Offlaner, and a Healer because a Support like her cannot cover any of these key Roles.",
+    "It is better to pair her with a Marksman rather than a Mage, else your team will lack ranged sustain damage. Zarya should always be with a Marksman and help them with Shield Ally when needed.",
+    "Since she can provide Shields, Zarya shines against burst compositions that feature a Mage who can deal burst damage (Jaina comes to mind) and sometimes even an aggressive Melee Assassin (such as Kerrigan)."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "genji",
+  "name": "Genji",
+  "url": "https://www.icy-veins.com/heroes/genji-build-guide",
+  "overview": [
+    "Genji is a highly mobile ranged Assassin whose kit also consists of explosive melee components allowing him to quickly dash in and out of combat. While his innate health pool is quite low, which makes him susceptible to enemy crowd control abilities, he does have several escape mechanisms that allow him to escape dangerous situations. If you are looking for a challenging high risk high reward Hero with tricky cooldown reset mechanics, Genji is the right choice for you."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Extremely mobile",
+      "Flashy playstyle",
+      "Cooldown resets on Swift Strike allow for devastating combos",
+      "Decent poke"
+    ],
+    "weaknesses": [
+      "Weak waveclear",
+      "Very high learning curve",
+      "Low health pool",
+      "Needs constant healing"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Jaina",
+        "Uther",
+        "E.T.C."
+      ],
+      "text": [
+        "Genji synergizes extremely well with Heroes who can provide both burst damage and some form of crowd control, such as Jaina or Kael'thas, who can help him take down individual targets very quickly in order to proc his cooldown reset on Swift Strike. He also pairs very well with burst Healers like Uther, whose Armor buffs and Divine Shield can greatly enhance Genji's own survivability."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Varian",
+        "Malfurion",
+        "Lunara",
+        "Uther"
+      ],
+      "text": [
+        "Due to his very low health pool, Genji struggles against Heroes with strong crowd control that render him defenseless for a short period of time. Thus, abilities like Varian's Taunt or Malfurion's Twilight Dream can cause great problems for him. Furthermore, nimble ranged Assassins with great kiting potential such as Lunara can bait him into overextending only to get outnumbered by the enemy team. Keep in mind that any form of poison damage continues to tick after Genji's Deflect expires, which is another reason why Lunara is a dangerous enemy for him to face. Heroes with point-and-click CC such as Uther work great in countering Genji should he dive into the backline."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Infernal Shrines"
+    ],
+    "average": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Dragon Shire",
+      "Haunted Mines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction",
+      "Alterac Pass"
+    ],
+    "weaker": [
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "Genji excels on Maps like Cursed Hollow, Hanamura Temple, or Garden of Terror, on which he can utilize his superior mobility to quickly engage and disengage using impassable terrain to his advantage. Doing so allows him to surprise the enemy team's backline from an unexpected angle. On smaller Maps like Battlefield of Eternity or Tomb of the Spider Queen, that require good waveclear, Genji's options are rather limited and make him a suboptimal pick. On Braxis Holdout, however, he can use his superior mobility to gank the offlane. Furthermore, Deflect can be used to great effect against the Boss on Braxis Holdout, whose fast Attack Speed causes Deflect to inflict heavy damage against it."
+    ]
+  },
+  "tips_and_tricks": [
+    "Set up ganks using the terrain to your advantage. Both Swift Strike and Cyber Agility can be cast to cross Walls and other impassable terrain.",
+    "Choose your targets wisely when playing Genji. Focus on executing low health targets using Swift Strike to immediately gain a cooldown reset and Mana refund for this ability.",
+    "Deflect can be used to protect Genji against Structure damage while diving deep.",
+    "Genji is surprisingly Mana-hungry. Try to avoid committing to a team fight while below 25% of your total Mana.",
+    "If used from point blank range, all three Shuriken projectiles hit the same target. However, doing so also exposes Genji to enemy counter attacks more.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Genji's biggest strength is his exceptional mobility that allows him to dodge almost any Ability in the game. As such, he poses a serious threat to the enemy backline, especially if Dragonblade was chosen at Level 10. Genji does, however, come with a significant weakness and that is his susceptibility to Stuns, Roots, and Silences. These crowd control effects will render him defenseless for a short period of time, unable to use neither Swift Strike nor Cyber Agility to disengage.",
+    "Mastering Genji will require more practice and experience than on many other Hero due to the fact that he entirely dependeds on timing his Abilities well, especially Deflect and Swift Strike. However, a well played Genji has the potential to single-handedly carry his team. To do so, he requires strong map awareness and swift reflexes to activate Deflect while focused by the enemy team's burst damage. Thus, we strongly recommend practicing Genji in Unranked and Quick Match first before using him in Hero League."
+  ]
+}

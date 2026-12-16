@@ -1,0 +1,86 @@
+{
+  "slug": "tychus",
+  "name": "Tychus",
+  "url": "https://www.icy-veins.com/heroes/tychus-build-guide",
+  "overview": [
+    "Tychus is a sustained damage Assassin who excels at damaging Heroes with large Health pools. Much of his damage from Overkill and Minigun can be interrupted by crowd control, requiring Tychus to rely on careful positioning. Although his Heroic Abilities require some planning, they can be devastating game changers when used correctly."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Extremely high sustain damage, especially against Tanks",
+      "Can kite very effectively during Overkill",
+      "Commandeer Odin is a great tool for controlling Objectives, pushing, or defending Structures from the enemy team",
+      "Fairly good waveclear with Overkill and Frag Grenade"
+    ],
+    "weaknesses": [
+      "Overkill and Minigun (Tychus' main sources of damage) can be interrupted",
+      "Vulnerable to crowd control",
+      "Relatively low range for a Ranged Assassin",
+      "Dealing meaningful damage with Minigun can be unsafe, as using Basic Attacks means being somewhat immobile."
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Garrosh",
+        "E.T.C.",
+        "Dehaka",
+        "Uther"
+      ],
+      "text": [
+        "Tychus can deal an incredible amount of damage to a stationary target, and benefits greatly from having strong crowd-control on his team. Heroes who can chain crowd-control or displace enemies on their own do very well with Tychus, because they can lock down an enemy while Minigun does its work. Tychus thrives when his frontline is made up of disruptive Heroes that prevent the enemy team from focusing him safely."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Johanna",
+        "Lúcio"
+      ],
+      "text": [
+        "Tychus does exceptionally high sustain damage with high-Cooldown Abilities. This can be countered by Heroes who can move themselves and their allies out of range of Tychus until his Abilities are on cooldown. Interrupting or Blinding Tychus is also a great way to control his damage output. Tychus is very susceptible to crowd-controls; they can interrupt Overkill and eat up Minigun's active duration."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Cursed Hollow",
+      "Infernal Shrines",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Tomb of the Spider Queen"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Sky Temple",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Tychus's usefulness is more decided by team compositions than the map he is playing. This is because many of his Ability and Talent mechanics are designed to interact with enemy Heroes, rather than with the environment. However, there are some mechanics worth looking at when deciding to play him on certain maps or not. Tychus has fairly good waveclear, which makes him passable on most maps. If you need to play a Hero for your composition who can solo Mercenary Camps, his lack of self-sustain will make him a bad choice. For this reason, he is also a weak choice if you are playing a map that requires prolonged solo PvE encounters. Commandeer Odin greatly increases Tychus's effectiveness for a limited amount of time. This turns him into an excellent pick in Infernal Shrines and Volskaya Foundry, since it can be used during objective and enemies will have to choose between fighting with a disadvantage or giving up the objective."
+    ]
+  },
+  "tips_and_tricks": [
+    "Tychus cannot stutter-step, so use Overkill when you want to deal sustain area of effect damage while moving.",
+    "Use Frag Grenade to knockback enemies that you are fleeing from or chasing, or to interrupt stationary-channeled Abilities. Can be used during Overkill.",
+    "Use Run and Gun to escape death, dodge harmful Abilities, or secure kills.",
+    "Activate Minigun when attacking a Hero with a large Health pool, or who has been Stunned or Rooted.",
+    "Start casting Overkill if you are blinded during Minigun, since its damage is not affected by blinds.",
+    "Place the Drakken Laser Drill off to the side of a fight so that it will not be destroyed immediately.",
+    "Use Commandeer Odin just as a fight begins, when the enemy team cannot just run away from it.",
+    "Commandeer Odin gives you Unstoppable on cast for some seconds, while also giving 25 extra Armor for the entire duration. Use it if you think you will be controlled for a long duration, or while Cocoon is going towards you.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Tychus is one of the best anti-Tank in the game, because Minigun deals damage to Heroes based on their maximum Health. He is an especially good pick against team compositions featuring multiple Heros with high maximum Health, where there are more high Health targets (such as Azmodan) for him to punish. Tychus can hold his own against other types of Heroes, but his relatively low range can make trading with other Ranged Assassins dangerous. Together with his high percent-based damage, this helps to define his niche as an anti-Tank Hero.",
+    "When using either Commandeer Odin or Drakken Laser Drill, Tychus is able to further increase his damage, and play from a longer range. This makes him a difficult target for enemy Heroes to dive. Blinds and some other crowd control effects can prevent Minigun from dealing damage during its 3 second duration. Tychus is best played as a mid range brawler in team fights; he should stay in close proximity with his team."
+  ]
+}

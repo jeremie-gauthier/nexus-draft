@@ -1,0 +1,91 @@
+{
+  "slug": "blaze",
+  "name": "Blaze",
+  "url": "https://www.icy-veins.com/heroes/blaze-build-guide",
+  "overview": [
+    "Blaze is a heavy Tank with great waveclear, powerful crowd-control, and high survivability thanks to his large Health pool and dependable self-sustain. Due to Jet Propulsion having a long delay, Blaze is not good against high-mobility Heroes (for example Tracer) and ideally requires other Heroes to start the engage for him."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Outstanding ability to disrupt opponents' plans through plentiful crowd control and Bunker Drop",
+      "Hard to kill due to large Health pool and on-demand access to Armor",
+      "Respectable area of effect damage potential and waveclear for a Tank"
+    ],
+    "weaknesses": [
+      "Reliance on multiple skillshots that can be avoided",
+      "Fairly immobile, thus prone to be kited",
+      "Limited burst and single-target damage output"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Arthas",
+        "Kerrigan",
+        "Maiev",
+        "Malfurion"
+      ],
+      "text": [
+        "Blaze's well-rounded Ability set allows him to work in most team compositions and with most other Heroes, granted he is also picked for his anti-melee role. Oil Spill's Slowing effect is particularly useful for improving the uptime of Assassins, whereas most Heroes with skillshots will find Jet Propulsion a great way of setting up for accurate hits."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Leoric",
+        "Lunara",
+        "Malthael",
+        "Nova",
+        "Tracer",
+        "Valla"
+      ],
+      "text": [
+        "Since Blaze relies on skillshots to deal damage and on the rather slow charge up of Jet Propulsion to initiate, he tends to struggle offensively against highly mobile Heroes. Furthermore, his large Health pool and limited mobility makes him particularly vulnerable to percentage-based damage."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Infernal Shrines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Tomb of the Spider Queen",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Braxis Holdout",
+      "Dragon Shire"
+    ],
+    "text": [
+      "Thanks to his great waveclear and good self-sustain, Blaze excels on Maps where it is possible to double-soak and does well on most Maps.",
+      "Blaze can get a lot of value from his Abilities on Maps that feature static Objectives that force opponents to fight within a specific area or in enclosed spaces (such as Infernal Shrines).",
+      "On the contrary, Blaze does not excel at dueling, therefore he does not do well on Maps where there is a Capture Point to contest in the early game (so Braxis Holdout)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Flame Stream fires two parallel projectiles. Hit a target with both of them to deal extra damage.",
+    "When you need to heal yourself, use Flame Stream to Ignite Oil Spill and stand on it.",
+    "When Ignited, Oil Spill will Ignite any other Oil Spills that overlap with it.",
+    "Jet Propulsion has a long delay, so it should be used when enemy Heroes are Slowed by Oil Spill, Rooted, or Stunned.",
+    "Avoid staying too long in Bunker Drop if unnecessary. Press the R key or right-click near it to exit.",
+    "Use Combustion when on top of melee Heroes with no mobility to ensure they take damage.",
+    "The cooldown of Pyromania is reduced when hitting enemy Heroes with Flame Stream.",
+    "Adrenaline Stimpack at Level 1 can be activated to escape from danger or to clear Minions, Mercenaries, or Monsters.",
+    "Endurance Stimpack at Level 1 can be activated to mitigate burst damage of any type.",
+    "Neural Stimpack at Level 1 can be activated to have Jet Propulsion back up sooner.",
+    "Juggernaut Plating at Level 16 can be activated to mitigate burst damage in the form of Spell Damage.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Blaze is a niche Tank that excels at disrupting aggressive melee Heroes and a solid Offlaner that excels at double-soaking. Sometimes Bunker Drop is the main reason why Blaze is being picked because it can be used to counter many Heroic Abilities (for example Temporal Loop by Chromie) when used on yourself or even on your teammates."
+  ]
+}

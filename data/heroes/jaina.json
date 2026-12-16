@@ -1,0 +1,87 @@
+{
+  "slug": "jaina",
+  "name": "Jaina",
+  "url": "https://www.icy-veins.com/heroes/jaina-build-guide",
+  "overview": [
+    "Jaina is combo-oriented ranged damage dealer with outstanding area of effect crowd control and burst damage potential. Befitting her Frost Mage theme, her Abilities also Slow everything they hit. Her reliance on skillshots and delayed Abilities, and relative fragility, however, make her one of the hardest Heroes to play, let alone master."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Outstanding burst damage",
+      "ALL Abilities apply a strong Slow effect on hit",
+      "Excellent waveclear",
+      "Flexible build with Talents for all situations"
+    ],
+    "weaknesses": [
+      "Difficult to play due to ALL Abilities having some form of counterplay",
+      "Long Cooldowns that must be managed with care",
+      "Limited mobility",
+      "Dependent on completing a quest to have a reliable way to survive engages"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "E.T.C.",
+        "Johanna",
+        "Maiev",
+        "Malfurion",
+        "Muradin",
+        "Varian",
+        "Xul"
+      ],
+      "text": [
+        "Since Jaina depends highly on skillshots to deal her damage, she naturally works well with any Hero that can provide reliable crowd control against a kill target for her to follow up. Her frailty also makes her dependent on other Heroes to peel for her; Tanks tend to fulfill these two needs, although other Hero types can as well."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Alarak",
+        "Anub'arak",
+        "Chen",
+        "Genji",
+        "Tracer",
+        "Zeratul"
+      ],
+      "text": [
+        "Since Jaina relies chiefly on skillshots and delayed Abilities to deal damage, she does particularly poorly against Heroes that have ways of quickly dodging her Abilities. Furthermore, her frailty and lack of mobility makes her vulnerable to heroes that can easily dive or push you to a bad position."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Hanamura Temple",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [],
+    "text": [
+      "Jaina's excellent waveclear makes her particularly effective on Maps where the Objective requires the rapid destruction of several small enemies, or where quick rotations are expected. She also becomes quite proficient at claiming Mercenary Camps as well past Hero Level 7. She tends to be weaker on Maps where she might need to be isolated, although she should probably never be left without an ally regardless, due to her dependence on peeling."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use your Abilities together to maximise Frostbite's damage.",
+    "Root or Slow enemies before casting Blizzard and Ring of Frost. Allied crowd control is also helpful.",
+    "Use Blizzard to very efficiently waveclear or claim Mercenary Camps.",
+    "Avoid using Blizzard and Cone of Cold together to clear Minion waves unless you need to clear immediately, in order to keep one Ability available to combine with Frostbolt during skirmishes.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "While Jaina's sustain damage may be slightly lower than that of other Assassins, her burst damage potential certainly makes up for this. This extreme amount of burst damage allows Jaina to heavily damage or outright kill out-of-position targets, something that her counterparts would be unable to do. Additionally, almost the entirety of Jaina's damage is area of effect, allowing her to heavily punish enemy teams that group tightly together.",
+    "Unlike other burst damage Heroes who are very weak during the early game, lack waveclear, or can only deal single target damage, Jaina's abundance of on-demand burst damage does not make other parts of her kit weaker. Her only real weakness lies in her very low mobility and dependence on good positioning."
+  ]
+}

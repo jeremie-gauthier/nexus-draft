@@ -1,0 +1,89 @@
+{
+  "slug": "li-ming",
+  "name": "Li-Ming",
+  "url": "https://www.icy-veins.com/heroes/li-ming-build-guide",
+  "overview": [
+    "Li-Ming is an aggressive ranged damage dealer. She thrives in situations where she gets to make use of her Hero Trait, Critical Mass, to deal an outrageous amount of burst damage, but is otherwise easily dispatched when careless. Since the majority of her Abilities are skillshots, Li-Ming is one of the most difficult Heroes to master."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Outstanding long-range burst and sustain damage",
+      "Excellent Talent diversity to adapt to many different situations",
+      "Strong sieging potential",
+      "Exceptional poking"
+    ],
+    "weaknesses": [
+      "Very fragile, especially to melee Assassins",
+      "Difficult to play due to ALL Abilities being skillshots",
+      "Very limited team fight utility beyond raw damage"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Arthas",
+        "E.T.C.",
+        "Johanna",
+        "Malfurion",
+        "Valeera",
+        "Varian",
+        "Xul"
+      ],
+      "text": [
+        "Since Li-Ming depends highly on skillshots to deal her damage, she naturally works well with any Hero that can provide reliable crowd control against a kill target for her to follow up. Her frailty also makes her dependent on other Heroes to peel for her; Tanks tend to fulfill these two needs, though other Hero types can too."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Chen",
+        "Genji",
+        "Samuro",
+        "Tracer",
+        "Valeera",
+        "Zeratul"
+      ],
+      "text": [
+        "Since Li-Ming relies chiefly on skillshots to deal damage, she does particularly poorly against Heroes that either have ways of quickly dodging her Abilities, or can summon undesirable targets to get in the way. Furthermore, her frailty and lack of self-peel makes her vulnerable to Stealthed or otherwise high-damage nimble Heroes that can quickly reach her."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Cursed Hollow",
+      "Infernal Shrines"
+    ],
+    "average": [
+      "Braxis Holdout",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Blackheart's Bay"
+    ],
+    "text": [
+      "Li-Ming's safe and high ranged sustain poke damage makes her particularly strong on Maps where the Objective allows her to take potshots at opponents that must play aggressively against her and give up their position, or find themselves under constant fire. Otherwise, her versatility makes her a fine pick all-around."
+    ]
+  },
+  "tips_and_tricks": [
+    "Magic Missiles should nearly always be cast on-Cooldown due to their low Cooldown and Mana cost.",
+    "Do not hesitate to cast Arcane Orb even if you do not fully benefit from the range bonus; waiting for the perfect opportunity might cost you more overall DPS than a far hit.",
+    "Aggressively using Teleport to secure kills is not a bad idea due to Critical Mass and the profusion of strong Talents that affect the Ability.",
+    "Disintegrate deals less damage than your other Abilities, despite being a Heroic Ability, and should be used last in your rotation due to its long range and reliability.",
+    "Consider picking Wave of Force if your opponent's team composition feature strong stationary-channeled Abilities or tend to dive a specific target.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Capable of exceptional area of effect ranged burst damage, Li-Ming fulfills a role that is very similar to other casters, such as Jaina and Kael'thas. Her \"reset\" mechanic ( Critical Mass) makes her a natural counter to the more vulnerable Heroes of the roster, such as Murky and The Lost Vikings. She is also naturally effective in team compositions featuring a lot of crowd control effects to lock Heroes in place, as such tools mitigate or outright eliminate the issues inherent to skillshots.",
+    "Li-Ming's versatility and outrageous damage output makes her a high-priority pick in most drafting situations, and generally match-dictating as a Hero, in the sense that team compositions do well to support her—and counter her, when possible. And although she can be countered by drafting a few highly aggressive melee Heroes, these picks may then be countered themselves by retaliating with other high-priority picks that had to be abdicated to respond to the Li-Ming pick, their own natural counters, or an abundance of crowd control. Li-Ming has been a highly contested Hero pick ever since she was introduced to the roster for this reason."
+  ]
+}

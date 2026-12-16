@@ -1,0 +1,85 @@
+{
+  "slug": "falstad",
+  "name": "Falstad",
+  "url": "https://www.icy-veins.com/heroes/falstad-build-guide",
+  "overview": [
+    "Falstad is a versatile and flexible Ranged Assassin. His strong points are his solid single-target damage per second, extreme on-demand area of effect ranged burst damage, and global presence. However, his relative fragility makes him a high-priority target for enemy Heroes."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Good waveclear",
+      "Global thanks to Flight",
+      "Access to Mighty Gust"
+    ],
+    "weaknesses": [
+      "Extremely dependent on good positioning",
+      "Mediocre damage output during the early game",
+      "Vulnerable to crowd control"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Arthas",
+        "E.T.C.",
+        "Tassadar",
+        "Uther"
+      ],
+      "text": [
+        "Falstad is at his best when something stands between him and his enemies. Large, healthy Tanks are particularly desirable as they draw attention away from Falstad, and often provide their own form of crowd control for potential follow-ups. Otherwise, anything that can protect Falstad is also desirable. Shielding effects are particularly impactful due to his limited Health pool."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Genji",
+        "Greymane",
+        "Illidan",
+        "Nova",
+        "Valeera",
+        "Zeratul"
+      ],
+      "text": [
+        "As a frail Ranged Assassin, Falstad tends to naturally struggle against high-damage Heroes who have the ability to effectively gap close past his Barrel Roll's range or otherwise sneak up on him. With little in the way of self-peeling, see to stay near your Healer when possible against such Heroes, and make no bold attempts at outplaying your opponents."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Hanamura Temple",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Haunted Mines",
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "Flight makes Falstad particularly effective on larger Maps that feature multiple Objectives that must be contested, as it allows him to effectively soak and push without giving up potential team fighting presence, as would other Heroes.",
+      "Mighty Gust also makes him potent on Maps that feature Bosses, as he makes it particularly difficult for opponents to safely try and claim or contest due to the fear of being knocked away.",
+      "Overall, Falstad's versatility makes him a viable pick almost anywhere, but he gives less value on small Maps where it is hard to make good use of its global."
+    ]
+  },
+  "tips_and_tricks": [
+    "Avoid casting Lightning Rod on enemy Heroes that are barely in range and can easily step back to break it.",
+    "Limit your offensive use of Barrel Roll because, due to being your only mobility tool, having it on cooldown leaves you vulnerable.",
+    "Hinterland Blast should ideally be used on enemy Heroes under crowd control to ensure it hits.",
+    "Use Mighty Gust to disengage a losing battle, to split the opposing forces in half, to knock your enemies into your team for blocking their retreat, or secure Capture Points.",
+    "Flight can be used for ganking enemy Heroes or quickly joining allied Heroes when you split-push or soak.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Falstad is preferred over other Ranged Assassin when a given team composition needs a global to handle side lanes, especially if the rest of the team can poke the enemy team that is trying to capture the Objective while Falstad is soaking and therefore slowly giving an Experience advantage to his whole team."
+  ]
+}

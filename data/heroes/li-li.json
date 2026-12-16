@@ -1,0 +1,88 @@
+{
+  "slug": "li-li",
+  "name": "Li Li",
+  "url": "https://www.icy-veins.com/heroes/li-li-build-guide",
+  "overview": [
+    "Li Li is a Healer that provides a high amount of sustain healing but a low amount of burst healing, something that makes her particularly good in prolonged team fights and bad in other scenarios, unless she can get some value out of her Blind to mitigate a considerable amount of damage."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "High sustain healing",
+      "Ability to Blind"
+    ],
+    "weaknesses": [
+      "No hard crowd control",
+      "Lack of burst healing",
+      "Her healing Abilities prioritize Heroes low on Health",
+      "Poor waveclear"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Blaze",
+        "Hanzo",
+        "Kael'thas",
+        "Uther"
+      ],
+      "text": [
+        "Li Li does very well with Heroes who can mitigate burst damage on their own because it allows her to succeed against burst damage, where she otherwise struggles. That said, this is not a concern when facing team compositions that lack burst damage altogether.",
+        "While not really a synergy, Li Li also does well with Heroes who have strong waveclear as she is not able to directly contribute to macro pressure in a meaningful way.",
+        "Last but not the least, Li Li does not have access to hard crowd control effects, therefore she will perform way better when paired with Heroes who can provide it.",
+        "Considering how her Abilities and Talents work, Li Li is pretty interesting to play together with a burst Healer, but make sure to still have a well-rounded team composition when doing so."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Yrel",
+        "Sylvanas",
+        "Jaina",
+        "Stukov"
+      ],
+      "text": [
+        "Healing Brew is not very effective against burst damage because it does not heal that much and has a relatively slow animation.",
+        "Li Li is also countered by crowd control that can interrupt her Heroic Abilities."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Dragon Shire",
+      "Hanamura Temple",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Blackheart's Bay",
+      "Sky Temple"
+    ],
+    "text": [
+      "Li Li's viability is not relative to the environment, but to the Heroes on either team, especially in the enemy one. While she performs consistently on most Maps, she tends to do slightly better where team fights take longer as she can get more value from her sustain healing, especially if accompanied by another Healer or just a Support, and slightly worse on Maps where waveclear is important."
+    ]
+  },
+  "tips_and_tricks": [
+    "Sometimes Healing Brew requires you to position near who you want to heal because they are in danger and far from who you do not want to heal because they are already safe.",
+    "Due to its short Attack Range while active, Cloud Serpent should be used on frontline Heroes as they engage.",
+    "Use Blinding Wind only when enemy Heroes step up for doing damage because the Blind is relatively short.",
+    "Do not cast Jug of 1,000 Cups too late during team fights, but use it to top off your team, because it is pretty slow at healing.",
+    "When safe to do so, intentionally take a small amount of damage to activate Fast Feet for a few seconds, then repeat if possible.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Li Li is very effective in prolonged team fights, where her sustain healing has time to accumulate into a substantial Health advantage for her team. On the other hand, she cannot do much against burst damage.",
+    "While she is capable of functioning as the only Healer for her team, however, she can be played as Support alongside another Healer with success by changing some Talents to increase her damage output and utility."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "thrall",
+  "name": "Thrall",
+  "url": "https://www.icy-veins.com/heroes/thrall-build-guide",
+  "overview": [
+    "Thrall is a durable Bruiser with extraordinary burst damage potential in close combat and a kit that provides his team powerful crowd control Abilities but lacks waveclear."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Strong self-sustain due to Frostwolf Resilience",
+      "Solid crowd control",
+      "Huge impact in team fights thanks to his Heroic Abilities"
+    ],
+    "weaknesses": [
+      "Low mobility",
+      "Weak to kite",
+      "Poor waveclear"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Diablo",
+        "Fenix",
+        "Chromie",
+        "Rehgar"
+      ],
+      "text": [
+        "Thrall's Earthquake synergizes really well with other strong area of effect Abilities who benefit from the Slow to connect on enemy Heroes (such as Ring of Frost by Jaina), to deal bonus damage to them (for example Purification Salvo by Fenix), or to stop their retreat and engage them with powerful buffs for your team (for example Bloodlust by Rehgar)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Johanna",
+        "Arthas",
+        "Kael'thas",
+        "Lunara",
+        "Malfurion"
+      ],
+      "text": [
+        "Thrall suffers against Heroes who can kite (such as Lunara) as a consequence of him lacking mobility, even if he can overcome it by using his Heroic Abilities to engage. Well-timed Blind effects (like Blinding Wind by Li Li) will annoy him for sure, so try to play around them by holding your Windfury when they are debuffing you. Like most Heroes, he also suffers against crowd control followed by burst damage (for example Kael'thas)."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Infernal Shrines",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Hanamura Temple",
+      "Haunted Mines"
+    ],
+    "text": [
+      "Thrall excels on Maps where waveclear is not that important and the game tends to last long enough for him to scale into the late game, allowing to slowly but steadily stack one of his Mythic Quests at Level 1.",
+      "Thrall does poorly on Maps where waveclear is important (such as Tomb of the Spider Queen) because he cannot quickly clear Minions like many other Heroes or where the game may end before he has scaled enough."
+    ]
+  },
+  "tips_and_tricks": [
+    "Chain Lightning can be used to dismount enemy Heroes or to poke them, especially valuable while they are channeling an Objective.",
+    "Feral Spirit can be cast on Minions to easily trigger the heal from Frostwolf Resilience.",
+    "Windfury can be used as a gap-closer or as an escape mechanism, other than for burst damage. If you want to use it for damage rather than utility, be sure that Thrall does not have any Blind effect on him.",
+    "Earthquake synergizes very well with other area of effect Abilities (such as Apocalypse by Diablo), but also acts as a powerful engage by denying the enemy team's retreat.",
+    "Sundering is your only tool to interrupt channeled Heroic Abilities (for example Jug of 1,000 Cups by Li Li).",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Thrall is a powerful Hero to have in your 4-man as he can contribute a lot in team fights and while ganking. Both his Heroic Abilities are great for engaging. Feral Spirit is great for locking enemy Heroes in place while they are being damaged, so that they cannot escape.",
+    "Thrall is only being drafted as a durable Melee Assassin in the 4-man. Due to his lack of waveclear, he would never have priority when playing against a good Offlaner. His high survivability, however, makes him a great choice against aggressive team compositions."
+  ]
+}

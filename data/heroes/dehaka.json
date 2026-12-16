@@ -1,0 +1,89 @@
+{
+  "slug": "dehaka",
+  "name": "Dehaka",
+  "url": "https://www.icy-veins.com/heroes/dehaka-build-guide",
+  "overview": [
+    "Dehaka is an aggressive Bruiser with great waveclear, powerful crowd control, global presence, and high survivability thanks to his large Health pool and dependable self-sustain. Due to Drag having a long delay, Dehaka is not good against high-mobility Heroes (for example Tracer) and ideally requires other Heroes to start the engage for him."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "High waveclear",
+      "Great self-sustain",
+      "Can Drag enemies out of position",
+      "Cannot be body-blocked while using Dark Swarm",
+      "Can avoid incoming Abilities with Burrow",
+      "High map mobility via Brushstalker"
+    ],
+    "weaknesses": [
+      "Lacks a reliable gap-closer",
+      "Susceptible to kiting",
+      "Drag and Isolation are difficult skillshots",
+      "Limited mobility when Brushstalker is on cooldown"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Anub'arak",
+        "Jaina",
+        "Hanzo",
+        "Maiev"
+      ],
+      "text": [
+        "Dehaka does well with Heroes who can help him get within range of enemies easily. This can be done by crowd controlling enemy Heroes, so that Dehaka can easily hit them with Drag or Isolation if chosen as Heroic Ability.",
+        "Considering that he is a global Hero, Dehaka also works well with poke Heroes because they can stall Objectives while Dehaka keeps soaking. This strategy helps to get more Experience than the enemy team."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Valla",
+        "Raynor",
+        "Sgt. Hammer",
+        "Lúcio"
+      ],
+      "text": [
+        "One of Dehaka's drawbacks is his lack of a gap-closer, which makes him susceptible to kiting from highly mobile ranged damage dealers. Heroes with very high sustain damage can push through his healing to force him to play passively. Heroes with interrupts will be able to stop Drag and Isolation before they go off. Heroes with knockback effects will reduce his capacity to reach the enemy backline."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Braxis Holdout"
+    ],
+    "weaker": [
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Volskaya Foundry"
+    ],
+    "text": [
+      "Dehaka is great on large Maps where his global presence can be abused to its maximum. This allows Dehaka to soak lanes away from an Objective longer than other Offlaners, and still show up on time to help his team secure kills.",
+      "Dehaka does not have a Mount, so he relies on Brushstalker to move across the battlefield on Maps. Due to this limitation, he struggles on Maps that lack bushes between lanes and around important areas."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use Dark Swarm to walk through enemies or teammates who are in your way; however, be mindful that you cannot body-block enemies while it is active.",
+    "Drag enemies out of position, under your turrets, or into the Abilities of your allies.",
+    "Do not use Drag instantly when enemy gets in range for it, or they will probably dodge. We recommend walking towards the hero while weaving Basic Attacks to only use Drag when you are almost sure you are going to hit.",
+    "Maximize your map presence by evaluating options for Brushstalker before it is off cooldown.",
+    "Try to have Essence Collection full and available for team fights. For healing outside of team fights you can fountain or hearthstone; use Brushstalker to get back into action quickly.",
+    "Use Isolation on important targets that are very dependent on their Abilities to survive.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Dehaka is a solid Offlaner with access to global presence and with the ability to double soak when necessary. Due to the dependence on bushes for Brushstalker's passive and active components, Dehaka is only picked on Maps where there's enough of them."
+  ]
+}

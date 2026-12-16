@@ -1,0 +1,87 @@
+{
+  "slug": "lt-morales",
+  "name": "Lt. Morales",
+  "url": "https://www.icy-veins.com/heroes/lt-morales-build-guide",
+  "overview": [
+    "Lt. Morales is a powerful single-target Healer who can provide Armor to allied Heroes, but her lack of mobility and crowd control makes her an easy target to engage on, especially if you are not careful with her positioning."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Powerful single-target heals via Healing Beam and damage reduction via Safeguard",
+      "Ability to interrupt any stationary-channeled Ability using Displacement Grenade",
+      "Synergy with marksmen thanks to Stim Drone",
+      "Team-wide global with Medivac Dropships"
+    ],
+    "weaknesses": [
+      "Lack of area of effect healing",
+      "Healing Beam is quite Energy consuming",
+      "Almost non-existent crowd control",
+      "No mobility",
+      "Low self-healing",
+      "No access to Cleanse or similar tools to remove crowd-control effects",
+      "Unable to provide Unstoppable frames"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Raynor"
+      ],
+      "text": [
+        "Lt. Morales requires a solid Tank who can consistently peel multiple enemy Heroes away from her (such as E.T.C.). If you want to get value from Stim Drone, you need a marksman in your team (for example Sgt. Hammer)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Garrosh",
+        "Chen",
+        "Chromie",
+        "Lunara",
+        "Auriel"
+      ],
+      "text": [
+        "Considering that Healing Beam needs the targeted allied Hero to be in range for the whole time and not just the moment you cast it, Lt. Morales suffers against Heroes who have Displacement effects (such as Garrosh and Junkrat). Due to her limited self-healing and lack of crowd control, she does not like to play against dive compositions that count on aggressive Heroes who can directly engage on her by skipping her frontline (for example Zeratul and Anub'arak). What is often overlooked is the fact that she suffers poke damage because it can drain out her Energy in around 20 seconds, something that will make her almost useless for a while. As a consequence of how her Energy works, she does not want to take prolonged fights, especially when the enemy team can get value out of them (such as Auriel). Last but not the least, she definitely suffers area of effect damage (for example Lunara) because all of her Abilities can heal or mitigate damage on a single allied Hero at a time."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Hanamura Temple"
+    ],
+    "average": [
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Alterac Pass",
+      "Garden of Terror",
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "Lt. Morales performs better on Maps where the team fight cannot evolve on different fronts because she suffers from flank and dive strategies a lot. The notorious backdoor strategy involving Medivac Dropships works best on big Maps (preferably Sky Temple) and can completely reverse their ratings."
+    ]
+  },
+  "tips_and_tricks": [
+    "When healing a Hero with Healing Beam, especially if melee, try to synchronize your movement with theirs to avoid going out of position and getting focused down by the enemy team.",
+    "Do not use Safeguard in random moments but instead try to cast it when it will mitigate a good amount of damage.",
+    "You can reactivate Displacement Grenade to make it detonate immediately rather than at its maximum range.",
+    "While the best targets for Stim Drone are marksmen, you can occasionally use it on Heroes from different Roles when they need Movement Speed to chase or escape.",
+    "A short range Medivac Dropship can protect yourself from danger without leaving your team without their Healer for too much time.",
+    "Thanks to Caduceus Reactor, Healing Beam can be used to heal Lt. Morales without consuming Energy by targeting an allied Hero or allied Minion at full Health.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Lt. Morales is a solid but situational Healer that can easily keep her frontline healthy against focused damage, but make sure to have a good target for Stim Drone to get the most value out of her, usually a Marksman (such as Raynor).",
+    "Alternatively, if you are playing with an organized team, you can use Medivac Dropships for the infamous backdoor strategy involving a Hero who can deny the damage coming from enemy Structures (such as Tyrael with Sanctification) and a few Heroes who can take them down for the duration (for example Artanis with Amateur Opponent, Raynor, and Greymane), before the enemy team can react."
+  ]
+}

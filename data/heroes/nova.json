@@ -1,0 +1,91 @@
+{
+  "slug": "nova",
+  "name": "Nova",
+  "url": "https://www.icy-veins.com/heroes/nova-build-guide",
+  "overview": [
+    "Nova is a Ranged Assassin capable of using Stealth to confuse opponents and surprise them with ganks. Her strongest point is her exceptional long-ranged single-target burst damage. As a fragile Hero with no mobility tools, Nova needs to position safely and always have a retreat path ready."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Holo Decoy to counter some Abilities",
+      "Attack Range higher than most other Heroes",
+      "Stealthed when out of combat",
+      "Good at ganking or just threatening so"
+    ],
+    "weaknesses": [
+      "No mobility tools",
+      "Bad siege damage",
+      "Extremely poor waveclear",
+      "Low base Health",
+      "Mana issues"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Blaze",
+        "Sylvanas",
+        "Stukov"
+      ],
+      "text": [
+        "Nova works best with Heroes that provide one or many form of engage or crowd control, to help her deal damage with Snipe without the risk of missing too often.",
+        "More importantly, Nova has to be paired with Heroes that make up for her huge lack of waveclear, otherwise your team will struggle doing anything during the game because of enemy Minions constantly giving vision to the enemy team and continually damaging your Structures until they fall."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Anub'arak",
+        "Chen",
+        "Genji",
+        "Zarya",
+        "Brightwing"
+      ],
+      "text": [
+        "Being a Ranged Assassin with little in the way of escaping, Nova must rely on burst damage and long range to perform well. As a consequence, she struggles with anything that has tools for mitigating damage (for example Zarya) and against dive Heroes who get up close and personal with her (such as Zeratul).",
+        "Nova does not like to play against global Heroes (notably Brightwing) because they can instantly nullify her numerical advantage when she is trying to gank someone. Never fully commit to a gank in those cases, otherwise it may backfire. Instead, play it safely and always be ready to retreat as someone else shows up."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Dragon Shire",
+      "Hanamura Temple",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Haunted Mines",
+      "Tomb of the Spider Queen",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Braxis Holdout",
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Towers of Doom"
+    ],
+    "text": [
+      "Nova is a good choice on 2-lane Battlegrounds as they do not require a high amount of waveclear and they give her many opportunities to gank isolated enemy Heroes who tend to expose in the solo lane (such as Hanamura Temple).",
+      "Due to her lack of waveclear, Nova is usually a bad choice on 3-lane Battlegrounds, especially if their Objective takes too long for her high Mana consumption to not be an issue (for example Alterac Pass) and/or requires to kill multiple Monsters at the same time (such as Infernal Shrines)."
+    ]
+  },
+  "tips_and_tricks": [
+    "If you fire Snipe when your target is between you and another enemy, a miss will probably hit the other target and thus not reset your Precision Sniper progress.",
+    "Use Pinning Shot to make your Snipe and Precision Strike much easier to land.",
+    "Holo Decoy is useful to intercept dangerous skillshots (such as Arcane Orb by Li-Ming) or to dismount enemy Heroes.",
+    "While being easy to play around in team fights and near enemy Structures, Triple Tap is quite strong at taking down isolated enemy Heroes.",
+    "Precision Strike can be used to globally clear Minion waves when needed, especially in side lanes with Catapults.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Nova, depending on the chosen Build, can either constantly pressure the enemy frontline with sustain damage or hit them with a big chunk of burst damage, with the help of allied Heroes capable of locking them down with crowd control effects.",
+    "She is permanently Stealthed while out of combat, which makes tracking her position difficult as she will not appear on the enemy Minimap in those moments. Together with her solid damage output, this characteristic makes Nova good at ganking.",
+    "The psychological pressure caused by a Nova pick is evident: while she is out of sight, opposing players tend to play more defensively, opening up windows of opportunities for your own teammates. She forces fragile Heroes to constantly have to consider their positioning in order to avoid her damage, which reduces their effectiveness.",
+    "Due to not having mobility tools and being extremely weak to dive, Nova is not that popular in the current metagame, except when picked as a counter to peculiar Heroes who suffer the shenanigans she can perform with Holo Decoy (from blocking Hook by Stitches to defusing Steel Trap by Junkrat)."
+  ]
+}

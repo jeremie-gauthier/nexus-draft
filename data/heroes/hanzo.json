@@ -1,0 +1,93 @@
+{
+  "slug": "hanzo",
+  "name": "Hanzo",
+  "url": "https://www.icy-veins.com/heroes/hanzo-build-guide",
+  "overview": [
+    "Hanzo is a long-ranged Assassin who must land skillshots from precise angles in order to deal damage effectively. He excels in areas that have many terrain features, where his Abilities are most effective. All his Abilities grant exceptional vision utility, and allow him to keep track of enemy movements beyond the fog of war. One of his main strengths is being one of the few ranged assassins that are able to start fights, through Dragon's Arrow."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Can poke from very long range",
+      "Strong Basic Attacks",
+      "Has access to good sustain damage or burst damage",
+      "Has a reliable escape",
+      "His Heroic Abilities are good follow up and engage tools",
+      "Can clear Minion waves quickly from a safe distance (after Level 4)"
+    ],
+    "weaknesses": [
+      "Somewhat locked into build paths after Level 1 Talent choice",
+      "Limited usefulness of Basic Abilities without Talents",
+      "No self-sustain",
+      "Hard to play",
+      "Very squishy",
+      "Dependent on skillshots"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Zeratul",
+        "E.T.C.",
+        "Diablo",
+        "Blaze",
+        "Johanna",
+        "Mal'Ganis"
+      ],
+      "text": [
+        "Both of Hanzo's Heroics are excellent follow-ups, and can prove devastating to enemies caught by setup Heroics like Zeratul's Void Prison or E.T.C.'s Mosh Pit. However, Dragon's Arrow can also be used as an engage tool, having great synergy with Diablo's Apocalypse or Blaze's Jet Propulsion.",
+        "Just like all the other marksmen, he is excellent with heroes that can easily create space for him to attack, like Johanna, Mal'Ganis, or Blaze can."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Genji",
+        "Illidan",
+        "Zeratul"
+      ],
+      "text": [
+        "Hanzo has very limited mobility during combat, and must keep his distance from enemies in order to survive. Hanzo will struggle to shake highly mobile Heroes when they get within melee range of him, especially if they can follow him over walls when he uses Natural Agility to escape."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Battlefield of Eternity",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Infernal Shrines",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Garden of Terror",
+      "Hanamura Temple",
+      "Sky Temple",
+      "Tomb of the Spider Queen"
+    ],
+    "weaker": [
+      "Haunted Mines",
+      "Warhead Junction"
+    ],
+    "text": [
+      "Hanzo does well on maps that feature objectives in small areas where movement is restricted by terrain walls. This makes all of his skillshots easier to land, and provides several surfaces for him to split Scatter Arrow with. He can also use Natural Agility on one of the several surrounding terrain features to escape threats. By the same reasoning, Hanzo can struggle on maps that feature large areas that are free of terrain features."
+    ]
+  },
+  "tips_and_tricks": [
+    "Use Natural Agility as a shortcut around long walls, or to escape danger.",
+    "Use Storm Bow to poke enemies from a safe distance.",
+    "Move back and forth to keep enemies near Storm Bow's maximum range as it channels.",
+    "Scatter Arrow can be used to quickly dismount enemies or prevent hearthing, as it does not require channeling.",
+    "Always check bushes and vents with Sonic Arrow or Scatter Arrow before entering them.",
+    "Use Dragon's Arrow when enemies are retreating in a straight line, so you make sure to hit them, enabling your team to follow up.",
+    "During fights, if possible, you should only use Dragon's Arrow at the middle range of it, to stun enemies for 1,25 seconds. Use the stun to land your Basic Abilities dealing high damage to the targets.",
+    "Bullseye can be used as follow up to any crowd control, including Dragon's Arrow's stun.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Hanzo can build for long range poke or sustain damage, has strong vision utility, and has access to powerful follow-up Heroics. He can fit into many different team compositions, due to a variety of viable builds with waveclear. Hanzo is best picked late in the draft when it is clear that one of his builds can be exploited for its specific strengths. It is not ideal to lock him early in the draft, as this leaves him vulnerable to Heroes who can follow him when he uses Natural Agility to reposition or escape.",
+    "Hanzo is a very squishy Hero that mostly should not be alone. You will be constantly attacking the enemy frontline in most teamfights, while using Basic Abilities when available. Because of Hanzo's great range from Abilities, it is recommended to be always dismounting enemies rotating with Scatter Arrow. Besides all that, the thing that mostly differs your average Hanzo player to an excellent one is using Dragon's Arrow properly. It can be probably tagged as one of the best Heroics in the game. Take your time, aim it to hit the maximum number of squisy targets you can, to then turn a teamfight around."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "dva",
+  "name": "D.Va",
+  "url": "https://www.icy-veins.com/heroes/dva-build-guide",
+  "overview": [
+    "D.Va is a Bruiser who combines unique utility with reliable damage mitigation together with a solid damage output and a high amount of survivability when played at her maximum potential."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Good survivability",
+      "Decent mobility",
+      "Reliable damage mitigation",
+      "Good at capturing Mercenary Camps",
+      "Powerful zoning potential"
+    ],
+    "weaknesses": [
+      "Susceptible to area of effect crowd control on the ground stopping Boosters",
+      "Predictable spawn position for D.Va's Pilot when her Mech gets destroyed by damage",
+      "Lack of Mount while in Mech Mode, however, Boosters helps with that"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Garrosh",
+        "Maiev",
+        "Falstad",
+        "Deckard Cain"
+      ],
+      "text": [
+        "D.Va is good when paired with Heroes that can play around her powerful Self-Destruct by displacing or locking enemy Heroes within its range with crowd control effects (for example Deckard Cain with Stay Awhile and Listen and/or Scroll Of Sealing) or by moving the exploding Mech (such as Into the Fray by Garrosh).",
+        "Boosters are useful to combo with unique Heroes that require an allied Hero to move fast (for example Anduin with Lightbomb) or that can benefit from enemy Heroes being knocked away at the right moment (such as Maiev using Umbral Bind)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Malthael",
+        "Raynor",
+        "Kael'thas",
+        "Stukov"
+      ],
+      "text": [
+        "Like many Heroes in the game, D.Va suffers against crowd control paired with burst damage as they can drastically reduce the value she can get from Mech Mode by bursting her down before she can use Self-Destruct to restore the Health of her Mech.",
+        "As she spawns in a predictable position when her Mech dies, it is also easy to throw Abilities in that area to hit her (such as Entangling Roots by Malfurion). Similarly, a well-timed interrupt while she is channeling Call Mech is a powerful tool to take her down.",
+        "While solo laning, D.Va has a hard time against Heroes who can easily outtrade her in a duel on Maps where there is a Capture Point to contest (such as Braxis Holdout) or that can rotate faster than her while double soaking on other Maps."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Infernal Shrines",
+      "Tomb of the Spider Queen",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Blackheart's Bay",
+      "Dragon Shire",
+      "Garden of Terror",
+      "Sky Temple",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Hanamura Temple",
+      "Haunted Mines"
+    ],
+    "text": [
+      "D.Va tends to perform best on small to medium-sized Maps with lots of narrow choke points where she can get value from Self-Destruct for zoning away enemy Heroes (for example Infernal Shrines).",
+      "As Self-Destruct will get Charge progress based on how much time D.Va spends Basic Attacking with her Mech, she prefers playing on Maps where double soak is possible because that way she can Basic Attack enemy Minions twice as often compared to when staying in a single lane.",
+      "Due to her lack of Mount while in Mech Mode, she does not like big Maps that much (such as Warhead Junction)."
+    ]
+  },
+  "tips_and_tricks": [
+    "Boosters can be used to both engage on enemy Heroes or peel them away from allied Heroes.",
+    "While using Defense Matrix, you can press [W] to redirect it or [D] to cancel it.",
+    "You can use Self-Destruct during Boosters to launch the exploding Mech and eventually press [Q] again to stop it whenever you want.",
+    "Try to hit at least one enemy Hero with each cast of Big Shot in order to reduce the cooldown of Call Mech as quickly as possible, but do not go out of position to hit multiple Heroes at once.",
+    "Use Bunny Hop to engage on enemy Heroes as the small Stun provided will help your team to follow up.",
+    "Prefer using Micro Missiles as a follow-up to allied crowd control because moving targets will not be that easy to hit.",
+    "Her high damage per second while in Pilot Mode can be used to quickly clear Bosses or big Monsters (such as Immortals on Battlefield of Eternity) when enemy Heroes are not nearby.",
+    "Basic Attacks while in Mech Mode can hit multiple enemies and deal bonus damage to nearby enemies.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Thanks to her survivability and waveclear, D.Va is a solid Offlaner that provides her team with large amounts of utility and damage mitigation. She is also good at double soaking when needed.",
+    "D.Va excels in prolonged battles during which she can get value from her high self-sustain or at quickly-captured Objectives by zoning away the enemy team with a well-placed Self-Destruct."
+  ]
+}

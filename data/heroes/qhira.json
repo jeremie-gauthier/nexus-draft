@@ -1,0 +1,94 @@
+{
+  "slug": "qhira",
+  "name": "Qhira",
+  "url": "https://www.icy-veins.com/heroes/qhira-build-guide",
+  "overview": [
+    "Qhira is a Melee Assassin who combines strong mobility, speed, and damage to relentlessly chase down her prey. Most of Qhira's damage derives from a stackable Bleeding effect that gets applied whenever she damages enemy Heroes with both Basic Attacks and any of her abilities and can be amplified by activating Blood Rage in a timely manner."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Great mobility",
+      "Strong damage-over-time",
+      "Good Offlane",
+      "Excellent duelist",
+      "Powerful late game",
+      "Can mitigate damage with Revolving Sweep and Blood Rage"
+    ],
+    "weaknesses": [
+      "Susceptible to enemy Stuns and Silences",
+      "Dependent on terrain",
+      "Steep learning curve",
+      "Extremely dependent on hitting her Abilities",
+      "Bad waveclear",
+      "Dependent on stacking Blood Rage"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Uther",
+        "Rehgar",
+        "Abathur",
+        "Anub'arak"
+      ],
+      "text": [
+        "Qhira pairs very well with Healers that excel at supporting individual targets by empowering their damage or granting them large amounts of protection. Furthermore, Tanks with strong crowd control make it easier for her to reliably land her skillshots."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Diablo",
+        "Garrosh",
+        "Lunara",
+        "Tracer"
+      ],
+      "text": [
+        "Every Qhira Ability besides Blood Rage can be interrupted by crowd control or displacements ( Unrelenting Strikes is only interrupted by stuns or silences). Therefore, she is countered by Heroes that can constantly knock her back or stun her.",
+        "Since Carnage and Revolving Sweep are slow skillshots, it is extremely painful for her to face very mobile ranged Heroes, like Tracer."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Dragon Shire",
+      "Hanamura Temple",
+      "Tomb of the Spider Queen"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Cursed Hollow",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Sky Temple",
+      "Towers of Doom",
+      "Volskaya Foundry",
+      "Warhead Junction"
+    ],
+    "weaker": [],
+    "text": [
+      "Qhira excels at holding the offlane and, later on, hitting enemy Heroes from an unexpected angle while flanking. Thus, Maps with lots of openings, such as Dragon Shire or Tomb of the Spider Queen are well suited for her while she is often predictable on enclosed Maps such as Towers of Doom."
+    ]
+  },
+  "tips_and_tricks": [
+    "Grappling Hook pierces through Minions and Mercenaries, which allows Qhira to hit her target from many different angles.",
+    "Grappling Hook can be used on enemy Heroes or terrain while Qhira is spinning with Revolving Sweep, granting her an astounding amount of mobility.",
+    "Blood Rage gets most value if activated after spreading Bleeding stacks on several enemy Heroes. Use it frequently to heal during the laning phase to prevent downtimes.",
+    "Blood Rage is totally reapplied when Qhira deals damage to a Hero. Therefore, it is essential to prioritize hitting enemies that have a low remaining duration on the bleeding, either with Carnage or with Basic Attacks.",
+    "Revolving Sweep can be used to avoid predictable damage, like a Pyroblast from Kael'thas.",
+    "While spinning, Revolving Sweep grants Qhira protection against all damage and crowd control effects.",
+    "Final Strike has an extremely low cooldown for a Heroic Ability. It should be used to follow every allied crowd control if you are not in range for Revolving Sweep.",
+    "Against Heroes without crowd control it is good to start a gank or a pickoff with Unrelenting Strikes, as the Stun can be used to guarantee a Revolving Sweep hit.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Qhira is usually played as a Melee Assassin in the 4-man capable to gank or as an Offlaner. While laning, her outstanding damage-over-time and self-sustain, most deriving from Blood Rage, allows her to soak Experience and pressure her opponents. As long as Grappling Hook is available, she is very safe against enemy ganks and engages by simply using it against terrain and dashing to safety.",
+    "Despite being a strong duelist, Qhira's poor waveclear may make her a weak choice for the solo lane on maps where Offlaners must rotate frequently, such as Infernal Shrines and Towers of Doom.",
+    "In the early game, Qhira should try to reach Blood Rage's milestone as soon as possible, to greatly increase her damage, sustain and stacking speed. Qhira is good in skirmishes and also thrives at ganking, making her a great threat wherever she goes.",
+    "During team fights, Qhira is most effective when fulfilling the role of an initiator or a flanker. To do this successfully and with impact, she should look for enemies and engage them from an unexpected angle, rather than just charging at them head on."
+  ]
+}

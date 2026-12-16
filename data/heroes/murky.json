@@ -1,0 +1,84 @@
+{
+  "slug": "murky",
+  "name": "Murky",
+  "url": "https://www.icy-veins.com/heroes/murky-build-guide",
+  "overview": [
+    "Murky is a Melee Assassin that excels at frustrating his opponents. Uniquely designed, he is adept at attracting the attention of enemy players, causing them to behave inefficiently to respond to his abrasive presence. Murky's allies must capitalise on the fact that he thrives in attrition battles; even if his attributes and damage values are limited, his Hero Trait, Spawn Egg, makes it so that he is never away from battle for long when killed."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Good waveclear",
+      "Strong revival mechanic in the form of Spawn Egg",
+      "Has access to Octo-Grab, one of the strongest Heroic Abilities in the game",
+      "Abilities have no Mana cost",
+      "Generally very threatening late-game presence"
+    ],
+    "weaknesses": [
+      "Extremely fragile; by far the lowest amount of Health amongst all Heroes",
+      "Inept at carrying coin-like Objectives, which are dropped on death",
+      "Several conditions may limit his damage potential",
+      "Underwhelming early-game presence",
+      "Distinct playstyle to which your team must adapt"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Johanna",
+        "Zarya",
+        "Brightwing"
+      ],
+      "text": [
+        "Murky's small Health pool benefits from any effect that can mitigate incoming damage (for example Blinds, Armor, or Shields)."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "Sonya",
+        "Falstad"
+      ],
+      "text": [
+        "Murky's predictable attack plan and his dependency on remaining within close range of his targets to effectively deal damage make him vulnerable to most high damage Hero with some way of kiting him or quickly destroying Pufferfish."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Dragon Shire",
+      "Garden of Terror",
+      "Infernal Shrines",
+      "Towers of Doom",
+      "Volskaya Foundry"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Cursed Hollow",
+      "Sky Temple",
+      "Warhead Junction"
+    ],
+    "weaker": [
+      "Battlefield of Eternity",
+      "Blackheart's Bay",
+      "Braxis Holdout",
+      "Hanamura Temple",
+      "Haunted Mines",
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "Murky needs to scale for being impactful in team fights and that Murky's main strengths in the early game are gank resistance and waveclear. As such, Murky does great on late game Maps, especially if it possible to double soak, and does poorly on early game Maps.",
+      "Since one of Murky's main strengths is the ability to quickly respawn from Spawn Egg, he is not a great choice on Maps where the Objective consists of items that need to be collected and are lost on death (Coins on Blackheart's Bay, Gems on Tomb of the Spider Queen, Warheads on Warhead Junction) because they require you to play safe."
+    ]
+  },
+  "tips_and_tricks": [
+    "Hide your Spawn Egg in nooks and crannies, bushes, or near allied Structures so that it is difficult to find.",
+    "Use Slime and Pufferfish to efficiently waveclear at all stages of the game.",
+    "Standing on top of Pufferfish will prevent opponents from targeting it easily.",
+    "Try and dodge dangerous skillshots or area of effect Abilities with Safety Bubble.",
+    "Call out your intended Octo-Grab target so that your teammates know just who to focus down.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Murky's primary team fighting goal is to single-out key opponents for quick, one-sided kills. He also conditionally deals a fair amount of area of effect damage, however, most of his damage can be avoided by playing in a particularly defensive way. This peculiar aspect is made up for by the facts that Murky can revive and come back to an ongoing fight nearly instantly, thanks to his Spawn Egg Ability. Because of this, any energy spent killing Murky is inefficiently used, and one should see to capitalise on this attribute to take pressure away from allies. This makes him especially strong against team compositions that lack reliable targeted burst damage.",
+    "Outside of combat, Murky has some of the best waveclear available, and can scout where it would be dangerous for any other Hero to do so."
+  ]
+}

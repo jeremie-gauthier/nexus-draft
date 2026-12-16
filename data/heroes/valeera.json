@@ -1,0 +1,93 @@
+{
+  "slug": "valeera",
+  "name": "Valeera",
+  "url": "https://www.icy-veins.com/heroes/valeera-build-guide",
+  "overview": [
+    "Valeera is a Melee Assassin who uses Stealth and a unique Combo Point system to deal devastating amounts of burst damage to her enemies. Combo Points are generated every time Valeera strikes an enemy Hero with one of her Basic Abilities, which can then be spent on a powerful finishing move called Eviscerate. Unlike other Stealth based Heroes, Valeera is able to activate Vanish at will, allowing her to regularly shift back and forth between the shadows to trick and deceive her opponents. When Stealthed, Valeera has access to a whole new set of Abilities commonly referred to as \"openers\", as these Abilities are used to break Valeera from stealth and be the opening sequence to her unrelenting Ability combo.",
+    "Each one of Valeera's three openers providers her with a different bonus; Ambush can be used for instantaneous pure damage, Cheap Shot for hard crowd-control in the form of a Stun, and Garrote for damage-over-time and a crippling Silence. It is important for players to recognize which opener will best suit Valeera's needs at that exact moment, and being able to recognize this is an integral step in pursuing mastery of Valeera's kit."
+  ],
+  "strengths_and_weaknesses": {
+    "strengths": [
+      "Very high skill ceiling",
+      "Anti-Assassin, can take down high priority targets deep within the backline",
+      "Exceptional at roaming and ganking",
+      "Diverse kit with lots of utility",
+      "Potential for various playstyles",
+      "Strong crowd control",
+      "High HP pool"
+    ],
+    "weaknesses": [
+      "Dependent on Level 4 and 7 Talents",
+      "Weak PvE",
+      "Particularly susceptible to heavy crowd-control",
+      "Very hard learning curve",
+      "Incredibly weak when revealed",
+      "Suffers against coordinated teams"
+    ]
+  },
+  "synergies_and_counters": {
+    "synergies": {
+      "heroes": [
+        "Garrosh",
+        "E.T.C.",
+        "Thrall",
+        "Jaina",
+        "Abathur"
+      ],
+      "text": [
+        "Valeera peforms best with Heroes who have a reliable source of crowd-control, high burst damage, or both. Besides those, Garrosh and E.T.C. are good partners, because they can easily displace an enemy for Valeera to silence and kill. Furthermore, Abathur is a great pick with her. He will turn Valeera into an even more dangerous roamer, capable of killing targets anywhere before they leave silence."
+      ]
+    },
+    "counters": {
+      "heroes": [
+        "E.T.C.",
+        "Arthas",
+        "Medivh",
+        "Lúcio"
+      ],
+      "text": [
+        "Valeera is countered by Heroes who are able to easily break her from Stealth, as this will prevent her from being able to cast any of her opener abilities. She also is very susceptible to crowd-control as her overextended positioning within the enemy backline will often cause her to be quickly taken down once rendered immobile."
+      ]
+    }
+  },
+  "maps": {
+    "stronger": [
+      "Blackheart's Bay",
+      "Cursed Hollow",
+      "Dragon Shire",
+      "Sky Temple",
+      "Warhead Junction"
+    ],
+    "average": [
+      "Alterac Pass",
+      "Battlefield of Eternity",
+      "Braxis Holdout",
+      "Garden of Terror",
+      "Haunted Mines",
+      "Infernal Shrines",
+      "Towers of Doom",
+      "Hanamura Temple",
+      "Volskaya Foundry"
+    ],
+    "weaker": [
+      "Tomb of the Spider Queen"
+    ],
+    "text": [
+      "Valeera is best suited for larger maps with multiple Objective locations, as she will be able to roam around the Battleground looking for vulnerable enemy Heroes. Due to her limited waveclear and overall PvE potential she tends to suffer on maps where clearing large amounts of enemy Minions or Mercenaries is of high priority."
+    ]
+  },
+  "tips_and_tricks": [
+    "Only use Blade Flurry for PvE purposes or if you started a combo with Ambush, or you will run out of energy very quickly.",
+    "The Unrevealable portion of Vanish allows Valeera to pass through other units, and may be used mid-fight to trick enemies with new positioning.",
+    "Do not hesitate to use Sinister Strike to dodge powerful enemy skillshots or even to disengage from a losing fight.",
+    "Resist the temptation to use Cheap Shot to lock down enemies. This ability is mainly used for the blind. It is better to use Garrote to crowd control.",
+    "Try to use Eviscerate when 3 Combo Points are available to maximize its damage output.",
+    "The Silence portion of Garrote can be used to interrupt an enemy's channeled ability.",
+    "Do not be afraid to use Cloak of Shadows liberally, as the cooldown is rather short for a Heroic Ability. In 1v1 scenarios, Cloak of Shadows should be used just as Garrote's silence ends, so enemies cannot interrupt your damage with abilities.",
+    "See our Abilities page for further information »"
+  ],
+  "role_in_the_current_meta": [
+    "Valeera is a great counter-pick against low-Health, high-priority targets; particularly Assassins known for their massive damage output such as Valla or Kael'thas. Valeera's damage and utility works best as a followup, first allowing her team to initiate before heading into the mix herself. She pairs excellently with Heroes who provide reliable crowd-control alongside high burst damage. When attempting to enter combat, it is incredibly important for Valeera to avoid all damage (particularly area of effect), as this will break her from Stealth and ruin her chance to get off an opener Ability.",
+    "Due to her relatively weak PvE and her strong ganking potential, Valeera should spend most of the match roaming between lanes, looking for overextended enemy Heroes to pick off. Despite the fact that Valeera's true potential is best unfolded when she is able to roam and rotate between lanes, she is a respectable solo laner and can be played there if no other options are available for your team."
+  ]
+}
