@@ -1,15 +1,24 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 import { engine, heroes } from './data'
 import { MODES, TEAM_SIZE, type Mode } from './model'
 import { roleIcon } from './heroAssets'
 import HeroPicker from './HeroPicker'
 import TeamGraph, { type Preview } from './TeamGraph'
+import TeamList from './TeamList'
+
+// Below this width the graph's targets get too small to tap: show the team as a list.
+const narrowQuery = window.matchMedia('(max-width: 640px)')
+const onNarrowChange = (cb: () => void) => {
+  narrowQuery.addEventListener('change', cb)
+  return () => narrowQuery.removeEventListener('change', cb)
+}
 
 export default function App() {
   const [mode, setMode] = useState<Mode>('quick_match')
   const [team, setTeam] = useState<string[]>(Array(TEAM_SIZE).fill(''))
   const [pickerSlot, setPickerSlot] = useState<number | null>(null)
   const [preview, setPreview] = useState<Preview | null>(null)
+  const narrow = useSyncExternalStore(onNarrowChange, () => narrowQuery.matches)
 
   const teamKey = team.filter(Boolean).join(',')
   // Memoized: hovering re-renders often, the team rarely changes.
@@ -66,19 +75,33 @@ export default function App() {
           )}
         </p>
 
-        <TeamGraph
-          slots={slots}
-          mode={mode}
-          score={current?.score ?? null}
-          links={current?.links ?? []}
-          suggestions={suggestions}
-          preview={preview}
-          heroBySlug={heroBySlug}
-          onPreview={setPreview}
-          onApply={put}
-          onOpen={setPickerSlot}
-          onRemove={(slot) => put(slot, '')}
-        />
+        {narrow ? (
+          <TeamList
+            slots={slots}
+            mode={mode}
+            score={current?.score ?? null}
+            links={current?.links ?? []}
+            suggestions={suggestions}
+            heroBySlug={heroBySlug}
+            onApply={put}
+            onOpen={setPickerSlot}
+            onRemove={(slot) => put(slot, '')}
+          />
+        ) : (
+          <TeamGraph
+            slots={slots}
+            mode={mode}
+            score={current?.score ?? null}
+            links={current?.links ?? []}
+            suggestions={suggestions}
+            preview={preview}
+            heroBySlug={heroBySlug}
+            onPreview={setPreview}
+            onApply={put}
+            onOpen={setPickerSlot}
+            onRemove={(slot) => put(slot, '')}
+          />
+        )}
       </main>
 
       {pickerSlot !== null && (

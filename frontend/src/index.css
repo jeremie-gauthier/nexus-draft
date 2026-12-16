@@ -72,6 +72,7 @@ h1 {
   border-radius: 999px;
 }
 .modes button {
+  white-space: nowrap;
   color: var(--muted);
   background: none;
   border: 0;
@@ -110,6 +111,27 @@ h1 {
 @media (max-width: 900px) {
   .picker-open main {
     margin-right: 0;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 20px 16px 40px;
+  }
+  .modes {
+    width: 100%;
+  }
+  .modes button {
+    flex: 1;
+    padding: 6px 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
