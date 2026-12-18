@@ -8,6 +8,7 @@ import Summon from './Summon'
 import Vortex from './Vortex'
 import TeamGraph, { type Preview } from './TeamGraph'
 import TeamList from './TeamList'
+import { place } from './twins'
 
 // Below this width the graph's targets get too small to tap: show the team as a list.
 const narrowQuery = window.matchMedia('(max-width: 640px)')
@@ -37,7 +38,7 @@ export default function App() {
   )
 
   const put = (slot: number, slug: string) => {
-    setTeam((t) => t.map((s, j) => (j === slot ? slug : s)))
+    setTeam((t) => place(t, slot, slug, (next) => engine.recommend(next.filter(Boolean), mode).score))
     setPreview(null)
     setPickerSlot(null)
   }
