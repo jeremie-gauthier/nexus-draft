@@ -202,23 +202,23 @@
 .team-graph .stream .lilac {
   fill: #d9ccff;
 }
-/* Bonds form once the hero has arrived (~0.6 s). */
+/* Bonds start forming at 0.2 s, while the new portrait is still shining in. */
 .team-graph .stream circle {
-  animation: stream 0.33s ease-in-out calc(0.6s + var(--d)) backwards;
+  animation: stream 0.25s ease-in-out calc(0.2s + var(--d)) backwards;
 }
 .team-graph .stream .landing {
   fill: url(#nebula);
   transform-box: fill-box;
   transform-origin: center;
   filter: none;
-  animation: landing 0.3s ease-out 1.08s backwards;
+  animation: landing 0.25s ease-out 0.55s backwards;
 }
 /* The bond is drawn behind the lead mote (same delay, duration and easing), then flares once. */
 .team-graph .edge {
   stroke-dasharray: var(--len);
   animation:
-    bond 0.33s ease-in-out 0.6s backwards,
-    flare 0.35s ease-out 0.93s;
+    bond 0.25s ease-in-out 0.2s backwards,
+    flare 0.3s ease-out 0.45s;
 }
 
 @keyframes landing {
@@ -276,7 +276,7 @@
     animation: none;
   }
   .team-graph .edge {
-    animation: glow-in 0.35s ease-out 0.6s backwards;
+    animation: glow-in 0.3s ease-out 0.2s backwards;
   }
 }
 @keyframes glow-in {
