@@ -4,9 +4,12 @@ const base = import.meta.env.BASE_URL
 
 export const portrait = (slug: string) => `${base}heroes/${slug}.jpg`
 
+/** Key naming a role's icon and frame style, e.g. "ranged-assassin". */
 // Icy Veins' "Offlaner" (also the required role "Offlaner/Bruiser") has no in-game icon: it plays as a Bruiser.
-export const roleIcon = (role: string) =>
-  `${base}roles/${role.startsWith('Offlaner') ? 'bruiser' : role.toLowerCase().replace(' ', '-')}.png`
+export const roleKey = (role: string) =>
+  role.startsWith('Offlaner') ? 'bruiser' : role.toLowerCase().replace(' ', '-')
+
+export const roleIcon = (role: string) => `${base}roles/${roleKey(role)}.png`
 
 /** Display order of roles; a mode uses either Offlaner or Bruiser. */
 export const ROLES = ['Tank', 'Bruiser', 'Offlaner', 'Healer', 'Support', 'Ranged Assassin', 'Melee Assassin']

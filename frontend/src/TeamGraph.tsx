@@ -2,6 +2,7 @@ import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
 import type { Candidate, Hero, Link, Mode } from './model'
 import { signed } from './format'
 import { portrait, roleIcon } from './heroAssets'
+import RoleFrame from './RoleFrame'
 import './TeamGraph.css'
 
 /** A hero shown in a slot before being picked: from a bubble or from the picker. */
@@ -221,7 +222,7 @@ function HeroDisc({
     <>
       <circle className="disc" cx={x} cy={y} r={R} />
       <RoundImage href={portrait(slug)} at={at} r={R} />
-      <circle className="frame" cx={x} cy={y} r={R} />
+      <RoleFrame role={role} at={at} r={R} />
       <rect className="name-pill" x={x - pill / 2} y={y + R - 14} width={pill} height={26} rx={13} />
       <text className="name" x={x} y={y + R + 5}>
         {name}

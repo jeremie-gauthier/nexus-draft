@@ -55,19 +55,15 @@
   stroke: var(--arcane);
   stroke-width: 2.5;
 }
-.team-graph .hero .frame {
-  fill: none;
-  stroke: var(--arcane);
-  stroke-width: 3;
-  transition: stroke 0.15s;
-}
-.team-graph .hero:hover .frame,
-.team-graph .hero:focus-visible .frame {
-  stroke: var(--gold);
-}
+/* The frame itself depends on the hero's role (RoleFrame.css); a preview keeps a plain dashed ember ring. */
 .team-graph .hero.ghost .frame {
   stroke: var(--ember);
+  stroke-width: 3;
   stroke-dasharray: 8 5;
+  filter: none;
+}
+.team-graph .hero.ghost .ornaments {
+  display: none;
 }
 .team-graph .hero .name {
   font:
