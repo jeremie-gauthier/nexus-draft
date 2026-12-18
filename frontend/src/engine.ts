@@ -29,6 +29,9 @@ const REQUIRED_ROLES: [label: string, roles: string[]][] = [
  * elsewhere it only nudges the ranking; ARAM heroes are imposed, so roles are ignored there.
  * Judgment call: 3 = more than a full synergy pair.
  */
+/** At most this many heroes per role (2 otherwise): the flex slot never takes a second Tank, Melee Assassin or Support. */
+const ROLE_CAP: Record<string, number> = { Tank: 1, 'Melee Assassin': 1, Support: 1 }
+
 const roleWeight = (mode: Mode) => (mode === 'master' ? 3 : mode === 'aram' ? 0 : 1)
 
 /** Whether the team composition counts in this mode. */
@@ -66,6 +69,40 @@ export function createEngine({ heroes, synergies }: HotsData) {
   const tierPoints = (slug: string, mode: Mode) => TIER_POINTS[tierOf(bySlug.get(slug), mode) ?? ''] ?? 0
   const cover = (team: string[], mode: Mode) => bestCover(team.map((s) => bySlug.get(s)?.ranks[mode]?.roles ?? []))
   const rolePoints = (team: string[], mode: Mode) => bits(cover(team, mode)) * roleWeight(mode)
+  const mainRole = (slug: string, mode: Mode) => bySlug.get(slug)?.ranks[mode]?.roles[0] ?? ''
+
+  /** Whether a team still fits the well-rounded template: role caps, and a single flex role doubled. */
+  function fitsTemplate(team: string[], mode: Mode) {
+    const counts = new Map<string, number>()
+    for (const s of team) {
+      const role = mainRole(s, mode).replace('Offlaner', 'Bruiser')
+      if (role) counts.set(role, (counts.get(role) ?? 0) + 1)
+    }
+    const counted = [...counts]
+    return counted.every(([role, n]) => n <= (ROLE_CAP[role] ?? 2)) && counted.filter(([, n]) => n > 1).length <= 1
+  }
+
+  /**
+   * The suggestions for one slot, best first: heroes filling a missing role, then the best of other roles,
+   * one per role, then the best left.
+   */
+  function pick(eligible: Candidate[], mode: Mode): Candidate[] {
+    const chosen: Candidate[] = []
+    const roles = new Set<string>()
+    const take = (ok: (c: Candidate) => boolean) => {
+      for (const c of eligible) {
+        if (chosen.length === CANDIDATES_PER_SLOT) return
+        if (chosen.includes(c) || !ok(c)) continue
+        chosen.push(c)
+        roles.add(mainRole(c.slug, mode))
+      }
+    }
+    const newRole = (c: Candidate) => !roles.has(mainRole(c.slug, mode))
+    take((c) => c.role_gain > 0 && newRole(c))
+    take(newRole)
+    take(() => true)
+    return chosen
+  }
 
   /** Checks a team: 0 to 5 known, distinct heroes. */
   function validate(team: string[]) {
@@ -142,10 +179,16 @@ export function createEngine({ heroes, synergies }: HotsData) {
     const slots: (string | null)[] = team.length < TEAM_SIZE ? [null, ...team] : team
     const swaps: Swap[] = slots.map((replace) => ({
       replace,
-      // A swap must improve the team and keep or add at least one synergy.
-      candidates: candidates(team, replace, mode)
-        .filter((c) => c.gain > 0 && c.partners.length)
-        .slice(0, CANDIDATES_PER_SLOT),
+      // A swap must improve the team, keep or add at least one synergy and, where roles count, fit the template.
+      candidates: pick(
+        candidates(team, replace, mode).filter(
+          (c) =>
+            c.gain > 0 &&
+            c.partners.length &&
+            (!countsRoles(mode) || fitsTemplate([...team.filter((s) => s !== replace), c.slug], mode)),
+        ),
+        mode,
+      ),
     }))
 
     return { score: synergy + tier + role, synergy, tier, role, missing_roles, links, swaps }

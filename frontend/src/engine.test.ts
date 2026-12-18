@@ -51,7 +51,8 @@ describe('recommend', () => {
   })
 
   it('reorders candidates by tier', () => {
-    const r = qm(['a', 'b', 'x'])
+    // ARAM: no role caps, so a third Ranged Assassin may come.
+    const r = engine.recommend(['a', 'b', 'x'], 'aram')
     // f: 1 synergy + S (+2) = 3; d: 2 synergies + D (-2) = 0, dropped; e beats c on map_score.
     expect(slugs(r, 'x')).toEqual(['f', 'e', 'c'])
     const [f] = swap(r, 'x').candidates
@@ -100,6 +101,50 @@ describe('recommend', () => {
     ])
     const aram = engine.recommend(['c', 'x'], 'aram')
     expect([aram.role, aram.missing_roles.length]).toEqual([0, 0])
+  })
+})
+
+describe('recommend: role variety', () => {
+  // Around a (Ranged Assassin): b, f (S) and e (map_score) are Ranged Assassins too,
+  // t and u are Tanks and g a Bruiser, all with a synergy.
+  const varied = createEngine({
+    heroes: [
+      ranked('a', 'B', 0),
+      ranked('b', 'B', 0),
+      ranked('f', 'S', 0),
+      ranked('e', 'A', 2),
+      ranked('t', 'B', 0, 'Tank'),
+      ranked('u', 'B', 0, 'Tank'),
+      ranked('g', 'A', 0, 'Bruiser'),
+    ],
+    synergies: [
+      ['f', 'a'],
+      ['e', 'a'],
+      ['t', 'a'],
+      ['g', 'a'],
+      ['u', 'a'],
+    ],
+  })
+  const suggested = (team: string[], mode: Mode = 'quick_match') =>
+    varied.recommend(team, mode).swaps[0].candidates.map((c) => c.slug)
+
+  it('puts heroes filling a missing role first, one per role', () => {
+    // t (+2) comes before f (+3, the best gain) because it fills the missing Tank; u is a second Tank.
+    expect(suggested(['a'])).toEqual(['g', 't', 'f'])
+  })
+
+  it('caps the roles: one Tank, and a single flex role doubled', () => {
+    // f or e would be a third Ranged Assassin; t and u are alternatives for the one Tank place.
+    expect(suggested(['a', 'b'])).toEqual(['g', 't', 'u'])
+    // With two Tanks, an empty slot gets nothing; the second Tank is offered a replacement, never a Tank.
+    const r = varied.recommend(['a', 't', 'u'], 'quick_match')
+    expect(r.swaps[0].candidates).toEqual([])
+    expect(r.swaps.find((s) => s.replace === 'u')!.candidates.map((c) => c.slug)).toEqual(['g', 'f', 'e'])
+  })
+
+  it('without missing roles to fill, still spreads the roles', () => {
+    // ARAM ignores roles: f (3), g (2) and t (1) are the best of their roles; e (2) loses to the Tank.
+    expect(suggested(['a', 'b'], 'aram')).toEqual(['f', 'g', 't'])
   })
 })
 
