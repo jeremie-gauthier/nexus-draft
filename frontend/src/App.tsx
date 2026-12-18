@@ -3,6 +3,8 @@ import { engine, heroes } from './data'
 import { MODES, TEAM_SIZE, type Mode } from './model'
 import { roleIcon } from './heroAssets'
 import HeroPicker from './HeroPicker'
+import Summon from './Summon'
+import Vortex from './Vortex'
 import TeamGraph, { type Preview } from './TeamGraph'
 import TeamList from './TeamList'
 
@@ -51,6 +53,11 @@ export default function App() {
           <div className="modes" role="group" aria-label="Mode de jeu">
             {Object.entries(MODES).map(([m, label]) => (
               <button key={m} aria-pressed={m === mode} onClick={() => setMode(m as Mode)}>
+                {/* The chosen mode holds a Nexus vortex; gradients come from the team view's NexusDefs. */}
+                <svg className="vx" viewBox="-60 -60 120 120" aria-hidden="true">
+                  <Vortex at={[0, 0]} r={60} />
+                  {m === mode && <Summon at={[0, 0]} r={20} />}
+                </svg>
                 {label}
               </button>
             ))}

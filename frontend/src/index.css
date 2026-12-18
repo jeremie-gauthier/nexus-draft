@@ -67,22 +67,65 @@ h1 {
   display: flex;
   gap: 4px;
   padding: 4px;
-  background: #0008;
-  border: 1px solid #ffffff1a;
+  background: #070920cc;
+  border: 1px solid #36d6ff33;
   border-radius: 999px;
 }
 .modes button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   white-space: nowrap;
   color: var(--muted);
   background: none;
   border: 0;
   padding: 6px 16px;
   border-radius: 999px;
+  transition:
+    color 0.25s,
+    box-shadow 0.35s;
 }
+.modes button:not([aria-pressed='true']):hover {
+  color: var(--text);
+}
+/* The chosen mode: a dormant vortex (Vortex.tsx) opens behind its label as a summon plays (Summon.tsx). */
 .modes button[aria-pressed='true'] {
-  color: var(--abyss);
-  background: var(--nexus);
+  color: #fff;
   font-weight: 700;
+  text-shadow:
+    0 0 6px var(--abyss),
+    0 0 10px var(--abyss);
+  background: radial-gradient(ellipse at center, #1e2470, #0b0d29);
+  box-shadow:
+    inset 0 0 0 1.5px #36d6ffaa,
+    0 0 12px #36d6ff55;
+}
+.modes .vx {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  overflow: visible;
+  scale: 0;
+  rotate: -180deg;
+  transition:
+    scale 0.5s cubic-bezier(0.2, 1.3, 0.4, 1),
+    rotate 0.5s ease-out;
+}
+.modes button[aria-pressed='true'] .vx {
+  scale: 1;
+  rotate: 0deg;
+}
+/* Only the swirl and its motes: no disc edge or "+" behind the label. */
+.modes .vortex .void,
+.modes .vortex .plus {
+  display: none;
+}
+.modes .vortex .swirl {
+  opacity: 0.8;
 }
 
 .status {
@@ -129,13 +172,16 @@ h1 {
   .modes {
     width: 100%;
   }
+  /* Sized by label, so "Partie rapide" is not clipped by the vortex's overflow: hidden. */
   .modes button {
-    flex: 1;
+    flex: auto;
     padding: 6px 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  main {
+  main,
+  .modes button,
+  .modes .vx {
     transition: none;
   }
 }
