@@ -52,7 +52,7 @@
 .role-frame .spin {
   transform-box: fill-box;
   transform-origin: center;
-  /* spin: keyframes shared with the graph (TeamGraph.css). */
+  /* spin: shared keyframes (index.css). */
   animation: spin var(--period) linear infinite;
 }
 .role-frame.bruiser .spin {

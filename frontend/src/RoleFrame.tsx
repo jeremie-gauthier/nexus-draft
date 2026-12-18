@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { cssVars } from './cssVars'
 import { roleKey } from './heroAssets'
 import './RoleFrame.css'
 
@@ -8,12 +9,11 @@ const TAU = 2 * Math.PI
 const angles = (n: number, offset = 0) => Array.from({ length: n }, (_, k) => offset + (k / n) * TAU)
 const polar = ([x, y]: Point, a: number, r: number): Point => [x + Math.cos(a) * r, y + Math.sin(a) * r]
 const points = (ps: Point[]) => ps.map((p) => p.join(',')).join(' ')
-const period = (s: number) => ({ '--period': `${s}s` }) as CSSProperties
 
 /** A spinning group; the invisible circle centres its box on the hero, so it turns in place. */
 function Spin({ at: [x, y], r, seconds, children }: { at: Point; r: number; seconds: number; children: ReactNode }) {
   return (
-    <g className="spin" style={period(seconds)}>
+    <g className="spin" style={cssVars({ '--period': `${seconds}s` })}>
       <circle className="box" cx={x} cy={y} r={r} />
       {children}
     </g>

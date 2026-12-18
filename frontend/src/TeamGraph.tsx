@@ -1,8 +1,12 @@
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 import type { Candidate, Hero, Link, Mode } from './model'
 import { signed } from './format'
 import { portrait, roleIcon } from './heroAssets'
+import NexusDefs from './NexusDefs'
 import RoleFrame from './RoleFrame'
+import Summon from './Summon'
+import Vortex from './Vortex'
+import { cssVars } from './cssVars'
 import './TeamGraph.css'
 
 /** A hero shown in a slot before being picked: from a bubble or from the picker. */
@@ -75,10 +79,8 @@ function Segment({
 /** Visible length of a bond between two hero discs. */
 const length = (a: Point, b: Point) => Math.hypot(b[0] - a[0], b[1] - a[1]) - 2 * R
 
-// Nexus effects: CSS animations that play once when their element mounts (see TeamGraph.css).
-const vars = (v: Record<string, string | number>) => v as CSSProperties
-const MOTES = 14,
-  STREAM = 9
+// Bonds form with a stream of motes; a CSS animation that plays once on mount (see TeamGraph.css).
+const STREAM = 9
 
 /** A stream of star motes flowing along a new synergy, from a to b, lighting up b on arrival. */
 function Stream({ from, to }: { from: Point; to: Point }) {
@@ -96,7 +98,7 @@ function Stream({ from, to }: { from: Point; to: Point }) {
             key={k}
             className={k % 3 ? '' : 'lilac'}
             r={1.5 + (k % 3) * 0.7}
-            style={vars({
+            style={cssVars({
               '--x1': `${x1}px`,
               '--y1': `${y1}px`,
               '--mx': `${mx}px`,
@@ -109,59 +111,6 @@ function Stream({ from, to }: { from: Point; to: Point }) {
         )
       })}
       <circle className="landing" cx={to[0]} cy={to[1]} r={R * 1.5} />
-    </g>
-  )
-}
-
-const SWIRLS = [0, 60, 120],
-  ORBITERS = 6
-
-/** An empty slot: a dormant Nexus vortex waiting for a hero. */
-function Vortex({ at: [x, y] }: { at: Point }) {
-  return (
-    <>
-      <circle className="disc" cx={x} cy={y} r={R} />
-      <g className="swirl">
-        {SWIRLS.map((deg) => (
-          <ellipse key={deg} cx={x} cy={y} rx={R * 0.85} ry={R * 0.32} style={{ transform: `rotate(${deg}deg)` }} />
-        ))}
-      </g>
-      {/* Opposite motes share a radius, so the group's centre is the slot's and it spins in place. */}
-      <g className="orbiters">
-        {Array.from({ length: ORBITERS }, (_, k) => {
-          const a = (k / ORBITERS) * 2 * Math.PI,
-            r = R * (0.55 + (k % 3) * 0.15)
-          return <circle key={k} cx={x + Math.cos(a) * r} cy={y + Math.sin(a) * r} r={1.2 + (k % 2)} />
-        })}
-      </g>
-      <path className="plus" d={`M${x - 9} ${y}h18M${x} ${y - 9}v18`} />
-      <rect className="name-pill" x={x - 38} y={y + R - 14} width={76} height={26} rx={13} />
-      <text className="name" x={x} y={y + R + 5}>
-        Choisir
-      </text>
-    </>
-  )
-}
-
-/** A hero arriving in a slot: motes spiral in and a nebula opens; the portrait then shines out of it (.arrive). */
-function Summon({ at: [x, y] }: { at: Point }) {
-  return (
-    <g className="summon" aria-hidden="true" style={vars({ '--cx': `${x}px`, '--cy': `${y}px` })}>
-      <circle className="nebula" cx={x} cy={y} r={R * 1.9} />
-      {Array.from({ length: MOTES }, (_, k) => {
-        const a = (k / MOTES) * 2 * Math.PI,
-          r = R * (2.2 + ((k * 7) % 5) / 6)
-        return (
-          <g key={k} className="orbit" style={vars({ '--d': `${k * 8}ms` })}>
-            <circle
-              className={k % 3 ? 'mote' : 'mote lilac'}
-              cx={x + Math.cos(a) * r}
-              cy={y + Math.sin(a) * r}
-              r={1.5 + (k % 4) * 0.6}
-            />
-          </g>
-        )
-      })}
     </g>
   )
 }
@@ -279,17 +228,8 @@ export default function TeamGraph({
         <clipPath id="round" clipPathUnits="objectBoundingBox">
           <circle cx=".5" cy=".5" r=".5" />
         </clipPath>
-        <radialGradient id="void">
-          <stop offset="0" stopColor="#1e2470" />
-          <stop offset="1" stopColor="#0b0d29" />
-        </radialGradient>
-        <radialGradient id="nebula">
-          <stop offset="0" stopColor="#d9ccff" stopOpacity=".9" />
-          <stop offset=".35" stopColor="var(--nexus)" stopOpacity=".55" />
-          <stop offset=".7" stopColor="var(--arcane)" stopOpacity=".25" />
-          <stop offset="1" stopColor="var(--arcane)" stopOpacity="0" />
-        </radialGradient>
       </defs>
+      <NexusDefs />
 
       {score !== null && (
         <g aria-hidden="true">
@@ -304,7 +244,7 @@ export default function TeamGraph({
 
       {links.map((l) => (
         // --len: the bond's length, so it can be drawn from end to end.
-        <g key={l.a + l.b} style={vars({ '--len': length(pos(slotOf(l.a)), pos(slotOf(l.b))) })}>
+        <g key={l.a + l.b} style={cssVars({ '--len': length(pos(slotOf(l.a)), pos(slotOf(l.b))) })}>
           <Segment
             from={pos(slotOf(l.a))}
             r1={R}
@@ -379,11 +319,17 @@ export default function TeamGraph({
                   role={rank(ghost.slug)?.roles[0]}
                 />
               ) : hero ? null : (
-                <Vortex at={at} />
+                <>
+                  <Vortex at={at} r={R} />
+                  <rect className="name-pill" x={at[0] - 38} y={at[1] + R - 14} width={76} height={26} rx={13} />
+                  <text className="name" x={at[0]} y={at[1] + R + 5}>
+                    Choisir
+                  </text>
+                </>
               )}
             </Pressable>
 
-            {hero && <Summon key={hero.slug} at={at} />}
+            {hero && <Summon key={hero.slug} at={at} r={R} />}
 
             {/* Quick remove, shown while the slot is hovered or focused; a sibling, not nested in the slot button. */}
             {hero && !ghost && (

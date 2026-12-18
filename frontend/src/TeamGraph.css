@@ -77,41 +77,6 @@
   stroke: var(--arcane);
   stroke-width: 1.5;
 }
-/* Empty slot: a dormant Nexus vortex (see Vortex in TeamGraph.tsx) */
-.team-graph .hero.empty .disc {
-  fill: url(#void);
-  stroke: var(--nexus);
-  stroke-opacity: 0.35;
-  stroke-width: 1.5;
-  transition: stroke-opacity 0.3s;
-}
-.team-graph .hero.empty .swirl,
-.team-graph .hero.empty .orbiters,
-.team-graph .hero.empty ellipse {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.team-graph .hero.empty .swirl {
-  opacity: 0.45;
-  animation: spin 14s linear infinite;
-  transition: opacity 0.3s;
-}
-.team-graph .hero.empty ellipse {
-  fill: url(#nebula);
-}
-.team-graph .hero.empty .orbiters {
-  animation: spin 9s linear infinite reverse;
-}
-.team-graph .hero.empty .orbiters circle {
-  fill: var(--nexus);
-  filter: drop-shadow(0 0 3px var(--nexus));
-}
-.team-graph .hero.empty .plus {
-  stroke: #d9ccff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: 0.7;
-}
 .team-graph .hero.empty .name-pill {
   fill: var(--abyss);
   stroke: var(--nexus);
@@ -123,12 +88,6 @@
   font-size: 16px;
   transition: fill 0.2s;
 }
-.team-graph .hero.empty:hover .swirl,
-.team-graph .hero.empty:focus-visible .swirl {
-  opacity: 0.9;
-}
-.team-graph .hero.empty:hover .disc,
-.team-graph .hero.empty:focus-visible .disc,
 .team-graph .hero.empty:hover .name-pill,
 .team-graph .hero.empty:focus-visible .name-pill {
   stroke-opacity: 1;
@@ -136,11 +95,6 @@
 .team-graph .hero.empty:hover .name,
 .team-graph .hero.empty:focus-visible .name {
   fill: var(--text);
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 .team-graph .gem {
   fill: var(--muted);
@@ -213,43 +167,22 @@
   text-anchor: middle;
 }
 
-/* Nexus effects: they play once on mount and end invisible, so their resting state is hidden. */
-.team-graph .summon,
+/* Bond effects: they play once on mount and end invisible, so their resting state is hidden. */
 .team-graph .stream {
   pointer-events: none;
 }
-.team-graph .summon *,
 .team-graph .stream circle {
   opacity: 0;
   transform-box: view-box;
 }
-.team-graph .summon .nebula {
-  fill: url(#nebula);
-  transform-origin: var(--cx) var(--cy);
-  animation: nebula 0.5s ease-out;
-}
-.team-graph .summon .orbit {
-  opacity: 1;
-  transform-origin: var(--cx) var(--cy);
-  animation: orbit 0.35s ease-in var(--d);
-}
-.team-graph .summon .mote {
-  transform-origin: var(--cx) var(--cy);
-  animation: mote 0.35s ease-in var(--d) backwards;
-}
-/* The new portrait stays hidden while the nebula opens, then shines out of it. */
-.team-graph .arrive {
-  animation: arrive 0.3s ease-out 0.28s backwards;
-}
+/* A picked hero hidden under a preview keeps its place, so its arrival does not replay. */
 .team-graph .arrive.hidden {
   visibility: hidden;
 }
-.team-graph .mote,
 .team-graph .stream circle {
   fill: var(--nexus);
   filter: drop-shadow(0 0 4px var(--nexus));
 }
-.team-graph .lilac,
 .team-graph .stream .lilac {
   fill: #d9ccff;
 }
@@ -264,7 +197,6 @@
   filter: none;
   animation: landing 0.3s ease-out 1.08s backwards;
 }
-/* The bond itself shimmers in behind the stream; no "to" frame, so .cut still applies afterwards. */
 /* The bond is drawn behind the lead mote (same delay, duration and easing), then flares once. */
 .team-graph .edge {
   stroke-dasharray: var(--len);
@@ -273,51 +205,6 @@
     flare 0.35s ease-out 0.93s;
 }
 
-@keyframes nebula {
-  from {
-    transform: scale(0.3) rotate(0);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1) rotate(90deg);
-    opacity: 1;
-  }
-  to {
-    transform: scale(1.2) rotate(180deg);
-    opacity: 0;
-  }
-}
-@keyframes orbit {
-  from {
-    transform: rotate(0);
-  }
-  to {
-    transform: rotate(220deg);
-  }
-}
-@keyframes mote {
-  from {
-    transform: scale(1);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  to {
-    transform: scale(0.05);
-    opacity: 0.2;
-  }
-}
-@keyframes arrive {
-  from {
-    opacity: 0;
-    filter: brightness(3);
-  }
-  40% {
-    opacity: 1;
-    filter: brightness(1.6) drop-shadow(0 0 14px var(--nexus));
-  }
-}
 @keyframes landing {
   from {
     opacity: 0;
@@ -365,16 +252,8 @@
   .team-graph * {
     transition: none !important;
   }
-  .team-graph .summon .orbit,
   .team-graph .stream {
     display: none;
-  }
-  .team-graph .hero.empty .swirl,
-  .team-graph .hero.empty .orbiters {
-    animation: none;
-  }
-  .team-graph .summon .nebula {
-    animation-name: glow;
   }
   .team-graph .edge {
     animation: glow-in 0.35s ease-out 0.6s backwards;
@@ -383,10 +262,5 @@
 @keyframes glow-in {
   from {
     opacity: 0;
-  }
-}
-@keyframes glow {
-  50% {
-    opacity: 1;
   }
 }

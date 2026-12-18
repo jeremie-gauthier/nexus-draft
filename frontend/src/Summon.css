@@ -1,0 +1,92 @@
+/* Plays once on mount and ends invisible, so the resting state is hidden. */
+.summon {
+  pointer-events: none;
+}
+.summon * {
+  opacity: 0;
+  transform-box: view-box;
+}
+.summon .nebula {
+  fill: url(#nebula);
+  transform-origin: var(--cx) var(--cy);
+  animation: nebula 0.5s ease-out;
+}
+.summon .orbit {
+  opacity: 1;
+  transform-origin: var(--cx) var(--cy);
+  animation: orbit 0.35s ease-in var(--d);
+}
+.summon .mote {
+  fill: var(--nexus);
+  filter: drop-shadow(0 0 4px var(--nexus));
+  transform-origin: var(--cx) var(--cy);
+  animation: mote 0.35s ease-in var(--d) backwards;
+}
+.summon .lilac {
+  fill: #d9ccff;
+}
+/* The new portrait stays hidden while the nebula opens, then shines out of it. */
+.arrive {
+  animation: arrive 0.3s ease-out 0.28s backwards;
+}
+
+@keyframes nebula {
+  from {
+    transform: scale(0.3) rotate(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1) rotate(90deg);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 0;
+  }
+}
+@keyframes orbit {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(220deg);
+  }
+}
+@keyframes mote {
+  from {
+    transform: scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.05);
+    opacity: 0.2;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    filter: brightness(3);
+  }
+  40% {
+    opacity: 1;
+    filter: brightness(1.6) drop-shadow(0 0 14px var(--nexus));
+  }
+}
+
+/* Reduced motion: no travelling motes, only the nebula's light. */
+@media (prefers-reduced-motion: reduce) {
+  .summon .orbit {
+    display: none;
+  }
+  .summon .nebula {
+    animation-name: glow;
+  }
+}
+@keyframes glow {
+  50% {
+    opacity: 1;
+  }
+}
