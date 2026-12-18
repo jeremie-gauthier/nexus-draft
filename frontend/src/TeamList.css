@@ -76,7 +76,7 @@
   width: 28px;
   height: 28px;
 }
-/* Tier gem: the same diamond as in the graph. */
+/* Tier gem: the same dark seal as in the graph. */
 .team-list .gem {
   position: absolute;
   top: -5px;
@@ -87,24 +87,26 @@
   height: 20px;
   rotate: 45deg;
   border-radius: 3px;
-  background: var(--muted);
+  border: 2px solid currentColor;
+  background: var(--abyss);
+  color: #bdb8e8;
+  box-shadow: 0 0 5px color-mix(in srgb, currentColor 60%, transparent);
 }
 .team-list .gem span {
   rotate: -45deg;
   font:
-    700 13px/1 'Barlow Semi Condensed',
-    sans-serif;
-  color: var(--abyss);
+    400 13px/1 'Marcellus',
+    serif;
 }
 .team-list .gem.t-S {
-  background: var(--gold);
+  color: var(--gold);
 }
 .team-list .gem.t-A {
-  background: var(--nexus);
+  color: var(--nexus);
 }
 .team-list .gem.t-C,
 .team-list .gem.t-D {
-  background: #8a6f9e;
+  color: #a98bbd;
 }
 
 .team-list .name {

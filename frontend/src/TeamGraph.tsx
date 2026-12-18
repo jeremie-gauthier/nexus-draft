@@ -182,9 +182,9 @@ function HeroDisc({
         </image>
       )}
       {tier && (
-        <>
+        <g className={`tier t-${tier}`}>
           <rect
-            className={`gem t-${tier}`}
+            className="gem"
             x={x + 30}
             y={y - 56}
             width={24}
@@ -195,7 +195,7 @@ function HeroDisc({
           <text className="gem-text" x={x + 42} y={y - 39}>
             {tier}
           </text>
-        </>
+        </g>
       )}
     </>
   )

@@ -104,24 +104,31 @@
 .team-graph .hero.empty:focus-visible .name {
   fill: var(--text);
 }
+.team-graph .tier {
+  color: #bdb8e8;
+}
+.team-graph .tier.t-S {
+  color: var(--gold);
+}
+.team-graph .tier.t-A {
+  color: var(--nexus);
+}
+.team-graph .tier.t-C,
+.team-graph .tier.t-D {
+  color: #a98bbd;
+}
+/* A dark seal rimmed with the tier's light, like the role seals. */
 .team-graph .gem {
-  fill: var(--muted);
-}
-.team-graph .gem.t-S {
-  fill: var(--gold);
-}
-.team-graph .gem.t-A {
-  fill: var(--nexus);
-}
-.team-graph .gem.t-C,
-.team-graph .gem.t-D {
-  fill: #8a6f9e;
+  fill: var(--abyss);
+  stroke: currentColor;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 60%, transparent));
 }
 .team-graph .gem-text {
   font:
-    700 14px 'Barlow Semi Condensed',
-    sans-serif;
-  fill: var(--abyss);
+    400 15px 'Marcellus',
+    serif;
+  fill: currentColor;
   text-anchor: middle;
 }
 
