@@ -15,23 +15,12 @@ type Props = {
   recommended: Candidate[]
   onPreview: (c: Candidate | null) => void
   onPick: (slug: string) => void
-  onRemove: () => void
   onClose: () => void
 }
 
 const TIERS = 'SABCD'
 
-export default function HeroPicker({
-  team,
-  replacing,
-  mode,
-  heroes,
-  recommended,
-  onPreview,
-  onPick,
-  onRemove,
-  onClose,
-}: Props) {
+export default function HeroPicker({ team, replacing, mode, heroes, recommended, onPreview, onPick, onClose }: Props) {
   const [query, setQuery] = useState('')
   const picked = team.filter(Boolean)
   // Not memoized: scoring 91 heroes takes well under a millisecond.
@@ -99,11 +88,6 @@ export default function HeroPicker({
           placeholder="Rechercher un héros"
           aria-label="Rechercher un héros"
         />
-        {replacing && (
-          <button className="remove" onClick={onRemove}>
-            Retirer {replacing.name} de l'équipe
-          </button>
-        )}
       </div>
       <div className="body" onMouseLeave={() => onPreview(null)}>
         {groups.length === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}

@@ -108,7 +108,6 @@ export default function App() {
           recommended={suggestions[pickerSlot]}
           onPreview={(c) => setPreview(c && { slot: pickerSlot, candidate: c })}
           onPick={(slug) => put(pickerSlot, slug)}
-          onRemove={() => put(pickerSlot, '')}
           onClose={closePicker}
         />
       )}
