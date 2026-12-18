@@ -38,10 +38,15 @@
 .team-graph .edge.cut {
   opacity: 0.12;
 }
+/* Bonds still forming: cyan motes flowing toward the partners. */
 .team-graph .preview-edge {
-  stroke: var(--ember);
+  stroke: var(--nexus);
   stroke-width: 2;
-  stroke-dasharray: 6 6;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 4px var(--nexus));
+  animation: march 2.5s linear infinite;
 }
 .team-graph .tether {
   stroke: var(--ember);
@@ -55,12 +60,23 @@
   stroke: var(--arcane);
   stroke-width: 2.5;
 }
-/* The frame itself depends on the hero's role (RoleFrame.css); a preview keeps a plain dashed ember ring. */
+/* The frame itself depends on the hero's role (RoleFrame.css); a preview is a translucent apparition in a turning ring of lilac motes. */
+.team-graph .hero.ghost image {
+  opacity: 0.6;
+}
 .team-graph .hero.ghost .frame {
-  stroke: var(--ember);
-  stroke-width: 3;
-  stroke-dasharray: 8 5;
-  filter: none;
+  stroke: #d9ccff;
+  stroke-width: 2.5;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px #b9a6ff);
+  animation: march 3s linear infinite;
+}
+/* -60 is a whole number of both dash patterns (10 and 12), so the loop is seamless. */
+@keyframes march {
+  to {
+    stroke-dashoffset: -60;
+  }
 }
 .team-graph .hero.ghost .ornaments {
   display: none;
@@ -254,6 +270,10 @@
   }
   .team-graph .stream {
     display: none;
+  }
+  .team-graph .preview-edge,
+  .team-graph .hero.ghost .frame {
+    animation: none;
   }
   .team-graph .edge {
     animation: glow-in 0.35s ease-out 0.6s backwards;
