@@ -1,5 +1,7 @@
 .hero-picker {
   position: fixed;
+  /* Above the sticky status bar. */
+  z-index: 10;
   top: 0;
   right: 0;
   bottom: 0;

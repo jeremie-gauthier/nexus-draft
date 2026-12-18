@@ -68,13 +68,20 @@ export default function App() {
 
         <p className="status">
           {countsRoles(mode) && <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />}
+          {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
+          {narrow && current && (
+            <span className="score">
+              <span aria-hidden="true">score</span>
+              <span className="sr-only">score d'équipe</span>
+              <strong>{current.score}</strong>
+            </span>
+          )}
         </p>
 
         {narrow ? (
           <TeamList
             slots={slots}
             mode={mode}
-            score={current?.score ?? null}
             links={current?.links ?? []}
             suggestions={suggestions}
             heroBySlug={heroBySlug}

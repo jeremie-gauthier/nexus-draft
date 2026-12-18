@@ -220,6 +220,40 @@ h1 {
   .modes {
     width: 100%;
   }
+  /* A frosted bar that stays on top while scrolling the team: role seals on the left, score on the right. */
+  .status {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    align-items: center;
+    margin: 14px -16px 0;
+    padding: 10px 16px;
+    background: #0d0f2ecc;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #36d6ff33;
+    box-shadow: 0 8px 20px #0006;
+  }
+  .status:empty {
+    display: none;
+  }
+  .status .score {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    margin-left: auto;
+    font:
+      600 11px/1 'Barlow Semi Condensed',
+      sans-serif;
+  }
+  /* Hammered gold, like the title. */
+  .status .score strong {
+    font:
+      400 38px/1 'Marcellus',
+      serif;
+    background: linear-gradient(180deg, #fff6d2 0%, var(--gold) 45%, #a07a2e 55%, #f3d98a 100%);
+    background-clip: text;
+    color: transparent;
+  }
   /* Sized by label, so "Partie rapide" is not clipped by the vortex's overflow: hidden. */
   .modes button {
     flex: auto;

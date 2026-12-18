@@ -13,7 +13,6 @@ const R = 52
 type Props = {
   slots: (Hero | null)[]
   mode: Mode
-  score: number | null
   links: Link[]
   /** Suggested replacements per slot. */
   suggestions: Candidate[][]
@@ -24,17 +23,7 @@ type Props = {
 }
 
 /** Small-screen version of TeamGraph: one row per slot, synergies as partner portraits. */
-export default function TeamList({
-  slots,
-  mode,
-  score,
-  links,
-  suggestions,
-  heroBySlug,
-  onApply,
-  onOpen,
-  onRemove,
-}: Props) {
+export default function TeamList({ slots, mode, links, suggestions, heroBySlug, onApply, onOpen, onRemove }: Props) {
   const partnersOf = (slug: string) =>
     links
       .filter((l) => l.a === slug || l.b === slug)
@@ -45,12 +34,6 @@ export default function TeamList({
       <svg className="defs" aria-hidden="true">
         <NexusDefs />
       </svg>
-      {score !== null && (
-        <p className="score">
-          <span className="sr-only">score d'équipe </span>
-          <strong>{score}</strong>
-        </p>
-      )}
       <ol>
         {slots.map((hero, i) => {
           const rank = hero?.ranks[mode]

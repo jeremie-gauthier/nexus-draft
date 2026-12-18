@@ -1,18 +1,3 @@
-.team-list .score {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-weight: 600;
-}
-.team-list .score strong {
-  font:
-    400 44px/1 'Marcellus',
-    serif;
-  color: var(--text);
-}
-
 .team-list ol {
   list-style: none;
   margin: 8px 0 0;

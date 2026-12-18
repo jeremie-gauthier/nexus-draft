@@ -45,3 +45,22 @@
 .role-seals .on .icon {
   background: var(--abyss);
 }
+
+/* Mobile: smaller seals, to share the sticky status bar with the score. */
+@media (max-width: 640px) {
+  .role-seals {
+    gap: 14px;
+    padding-left: 0;
+  }
+  .role-seals .seal {
+    font-size: 12px;
+  }
+  .role-seals .gem {
+    width: 26px;
+    height: 26px;
+  }
+  .role-seals .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
