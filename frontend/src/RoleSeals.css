@@ -1,0 +1,47 @@
+.role-seals {
+  display: flex;
+  gap: 22px;
+  padding-left: 6px;
+}
+.role-seals .seal {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1;
+}
+.role-seals .gem {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  rotate: 45deg;
+  border-radius: 5px;
+  border: 2px solid #d9ccff44;
+  background: var(--abyss);
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.role-seals .icon {
+  width: 22px;
+  height: 22px;
+  rotate: -45deg;
+  background: #d9ccff44;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+/* Missing: an empty socket, its name muted. Covered: the gem is set, in the role's colour (from .role-frame). */
+.role-seals .seal:not(.on) {
+  color: var(--muted);
+}
+.role-seals .on .gem {
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: 0 0 12px color-mix(in srgb, currentColor 70%, transparent);
+}
+.role-seals .on .icon {
+  background: var(--abyss);
+}

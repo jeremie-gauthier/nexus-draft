@@ -169,20 +169,6 @@ h1 {
   margin: 18px 0 0;
   color: var(--muted);
 }
-.status .missing {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--danger);
-}
-.role-mask {
-  width: 34px;
-  height: 34px;
-  background: var(--danger);
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
-}
 
 @media (max-width: 900px) {
   .picker-open main {

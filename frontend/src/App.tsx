@@ -1,8 +1,9 @@
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import { engine, heroes } from './data'
+import { countsRoles, REQUIRED_ROLE_LABELS } from './engine'
 import { MODES, TEAM_SIZE, type Mode } from './model'
-import { roleIcon } from './heroAssets'
 import HeroPicker from './HeroPicker'
+import RoleSeals from './RoleSeals'
 import Summon from './Summon'
 import Vortex from './Vortex'
 import TeamGraph, { type Preview } from './TeamGraph'
@@ -65,21 +66,7 @@ export default function App() {
         </header>
 
         <p className="status">
-          {current && current.missing_roles.length > 0 && (
-            <span className="missing" role="group" aria-label="Rôles manquants">
-              {current.missing_roles.map((r) => (
-                // The PNG is used as a mask so the icon takes the danger colour.
-                <span
-                  key={r}
-                  className="role-mask"
-                  role="img"
-                  aria-label={r}
-                  title={r}
-                  style={{ maskImage: `url(${roleIcon(r)})` }}
-                />
-              ))}
-            </span>
-          )}
+          {countsRoles(mode) && <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />}
         </p>
 
         {narrow ? (

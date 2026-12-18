@@ -31,6 +31,11 @@ const REQUIRED_ROLES: [label: string, roles: string[]][] = [
  */
 const roleWeight = (mode: Mode) => (mode === 'master' ? 3 : mode === 'aram' ? 0 : 1)
 
+/** Whether the team composition counts in this mode. */
+export const countsRoles = (mode: Mode) => roleWeight(mode) > 0
+
+export const REQUIRED_ROLE_LABELS = REQUIRED_ROLES.map(([label]) => label)
+
 /** S=+2 … B=0 … D=-2: one tier step weighs as much as one synergy direction. */
 const TIER_POINTS: Record<string, number> = { S: 2, A: 1, C: -1, D: -2 }
 
@@ -130,7 +135,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
     const role = rolePoints(team, mode)
     const covered = cover(team, mode)
     // Roles that do not count in this mode are not reported missing.
-    const missing_roles = REQUIRED_ROLES.filter((_, i) => roleWeight(mode) > 0 && !(covered & (1 << i))).map(
+    const missing_roles = REQUIRED_ROLES.filter((_, i) => countsRoles(mode) && !(covered & (1 << i))).map(
       ([label]) => label,
     )
 
