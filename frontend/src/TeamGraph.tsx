@@ -233,9 +233,6 @@ export default function TeamGraph({
 
       {score !== null && (
         <g aria-hidden="true">
-          <text className="score-label" x={CX} y={CY - 96}>
-            score d'équipe
-          </text>
           <text className="score" x={CX} y={CY + 78}>
             {score}
           </text>

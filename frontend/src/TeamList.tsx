@@ -47,7 +47,8 @@ export default function TeamList({
       </svg>
       {score !== null && (
         <p className="score">
-          score d'équipe <strong>{score}</strong>
+          <span className="sr-only">score d'équipe </span>
+          <strong>{score}</strong>
         </p>
       )}
       <ol>

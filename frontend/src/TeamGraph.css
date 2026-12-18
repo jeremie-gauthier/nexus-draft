@@ -16,14 +16,6 @@
   opacity: 0.22;
   text-anchor: middle;
 }
-.team-graph .score-label {
-  font:
-    600 18px 'Barlow Semi Condensed',
-    sans-serif;
-  fill: var(--muted);
-  opacity: 0.8;
-  text-anchor: middle;
-}
 
 .team-graph .edge {
   stroke: var(--nexus);
