@@ -71,7 +71,11 @@ export default function HeroPicker({
         onClick={() => onPick(h.slug)}
       >
         <img src={portrait(h.slug)} alt="" />
-        {tier && <span className={`t t-${tier}`}>{tier}</span>}
+        {tier && (
+          <span className={`tier-seal t-${tier}`}>
+            <span>{tier}</span>
+          </span>
+        )}
         {c && <span className={`g${c.gain > 0 ? '' : ' flat'}`}>{signed(c.gain)}</span>}
         <span className="n">{h.name}</span>
       </button>

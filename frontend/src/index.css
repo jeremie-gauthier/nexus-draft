@@ -175,6 +175,35 @@ h1 {
     margin-right: 0;
   }
 }
+/* A hero's tier as a dark seal rimmed with the tier's light, like the role seals and the graph's tier gems. */
+.tier-seal {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  rotate: 45deg;
+  border-radius: 3px;
+  border: 2px solid currentColor;
+  background: var(--abyss);
+  color: #bdb8e8;
+  box-shadow: 0 0 5px color-mix(in srgb, currentColor 60%, transparent);
+}
+.tier-seal span {
+  rotate: -45deg;
+  font:
+    400 13px/1 'Marcellus',
+    serif;
+}
+.tier-seal.t-S {
+  color: var(--gold);
+}
+.tier-seal.t-A {
+  color: var(--nexus);
+}
+.tier-seal.t-C,
+.tier-seal.t-D {
+  color: #a98bbd;
+}
 .sr-only {
   position: absolute;
   width: 1px;

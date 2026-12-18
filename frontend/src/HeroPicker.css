@@ -124,23 +124,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.hero-picker .chip .t {
+.hero-picker .chip .tier-seal {
   position: absolute;
-  top: 0;
-  right: 6px;
-  min-width: 20px;
-  border-radius: 4px;
-  font:
-    700 12px/18px 'Barlow Semi Condensed',
-    sans-serif;
-  color: var(--abyss);
-  background: var(--muted);
-}
-.hero-picker .chip .t-S {
-  background: var(--gold);
-}
-.hero-picker .chip .t-A {
-  background: var(--nexus);
+  top: 2px;
+  right: 8px;
 }
 .hero-picker .chip .g {
   position: absolute;

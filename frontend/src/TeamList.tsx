@@ -75,7 +75,7 @@ export default function TeamList({
                   </svg>
                   {rank && <img className="role" src={roleIcon(rank.roles[0])} alt={rank.roles[0]} />}
                   {rank && (
-                    <span className={`gem t-${rank.tier}`}>
+                    <span className={`tier-seal t-${rank.tier}`}>
                       <span>{rank.tier}</span>
                     </span>
                   )}
