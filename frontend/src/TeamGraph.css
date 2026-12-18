@@ -81,25 +81,70 @@
   stroke: var(--arcane);
   stroke-width: 1.5;
 }
-.team-graph .hero .hint {
-  font:
-    500 13px 'Barlow Semi Condensed',
-    sans-serif;
-  fill: var(--muted);
-  text-anchor: middle;
-}
+/* Empty slot: a dormant Nexus vortex (see Vortex in TeamGraph.tsx) */
 .team-graph .hero.empty .disc {
-  fill: #0c0e2a;
+  fill: url(#void);
   stroke: var(--nexus);
-  stroke-dasharray: 5 6;
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+  transition: stroke-opacity 0.3s;
+}
+.team-graph .hero.empty .swirl,
+.team-graph .hero.empty .orbiters,
+.team-graph .hero.empty ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.team-graph .hero.empty .swirl {
+  opacity: 0.45;
+  animation: spin 14s linear infinite;
+  transition: opacity 0.3s;
+}
+.team-graph .hero.empty ellipse {
+  fill: url(#nebula);
+}
+.team-graph .hero.empty .orbiters {
+  animation: spin 9s linear infinite reverse;
+}
+.team-graph .hero.empty .orbiters circle {
+  fill: var(--nexus);
+  filter: drop-shadow(0 0 3px var(--nexus));
+}
+.team-graph .hero.empty .plus {
+  stroke: #d9ccff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+.team-graph .hero.empty .name-pill {
+  fill: var(--abyss);
+  stroke: var(--nexus);
+  stroke-opacity: 0.5;
+  transition: stroke-opacity 0.2s;
 }
 .team-graph .hero.empty .name {
   fill: var(--nexus);
   font-size: 16px;
+  transition: fill 0.2s;
+}
+.team-graph .hero.empty:hover .swirl,
+.team-graph .hero.empty:focus-visible .swirl {
+  opacity: 0.9;
 }
 .team-graph .hero.empty:hover .disc,
-.team-graph .hero.empty:focus-visible .disc {
-  stroke: var(--gold);
+.team-graph .hero.empty:focus-visible .disc,
+.team-graph .hero.empty:hover .name-pill,
+.team-graph .hero.empty:focus-visible .name-pill {
+  stroke-opacity: 1;
+}
+.team-graph .hero.empty:hover .name,
+.team-graph .hero.empty:focus-visible .name {
+  fill: var(--text);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .team-graph .gem {
   fill: var(--muted);
@@ -327,6 +372,10 @@
   .team-graph .summon .orbit,
   .team-graph .stream {
     display: none;
+  }
+  .team-graph .hero.empty .swirl,
+  .team-graph .hero.empty .orbiters {
+    animation: none;
   }
   .team-graph .summon .nebula {
     animation-name: glow;
