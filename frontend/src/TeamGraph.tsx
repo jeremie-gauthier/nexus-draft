@@ -1,4 +1,4 @@
-import type { KeyboardEvent, ReactNode } from 'react'
+import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
 import type { Candidate, Hero, Link, Mode } from './model'
 import { signed } from './format'
 import { portrait, roleIcon } from './heroAssets'
@@ -42,6 +42,17 @@ const bubblePos = (i: number, k: number): Point => {
   return [x + ORBIT * Math.cos(a), y + ORBIT * Math.sin(a)]
 }
 
+/** Ends of the line between two circles, stopping at their edges. */
+function ends([x1, y1]: Point, r1: number, [x2, y2]: Point, r2: number): [Point, Point] {
+  const d = Math.hypot(x2 - x1, y2 - y1),
+    ux = (x2 - x1) / d,
+    uy = (y2 - y1) / d
+  return [
+    [x1 + ux * r1, y1 + uy * r1],
+    [x2 - ux * r2, y2 - uy * r2],
+  ]
+}
+
 /** Line between two circles, stopping at their edges. */
 function Segment({
   from,
@@ -56,12 +67,72 @@ function Segment({
   r2: number
   className: string
 }) {
-  const [x1, y1] = from,
-    [x2, y2] = to
-  const d = Math.hypot(x2 - x1, y2 - y1),
-    ux = (x2 - x1) / d,
-    uy = (y2 - y1) / d
-  return <line className={className} x1={x1 + ux * r1} y1={y1 + uy * r1} x2={x2 - ux * r2} y2={y2 - uy * r2} />
+  const [[x1, y1], [x2, y2]] = ends(from, r1, to, r2)
+  return <line className={className} x1={x1} y1={y1} x2={x2} y2={y2} />
+}
+
+/** Visible length of a bond between two hero discs. */
+const length = (a: Point, b: Point) => Math.hypot(b[0] - a[0], b[1] - a[1]) - 2 * R
+
+// Nexus effects: CSS animations that play once when their element mounts (see TeamGraph.css).
+const vars = (v: Record<string, string | number>) => v as CSSProperties
+const MOTES = 14,
+  STREAM = 9
+
+/** A stream of star motes flowing along a new synergy, from a to b, lighting up b on arrival. */
+function Stream({ from, to }: { from: Point; to: Point }) {
+  const [[x1, y1], [x2, y2]] = ends(from, R, to, R)
+  const d = Math.hypot(x2 - x1, y2 - y1)
+  return (
+    <g className="stream" aria-hidden="true">
+      {Array.from({ length: STREAM }, (_, k) => {
+        // Motes spread slightly across the line, on alternating sides.
+        const off = (((k * 5) % 9) - 4) * 1.2
+        const mx = (x1 + x2) / 2 + (-(y2 - y1) / d) * off,
+          my = (y1 + y2) / 2 + ((x2 - x1) / d) * off
+        return (
+          <circle
+            key={k}
+            className={k % 3 ? '' : 'lilac'}
+            r={1.5 + (k % 3) * 0.7}
+            style={vars({
+              '--x1': `${x1}px`,
+              '--y1': `${y1}px`,
+              '--mx': `${mx}px`,
+              '--my': `${my}px`,
+              '--x2': `${x2}px`,
+              '--y2': `${y2}px`,
+              '--d': `${k * 20}ms`,
+            })}
+          />
+        )
+      })}
+      <circle className="landing" cx={to[0]} cy={to[1]} r={R * 1.5} />
+    </g>
+  )
+}
+
+/** A hero arriving in a slot: motes spiral in and a nebula opens; the portrait then shines out of it (.arrive). */
+function Summon({ at: [x, y] }: { at: Point }) {
+  return (
+    <g className="summon" aria-hidden="true" style={vars({ '--cx': `${x}px`, '--cy': `${y}px` })}>
+      <circle className="nebula" cx={x} cy={y} r={R * 1.9} />
+      {Array.from({ length: MOTES }, (_, k) => {
+        const a = (k / MOTES) * 2 * Math.PI,
+          r = R * (2.2 + ((k * 7) % 5) / 6)
+        return (
+          <g key={k} className="orbit" style={vars({ '--d': `${k * 8}ms` })}>
+            <circle
+              className={k % 3 ? 'mote' : 'mote lilac'}
+              cx={x + Math.cos(a) * r}
+              cy={y + Math.sin(a) * r}
+              r={1.5 + (k % 4) * 0.6}
+            />
+          </g>
+        )
+      })}
+    </g>
+  )
 }
 
 type PressableProps = {
@@ -177,6 +248,12 @@ export default function TeamGraph({
         <clipPath id="round" clipPathUnits="objectBoundingBox">
           <circle cx=".5" cy=".5" r=".5" />
         </clipPath>
+        <radialGradient id="nebula">
+          <stop offset="0" stopColor="#d9ccff" stopOpacity=".9" />
+          <stop offset=".35" stopColor="var(--nexus)" stopOpacity=".55" />
+          <stop offset=".7" stopColor="var(--arcane)" stopOpacity=".25" />
+          <stop offset="1" stopColor="var(--arcane)" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
       {score !== null && (
@@ -191,14 +268,17 @@ export default function TeamGraph({
       )}
 
       {links.map((l) => (
-        <Segment
-          key={l.a + l.b}
-          from={pos(slotOf(l.a))}
-          r1={R}
-          to={pos(slotOf(l.b))}
-          r2={R}
-          className={`edge${l.mutual ? ' mutual' : ''}${leaving === l.a || leaving === l.b ? ' cut' : ''}`}
-        />
+        // --len: the bond's length, so it can be drawn from end to end.
+        <g key={l.a + l.b} style={vars({ '--len': length(pos(slotOf(l.a)), pos(slotOf(l.b))) })}>
+          <Segment
+            from={pos(slotOf(l.a))}
+            r1={R}
+            to={pos(slotOf(l.b))}
+            r2={R}
+            className={`edge${l.mutual ? ' mutual' : ''}${leaving === l.a || leaving === l.b ? ' cut' : ''}`}
+          />
+          <Stream from={pos(slotOf(l.a))} to={pos(slotOf(l.b))} />
+        </g>
       ))}
       {preview?.candidate.partners.map((p) => (
         <Segment key={p} from={pos(preview.slot)} r1={R} to={pos(slotOf(p))} r2={R} className="preview-edge" />
@@ -243,6 +323,18 @@ export default function TeamGraph({
               className={`hero${hero ? '' : ' empty'}${ghost ? ' ghost' : ''}`}
               onPress={() => onOpen(i)}
             >
+              {/* Keyed and only hidden under a preview, so the arrival plays once per hero, not after each hover. */}
+              {hero && (
+                <g key={hero.slug} className={`arrive${ghost ? ' hidden' : ''}`}>
+                  <HeroDisc
+                    at={at}
+                    slug={hero.slug}
+                    name={hero.name}
+                    tier={rank(hero.slug)?.tier}
+                    role={rank(hero.slug)?.roles[0]}
+                  />
+                </g>
+              )}
               {ghost ? (
                 <HeroDisc
                   at={at}
@@ -251,15 +343,7 @@ export default function TeamGraph({
                   tier={ghost.tier ?? undefined}
                   role={rank(ghost.slug)?.roles[0]}
                 />
-              ) : hero ? (
-                <HeroDisc
-                  at={at}
-                  slug={hero.slug}
-                  name={hero.name}
-                  tier={rank(hero.slug)?.tier}
-                  role={rank(hero.slug)?.roles[0]}
-                />
-              ) : (
+              ) : hero ? null : (
                 <>
                   <circle className="disc" cx={at[0]} cy={at[1]} r={R} />
                   <text className="name" x={at[0]} y={at[1] - 2}>
@@ -271,6 +355,8 @@ export default function TeamGraph({
                 </>
               )}
             </Pressable>
+
+            {hero && <Summon key={hero.slug} at={at} />}
 
             {/* Quick remove, shown while the slot is hovered or focused; a sibling, not nested in the slot button. */}
             {hero && !ghost && (

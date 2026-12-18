@@ -172,8 +172,176 @@
   text-anchor: middle;
 }
 
+/* Nexus effects: they play once on mount and end invisible, so their resting state is hidden. */
+.team-graph .summon,
+.team-graph .stream {
+  pointer-events: none;
+}
+.team-graph .summon *,
+.team-graph .stream circle {
+  opacity: 0;
+  transform-box: view-box;
+}
+.team-graph .summon .nebula {
+  fill: url(#nebula);
+  transform-origin: var(--cx) var(--cy);
+  animation: nebula 0.5s ease-out;
+}
+.team-graph .summon .orbit {
+  opacity: 1;
+  transform-origin: var(--cx) var(--cy);
+  animation: orbit 0.35s ease-in var(--d);
+}
+.team-graph .summon .mote {
+  transform-origin: var(--cx) var(--cy);
+  animation: mote 0.35s ease-in var(--d) backwards;
+}
+/* The new portrait stays hidden while the nebula opens, then shines out of it. */
+.team-graph .arrive {
+  animation: arrive 0.3s ease-out 0.28s backwards;
+}
+.team-graph .arrive.hidden {
+  visibility: hidden;
+}
+.team-graph .mote,
+.team-graph .stream circle {
+  fill: var(--nexus);
+  filter: drop-shadow(0 0 4px var(--nexus));
+}
+.team-graph .lilac,
+.team-graph .stream .lilac {
+  fill: #d9ccff;
+}
+/* Bonds form once the hero has arrived (~0.6 s). */
+.team-graph .stream circle {
+  animation: stream 0.33s ease-in-out calc(0.6s + var(--d)) backwards;
+}
+.team-graph .stream .landing {
+  fill: url(#nebula);
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: none;
+  animation: landing 0.3s ease-out 1.08s backwards;
+}
+/* The bond itself shimmers in behind the stream; no "to" frame, so .cut still applies afterwards. */
+/* The bond is drawn behind the lead mote (same delay, duration and easing), then flares once. */
+.team-graph .edge {
+  stroke-dasharray: var(--len);
+  animation:
+    bond 0.33s ease-in-out 0.6s backwards,
+    flare 0.35s ease-out 0.93s;
+}
+
+@keyframes nebula {
+  from {
+    transform: scale(0.3) rotate(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1) rotate(90deg);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 0;
+  }
+}
+@keyframes orbit {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(220deg);
+  }
+}
+@keyframes mote {
+  from {
+    transform: scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.05);
+    opacity: 0.2;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    filter: brightness(3);
+  }
+  40% {
+    opacity: 1;
+    filter: brightness(1.6) drop-shadow(0 0 14px var(--nexus));
+  }
+}
+@keyframes landing {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+@keyframes stream {
+  from {
+    transform: translate(var(--x1), var(--y1));
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--mx), var(--my));
+  }
+  to {
+    transform: translate(var(--x2), var(--y2));
+    opacity: 0;
+  }
+}
+@keyframes bond {
+  from {
+    stroke-dashoffset: var(--len);
+    stroke: #fff;
+  }
+}
+@keyframes flare {
+  from {
+    stroke: #fff;
+    filter: drop-shadow(0 0 10px var(--nexus));
+  }
+}
+
+/* Reduced motion: no travelling particles, only light fading in and out. */
 @media (prefers-reduced-motion: reduce) {
   .team-graph * {
     transition: none !important;
+  }
+  .team-graph .summon .orbit,
+  .team-graph .stream {
+    display: none;
+  }
+  .team-graph .summon .nebula {
+    animation-name: glow;
+  }
+  .team-graph .edge {
+    animation: glow-in 0.35s ease-out 0.6s backwards;
+  }
+}
+@keyframes glow-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes glow {
+  50% {
+    opacity: 1;
   }
 }
