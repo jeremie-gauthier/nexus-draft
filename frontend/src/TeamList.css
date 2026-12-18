@@ -44,11 +44,24 @@
   height: 68px;
   border-radius: 50%;
   background: var(--panel);
-  border: 3px solid var(--arcane);
 }
 .team-list .hero.empty .disc {
-  background: #0c0e2a;
-  border: 2px dashed var(--nexus);
+  background: none;
+}
+/* Role frame, vortex and summon: the graph's SVG art, drawn over the portrait and spilling around it. */
+.team-list .art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+/* Holds the shared gradients; must not be display: none, or they stop rendering. */
+.team-list .defs {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 .team-list .portrait {
   display: block;
@@ -102,11 +115,6 @@
 }
 .team-list .hero.empty .name {
   color: var(--nexus);
-}
-.team-list .hint {
-  display: block;
-  color: var(--muted);
-  font-size: 15px;
 }
 /* Synergies: partner portraits ringed like the graph edges, thicker when mutual. */
 .team-list .links {

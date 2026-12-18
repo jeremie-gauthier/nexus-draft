@@ -1,7 +1,14 @@
 import type { Candidate, Hero, Link, Mode } from './model'
 import { signed } from './format'
 import { portrait, roleIcon } from './heroAssets'
+import NexusDefs from './NexusDefs'
+import RoleFrame from './RoleFrame'
+import Summon from './Summon'
+import Vortex from './Vortex'
 import './TeamList.css'
+
+// The graph's slot geometry, scaled down to the disc by each slot's SVG viewBox.
+const R = 52
 
 type Props = {
   slots: (Hero | null)[]
@@ -35,6 +42,9 @@ export default function TeamList({
 
   return (
     <section className="team-list" aria-label="Équipe">
+      <svg className="defs" aria-hidden="true">
+        <NexusDefs />
+      </svg>
       {score !== null && (
         <p className="score">
           score d'équipe <strong>{score}</strong>
@@ -50,7 +60,18 @@ export default function TeamList({
             <li key={i} className="slot">
               <button className={hero ? 'hero' : 'hero empty'} onClick={() => onOpen(i)}>
                 <span className="disc">
-                  {hero && <img className="portrait" src={portrait(hero.slug)} alt="" />}
+                  {/* Keyed by hero so the arrival plays when the hero changes. */}
+                  {hero && <img key={hero.slug} className="portrait arrive" src={portrait(hero.slug)} alt="" />}
+                  <svg className="art" viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} aria-hidden="true">
+                    {hero ? (
+                      <>
+                        <RoleFrame role={rank?.roles[0]} at={[0, 0]} r={R} />
+                        <Summon key={hero.slug} at={[0, 0]} r={R} />
+                      </>
+                    ) : (
+                      <Vortex at={[0, 0]} r={R} />
+                    )}
+                  </svg>
                   {rank && <img className="role" src={roleIcon(rank.roles[0])} alt={rank.roles[0]} />}
                   {rank && (
                     <span className={`gem t-${rank.tier}`}>
@@ -60,7 +81,6 @@ export default function TeamList({
                 </span>
                 <span>
                   <span className="name">{hero?.name ?? 'Choisir'}</span>
-                  {!hero && <span className="hint">place libre</span>}
                   {partners.length > 0 && (
                     <span className="links">
                       <span className="sr-only">synergies :</span>
