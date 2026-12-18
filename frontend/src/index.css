@@ -83,11 +83,17 @@ header {
   gap: 16px;
   flex-wrap: wrap;
 }
+/* Hammered gold, like the titles of the game's menus. */
 h1 {
   font:
-    400 32px/1.1 'Marcellus',
+    400 46px/1.1 'Marcellus',
     serif;
+  letter-spacing: 0.08em;
   margin: 0;
+  background: linear-gradient(180deg, #fff6d2 0%, var(--gold) 45%, #a07a2e 55%, #f3d98a 100%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #2a1d05) drop-shadow(0 0 12px #e8c46a44);
 }
 
 .modes {
