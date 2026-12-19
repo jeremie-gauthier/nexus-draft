@@ -16,6 +16,8 @@ export type Hero = {
   ranks: Partial<Record<Mode, Rank>>
   /** Synergy advice in the hero's own voice, one line per guide paragraph. */
   voice?: string[]
+  /** The first voice line is recorded, at public/voices/<slug>.mp3. */
+  audio?: boolean
 }
 
 export type Link = { a: string; b: string; mutual: boolean }
