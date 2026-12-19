@@ -6,6 +6,7 @@ import NexusDefs from './NexusDefs'
 import RoleFrame from './RoleFrame'
 import Summon from './Summon'
 import Vortex from './Vortex'
+import { useVoice } from './useVoice'
 import { voiceLine } from './voice'
 import { cssVars } from './cssVars'
 import './TeamGraph.css'
@@ -207,7 +208,7 @@ const SPEECH_W = 440,
   SPEECH_H = 320
 
 /** A hero speaking: a bubble above the hero, or below for the top heroes so it stays in view. */
-function Speech({ at: [x, y], text }: { at: Point; text: string }) {
+function Speech({ at: [x, y], text, voiced }: { at: Point; text: string; voiced: boolean }) {
   const below = y < CY
   const left = Math.min(Math.max(x - SPEECH_W / 2, 0), W - SPEECH_W)
   return (
@@ -219,7 +220,10 @@ function Speech({ at: [x, y], text }: { at: Point; text: string }) {
       height={SPEECH_H}
       aria-hidden="true"
     >
-      <p className={`speech${below ? ' below' : ''}`} style={cssVars({ '--tail': `${x - left}px` })}>
+      <p
+        className={`speech${below ? ' below' : ''}${voiced ? ' voiced' : ''}`}
+        style={cssVars({ '--tail': `${x - left}px` })}
+      >
         {text}
       </p>
     </foreignObject>
@@ -245,6 +249,7 @@ export default function TeamGraph({
   const [speaker, setSpeaker] = useState<number | null>(null)
   const speaking = speaker === null || preview ? null : slots[speaker]
   const line = speaking && voiceLine(speaking, slots)
+  const voiced = useVoice(speaking)
 
   return (
     <svg
@@ -377,7 +382,7 @@ export default function TeamGraph({
       })}
 
       {/* Last, so it sits above every slot. */}
-      {line && speaker !== null && <Speech at={pos(speaker)} text={line} />}
+      {line && speaker !== null && <Speech at={pos(speaker)} text={line} voiced={voiced} />}
     </svg>
   )
 }

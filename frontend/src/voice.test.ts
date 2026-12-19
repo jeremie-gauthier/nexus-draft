@@ -13,6 +13,9 @@ describe('voiceLine', () => {
   it('falls back to the first line', () => {
     expect(voiceLine(dva, [dva, hero('Uther')])).toBe('Boosters are fun.')
   })
+  it('says the recorded line, so the text matches the audio', () => {
+    expect(voiceLine({ ...dva, audio: true }, [dva, hero('Garrosh')])).toBe('Boosters are fun.')
+  })
   it('is silent without lines', () => {
     expect(voiceLine(hero('Xul'), [])).toBeUndefined()
   })

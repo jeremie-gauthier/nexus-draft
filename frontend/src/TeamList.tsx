@@ -6,6 +6,7 @@ import NexusDefs from './NexusDefs'
 import RoleFrame from './RoleFrame'
 import Summon from './Summon'
 import Vortex from './Vortex'
+import { useVoice } from './useVoice'
 import { voiceLine } from './voice'
 import './TeamList.css'
 
@@ -33,6 +34,7 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
   const [speaker, setSpeaker] = useState<number | null>(null)
   const timer = useRef(0)
   const spoke = useRef(false)
+  const voiced = useVoice(speaker === null ? null : slots[speaker])
   useEffect(() => {
     if (speaker === null) return
     const hush = () => setSpeaker(null)
@@ -119,7 +121,7 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
                 </span>
               </button>
 
-              {line && <p className="speech below">{line}</p>}
+              {line && <p className={`speech below${voiced ? ' voiced' : ''}`}>{line}</p>}
 
               {hero && (
                 <button className="remove" aria-label={`Retirer ${hero.name}`} onClick={() => onRemove(i)}>

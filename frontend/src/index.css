@@ -244,6 +244,20 @@ h1 {
     translate: 0 6px;
   }
 }
+/* While the recorded line plays, the bubble's glow breathes. */
+.speech.voiced {
+  animation:
+    speak 0.2s ease-out,
+    voiced 1.6s ease-in-out infinite;
+}
+@keyframes voiced {
+  50% {
+    border-color: #d9ccffcc;
+    box-shadow:
+      0 0 28px #7b5cffaa,
+      0 8px 24px #0006;
+  }
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -308,7 +322,8 @@ h1 {
   }
   body::before,
   body::after,
-  .speech {
+  .speech,
+  .speech.voiced {
     animation: none;
   }
 }
