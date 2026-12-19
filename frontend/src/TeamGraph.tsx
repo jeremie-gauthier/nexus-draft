@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { Candidate, Hero, Link, Mode } from './model'
 import { signed } from './format'
 import { portrait, roleIcon } from './heroAssets'
@@ -6,8 +6,9 @@ import NexusDefs from './NexusDefs'
 import RoleFrame from './RoleFrame'
 import Summon from './Summon'
 import Vortex from './Vortex'
-import { useVoice } from './useVoice'
-import { voiceLine } from './voice'
+import { useVoice, type VoiceAudio } from './useVoice'
+import CinematicBand from './CinematicBand'
+import { isSpeaking, voiceLine } from './voice'
 import { cssVars } from './cssVars'
 import './TeamGraph.css'
 
@@ -150,7 +151,7 @@ function Pressable({ label, className, onPress, onHover, children }: PressablePr
 }
 
 const RoundImage = ({ href, at: [x, y], r }: { href: string; at: Point; r: number }) => (
-  <image href={href} x={x - r} y={y - r} width={2 * r} height={2 * r} clipPath="url(#round)" />
+  <image className="portrait" href={href} x={x - r} y={y - r} width={2 * r} height={2 * r} clipPath="url(#round)" />
 )
 
 /** A picked (or previewed) hero: portrait, role icon, tier gem, name pill. */
@@ -203,33 +204,6 @@ function HeroDisc({
   )
 }
 
-// Room for the speech bubble; it sits against the hero's side of this box, its tail in the 10px margin.
-const SPEECH_W = 440,
-  SPEECH_H = 320
-
-/** A hero speaking: a bubble above the hero, or below for the top heroes so it stays in view. */
-function Speech({ at: [x, y], text, voiced }: { at: Point; text: string; voiced: boolean }) {
-  const below = y < CY
-  const left = Math.min(Math.max(x - SPEECH_W / 2, 0), W - SPEECH_W)
-  return (
-    <foreignObject
-      className={`speech-box${below ? ' below' : ''}`}
-      x={left}
-      y={below ? y + R + 8 : y - R - 8 - SPEECH_H}
-      width={SPEECH_W}
-      height={SPEECH_H}
-      aria-hidden="true"
-    >
-      <p
-        className={`speech${below ? ' below' : ''}${voiced ? ' voiced' : ''}`}
-        style={cssVars({ '--tail': `${x - left}px` })}
-      >
-        {text}
-      </p>
-    </foreignObject>
-  )
-}
-
 export default function TeamGraph({
   slots,
   mode,
@@ -249,140 +223,151 @@ export default function TeamGraph({
   const [speaker, setSpeaker] = useState<number | null>(null)
   const speaking = speaker === null || preview ? null : slots[speaker]
   const line = speaking && voiceLine(speaking, slots)
-  const voiced = useVoice(speaking)
+  const audio = useRef<VoiceAudio | null>(null)
+  const voiced = useVoice(speaking, audio)
 
   return (
-    <svg
-      className="team-graph"
-      viewBox={`0 0 ${W} ${H}`}
-      aria-label={`Équipe, synergies et suggestions${score === null ? '' : `, score de l'équipe : ${score}`}`}
-    >
-      <defs>
-        <clipPath id="round" clipPathUnits="objectBoundingBox">
-          <circle cx=".5" cy=".5" r=".5" />
-        </clipPath>
-      </defs>
-      <NexusDefs />
+    <>
+      <svg
+        className="team-graph"
+        viewBox={`0 0 ${W} ${H}`}
+        aria-label={`Équipe, synergies et suggestions${score === null ? '' : `, score de l'équipe : ${score}`}`}
+      >
+        <defs>
+          <clipPath id="round" clipPathUnits="objectBoundingBox">
+            <circle cx=".5" cy=".5" r=".5" />
+          </clipPath>
+        </defs>
+        <NexusDefs />
 
-      {score !== null && (
-        <g aria-hidden="true">
-          <text className="score" x={CX} y={CY + 78}>
-            {score}
-          </text>
-        </g>
-      )}
+        {score !== null && (
+          <g aria-hidden="true">
+            <text className="score" x={CX} y={CY + 78}>
+              {score}
+            </text>
+          </g>
+        )}
 
-      {links.map((l) => (
-        // --len: the bond's length, so it can be drawn from end to end.
-        <g key={l.a + l.b} style={cssVars({ '--len': length(pos(slotOf(l.a)), pos(slotOf(l.b))) })}>
-          <Segment
-            from={pos(slotOf(l.a))}
-            r1={R}
-            to={pos(slotOf(l.b))}
-            r2={R}
-            className={`edge${l.mutual ? ' mutual' : ''}${leaving === l.a || leaving === l.b ? ' cut' : ''}`}
-          />
-          <Stream from={pos(slotOf(l.a))} to={pos(slotOf(l.b))} />
-        </g>
-      ))}
-      {preview?.candidate.partners.map((p) => (
-        <Segment key={p} from={pos(preview.slot)} r1={R} to={pos(slotOf(p))} r2={R} className="preview-edge" />
-      ))}
+        {links.map((l) => (
+          // --len: the bond's length, so it can be drawn from end to end.
+          <g key={l.a + l.b} style={cssVars({ '--len': length(pos(slotOf(l.a)), pos(slotOf(l.b))) })}>
+            <Segment
+              from={pos(slotOf(l.a))}
+              r1={R}
+              to={pos(slotOf(l.b))}
+              r2={R}
+              className={`edge${l.mutual ? ' mutual' : ''}${leaving === l.a || leaving === l.b ? ' cut' : ''}`}
+            />
+            <Stream from={pos(slotOf(l.a))} to={pos(slotOf(l.b))} />
+          </g>
+        ))}
+        {preview?.candidate.partners.map((p) => (
+          <Segment key={p} from={pos(preview.slot)} r1={R} to={pos(slotOf(p))} r2={R} className="preview-edge" />
+        ))}
 
-      {slots.map((hero, i) => {
-        const at = pos(i)
-        const ghost = preview?.slot === i ? preview.candidate : null
-        return (
-          // The slot position is its identity: index keys are correct here.
-          // oxlint-disable-next-line react/no-array-index-key
-          <g key={i} className="slot">
-            {suggestions[i].map((c, k) => {
-              const bp = bubblePos(i, k)
-              const role = rank(c.slug)?.roles[0]
-              const action = hero ? `Remplacer ${hero.name} par ${c.name}` : `Ajouter ${c.name}`
-              return (
-                <g key={c.slug}>
-                  <Segment from={at} r1={R} to={bp} r2={BR} className="tether" />
-                  <Pressable
-                    label={`${action}, gain ${signed(c.gain)}`}
-                    className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
-                    onPress={() => onApply(i, c.slug)}
-                    onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
-                  >
-                    <RoundImage href={portrait(c.slug)} at={bp} r={BR} />
-                    <circle className="ring" cx={bp[0]} cy={bp[1]} r={BR} />
-                    {role && (
-                      <image href={roleIcon(role)} x={bp[0] - BR - 8} y={bp[1] - BR - 8} width={28} height={28} />
-                    )}
-                    <rect className="pill" x={bp[0] - 16} y={bp[1] + BR - 10} width={32} height={18} rx={9} />
-                    <text className="bgain" x={bp[0]} y={bp[1] + BR + 4}>
-                      {signed(c.gain)}
-                    </text>
-                  </Pressable>
-                </g>
-              )
-            })}
+        {slots.map((hero, i) => {
+          const at = pos(i)
+          const ghost = preview?.slot === i ? preview.candidate : null
+          const talking = !ghost && isSpeaking(voiced, speaking, hero)
+          return (
+            // The slot position is its identity: index keys are correct here.
+            // oxlint-disable-next-line react/no-array-index-key
+            <g key={i} className="slot">
+              {suggestions[i].map((c, k) => {
+                const bp = bubblePos(i, k)
+                const role = rank(c.slug)?.roles[0]
+                const action = hero ? `Remplacer ${hero.name} par ${c.name}` : `Ajouter ${c.name}`
+                return (
+                  <g key={c.slug}>
+                    <Segment from={at} r1={R} to={bp} r2={BR} className="tether" />
+                    <Pressable
+                      label={`${action}, gain ${signed(c.gain)}`}
+                      className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
+                      onPress={() => onApply(i, c.slug)}
+                      onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
+                    >
+                      <RoundImage href={portrait(c.slug)} at={bp} r={BR} />
+                      <circle className="ring" cx={bp[0]} cy={bp[1]} r={BR} />
+                      {role && (
+                        <image href={roleIcon(role)} x={bp[0] - BR - 8} y={bp[1] - BR - 8} width={28} height={28} />
+                      )}
+                      <rect className="pill" x={bp[0] - 16} y={bp[1] + BR - 10} width={32} height={18} rx={9} />
+                      <text className="bgain" x={bp[0]} y={bp[1] + BR + 4}>
+                        {signed(c.gain)}
+                      </text>
+                    </Pressable>
+                  </g>
+                )
+              })}
 
-            <Pressable
-              label={hero ? `Changer ${hero.name}` : 'Choisir un héros pour cette place'}
-              className={`hero${hero ? '' : ' empty'}${ghost ? ' ghost' : ''}`}
-              onPress={() => onOpen(i)}
-              onHover={(on) => setSpeaker(on ? i : null)}
-            >
-              {/* Keyed and only hidden under a preview, so the arrival plays once per hero, not after each hover. */}
-              {hero && (
-                <g key={hero.slug} className={`arrive${ghost ? ' hidden' : ''}`}>
+              <Pressable
+                label={hero ? `Changer ${hero.name}` : 'Choisir un héros pour cette place'}
+                className={`hero${hero ? '' : ' empty'}${ghost ? ' ghost' : ''}${talking ? ' speaking' : ''}`}
+                onPress={() => onOpen(i)}
+                onHover={(on) => setSpeaker(on ? i : null)}
+              >
+                {/* Keyed and only hidden under a preview, so the arrival plays once per hero, not after each hover. */}
+                {hero && (
+                  <g key={hero.slug} className={`arrive${ghost ? ' hidden' : ''}`}>
+                    <HeroDisc
+                      at={at}
+                      slug={hero.slug}
+                      name={hero.name}
+                      tier={rank(hero.slug)?.tier}
+                      role={rank(hero.slug)?.roles[0]}
+                    />
+                  </g>
+                )}
+                {ghost ? (
                   <HeroDisc
                     at={at}
-                    slug={hero.slug}
-                    name={hero.name}
-                    tier={rank(hero.slug)?.tier}
-                    role={rank(hero.slug)?.roles[0]}
+                    slug={ghost.slug}
+                    name={ghost.name}
+                    tier={ghost.tier ?? undefined}
+                    role={rank(ghost.slug)?.roles[0]}
                   />
-                </g>
-              )}
-              {ghost ? (
-                <HeroDisc
-                  at={at}
-                  slug={ghost.slug}
-                  name={ghost.name}
-                  tier={ghost.tier ?? undefined}
-                  role={rank(ghost.slug)?.roles[0]}
-                />
-              ) : hero ? null : (
-                <>
-                  <Vortex at={at} r={R} />
-                  <rect className="name-pill" x={at[0] - 38} y={at[1] + R - 14} width={76} height={26} rx={13} />
-                  <text className="name" x={at[0]} y={at[1] + R + 5}>
-                    Choisir
-                  </text>
-                </>
-              )}
-            </Pressable>
-
-            {hero && <Summon key={hero.slug} at={at} r={R} />}
-
-            {/* Quick remove, shown while the slot is hovered or focused; a sibling, not nested in the slot button. */}
-            {hero && !ghost && (
-              <Pressable label={`Retirer ${hero.name}`} className="remove" onPress={() => onRemove(i)}>
-                {/* Same diamond as the tier gem, mirrored at the bottom-right. */}
-                <rect
-                  x={at[0] + 32}
-                  y={at[1] + 6}
-                  width={22}
-                  height={22}
-                  rx={3}
-                  transform={`rotate(45 ${at[0] + 43} ${at[1] + 17})`}
-                />
-                <path d={`M${at[0] + 39} ${at[1] + 13}l8 8m0 -8l-8 8`} />
+                ) : hero ? null : (
+                  <>
+                    <Vortex at={at} r={R} />
+                    <rect className="name-pill" x={at[0] - 38} y={at[1] + R - 14} width={76} height={26} rx={13} />
+                    <text className="name" x={at[0]} y={at[1] + R + 5}>
+                      Choisir
+                    </text>
+                  </>
+                )}
               </Pressable>
-            )}
-          </g>
-        )
-      })}
 
-      {/* Last, so it sits above every slot. */}
-      {line && speaker !== null && <Speech at={pos(speaker)} text={line} voiced={voiced} />}
-    </svg>
+              {hero && <Summon key={hero.slug} at={at} r={R} />}
+
+              {/* Quick remove, shown while the slot is hovered or focused; a sibling, not nested in the slot button. */}
+              {hero && !ghost && (
+                <Pressable label={`Retirer ${hero.name}`} className="remove" onPress={() => onRemove(i)}>
+                  {/* Same diamond as the tier gem, mirrored at the bottom-right. */}
+                  <rect
+                    x={at[0] + 32}
+                    y={at[1] + 6}
+                    width={22}
+                    height={22}
+                    rx={3}
+                    transform={`rotate(45 ${at[0] + 43} ${at[1] + 17})`}
+                  />
+                  <path d={`M${at[0] + 39} ${at[1] + 13}l8 8m0 -8l-8 8`} />
+                </Pressable>
+              )}
+            </g>
+          )
+        })}
+      </svg>
+      {line && speaking && (
+        <CinematicBand
+          key={speaking.slug}
+          hero={speaking}
+          role={rank(speaking.slug)?.roles[0]}
+          text={line}
+          audio={audio}
+          playing={voiced}
+        />
+      )}
+    </>
   )
 }

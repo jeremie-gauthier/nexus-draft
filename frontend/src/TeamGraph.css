@@ -52,6 +52,19 @@
   stroke: var(--arcane);
   stroke-width: 2.5;
 }
+/* While the recorded voice plays, only the portrait breathes, as in mockup G. */
+.team-graph .hero .portrait {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.team-graph .hero.speaking .portrait {
+  animation: portrait-voiced 1.3s ease-in-out infinite;
+}
+@keyframes portrait-voiced {
+  50% {
+    transform: scale(1.045);
+  }
+}
 /* The frame itself depends on the hero's role (RoleFrame.css); a preview is a translucent apparition in a turning ring of lilac motes. */
 .team-graph .hero.ghost image {
   opacity: 0.6;
@@ -271,7 +284,8 @@
     display: none;
   }
   .team-graph .preview-edge,
-  .team-graph .hero.ghost .frame {
+  .team-graph .hero.ghost .frame,
+  .team-graph .hero.speaking .portrait {
     animation: none;
   }
   .team-graph .edge {
@@ -282,19 +296,4 @@
   from {
     opacity: 0;
   }
-}
-
-/* The speech bubble's box is larger than the bubble: let the hover pass through, and pin the bubble to the hero's side. */
-.team-graph .speech-box {
-  pointer-events: none;
-}
-.team-graph .speech-box > .speech {
-  position: absolute;
-  bottom: 10px;
-  left: 0;
-  right: 0;
-}
-.team-graph .speech-box.below > .speech {
-  top: 10px;
-  bottom: auto;
 }

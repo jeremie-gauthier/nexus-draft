@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Hero } from './model'
-import { voiceLine } from './voice'
+import { isSpeaking, spokenWordCount, voiceLine, voiceWords } from './voice'
 
 const hero = (name: string, voice?: string[]): Hero => ({ slug: name, name, map_score: 0, ranks: {}, voice })
 
@@ -18,5 +18,65 @@ describe('voiceLine', () => {
   })
   it('is silent without lines', () => {
     expect(voiceLine(hero('Xul'), [])).toBeUndefined()
+  })
+})
+
+describe('isSpeaking', () => {
+  const jaina = hero('Jaina')
+  const varian = hero('Varian')
+
+  it('identifies the hero whose recorded voice is playing', () => {
+    expect(isSpeaking(true, jaina, jaina)).toBe(true)
+  })
+  it('does not identify another hero', () => {
+    expect(isSpeaking(true, jaina, varian)).toBe(false)
+  })
+  it('stops when the audio ends', () => {
+    expect(isSpeaking(false, jaina, jaina)).toBe(false)
+  })
+  it('is false without a current speaker', () => {
+    expect(isSpeaking(true, null, jaina)).toBe(false)
+  })
+  it('is false without a portrait', () => {
+    expect(isSpeaking(true, jaina, null)).toBe(false)
+  })
+})
+
+describe('voiceWords', () => {
+  it('keeps each word and its character offset', () => {
+    expect(voiceWords('I bind them')).toEqual([
+      { text: 'I', start: 0 },
+      { text: 'bind', start: 2 },
+      { text: 'them', start: 7 },
+    ])
+  })
+  it('returns no words for an empty line', () => {
+    expect(voiceWords('')).toEqual([])
+  })
+})
+
+describe('spokenWordCount', () => {
+  const words = voiceWords('I bind them')
+
+  it('lights the first word at the start', () => {
+    expect(spokenWordCount(words, 11, 0)).toBe(1)
+  })
+  it('lights the words reached halfway through', () => {
+    expect(spokenWordCount(words, 11, 0.5)).toBe(2)
+  })
+  it('lights every word at the end', () => {
+    expect(spokenWordCount(words, 11, 1)).toBe(3)
+  })
+  it('clamps negative progress to the start', () => {
+    expect(spokenWordCount(words, 11, -1)).toBe(1)
+  })
+  it('clamps excessive progress to the end', () => {
+    expect(spokenWordCount(words, 11, 2)).toBe(3)
+  })
+  it('treats invalid progress as the start', () => {
+    expect(spokenWordCount(words, 11, Number.NaN)).toBe(1)
+  })
+  it('handles an empty line', () => {
+    expect(spokenWordCount([], 0, 1)).toBe(0)
   })
 })
