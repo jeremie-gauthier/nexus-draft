@@ -34,6 +34,12 @@
         "The Armor from Aegis of Light at Level 4 is great for protecting allied Heroes who lack mobility. Garrosh benefits from it more than other Heroes because it stacks with Armor Up.",
         "The healing from Gift of the Naaru at Level 4 can be useful for playing in the offlane as a 2-man with Zarya on Braxis Holdout. This strategy allows you to have good damage and survivability on both lanes.",
         "The ability to provide Movement Speed and remove some crowd control effects with Hand of Freedom at Level 4, together with the possibility to use Righteous Hammer defensively when needed, is quite useful for helping allied Heroes who are in trouble."
+      ],
+      "immersive_text": [
+        "Where a Tank's engage is weak, friend, I will find the flank and force the fight with them, in the Light's name. And where a Tank cannot peel, I will stand guard over our backline against any aggressive enemy Hero who dares to reach it!",
+        "At Level 4, the Armor of Aegis of Light shields allies who lack mobility, for I will hold the line for those who cannot flee. Garrosh gains the most from my Aegis: its Armor stacks with his Armor Up. Even an orc may stand beneath the Light's protection!",
+        "At Level 4, the healing of Gift of the Naaru lets me hold the offlane as a 2-man with Zarya on Braxis Holdout. Together we bring good damage and survivability to both lanes. Let us stand together, friend!",
+        "At Level 4, Hand of Freedom lets me grant Movement Speed and remove some crowd control effects from an ally, and I may also use Righteous Hammer defensively when needed. With both, I can reach any friend who is in trouble. No one is left behind, not while I stand!"
       ]
     },
     "counters": {
@@ -48,6 +54,11 @@
         "Yrel suffers against Heroes that possess reliable crowd control effects who can interrupt her Basic Abilities as they are being channeled (Stuns and Silences) or who can interrupt Avenging Wrath during its jump animation (Roots and Knockbacks).",
         "She also struggles against Heroes who can kite her from the distance or have a lot of mobility to deal damage without being hit in return. While laning, these Heroes could threaten a gank, forcing Yrel to use her Heroic Ability to stay alive.",
         "Last but not the least, Yrel is relatively weak to healing reduction effects (especially if having Ardent Defender as Heroic Ability), Armor reduction effects (especially if having Sacred Ground as Heroic Ability), and percent-based damage because they all reduce her survivability during team fights."
+      ],
+      "immersive_text": [
+        "Beware those with reliable crowd control, friend. Stuns and Silences can interrupt my Basic Abilities while I am channeling them, and Roots and Knockbacks can interrupt Avenging Wrath during its jump animation. Such foes truly test my faith.",
+        "I also struggle against Heroes who kite me from the distance, or who have so much mobility that they deal damage without being hit in return. While laning, they may threaten a gank and force me to spend my Heroic Ability just to stay alive. Cowardly rats, all of them. Not that it upsets me. At all.",
+        "Last but not least, I am relatively weak to healing reduction effects (especially if I chose Ardent Defender as my Heroic Ability), Armor reduction effects (especially if I chose Sacred Ground as my Heroic Ability), and percent-based damage, for they all reduce my survivability during team fights. Remain vigilant, and let the Light guard me where my shield cannot."
       ]
     }
   },

@@ -30,6 +30,9 @@
       ],
       "text": [
         "It is hard to find Heroes that naturally synergize with Deathwing, since he cannot be buffed or enhanced in any way. However, there are some Heroes, usually crowd control heavy Tanks, that can make it easier for Deathwing to land his devastating damage Abilities. Consequently, we find Heroes like E.T.C., Johanna, or Arthas to be a fitting match, since their Stuns and Slows can buy enough time for Deathwing to wipe the opposing team off the battlefield."
+      ],
+      "immersive_text": [
+        "Behold, mortal: no lesser being can empower me, for I cannot be buffed or enhanced in any way. Nothing about the Worldbreaker can be improved. Yet some whelps have their uses, usually crowd control heavy Tanks that make it easier to land my devastating damage Abilities. E.T.C., Johanna and Arthas will serve. Their Stuns and Slows pin my prey in place, buying enough time for me to wipe the opposing team off the battlefield!"
       ]
     },
     "counters": {
@@ -42,6 +45,9 @@
       ],
       "text": [
         "Because of Deathwing's health, size, and low mobility, there are two types of Heroes that counter him very well. Firstly, percentage-based damage abilities, such as Tychus' Minigun or Greymane's Cursed Bullet inflict a lot of damage on Deathwing's high health pool. Secondly, nimble Assassins like Zeratul, Valla, or Tracer have an easy time dodging and thus diminishing a lot of Deathwing's damage due to long casting animations on most of his abilities."
+      ],
+      "immersive_text": [
+        "Even the Worldbreaker has foes worth noting. My vast health, my size, my low mobility: these, two kinds of vermin exploit. First, percentage-based damage, such as Tychus' Minigun or Greymane's Cursed Bullet, gnaws deep into my high health pool. Second, nimble Assassins like Zeratul, Valla and Tracer. Most of my abilities have long casting animations, and these insects dodge them with ease, robbing me of much of my damage. Pitiful! Yet they only delay the inevitable."
       ]
     }
   },

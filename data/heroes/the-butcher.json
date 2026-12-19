@@ -31,6 +31,9 @@
       ],
       "text": [
         "The Butcher performs best with allies who are able to provide him with bonus means of survival after he charges into the enemy team. This is because often times The Butcher will become the primary target of focusfire after engaging with Ruthless Onslaught. Allies with some form of hard crowd-control who can followup on Ruthless Onslaught are also a welcomed addition."
+      ],
+      "immersive_text": [
+        "(growl) Ruthless Onslaught. I charge. Into the meat. (snarl) Then all meat hits me. Focus. Me. (roar) So allies keep me alive. Shields. Heals. More life. (dark laugh) And allies with hard crowd-control. Follow my charge. Stun the meat. Pin it. Slaughter!"
       ]
     },
     "counters": {
@@ -42,6 +45,9 @@
       ],
       "text": [
         "The Butcher's \"all-in\" play style tends to suffer against Heroes who are able to completely shut down his damage output through mitigation or hard crowd-control. Blinds, Silences, Stuns, and Invulnerability work well to keep The Butcher at bay."
+      ],
+      "immersive_text": [
+        "(seething) All in. Always. (snarl) But some meat stops my cleaver. Mitigation. Hard crowd-control. Kills my damage. (angry growl) Blinds. Silences. Stuns. Invulnerability. Keep me back. Away from meat. (roar) Hate them."
       ]
     }
   },

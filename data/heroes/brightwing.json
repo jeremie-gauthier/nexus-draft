@@ -33,6 +33,9 @@
       ],
       "text": [
         "Since Brightwing's Phase Shift heals based on the target's maximum Health, she is excellent with high-health Heroes, like Diablo, Stitches, or Cho. Furthermore, through her global mobility she provides good support for dives, being a good pick with Heroes that excel at that, like Genji or Tracer."
+      ],
+      "immersive_text": [
+        "Brightwing's Phase Shift heals based on friend's maximum Health, so big chunky friends like Diablo, Stitches, or Cho get lots and lots of heal! Yay! And Brightwing flutter, flutter anywhere on map with global mobility, so I help friends who dive, like Genji or Tracer. Quick, quick! Dive on bad guy together! (giggles)"
       ]
     },
     "counters": {
@@ -43,6 +46,9 @@
       ],
       "text": [
         "Brightwing gets countered by crowd control heavy Tanks that cannot have their engages canceled by Polymorph, such as Anub'arak, Johanna, or E.T.C.."
+      ],
+      "immersive_text": [
+        "Ooh, Brightwing no like crowd control heavy Tanks! Anub'arak, Johanna, or E.T.C. jump on Brightwing, and Polymorph cannot cancel their engage. Bad things! Stun, stun, ouchie! Meanies beat Brightwing this way. Plbbbt!"
       ]
     }
   },

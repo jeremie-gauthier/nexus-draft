@@ -34,6 +34,11 @@
         "Heroes who benefit from impassable terrain with (for example Hanzo with Scatter Arrow) or without (such as Auriel with Detainment Strike) terrain outlines can get value from Loot Hoard.",
         "When enemy Heroes are stuck between Hogger and impassable terrain, allied Heroes can easily follow up with Abilities that require their target to stay still for a moment (like Chromie) or inside one area for a few seconds (for example Stukov).",
         "Having access to a high amount of damage, Hogger can be paired with another similar Bruiser to have a more solid frontline than usual. One of them (usually not Hogger because he will take care of Mercenary Camps) will be played as Offlaner whereas the other will stay in the 4-man."
+      ],
+      "immersive_text": [
+        "*yips* Packmates who love impassable terrain get good value from Hogger's Loot Hoard! With terrain outlines, like Hanzo with Scatter Arrow, or without them, like Auriel with Detainment Strike. Hogger pile junk, pack bounce prey off it. Muahaha!",
+        "Prey stuck between Hogger and impassable terrain? Can't run! Now pack follow up with Abilities that need prey to stand still for a moment, like Chromie, or stay inside one area for a few seconds, like Stukov. Easy prey, easy kill! *licking lips*",
+        "Hogger hit HARD, lots of damage! So pair Hogger with another Bruiser like him, make frontline more solid than usual. One of them play Offlaner, other stay in the 4-man. Usually not Hogger in offlane, because Hogger busy eating Mercenary Camps! Mmm mmm MMM!"
       ]
     },
     "counters": {
@@ -49,6 +54,12 @@
         "Being a melee Hero, Hogger does not like to play against poke damage and kite (for example Lunara), unless he can dive them with the help other Heroes.",
         "There are some Heroes who can easily deny any value which Hogger could get with impassable terrain thanks to their mobility tools (such as Zeratul with Blink or even Medivh with Portal). Even worse, some of them can use impassable terrain against Hogger thanks to dedicated Abilities (for example Diablo with Shadow Charge).",
         "Be careful when playing against Heroes who can reduce healing (such as Ana with Biotic Grenade) because they reduce your survivability by partially or completely denying the healing provided by your chunks of Meat. The same is true for Heroes who can reduce your Spell Power, as it will decrease your self-healing too."
+      ],
+      "immersive_text": [
+        "*snarls* Enemy pack try lock Hogger in place with quick, sneaky crowd control Abilities, then burst Hogger down before Hogger escape with Hogg Wild or Hoardapult, if Hogger pick it and not on cooldown after big charge. Hogger have Armor, so percent-based damage chew through it. Not fair!",
+        "Hogger is melee. Hogger HATE poke damage and kite, like Lunara! Run away, poke poke poke, Hogger never catch. *whimpering* Only fun if pack help Hogger dive them.",
+        "Some slippery prey use mobility tools to escape Hogger's impassable terrain trap, like Zeratul with Blink or even Medivh with Portal. No value for Hogger! Worse, some use impassable terrain AGAINST Hogger with dedicated Abilities, like Diablo with Shadow Charge. Bad demon! *growls*",
+        "Careful of enemies who reduce healing, like Ana with Biotic Grenade! They stop Hogger's chunks of Meat from healing, partly or all, so Hogger not survive long. Same with enemies who reduce Hogger's Spell Power: less Spell Power, less self-healing. No Meat? Hogger sad. *whimpering*"
       ]
     }
   },

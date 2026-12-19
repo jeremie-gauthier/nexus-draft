@@ -38,6 +38,9 @@
       ],
       "text": [
         "Cho'gall's nature makes him thrive when teamed up with a strong Healer, particularly those who possesses great single target healing, like Alexstrasza's Life-Binder, Brightwing's Phase Shift, or Ana's constant Healing. Furthermore, a good bruiser or tank to be with Cho in the frontline is a great addition to the composition."
+      ],
+      "immersive_text": [
+        "Our nature is simple, minion: we thrive beside a strong Healer, one with great single target healing. Alexstrasza's Life-Binder. Brightwing's Phase Shift. Ana's constant Healing. Keep us standing, servants. And send a good bruiser or tank to share the frontline with Cho. Gall: More bodies to crush beside us! Cho: Indeed, brother. A great addition to the composition."
       ]
     },
     "counters": {
@@ -54,6 +57,9 @@
       ],
       "text": [
         "Cho'gall's nature makes him particularly vulnerable to most forms of crowd control, strong single-target damage, and percent-based damage sources. Fortunately, Cho'gall has plenty of Talent choices and maneuvers that allow him to adapt to a variety of less-than-ideal situations. However, Anub'arak's Cocoon or Maiev's Containment Disc can turn the fight into a 5v3, and are a major threat to Cho'gall."
+      ],
+      "immersive_text": [
+        "Hmph. Our nature makes us vulnerable to most forms of crowd control, strong single-target damage, and percent-based damage sources. No matter. We have plenty of Talent choices and maneuvers to adapt to less-than-ideal situations. But beware Anub'arak's Cocoon, or Maiev's Containment Disc. Gall: They lock us away, brother! Cho: And the fight becomes a 5v3, you idiot. A major threat to Cho'gall."
       ]
     }
   },

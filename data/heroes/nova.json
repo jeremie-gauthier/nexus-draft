@@ -31,6 +31,10 @@
       "text": [
         "Nova works best with Heroes that provide one or many form of engage or crowd control, to help her deal damage with Snipe without the risk of missing too often.",
         "More importantly, Nova has to be paired with Heroes that make up for her huge lack of waveclear, otherwise your team will struggle doing anything during the game because of enemy Minions constantly giving vision to the enemy team and continually damaging your Structures until they fall."
+      ],
+      "immersive_text": [
+        "Target in sight. A target is easier to drop when someone else pins it down. Give me Heroes with engage or crowd control, one form or many, and my Snipe finds its mark far more often. Fewer misses, more kill shots confirmed. That's how I like my contracts.",
+        "Acknowledged. More importantly: I don't do waveclear. At all. Pair me with Heroes who make up for that, or our team gets nothing done all game. Enemy Minions keep handing the enemy team vision and keep chipping our Structures until they fall. Ugh. Someone else sweeps the lanes; I keep my crosshairs on Heroes, not Minions."
       ]
     },
     "counters": {
@@ -44,6 +48,10 @@
       "text": [
         "Being a Ranged Assassin with little in the way of escaping, Nova must rely on burst damage and long range to perform well. As a consequence, she struggles with anything that has tools for mitigating damage (for example Zarya) and against dive Heroes who get up close and personal with her (such as Zeratul).",
         "Nova does not like to play against global Heroes (notably Brightwing) because they can instantly nullify her numerical advantage when she is trying to gank someone. Never fully commit to a gank in those cases, otherwise it may backfire. Instead, play it safely and always be ready to retreat as someone else shows up."
+      ],
+      "immersive_text": [
+        "Ghost reporting. I'm a Ranged Assassin with little in the way of escaping, so I live on burst damage and long range. Anything with tools for mitigating damage, Zarya for example, eats my shot center mass and shrugs. And dive Heroes who get up close and personal, such as Zeratul, slip inside my sights. That's when this ghost has a problem. Keep them off me.",
+        "Noted. Global Heroes, notably Brightwing, ruin a good gank. They show up instantly and nullify my numerical advantage. So I never fully commit to a gank when they're around, or it backfires on me. I play it safe from the shadows and stay ready to retreat the moment someone else shows up. Nothing personal. Just smart business."
       ]
     }
   },

@@ -35,6 +35,9 @@
       ],
       "text": [
         "Samuro does well with Heroes who can increase the stats of his Images, or that can heal him from afar, like Malfurion and Deckard can. He also excels with Abathur, the only thing better than Three Blade Style is Six Blade Style. You, improved."
+      ],
+      "immersive_text": [
+        "This humble blademaster fights best beside those who make my Images stronger, or who mend my wounds from afar, as Malfurion and Deckard do. With Abathur, brother, the path is clear: the only thing better than Three Blade Style is Six Blade Style. Me, improved. Hmph. I am truly beside myselves."
       ]
     },
     "counters": {
@@ -51,6 +54,10 @@
       "text": [
         "As Samuro has a hard time dealing with Knockbacks, Heroes like Lúcio and E.T.C. can greatly reduce his effectiveness by pushing him away at every possible aggression. He also suffers against Heroes that can easily kill his images, like Jaina, Orphea or Cassia with Surge of Light. Furthermore, Heroes that benefit from hitting clones can be a problem, such as Medivh, or Diablo.",
         "Stukov is exceptional against Samuro because of Biotic Armor and Flailing Swipe, which can greatly reduce Samuro's damage."
+      ],
+      "immersive_text": [
+        "Knockbacks trouble my blade. Lúcio and E.T.C. push me away at every strike I attempt, and my effectiveness withers. I also suffer against those who cut down my Images with ease: Jaina, Orphea, or Cassia with Surge of Light. And beware foes who profit from striking clones, such as Medivh or Diablo. Every wound is a lesson.",
+        "Stukov is an exceptional foe for me. His Biotic Armor and Flailing Swipe greatly reduce my damage. A disgraceful art, but I must respect its power."
       ]
     }
   },

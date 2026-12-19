@@ -32,6 +32,11 @@
         "Chastise is not that easy to land, therefore Heroes with reliable crowd control can help Anduin with doing so. For this reason, you should draft Anduin together with a Tank with a Stun, Root, or a powerful Slow. On a similar note, Stitches is a unique Hero who can also help you with that, given you are ready to cast Chastise right after Hook goes off, without waiting to see if it will hit or not, otherwise the projectile will end up being late.",
         "The utility that Anduin offers with Leap of Faith can help allied Heroes who lack mobility (such as Raynor) to get away from danger or even enable more aggressive plays from Heroes that lack escape tools (for example Diablo, to save his Souls).",
         "You can pair Lightbomb with a lot of Abilities (for example Wind Rush by Thrall) to execute powerful and quick engages that the enemy team will struggle to play against or simply use it as a follow-up to other crowd control effects (such as Blessed Shield by Johanna)."
+      ],
+      "immersive_text": [
+        "My Chastise is not that easy to land, friend, so I am grateful for Heroes with reliable crowd control beside me. Draft me together with a Tank who brings a Stun, a Root, or a powerful Slow. Stitches is a unique ally in this regard too: when his Hook goes off, I must cast Chastise right away, without waiting to see if it will hit. If I hesitate, my projectile will arrive too late.",
+        "Leap of Faith lets me pull allied Heroes who lack mobility, such as Raynor, away from danger. It can even enable more aggressive plays from Heroes who lack escape tools, like Diablo, who must save his Souls. I've got you!",
+        "Lightbomb pairs with a great many Abilities, Thrall's Wind Rush for one, to execute powerful and quick engages the enemy team will struggle to play against. Or I can simply use it to follow up other crowd control, such as Johanna's Blessed Shield. Stand as one!"
       ]
     },
     "counters": {
@@ -46,6 +51,11 @@
         "Anduin cannot rely on Leap of Faith to save allied Heroes from enemy Heroes that can engage multiple times per minute (for example E.T.C. with Powerslide).",
         "A strong dive Hero (such as Sonya) can heavily pressure Anduin, to the point that he will not be able to heal the rest of his team anymore, in addition to rendering Leap of Faith useless.",
         "Poke damage is annoying for Anduin because he lacks area of effect sustain healing to keep everyone healthy during prolonged team fights."
+      ],
+      "immersive_text": [
+        "I cannot rely on Leap of Faith to save my allies from enemy Heroes who can engage several times per minute, E.T.C. with his Powerslide, for example. He simply comes back... again and again.",
+        "A strong dive Hero, such as Sonya, can press me so heavily that I can no longer heal the rest of my team, and my Leap of Faith is rendered useless. By the Light, I'll need protecting too.",
+        "Poke damage troubles me. I lack area of effect sustain healing to keep everyone healthy through prolonged team fights. I'll try my best... but you should get to a healing fountain soon."
       ]
     }
   },

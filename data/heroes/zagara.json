@@ -30,6 +30,9 @@
       ],
       "text": [
         "Due to her lack of mobility, Zagara is best when paired with one or two Tanks who can provide her a strong frontline. Those with reliable crowd-control can also set up devastating combos with Zagara's Devouring Maw."
+      ],
+      "immersive_text": [
+        "I have no wings, no burrow, no escape. My lack of mobility leaves me exposed, so one or two Tanks must stand before me as a strong frontline, my shield of flesh. Minions with reliable crowd-control are better still: they pin the fools in place, and my Devouring Maw swallows them whole. A devastating combo. For the Swarm!"
       ]
     },
     "counters": {
@@ -41,6 +44,9 @@
       ],
       "text": [
         "Zagara is counterd in lane by high mobility Assassins like Illidan, who can outsustain her and stick to her even while on Creep. Furthermore, global range Heroes like Falstad or Dehaka can drastically limit her efficiency while split-pushing."
+      ],
+      "immersive_text": [
+        "In lane, high mobility Assassins like Illidan are a threat to me. He outsustains me and sticks to me even while I stand on my Creep. And when my brood split-pushes, global range Heroes like Falstad or Dehaka strike from anywhere and drastically limit my efficiency. Watch for them, minions. The Swarm does not fall to tricks."
       ]
     }
   },

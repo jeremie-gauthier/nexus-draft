@@ -29,6 +29,9 @@
       ],
       "text": [
         "Mal'Ganis performs better with a Mage (such as Kel'Thuzad) that can follow up on his crowd control or with some Bruisers (like Sonya) or some Melee Assassins (such as Illidan) that can dive on a given target Hero while the rest of the enemy team is Sleeping."
+      ],
+      "immersive_text": [
+        "Mortals are tools, and I choose mine with care. While I lull the enemy into Sleep with my crowd control, a Mage such as Kel'Thuzad follows up and finishes what I began. Some Bruisers, like Sonya, and some Melee Assassins, like Illidan, serve me just as well: they dive on the one Hero I have marked while the rest of the enemy team is Sleeping. All according to plan."
       ]
     },
     "counters": {
@@ -40,6 +43,9 @@
       ],
       "text": [
         "Mal'Ganis is susceptible to enemy Heroes that can quickly Displace him away during Night Rush (such as Raynor with Penetrating Round) or lock him down with crowd control to deny him any chance to use his Heroic Ability (like Garrosh with Warlord's Challenge) while he is getting focused down to death. Heroes with a lot of mobility (such as Zeratul) are hard to hit for Mal'Ganis, so he will not be able to provide any peeling from them. Heroes with a lot of range (such as Hanzo) can easily kite Mal'Ganis, rendering him quite unimpactful. Another weakness he has is the fact that Heroes with Roots (such as Deckard Cain) can stop Mal'Ganis in place during Night Rush."
+      ],
+      "immersive_text": [
+        "Even a dreadlord has his annoyances. Heroes who can quickly Displace me during Night Rush, such as Raynor with Penetrating Round, spoil my approach, and those who lock me down with crowd control, like Garrosh with Warlord's Challenge, deny me any chance to use my Heroic Ability while I am focused down to death... a temporary inconvenience, but an inconvenience. Mobile insects such as Zeratul are hard for me to hit, so I cannot peel them off my allies. Long-ranged cowards such as Hanzo kite me with ease and render me quite unimpactful. And Heroes with Roots, such as Deckard Cain, can stop me in place during Night Rush. Remember them, mortal."
       ]
     }
   },

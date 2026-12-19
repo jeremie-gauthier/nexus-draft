@@ -31,6 +31,9 @@
       ],
       "text": [
         "Since Li-Ming depends highly on skillshots to deal her damage, she naturally works well with any Hero that can provide reliable crowd control against a kill target for her to follow up. Her frailty also makes her dependent on other Heroes to peel for her; Tanks tend to fulfill these two needs, though other Hero types can too."
+      ],
+      "immersive_text": [
+        "Hah! My damage lives and dies by skillshots, so naturally I adore any Hero who can land reliable crowd control on a kill target, then I follow up and finish the demonstration. I'm also rather frail, I admit it, so I need someone to peel for me. Tanks usually handle both jobs, but other Hero types can too. Hold them still and keep them off me; I'll do the rest."
       ]
     },
     "counters": {
@@ -45,6 +48,9 @@
       ],
       "text": [
         "Since Li-Ming relies chiefly on skillshots to deal damage, she does particularly poorly against Heroes that either have ways of quickly dodging her Abilities, or can summon undesirable targets to get in the way. Furthermore, her frailty and lack of self-peel makes her vulnerable to Stealthed or otherwise high-damage nimble Heroes that can quickly reach her."
+      ],
+      "immersive_text": [
+        "Ugh. I rely chiefly on skillshots for my damage, so I do particularly poorly against Heroes who can quickly dodge my Abilities, or who summon undesirable targets to get in the way. Rude. And since I'm frail with no self-peel, Stealthed Heroes and other high-damage, nimble Heroes that can quickly reach me are a real problem. Even a Nephalem needs to watch her back."
       ]
     }
   },

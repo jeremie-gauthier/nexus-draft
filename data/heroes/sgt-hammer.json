@@ -31,6 +31,9 @@
       ],
       "text": [
         "Protect the Hammer! Sgt. Hammer's binary design makes her depend on Heroes who have ways of keeping opponents away from her to thrive."
+      ],
+      "immersive_text": [
+        "Protect the Hammer, ladies! I'm a binary kinda gal: either I'm poundin' 'em flat or I'm gettin' flattened. So I thrive with partners who keep the punks offa me, like E.T.C., Johanna, Lt. Morales and Ana. Hold the line and I'll drop the hammer!"
       ]
     },
     "counters": {
@@ -43,6 +46,9 @@
       ],
       "text": [
         "Since Sgt. Hammer needs to stand still to get the most out of her Abilities, she is naturally vulnerable to Heroes that use dangerous skillshots, particularly those that can displace her."
+      ],
+      "immersive_text": [
+        "I gotta sit still to get the most outta my Abilities, so I'm a natural target for heroes with dangerous skillshots, 'specially the ones that can shove me outta position, like Artanis, Chromie, Kel'Thuzad, Li-Ming and Stitches. Ain't nothin' worse than gettin' yanked off my perfect spot!"
       ]
     }
   },

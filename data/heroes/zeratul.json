@@ -37,6 +37,9 @@
       ],
       "text": [
         "Zeratul's mobility and burst damage makes him prefer allies that can follow his dives. Otherwise, he works well with Heroes that have strong Heroic Abilities that require some form of setup, thanks to Void Prison."
+      ],
+      "immersive_text": [
+        "I move swiftly and my blade deals burst damage; I favor allies who can follow my dives. Otherwise, my Void Prison holds the enemy in place, so I pair well with allies whose strong Heroic Abilities need setup. Shadow, guide our blows."
       ]
     },
     "counters": {
@@ -50,6 +53,9 @@
       ],
       "text": [
         "Zeratul tends to struggle against Heroes with targeted crowd control effects, as they prevent him from exploiting Blink and generally remaining safe due to his limited Health pool."
+      ],
+      "immersive_text": [
+        "Heroes with targeted crowd control are my bane. Their crowd control denies me Blink, and my Health pool is limited; I cannot remain safe. Such is my burden."
       ]
     }
   },

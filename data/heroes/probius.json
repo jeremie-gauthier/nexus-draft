@@ -33,6 +33,9 @@
       ],
       "text": [
         "Probius works best with Heroes that provide a strong frontline he is able to seek refuge behind, as well as supports who can assist in peeling away enemies attempting to dive him. These Heroes also should have some reliable source of hard crowd-control since Probius unfortunately does not have any himself until Level 10 with Null Gate."
+      ],
+      "immersive_text": [
+        "Chp Chp Chowuhowha? *I am a small worker: put me behind a strong frontline so I can build safely, and keep supports close who can peel away anyone diving me. Bring allies with reliable hard crowd-control too, because I have none of my own until Level 10 with Null Gate.* Shoo-wee!"
       ]
     },
     "counters": {
@@ -44,6 +47,9 @@
       ],
       "text": [
         "Probius is countered by high mobility Assassins with large amounts of burst damage and crowd-control. Probius' lack of a gap-closer may regularly be capitalized on by more agile opponents."
+      ],
+      "immersive_text": [
+        "Wuh-uh-uh-uh-uh! *bzzt* *High mobility Assassins with lots of burst damage and crowd-control are bad news for me. I have no gap-closer to escape, so more agile opponents can catch me again and again.*"
       ]
     }
   },

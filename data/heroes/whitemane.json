@@ -30,6 +30,10 @@
       "text": [
         "Whitemane has synergy with Heroes who can create a lot of space (for example Johanna) or that like to take prolonged team fights (such as Sonya) as she can keep healing them for long.",
         "Due to the high amount of raw healing she has access to, Whitemane is great when paired with Heroes who have Armor baseline (like Garrosh) or with high uptime (notably Cassia)."
+      ],
+      "immersive_text": [
+        "Champions who carve out space for me, like Johanna, or who revel in long, drawn-out team fights, like Sonya, serve my crusade well. I can keep pouring the Light into them for as long as the slaughter lasts. Be grateful.",
+        "My Light flows in great, raw torrents of healing, acolyte, and it pairs best with sturdy hides. Give me Heroes with baseline Armor, like Garrosh, or with Armor at high uptime, notably Cassia, and every drop mends far more. (laughs) Efficient, isn't it?"
       ]
     },
     "counters": {
@@ -43,6 +47,10 @@
       "text": [
         "Whitemane has very limited mobility, and must remain within the threat range of enemies in order to deal damage to heal her allies. She will struggle against Heroes who can displace her, as she lacks any kind of escape once caught, or crowd control her to death.",
         "Heroes who can deal damage to Whitemane and her teammates while she cannot damage them back (for example Chromie) may be difficult to play against. Additionally, Heroes who can significantly reduce or prevent healing received (such as Deckard Cain with Sapphire at Level 7) can greatly reduce the effectiveness of Zeal during teamfights."
+      ],
+      "immersive_text": [
+        "I do not flee, champion... mostly because I can't. My mobility is very limited, and I must stay within my enemies' threat range to deal the damage that heals my allies. Heroes who displace me, or chain crowd control on me until I die, are a true threat: once caught, I have no escape at all.",
+        "Cowards who strike me and my crusaders from beyond my reach, like Chromie, while I cannot damage them back, are a vexing trial. Worse still are heretics who drastically reduce or prevent healing received, such as Deckard Cain with Sapphire at Level 7. They can greatly blunt my Zeal in team fights. Unforgivable."
       ]
     }
   },

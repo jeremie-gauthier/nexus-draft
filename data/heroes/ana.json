@@ -29,6 +29,10 @@
       "text": [
         "Nano Boost possesses outstanding synergy with Mages (such as Mephisto) or, more in general, Heroes who deal the majority of their damage with Abilities and not Basic Attacks.",
         "Even if they can also be used on their own, Sleep Dart and Biotic Grenade benefit from allied Heroes who can provide reliable crowd control with their Basic Abilities (like E.T.C.) that will make them impossible to miss."
+      ],
+      "immersive_text": [
+        "My Nano Boost is wasted on someone who only swings a weapon. Give it to a Mage, like Mephisto, or to any Hero who deals most of their damage with Abilities rather than Basic Attacks. That is where my medicine does its best work. Mother knows best.",
+        "My Sleep Dart and Biotic Grenade work on their own, of course. But they are far easier to land when an ally offers reliable crowd control with their Basic Abilities, like E.T.C. Hold them still, and I will not miss. Lights out."
       ]
     },
     "counters": {
@@ -43,6 +47,12 @@
         "Abilities that can isolate an enemy Hero (like Cocoon by Anub'arak) or disengage (like Mighty Gust by Falstad) can be used to counter Nano Boost in two different ways.",
         "While not as effective as the counters that have been mentioned above, poke is also a decent tool against her, but only if you can actually do considerable damage to her from high distance (such as Hanzo).",
         "There are no Healers who can counter Ana, however, you might prefer going for a Hero who offers utility instead of raw healing (like Lúcio that can count on Sound Barrier to support his team without actually healing them)."
+      ],
+      "immersive_text": [
+        "My self-healing is limited, and I am not as young as I was. Heroes who ignore my team and dive straight for me, like Chen with Storm, Earth, Fire, give me real trouble. Keep them off your elder.",
+        "Abilities that isolate an enemy Hero, like Cocoon by Anub'arak, or that disengage, like Mighty Gust by Falstad, can counter my Nano Boost in two different ways. All that good medicine, wasted. Tch.",
+        "Poke is not as effective as those counters, but it is a decent tool against me, if you can deal considerable damage from high distance, as Hanzo can. Even old snipers respect a long shot.",
+        "No Healer can counter me. Still, you might prefer a Hero who offers utility instead of raw healing, like Lúcio, who can count on Sound Barrier to support his team without actually healing them. Clever boy."
       ]
     }
   },

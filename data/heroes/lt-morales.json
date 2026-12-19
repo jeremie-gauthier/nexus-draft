@@ -30,6 +30,9 @@
       ],
       "text": [
         "Lt. Morales requires a solid Tank who can consistently peel multiple enemy Heroes away from her (such as E.T.C.). If you want to get value from Stim Drone, you need a marksman in your team (for example Sgt. Hammer)."
+      ],
+      "immersive_text": [
+        "Doctor's orders: I need a solid Tank on this squad, someone like E.T.C. who can consistently peel multiple enemy Heroes off me while I work. And if you want real value from my Stim Drone, soldier, bring a marksman to stim, like Sgt. Hammer. I patch, the Tank shields, the shooter pulls the trigger. That's teamwork."
       ]
     },
     "counters": {
@@ -42,6 +45,9 @@
       ],
       "text": [
         "Considering that Healing Beam needs the targeted allied Hero to be in range for the whole time and not just the moment you cast it, Lt. Morales suffers against Heroes who have Displacement effects (such as Garrosh and Junkrat). Due to her limited self-healing and lack of crowd control, she does not like to play against dive compositions that count on aggressive Heroes who can directly engage on her by skipping her frontline (for example Zeratul and Anub'arak). What is often overlooked is the fact that she suffers poke damage because it can drain out her Energy in around 20 seconds, something that will make her almost useless for a while. As a consequence of how her Energy works, she does not want to take prolonged fights, especially when the enemy team can get value out of them (such as Auriel). Last but not the least, she definitely suffers area of effect damage (for example Lunara) because all of her Abilities can heal or mitigate damage on a single allied Hero at a time."
+      ],
+      "immersive_text": [
+        "Listen up. My Healing Beam needs my patient in range for the whole treatment, not just the moment I cast it, so Heroes with Displacement effects like Garrosh and Junkrat yank my patients right off the table. Ugh. With limited self-healing and no crowd control, I hate dive compositions too: aggressive Heroes like Zeratul and Anub'arak skip my frontline and engage directly on the medic. What people overlook: poke damage drains my Energy in around 20 seconds, and then I'm almost useless for a while. Because of how my Energy works, I don't want prolonged fights either, especially when the enemy team gets value out of them, like Auriel. And last but not least, area of effect damage, like Lunara's, wrecks me, because every one of my Abilities heals or mitigates damage on a single allied Hero at a time. One patient at a time, soldier. Prognosis for a whole ward? Grim."
       ]
     }
   },

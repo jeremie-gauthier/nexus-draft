@@ -34,6 +34,9 @@
       ],
       "text": [
         "The Lost Vikings do not need allies to help them to do their job (getting all the possible experience and Mercenaries). It will be better to draft Heroes with great pushing potential, or that have excellent lane presence to easily push as 4, while Vikings handle all the soak."
+      ],
+      "immersive_text": [
+        "Erik: We don't need allies to do our job, pal: grabbing all the experience and every Mercenary camp is OUR level! Baleog: So draft Heroes with great pushing potential, or excellent lane presence, who can easily push as 4. Olaf: And we Vikings handle all the soak... then snack time!"
       ]
     },
     "counters": {
@@ -49,6 +52,10 @@
       "text": [
         "The Lost Vikings are countered by 3 kinds of Heroes:",
         "They are also countered by Heroes with reset mechanics, like Genji or Li-Ming."
+      ],
+      "immersive_text": [
+        "Erik: Listen up, three kinds of Heroes counter us Lost Vikings:",
+        "Baleog: Heroes with reset mechanics, like Genji or Li-Ming, counter us too! Olaf: They come back again and again, like second helpings... ouchen!"
       ]
     }
   },

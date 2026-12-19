@@ -33,6 +33,9 @@
       ],
       "text": [
         "Since Kel'Thuzad depends highly on skillshots to deal damage, he naturally works well with any Hero that can provide reliable crowd control against a kill target for him to follow up. His frailty also makes him dependent on other Heroes to peel for him; Tanks tend to fulfill these two needs, though other Hero types can too."
+      ],
+      "immersive_text": [
+        "My power flows through skillshots, minion, so I favour any Hero who can land reliable crowd control on a kill target and hold them still for me to follow up. And yes, this mortal shell is frail... I depend on others to peel for me. Tanks tend to fulfil both needs admirably, though other Hero types may serve as well. All according to my designs."
       ]
     },
     "counters": {
@@ -48,6 +51,9 @@
       ],
       "text": [
         "Since Kel'Thuzad relies chiefly on skillshots to deal damage, he does particularly poorly against Heroes that have ways of quickly dodging his Abilities. Furthermore, his frailty and lack of self-peel makes him vulnerable to high-damage, nimble Heroes that can quickly reach him."
+      ],
+      "immersive_text": [
+        "I rely chiefly on skillshots to deal my damage, so I fare particularly poorly against Heroes with ways to quickly dodge my Abilities. Worse, my frailty and lack of self-peel leave me vulnerable to high-damage, nimble Heroes that can reach me quickly. Hm... keep them off me, servants, or my phylactery will have work to do."
       ]
     }
   },

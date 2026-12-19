@@ -33,6 +33,9 @@
       ],
       "text": [
         "Qhira pairs very well with Healers that excel at supporting individual targets by empowering their damage or granting them large amounts of protection. Furthermore, Tanks with strong crowd control make it easier for her to reliably land her skillshots."
+      ],
+      "immersive_text": [
+        "Healers who back a single hunter are worth their fee: ones that empower my damage or wrap me in heavy protection keep me on the mark. Tanks with strong crowd control earn their share too. Pin the target down, and my skillshots land. Simple subtraction."
       ]
     },
     "counters": {
@@ -46,6 +49,10 @@
       "text": [
         "Every Qhira Ability besides Blood Rage can be interrupted by crowd control or displacements ( Unrelenting Strikes is only interrupted by stuns or silences). Therefore, she is countered by Heroes that can constantly knock her back or stun her.",
         "Since Carnage and Revolving Sweep are slow skillshots, it is extremely painful for her to face very mobile ranged Heroes, like Tracer."
+      ],
+      "immersive_text": [
+        "Know this, hunter: every one of my Abilities except Blood Rage can be interrupted by crowd control or displacements, and Unrelenting Strikes breaks only to stuns or silences. So the brutes who knock me back or stun me, again and again, are the ones who spoil my contract.",
+        "Carnage and Revolving Sweep are slow skillshots. Against very mobile ranged Heroes, like Tracer, they are... painful. A mark that never stays still is a bounty I struggle to collect."
       ]
     }
   },

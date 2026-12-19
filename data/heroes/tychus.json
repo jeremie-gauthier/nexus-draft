@@ -29,6 +29,9 @@
       ],
       "text": [
         "Tychus can deal an incredible amount of damage to a stationary target, and benefits greatly from having strong crowd-control on his team. Heroes who can chain crowd-control or displace enemies on their own do very well with Tychus, because they can lock down an enemy while Minigun does its work. Tychus thrives when his frontline is made up of disruptive Heroes that prevent the enemy team from focusing him safely."
+      ],
+      "immersive_text": [
+        "Here's the deal, partner: park somebody in front o' me and I'll dump an incredible amount o' damage into 'em, so I want some strong crowd-control on my team. Heroes who can chain crowd-control or displace enemies on their own? Hell yeah. They lock some jerk down while Minigun does its work. Gimme a frontline o' disruptive Heroes that keep the enemy team from focusin' me safely, and I'll thrive. I spray, they pray."
       ]
     },
     "counters": {
@@ -39,6 +42,9 @@
       ],
       "text": [
         "Tychus does exceptionally high sustain damage with high-Cooldown Abilities. This can be countered by Heroes who can move themselves and their allies out of range of Tychus until his Abilities are on cooldown. Interrupting or Blinding Tychus is also a great way to control his damage output. Tychus is very susceptible to crowd-controls; they can interrupt Overkill and eat up Minigun's active duration."
+      ],
+      "immersive_text": [
+        "Heh, I do exceptionally high sustain damage, but my Abilities got high Cooldowns. Smart jerks counter that with Heroes who can move themselves and their allies out o' my range till my Abilities are on cooldown. Interruptin' me or Blindin' me is another damn good way to control my damage output. And I'll level with ya, chief: I'm very susceptible to crowd-controls. They interrupt Overkill and eat up Minigun's active duration. Hate that."
       ]
     }
   },

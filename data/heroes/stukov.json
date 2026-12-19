@@ -29,6 +29,9 @@
       ],
       "text": [
         "Stukov is strong with Heroes who teamfight near their allies, as opposed to those that will dive out of range of Healing Pathogen. He is also strong with Heroes who have access to some form of Executioner, because he is capable of liberally applying slows."
+      ],
+      "immersive_text": [
+        "Fight close to me, comrade, and you will live. I favour Heroes who teamfight near their allies, not fools who dive out of range of my Healing Pathogen; I can not keep a corpse alive at that distance. And bring someone with some form of Executioner. I apply slows liberally, and they will finish what my infestation began."
       ]
     },
     "counters": {
@@ -39,6 +42,9 @@
       ],
       "text": [
         "Stukov is countered by high mobility Heroes who can circumvent his zone control. Lacking any form of Cleanse, Heroes with access to multiple crowd control Abilities are also effective against him."
+      ],
+      "immersive_text": [
+        "High mobility Heroes trouble me. They circumvent my zone control and dance past my lines like insolent conscripts. Worse, I lack any form of Cleanse, so Heroes with access to multiple crowd control Abilities can lock me down again and again. Pain is familiar to me. Being stunned into uselessness is not."
       ]
     }
   },

@@ -32,6 +32,9 @@
       ],
       "text": [
         "Cassia greatly benefits from allied Heroes who can Blind enemies, because she deals increased damage to Blinded targets. If her allies can also Slow enemies, she can get additional value from Martial Law."
+      ],
+      "immersive_text": [
+        "Allies who can Blind my enemies serve me well, warrior: a Blinded foe takes increased damage from my javelins. And if those same allies can Slow the enemy, Martial Law grants me even more. Those who prepare, endure."
       ]
     },
     "counters": {
@@ -45,6 +48,9 @@
       ],
       "text": [
         "Cassia has no escapes, limited self-sustain and small range. Powerful backline Heroes can win trades with her at range, and punish her brutally if she dives in with Fend. Reliable crowd controls are also excellent against her, since Avoidance is only active when Cassia is moving."
+      ],
+      "immersive_text": [
+        "Hear this, sister. I have no escapes, limited self-sustain and small range. Powerful backline Heroes can win trades against me at range, and they will punish me brutally if I dive in with Fend. Reliable crowd control is just as deadly, for Avoidance only protects me while I am moving. Stop me, and I fall. No victory comes without cost."
       ]
     }
   },

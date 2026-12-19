@@ -30,6 +30,10 @@
       "text": [
         "Being able to follow up on Muradin's Storm Bolt with a devastating burst damage combo is what makes Mages (for example Li-Ming) his ideal partners.",
         "Chaining crowd control Abilities one after another is so valuable in this game that having another Hero who can provide this kind of effects from another Role (such as Blaze played as Offlaner) in your team will make Muradin a real threat for the enemy team."
+      ],
+      "immersive_text": [
+        "Me Storm Bolt stuns 'em, laddie, but it's the follow-up that cracks the skull! That's why Mages (Li-Ming, for one) are me ideal partners: I land the bolt, they drop a devastatin' burst damage combo on the poor sod. Ha!",
+        "Chainin' crowd control Abilities one after another is worth more than a barrel o' brew in this fight. Put another Hero on me team who brings that kind o' effect from another Role (say, Blaze played as Offlaner), and I become a real threat to the whole enemy team!"
       ]
     },
     "counters": {
@@ -43,6 +47,10 @@
       "text": [
         "Heroes who can deal percent-based damage (such as Tychus via Minigun) can shred Muradin's Health very quickly, especially while in Avatar.",
         "When played quick enough, crowd control Abilities (for example Face Melt by E.T.C.) puts a lot of pressure on him because they can stop Dwarf Toss, his only form of escape."
+      ],
+      "immersive_text": [
+        "Bah, watch out for Heroes who deal percent-based damage (like Tychus with his Minigun), sonny. They can shred me Health very quickly, especially while I'm in Avatar. Bigger dwarf, bigger target!",
+        "If they're quick enough with their crowd control Abilities (Face Melt from E.T.C., for one), they put a lot o' pressure on me, 'cause they can stop me Dwarf Toss, me only form of escape. Then I'm stuck there with nowhere to hop!"
       ]
     }
   },

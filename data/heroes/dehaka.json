@@ -32,6 +32,10 @@
       "text": [
         "Dehaka does well with Heroes who can help him get within range of enemies easily. This can be done by crowd controlling enemy Heroes, so that Dehaka can easily hit them with Drag or Isolation if chosen as Heroic Ability.",
         "Considering that he is a global Hero, Dehaka also works well with poke Heroes because they can stall Objectives while Dehaka keeps soaking. This strategy helps to get more Experience than the enemy team."
+      ],
+      "immersive_text": [
+        "I have no gap-closer. Need allies who bring prey close. Crowd control holds enemy Heroes still. Then Drag finds them easily. Or Isolation, if I choose it as Heroic Ability. They stop. I collect.",
+        "I am global Hero. Move anywhere, yes. So poke Heroes serve pack well. They stall Objectives from range. I keep soaking lanes. More Experience for us than enemy team. We grow strong. They do not."
       ]
     },
     "counters": {
@@ -44,6 +48,9 @@
       ],
       "text": [
         "One of Dehaka's drawbacks is his lack of a gap-closer, which makes him susceptible to kiting from highly mobile ranged damage dealers. Heroes with very high sustain damage can push through his healing to force him to play passively. Heroes with interrupts will be able to stop Drag and Isolation before they go off. Heroes with knockback effects will reduce his capacity to reach the enemy backline."
+      ],
+      "immersive_text": [
+        "My weakness: no gap-closer. Highly mobile ranged damage dealers kite me. Hard to catch. Heroes with very high sustain damage push through my healing. Force me to play passively. Heroes with interrupts stop Drag and Isolation before they go off. Knockback effects push me away. Cannot reach enemy backline. (growls) Must adapt."
       ]
     }
   },

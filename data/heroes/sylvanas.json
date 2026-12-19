@@ -33,6 +33,9 @@
       ],
       "text": [
         "Sylvanas is a flexible pick whose build and gameplay versatility allow her to work well with almost any team composition. She excels when allied with Heroes that can reliably pull enemies together or keep them in place with area of effect crowd control, as she can easily burst down grouped enemies in confined spaces with Wailing Arrow and Shadow Dagger. Furthermore, she pairs well with Heroes that can quickly finish off low Health enemies, since her Talent builds can either spread damage across multiple targets or enable the team to swiftly eliminate a single priority target through Mind Control."
+      ],
+      "immersive_text": [
+        "My arrows serve any banner, and my talents bend to whatever war I am dragged into, so almost any team composition will do. Give me allies who pull my enemies together or pin them in place with area of effect crowd control, and I will burst the huddled fools down in confined spaces with Wailing Arrow and Shadow Dagger. I also value those who swiftly finish off enemies left at low Health: my Talent builds either spread damage across many targets, or let my allies eliminate a single priority target through Mind Control. Useful pawns... for now."
       ]
     },
     "counters": {
@@ -45,6 +48,9 @@
       ],
       "text": [
         "As a fragile backline Hero, Sylvanas struggles against anything that can either burst her down or match the mobility provided by Haunting Wave. Stealthed Heroes are particularly threatening to her, as they severely limit her ability to safely stack her Black Arrows quest."
+      ],
+      "immersive_text": [
+        "I am fragile, and I fight from the backline. Those who can burst me down, or match the mobility Haunting Wave grants me, are the ones I must watch. Stealthed Heroes are the worst of them: lurking unseen, they keep me from safely stacking my Black Arrows quest. Insolent shadows... they will serve me in death."
       ]
     }
   },

@@ -27,6 +27,9 @@
       ],
       "text": [
         "Falstad is at his best when something stands between him and his enemies. Large, healthy Tanks are particularly desirable as they draw attention away from Falstad, and often provide their own form of crowd control for potential follow-ups. Otherwise, anything that can protect Falstad is also desirable. Shielding effects are particularly impactful due to his limited Health pool."
+      ],
+      "immersive_text": [
+        "Oh ho! I'm at me best when somethin' big stands between me and the enemy, laddie! Large, healthy Tanks are just what I want: they draw the attention away from me and Swiftwing, and they often bring their own crowd control fer me hammers to follow up on. Failin' that, anythin' that can protect me is welcome. Shielding effects most of all, mind, since me Health pool's a wee bit limited. Haha!"
       ]
     },
     "counters": {
@@ -40,6 +43,9 @@
       ],
       "text": [
         "As a frail Ranged Assassin, Falstad tends to naturally struggle against high-damage Heroes who have the ability to effectively gap close past his Barrel Roll's range or otherwise sneak up on him. With little in the way of self-peeling, see to stay near your Healer when possible against such Heroes, and make no bold attempts at outplaying your opponents."
+      ],
+      "immersive_text": [
+        "Bah! I'm a frail Ranged Assassin up here, so I've a natural struggle against high-damage Heroes that can gap close past me Barrel Roll's range or sneak up on me. I've little in the way of self-peeling, so against that lot I stay near me Healer when I can, and I make no bold attempts at outplayin' 'em. Even the Dragonreaver knows when to keep his feathers close, eh?"
       ]
     }
   },

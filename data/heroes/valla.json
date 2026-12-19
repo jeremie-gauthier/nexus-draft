@@ -29,6 +29,9 @@
       ],
       "text": [
         "Valla is at her best when something stands between her and her enemies. Large, Healthy Tanks are particularly desirable as they draw attention away from Valla, and often provide their own form of crowd control for potential follow-ups. Otherwise, anything that can protect Valla is also desirable. Shielding effects are particularly impactful due to her limited Health pool."
+      ],
+      "immersive_text": [
+        "I hunt best when something stands between me and my prey. Large, Healthy Tanks suit me well: they draw the enemy's attention away from me, and often bring their own crowd control I can follow up on. Otherwise, any friend who can protect me is welcome. Shielding effects matter most; my Health pool is limited, and discipline does not stop a blade."
       ]
     },
     "counters": {
@@ -42,6 +45,9 @@
       ],
       "text": [
         "As a frail Ranged Assassin, Valla tends to naturally struggle against other high-damage Assassins who have the ability to effectively gap close past her Vault's range or otherwise sneak up on her (such has Zeratul). With little in the way of self-peeling, make sure to stay near your Healer when possible against such Heroes, and make no bold attempts at outplaying your opponents."
+      ],
+      "immersive_text": [
+        "I am a frail Ranged Assassin, and I struggle against other high-damage Assassins who can close the gap past my Vault's range, or sneak up on me unseen, like Zeratul. I have little in the way of self-peeling, so against such prey I stay near my Healer when I can. No bold attempts at outplaying them. Hatred must be tempered by discipline."
       ]
     }
   },

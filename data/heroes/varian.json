@@ -30,6 +30,11 @@
         "Taunt Build synergizes with Heroes who can easily follow up with crowd control (like Malfurion that can easily land a Root just a moment before the Taunt is going to expire) and burst damage (such as Jaina who will be able to get full damage from her Blizzard).",
         "Colossus Smash Build works better when your team has crowd control but lacks burst damage to follow up.",
         "Twin Blades Build likes anything which can help Varian to stick on his target, usually something provided by the Tank (for example Johanna that can Slow and Stun enemy Heroes nearby)."
+      ],
+      "immersive_text": [
+        "When I take up the Taunt Build, I want allies who strike the moment my challenge ends. Crowd control to follow up: Malfurion can land a Root just a moment before my Taunt is going to expire. Burst damage to finish: Jaina gets full damage from her Blizzard while they are held. I bind them. You break them. Stand together.",
+        "My Colossus Smash Build serves a team that has crowd control but lacks burst damage to follow up. Your allies pin the foe; I deliver the burst they lack. I bring down the blade.",
+        "With the Twin Blades Build, I need help to stick on my target, usually from the Tank. Johanna serves well: she can Slow and Stun enemy Heroes nearby, and they will not slip away from me. Press forward."
       ]
     },
     "counters": {
@@ -45,6 +50,12 @@
         "Taunt Build is countered by Heroes who have a tool to remove his Taunt on a short cooldown (such as Rehgar using Purge), to mitigate the burst damage that will come from his team (like Uther because he provides Armor to allied Heroes via Devotion), or to completely deny it.",
         "Colossus Smash Build is countered by Heroes that have something to reduce or nullify the burst damage that will come from him and his teammates (for example Medivh because Force of Will provides Protected, a status effect that has no direct counters).",
         "Twin Blades Build heavily suffers from Heroes that can reduce his Attack Speed, crowd control him, and/or burst him down. Blinds are good against him as well."
+      ],
+      "immersive_text": [
+        "Hm. Whatever Build I choose, I have weaknesses. Heroes with range can kite me; Hanzo can also use Sonic Arrow to deny my flank. Others have tools to drastically compromise my already low mobility, like Garrosh. With the Taunt Build, beware Heroes who remove my Taunt on a short cooldown, as Rehgar does with Purge, those who mitigate the burst damage from my team, like Uther, who provides Armor to allied Heroes via Devotion, or those who deny it completely. My Colossus Smash Build falters against Heroes that reduce or nullify the burst damage from me and my teammates: Medivh's Force of Will provides Protected, a status effect that has no direct counters. My Twin Blades Build heavily suffers from Heroes that can reduce my Attack Speed, crowd control me, and/or burst me down. Blinds are good against me as well. Know this, and choose your fights wisely.",
+        "My Taunt Build has its answers. Heroes who remove my Taunt on a short cooldown, such as Rehgar using Purge; the old orc knows my tricks. Heroes who mitigate the burst damage from my team, like Uther, who provides Armor to allied Heroes via Devotion. Or those who completely deny it. Face them with care.",
+        "My Colossus Smash Build is countered by Heroes who can reduce or nullify the burst damage from me and my teammates. Medivh, for one: his Force of Will provides Protected, a status effect that has no direct counters. My blade strikes nothing.",
+        "My Twin Blades Build heavily suffers from Heroes that can reduce my Attack Speed, crowd control me, and/or burst me down. Blinds are good against me as well. Slow my blades, bind me, burst me, and even Lo'gosh bleeds."
       ]
     }
   },

@@ -38,6 +38,10 @@
       "text": [
         "Arthas pairs well with Heroes who can either follow-up on his crowd control (such as Chromie with A Proper Greeting) or initiate with their own (for example Maiev), especially if your main Tank does not provide enough crowd control for peeling (Stitches comes to mind).",
         "Heroes who can give him some mobility (for example Zarya with Speed Barrier at Level 4) and/or help him survive through burst damage definitely help (such as Medivh)."
+      ],
+      "immersive_text": [
+        "My grip holds them. Now someone must strike. Servants who follow up on my crowd control serve me best: Chromie, with A Proper Greeting, or Maiev, who initiates with her own. I need them most when my main Tank brings too little crowd control to peel. Stitches comes to mind.",
+        "My armor is heavy. My steps are slow. Lend me mobility, as Zarya does with Speed Barrier at Level 4, and Frostmourne reaches its prey. Help me survive the burst damage, as Medivh can, and I endure. Such service is noted."
       ]
     },
     "counters": {
@@ -52,6 +56,10 @@
       "text": [
         "Arthas, due to his lack of mobility gets easily countered by Displacement effects (such as Wrecking Ball by Garrosh).",
         "He also suffers against burst damage usually coming from Mages (for example Kel'Thuzad), healing reduction effects (such as Emerald by Deckard Cain), high range (Hanzo comes to mind), Slow effects (for example Jaina), and high mobility (such as Zeratul played correctly)."
+      ],
+      "immersive_text": [
+        "I do not run. I lack mobility, and so Displacement effects counter me easily. Garrosh's Wrecking Ball hurls me from my prey. Even a king can be thrown... once.",
+        "Others defy me too. Burst damage, usually from Mages like Kel'Thuzad, makes me suffer. Healing reduction, such as Deckard Cain's Emerald, starves me. High range, Hanzo comes to mind, strikes from beyond my reach. Slow effects, like Jaina's... cold, familiar. And high mobility, such as Zeratul played correctly, escapes my grasp."
       ]
     }
   },

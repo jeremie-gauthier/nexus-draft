@@ -28,6 +28,9 @@
       ],
       "text": [
         "Like most ranged assassins, Gul'dan performs best with a sturdy frontline to provide him with reliable peel, and a support to keep his Health topped-off as he will need to use it to Life Tap for Mana."
+      ],
+      "immersive_text": [
+        "Like most ranged assassins, I am at my most terrible behind a sturdy frontline... fools who stand between me and the blades and give me reliable peel. And bring me a support, disciple, to keep my Health topped-off, for I shall spend it freely to Life Tap for Mana. Serve me well, and their souls are ours."
       ]
     },
     "counters": {
@@ -39,6 +42,9 @@
       ],
       "text": [
         "Gul'dan's lack of gap-closer causes him to struggle most against highly mobile assassins, primarily those with a reliable form of crowd-control to interupt his channel of Drain Life."
+      ],
+      "immersive_text": [
+        "I have no gap-closer, so I struggle most against highly mobile assassins, the whelps who leap upon me, chiefly those with a reliable form of crowd-control to interrupt my channel of Drain Life. (hisses) If I die, you will be to blame."
       ]
     }
   },

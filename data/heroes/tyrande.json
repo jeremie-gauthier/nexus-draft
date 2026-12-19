@@ -36,6 +36,9 @@
       ],
       "text": [
         "Tyrande synergizes very well with Tanks like Diablo, E.T.C., or Varian, whose initiation Abilities lay a perfect foundation for Lunar Flare's Stun effect. Burst-oriented Assassins can easily capitalize on Hunter's Mark Armor Reduction, while Basic Attack-heavy Heroes benefit from Trueshot Aura's 40% damage increase for 5 seconds."
+      ],
+      "immersive_text": [
+        "Elune favours those who strike first. Let Tanks like Diablo, E.T.C. or Varian open the fight with their initiation Abilities, and my Lunar Flare will finish what they begin with its Stun. When I lay Hunter's Mark upon a foe, its Armor Reduction is a gift to burst-oriented Assassins; let them strike hard and swift. And friends who live by their Basic Attacks shall gain 40% damage from my Trueshot Aura for 5 seconds. As the goddess wills."
       ]
     },
     "counters": {
@@ -49,6 +52,9 @@
       ],
       "text": [
         "Tyrande struggles against heavy dive Heroes, that can easily reach her, such as Anub'arak or Maiev. Despite that, since Tyrande lacks AoE healing, she also suffers against Heroes like Fenix or Lunara, that can damage all of her team at the same time."
+      ],
+      "immersive_text": [
+        "Heavy dive Heroes trouble me, I confess. Anub'arak and Maiev can reach me with ease, and I cannot outrun them forever. Nor do I carry AoE healing, so Heroes like Fenix or Lunara, who damage my whole team at the same time, wear us down faster than I can mend. Beware them, friends, and keep them from me."
       ]
     }
   },

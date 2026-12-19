@@ -36,6 +36,10 @@
       "text": [
         "Both of Hanzo's Heroics are excellent follow-ups, and can prove devastating to enemies caught by setup Heroics like Zeratul's Void Prison or E.T.C.'s Mosh Pit. However, Dragon's Arrow can also be used as an engage tool, having great synergy with Diablo's Apocalypse or Blaze's Jet Propulsion.",
         "Just like all the other marksmen, he is excellent with heroes that can easily create space for him to attack, like Johanna, Mal'Ganis, or Blaze can."
+      ],
+      "immersive_text": [
+        "Both my Heroics are follow-ups, and they are devastating when the enemy is already caught. Zeratul's Void Prison, E.T.C.'s Mosh Pit: they hold the prey still, and my arrows do the rest. Hmph. Yet Dragon's Arrow need not wait. I can loose it to begin the engage, and the dragon hunts well beside Diablo's Apocalypse or Blaze's Jet Propulsion.",
+        "Like every marksman, I need space to draw my bow. Johanna, Mal'Ganis, Blaze: they create it with ease, and I strike from behind them. A wall of steel, and my aim is true."
       ]
     },
     "counters": {
@@ -46,6 +50,9 @@
       ],
       "text": [
         "Hanzo has very limited mobility during combat, and must keep his distance from enemies in order to survive. Hanzo will struggle to shake highly mobile Heroes when they get within melee range of him, especially if they can follow him over walls when he uses Natural Agility to escape."
+      ],
+      "immersive_text": [
+        "In battle, my mobility is limited. I must keep my distance from enemies to survive. When highly mobile Heroes reach melee range, I struggle to shake them, more so when they follow me over the walls I leap with Natural Agility. Genji, Illidan, Zeratul... they do not let the arrow fly far."
       ]
     }
   },

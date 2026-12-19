@@ -27,6 +27,10 @@
       "text": [
         "Rexxar pairs very well with Heroes who add additional crowd control to combine with Misha, Charge! in no particular order (such as Johanna that can group enemy Heroes for you or Malfurion that can make your engage last longer).",
         "Mages will easily benefit from the additional crowd control provided by Misha, Charge! and by Unleash the Boars to a lesser extent (like Jaina that deals way more damage if her target is standing still or it is being Slowed down more than she can do on her own)."
+      ],
+      "immersive_text": [
+        "Hmph. Misha, Charge! stops my quarry cold. I hunt best beside those who bring more crowd control to the trap, in any order. Johanna groups enemy Heroes for me. Malfurion makes my engage last longer. Hunt as one, and we cannot fail.",
+        "Mages feast on the crowd control Misha, Charge! gives them, and Unleash the Boars too, to a lesser extent. Jaina deals far more damage when her prey stands still or is Slowed more than she can manage alone. I hold it. She burns it."
       ]
     },
     "counters": {
@@ -40,6 +44,10 @@
       "text": [
         "When laning, Rexxar is weak against Heroes who have a gap-closer to reach Rexxar behind Misha, damage to pressure Misha to death or kill Rexxar, and self-sustain to make good trades.",
         "In team fights, Rexxar suffers from Heroes who can dive him and dodge his crowd control thanks to their high mobility (such as Zeratul)."
+      ],
+      "immersive_text": [
+        "In the lane, some prey bites back. Heroes with a gap-closer slip past Misha to reach me. Heroes with damage pressure Misha to death, or kill me. Heroes with self-sustain win the trades. Hmph. Those hunts go badly.",
+        "In team fights, I suffer against Heroes who dive me and dodge my crowd control with high mobility. Zeratul is such a wretch. Hard to track. Harder to pin."
       ]
     }
   },

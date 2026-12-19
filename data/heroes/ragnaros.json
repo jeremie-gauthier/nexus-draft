@@ -26,6 +26,9 @@
       ],
       "text": [
         "Ragnaros is at his best when coupled with Heroes that feature some form of reliable crowd control (such as E.T.C.)."
+      ],
+      "immersive_text": [
+        "THE FIRELORD BURNS BRIGHTEST WHEN MY MINIONS HOLD THE INSECTS IN PLACE! GIVE ME SERVANTS WITH RELIABLE CROWD CONTROL, SUCH AS E.T.C., AND I SHALL CONSUME WHAT THEY PIN DOWN. AH, A USEFUL SERVANT."
       ]
     },
     "counters": {
@@ -39,6 +42,10 @@
       "text": [
         "Due to his lack of crowd control, Ragnaros will not be able to pressure Heroes whose Basic Abilities are weak to interrupts (such as Sonya).",
         "Ragnaros is also particularly weak to kite because he does not have access to any tool that can help him playing around enemy displacement effects (such as Garrosh and Raynor) and Slows (such as Jaina)."
+      ],
+      "immersive_text": [
+        "I HAVE NO CROWD CONTROL TO SILENCE THE INSECTS! THOSE WHOSE BASIC ABILITIES ARE WEAK TO INTERRUPTS, SUCH AS SONYA, FLAIL ON UNCHECKED, AND RAGNAROS CANNOT PRESSURE THEM. INFURIATING!",
+        "AND THE COWARDS KITE ME! I HAVE NO TOOL TO PLAY AROUND ENEMY DISPLACEMENT EFFECTS, SUCH AS GARROSH AND RAYNOR, NOR AROUND SLOWS, SUCH AS JAINA'S FROST. THEY DRAG ME, SHOVE ME AND CHILL MY FLAMES... THE FIRELORD SHALL NOT FORGET THIS!"
       ]
     }
   },

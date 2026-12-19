@@ -32,6 +32,9 @@
       ],
       "text": [
         "Greymane's excellent damage output scales well with anything that might improve his Attacks or give him extra resistance during Worgen form. Otherwise, strong initiation and team fight presence goes a long way to opening windows of opportunity for him to pick off Heroes that are out of position. He also has a good synergy with Malthael, as Cursed Bullet is excellent with Last Rites."
+      ],
+      "immersive_text": [
+        "My damage is excellent, and it only grows with anything that sharpens my Attacks or grants me extra resistance while I hunt in Worgen form. Beyond that, give me a pack with strong initiation and team fight presence: they open the windows, and I pick off any Hero caught out of position. Malthael I tolerate gladly, for my Cursed Bullet is excellent with his Last Rites. Perhaps the reaper will have to do."
       ]
     },
     "counters": {
@@ -46,6 +49,9 @@
       ],
       "text": [
         "As an Assassin with a rather telegraphed play style, Greymane is very vulnerable to any form of targeted crowd control. Given that his Basic Attacks are his main source of damage, he is also greatly hindered by any form of debuff that might blind him or reduce his Attack speed."
+      ],
+      "immersive_text": [
+        "(scoffs) I am an Assassin, and my hunt is rather telegraphed, so any form of targeted crowd control leaves me very vulnerable, a cornered wolf. My Basic Attacks are my main source of damage, so any debuff that blinds me or reduces my Attack speed hinders me greatly. Fangs that cannot bite are no fangs at all."
       ]
     }
   },

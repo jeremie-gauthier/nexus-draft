@@ -32,6 +32,11 @@
         "If you want to get more value from Garrosh, pair him with Heroes who can follow up his engage with crowd control (such as Deckard Cain) and/or burst damage (for example Kael'thas).",
         "Garrosh does not have a strong engage from the distance, so he likes to play in team with Heroes who have access to powerful Abiliities to help him engage (like Hanzo with Dragon's Arrow).",
         "Compensate his lack of mobility (for example with Speed Barrier by Zarya) and Garrosh will become even more scary to play against as he will be able to just walk towards enemy Heroes for catching them with Wrecking Ball."
+      ],
+      "immersive_text": [
+        "Want more from your warchief? Then stand beside Heroes who can follow my engage! Crowd control, like Deckard Cain's, to pin the prey down, and/or burst damage, like Kael'thas brings, to finish what I start. I drag them in; you crush them. Lok-tar ogar!",
+        "Hmph. I have no strong engage from a distance, I admit nothing more. So I fight beside Heroes with powerful Abilities that open the fight for me, like Hanzo with Dragon's Arrow. He strikes from afar, and I charge in to claim the kill!",
+        "I am no swift runner. Cover that lack of mobility, with Zarya's Speed Barrier for one, and I become even more terrifying. I will simply walk up to the enemy Heroes and catch them with Wrecking Ball. Run, whelps. It will not save you!"
       ]
     },
     "counters": {
@@ -47,6 +52,12 @@
         "Heroes who can kite him away from their team (for example Lunara) are great Garrosh's counters, however, keep in mind that he can occasionally mitigate this by activating Indomitable at Level 4.",
         "Considering that Garrosh relies on Armor to mitigate incoming damage, he is weak to percent-based damage (like Leoric) and effects that reduce Armor (for example Sylvanas with Overwhelming Affliction at Level 1).",
         "Another way to counter Garrosh is using tools to help allied Heroes survive burst damage (such as Force of Will by Medivh) and/or move them out of danger (like Leap of Faith by Anduin)."
+      ],
+      "immersive_text": [
+        "(spits) Heroes with on-demand Unstoppable effects, like Johanna, are a thorn in my side. Wrecking Ball will not target them; it grabs the second nearest target in range instead. And if I throw one of them instead of an ally to peel for them, they use that defensive Ability to walk out uncontested, unless my warband crowd controls them to death!",
+        "Cowards who kite me away from their team, like Lunara, counter me well. Bah! Know this: at Level 4 I can take Indomitable and, sometimes, shrug that off.",
+        "My hide relies on Armor to blunt the blows. So percent-based damage, like Leoric's, cuts through me, and so do effects that reduce Armor, like Sylvanas with Overwhelming Affliction at Level 1. Pathetic tricks, but they bite.",
+        "Another way the weaklings counter me: tools that let their allies survive burst damage, like Medivh's Force of Will, and/or move them out of danger, like Anduin's Leap of Faith. They hide behind shields and leaps rather than face Hellscream with honor!"
       ]
     }
   },

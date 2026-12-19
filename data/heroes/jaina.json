@@ -32,6 +32,9 @@
       ],
       "text": [
         "Since Jaina depends highly on skillshots to deal her damage, she naturally works well with any Hero that can provide reliable crowd control against a kill target for her to follow up. Her frailty also makes her dependent on other Heroes to peel for her; Tanks tend to fulfill these two needs, although other Hero types can as well."
+      ],
+      "immersive_text": [
+        "My magic leans heavily on skillshots, friend, so I fight best beside any Hero who can land reliable crowd control on our kill target; hold them still and I'll follow up before they can blink. I'm also rather frail, so I need others to peel for me. Tanks usually meet both needs, though other Hero types can too. I freeze them, you keep them off me. Sound good?"
       ]
     },
     "counters": {
@@ -45,6 +48,9 @@
       ],
       "text": [
         "Since Jaina relies chiefly on skillshots and delayed Abilities to deal damage, she does particularly poorly against Heroes that have ways of quickly dodging her Abilities. Furthermore, her frailty and lack of mobility makes her vulnerable to heroes that can easily dive or push you to a bad position."
+      ],
+      "immersive_text": [
+        "I rely chiefly on skillshots and delayed Abilities for my damage, so I struggle against Heroes with ways to quickly dodge them; a spell that hits nothing is wasted mana. And I'll admit it: my frailty and lack of mobility leave me vulnerable to Heroes who can easily dive me or push me into a bad position. Keep them away from me, and I'll make them chill out."
       ]
     }
   },

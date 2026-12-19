@@ -32,6 +32,9 @@
       ],
       "text": [
         "Kerrigan works best with allies who are able to prevent her from being immediately killed by the enemy after engaging onto a target with Ravage. Also, Heroes that are able to followup on her Primal Grasp/Impaling Blades combo with additional crowd-control and burst damage are always a bonus."
+      ],
+      "immersive_text": [
+        "Follow your queen and keep me breathing. When I Ravage onto a target, I need allies who stop the enemy from killing me the instant I land. And when I chain Primal Grasp into Impaling Blades, I expect you to follow up with more crowd-control and burst damage. Do that, and nothing walks away."
       ]
     },
     "counters": {
@@ -46,6 +49,9 @@
       ],
       "text": [
         "Kerrigan is countered by Heroes who are able to prevent her target of focus from being immediately killed, which most often will leave her vulnerable and without means of escape deep within the enemy backline. She will also struggle against teams with multiple sources of strong crowd-control that will lock her up after she initiates."
+      ],
+      "immersive_text": [
+        "Tch. Some Heroes can stop my target of focus from dying on the spot. Then I'm stranded deep in their backline, vulnerable, with no means of escape. Cute. Teams with multiple sources of strong crowd-control are worse: they lock me up the moment I initiate. Even a queen can be caged."
       ]
     }
   },

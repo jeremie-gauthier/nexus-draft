@@ -30,6 +30,9 @@
       ],
       "text": [
         "Murky's small Health pool benefits from any effect that can mitigate incoming damage (for example Blinds, Armor, or Shields)."
+      ],
+      "immersive_text": [
+        "Mrrgl mrgle! (Murky tiny, not much Health! Murky love any friend that stop the hurting: Blinds make dry-skins miss, Armor make Murky tough like shell, Shields wrap Murky like bubble. Then Murky smash forever! mrgl-hee!)"
       ]
     },
     "counters": {
@@ -39,6 +42,9 @@
       ],
       "text": [
         "Murky's predictable attack plan and his dependency on remaining within close range of his targets to effectively deal damage make him vulnerable to most high damage Hero with some way of kiting him or quickly destroying Pufferfish."
+      ],
+      "immersive_text": [
+        "Mrrglr... grrgl! (Murky plan easy to guess, and Murky must stay close-close to bite dry-skins! Big-hurt heroes who run away and kite Murky, or smash Pufferfish super fast, make Murky go back to egg. Stinky!)"
       ]
     }
   },

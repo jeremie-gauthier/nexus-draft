@@ -36,6 +36,10 @@
       "text": [
         "Heroes that displace enemies, like Garrosh and E.T.C. are excellent with Malthael, as they will ease the focus on a target, allowing Last Rites to execute it. One of Malthael's problems is that he takes too long to reduce an enemy's health to Last Rites's threshold, so he is great with Greymane's Cursed Bullet or with Tychus's The Bigger They Are....",
         "Due to how Malthael's damage and self sustain is completely tied to Soul Rip, he has excellent synergy with Heroes that can reduce his Cooldowns. While Ana with Nano Boost turns Malthael into an immortal killing machine, Malfurion can enhance his effectiveness very often through Innervate."
+      ],
+      "immersive_text": [
+        "Garrosh... E.T.C.... they tear my prey from its allies. Isolated, it is easier to focus. Then Last Rites executes it. My flaw: I take too long to bring a soul down to Last Rites's threshold. Greymane's Cursed Bullet, or Tychus's The Bigger They Are..., shortens that wait. The end comes sooner.",
+        "My damage and my self sustain are bound entirely to Soul Rip. Those who can reduce my Cooldowns serve death well. Ana's Nano Boost makes me an immortal killing machine. Malfurion's Innervate enhances my effectiveness... very often. So shall it be."
       ]
     },
     "counters": {
@@ -50,6 +54,10 @@
       "text": [
         "As a Bruiser with a rather telegraphed play style, Malthael is very vulnerable to any form of targeted crowd control. Furthermore, since his main gap closer, Wraith Strike, requires him to either attack or hit a slow skillshot, he is naturally bound to be kited by nimble ranged Heroes.",
         "Against experienced players, Blaze will be an excellent counter to Malthael. Bunker Drop cleanses Reaper's Mark from anyone that enters it. It also denies Last Rites's damage. Considering enemies will be inside bunker, Malthael's self-sustain will be very limited, as Malthael will not be able to use Soul Rip to sustain himself."
+      ],
+      "immersive_text": [
+        "I am a Bruiser. My path is telegraphed... and targeted crowd control halts me. Wraith Strike, my main gap closer, demands that I attack or hit a slow skillshot first. So nimble ranged Heroes kite me. Death is patient. It is not always swift.",
+        "Against experienced players, Blaze is an excellent counter to me. His Bunker Drop cleanses Reaper's Mark from anyone who enters it, and denies Last Rites's damage. With my prey hidden inside the bunker, Soul Rip cannot sustain me. My self-sustain withers. Even death must wait at that door... for a time."
       ]
     }
   },

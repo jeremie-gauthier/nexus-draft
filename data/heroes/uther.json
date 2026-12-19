@@ -31,6 +31,10 @@
       "text": [
         "Uther's high instantaneous healing and reliable means of providing Armor make him particularly potent with aggressive melee Heroes that can provide their own self-sustain but may otherwise need help against burst damage. You can get even more value from Armor by pairing Uther with a sustain Healer (such as Malfurion).",
         "Divine Shield enables some of the game's most dangerous combos by allowing certain Heroes to play aggressively without fear of retaliation (for example Kerrigan). Similarly, it can be used to protect channeled Abilities (notably Mosh Pit by E.T.C.) from enemy interrupts."
+      ],
+      "immersive_text": [
+        "Pay attention, soldier. My healing lands all at once, and I can grant Armor when it counts. That makes me the perfect partner for aggressive melee Heroes who sustain themselves but still need a shield against burst damage. Want even more out of that Armor? Pair me with a sustain Healer, such as Malfurion. Two healers, one wall. Still got it.",
+        "My Divine Shield makes some of the game's deadliest combos possible. It lets certain Heroes, Kerrigan for one, charge in aggressively without fear of retaliation. By the Light, it also guards channeled Abilities from enemy interrupts, notably E.T.C.'s Mosh Pit. Let the boy play his racket in peace; I'll keep the bastards off him."
       ]
     },
     "counters": {
@@ -44,6 +48,9 @@
       ],
       "text": [
         "Although not particularly vulnerable to any specific Hero himself, Uther tends to struggle against sustain damage, particularly over an area of effect, as his healing is powerful, but ultimately inefficient. His sub-par waveclear can also be problematic if your team composition does not make up for this weakness somewhere else."
+      ],
+      "immersive_text": [
+        "Hah, no single Hero has my number, sonny. But I struggle against sustained damage, especially over an area of effect: my healing is powerful, yet ultimately inefficient. And my waveclear is sub-par, back in my day we let the footmen handle minions. If your team composition doesn't make up for that weakness somewhere else, it becomes a real problem."
       ]
     }
   },

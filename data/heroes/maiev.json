@@ -39,6 +39,9 @@
       ],
       "text": [
         "Maiev's unique ability to reliably Pull a number of Heroes to her works particularly well with Tanks who seek to set up crowd control chains. Assassins with large amounts of avoidable area of effect damage will also find Umbral Bind particularly useful. Additionally, she is also favored by having healers with good AoE spells to benefit from her engage."
+      ],
+      "immersive_text": [
+        "My Umbral Bind drags fugitives to me, several at once, and reliably. Give me Tanks who chain their crowd control onto the convicts I deliver; together we leave no gap to escape through. Assassins with heavy area of effect damage that is easy to dodge will find Umbral Bind most useful: I hold the guilty still, they land the sentence. And bring healers with strong AoE spells to sustain my engage. None shall flee my grasp."
       ]
     },
     "counters": {
@@ -54,6 +57,9 @@
       ],
       "text": [
         "Maiev's relatively predictable game plan tends to be easily disrupted by crowd control or blinds, since those will completely shutdown Maiev's Umbral Bind. Furthermore, Maiev also struggles against Heroes with high mobility that can easily kite her."
+      ],
+      "immersive_text": [
+        "I will not pretend otherwise: my hunt is predictable. Crowd control or a blind breaks it entirely, for either one shuts down my Umbral Bind completely. And the mobile wretches, the Heroes who can easily kite me, give me the most trouble. Even a warden struggles to catch prey that never stands still."
       ]
     }
   },

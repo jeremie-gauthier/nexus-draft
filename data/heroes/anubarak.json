@@ -29,6 +29,9 @@
       ],
       "text": [
         "Anub'arak's aggressive crowd control-oriented Ability set makes him particularly useful to any Hero who is able to follow up on said crowd control with their own Ability combo."
+      ],
+      "immersive_text": [
+        "My aggressive, crowd control-oriented Abilities pin the living in my web. Any Hero able to follow up on that crowd control with their own Ability combo will find me most useful. I bind them; you finish them."
       ]
     },
     "counters": {
@@ -42,6 +45,9 @@
       ],
       "text": [
         "Anub'arak's aggressive game plan is difficult to execute against Heroes that have ways of avoiding his skillshot or becoming immune to crowd control on-demand."
+      ],
+      "immersive_text": [
+        "My aggressive game plan falters against Heroes that can avoid my skillshot or become immune to crowd control on demand. Worms that slip the web are hard to devour. For now."
       ]
     }
   },

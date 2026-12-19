@@ -28,6 +28,9 @@
       ],
       "text": [
         "Genji synergizes extremely well with Heroes who can provide both burst damage and some form of crowd control, such as Jaina or Kael'thas, who can help him take down individual targets very quickly in order to proc his cooldown reset on Swift Strike. He also pairs very well with burst Healers like Uther, whose Armor buffs and Divine Shield can greatly enhance Genji's own survivability."
+      ],
+      "immersive_text": [
+        "Balance is found in allies. Heroes with both burst damage and crowd control, like Jaina or Kael'thas, hold my target still while we cut it down quickly, and each takedown resets the cooldown of my Swift Strike. Ikuzo! I also flow well beside burst Healers like Uther. His Armor buffs and Divine Shield keep me standing far longer than my own steel could. A steady blade needs a steady hand behind it."
       ]
     },
     "counters": {
@@ -39,6 +42,9 @@
       ],
       "text": [
         "Due to his very low health pool, Genji struggles against Heroes with strong crowd control that render him defenseless for a short period of time. Thus, abilities like Varian's Taunt or Malfurion's Twilight Dream can cause great problems for him. Furthermore, nimble ranged Assassins with great kiting potential such as Lunara can bait him into overextending only to get outnumbered by the enemy team. Keep in mind that any form of poison damage continues to tick after Genji's Deflect expires, which is another reason why Lunara is a dangerous enemy for him to face. Heroes with point-and-click CC such as Uther work great in countering Genji should he dive into the backline."
+      ],
+      "immersive_text": [
+        "My body is swift, but my health pool is very low. Heroes with strong crowd control can leave me defenseless for a moment, and a moment is enough. Varian's Taunt and Malfurion's Twilight Dream are great problems for me. Nimble ranged Assassins with great kiting potential, like Lunara, bait me into overextending, then the enemy team outnumbers me. Remember: poison damage keeps ticking after my Deflect expires, another reason Lunara is dangerous to me. And if I dive into the backline, point-and-click CC such as Uther's works great against me. Even the dragon must know when not to strike."
       ]
     }
   },

@@ -28,6 +28,9 @@
       ],
       "text": [
         "Chen likes to play together with Heroes that can empower his dive (such as Tyrael), dive with him (for example Abathur), provide waveclear (like Rehgar), clear Mercenary Camps (for example Greymane), and/or offer crowd control (such as Johanna)."
+      ],
+      "immersive_text": [
+        "Ah, a good brew needs good company, friend! I like to share a round with Heroes who can empower my dive (such as Tyrael), dive in right beside me (for example Abathur), provide the waveclear I lack (like Rehgar), clear Mercenary Camps for us (for example Greymane), and/or offer crowd control to hold enemies still (such as Johanna). Pour those together and it is Pandamonium!"
       ]
     },
     "counters": {
@@ -43,6 +46,11 @@
         "Whether team fighting or dueling, Chen struggles against Heroes who have access to crowd control effects that can interrupt Fortifying Brew (for example E.T.C. with either Powerslide or Face Melt) because, without channeling it for at least 1 second due to a quick interrupt, he will not have enough Brew to use some of his Basic Abilities.",
         "Speaking about team fights in particular, anything that can protect his target from a dive attempt makes Chen's plan more difficult to execute (for example a well-timed Sanctification by Tyrael or even a Sound Barrier by Lúcio).",
         "If we consider the macro aspect of the game, primarily due to his low waveclear, Chen has a hard time when the enemy team has access to Heroes who can completely warp the game and allow the enemy team to play in a different way than usual (such as Abathur and The Lost Vikings)."
+      ],
+      "immersive_text": [
+        "Team fight or duel, my friend, I have trouble with Heroes whose crowd control can interrupt my Fortifying Brew (for example E.T.C. with either Powerslide or Face Melt). If a quick interrupt stops me before I channel it for at least 1 second, I will not have enough Brew to use some of my Basic Abilities. Ai ya, an empty cup helps no one!",
+        "In team fights especially, anything that can protect my target from a dive attempt makes my plan much harder to execute, like a well-timed Sanctification by Tyrael or even a Sound Barrier by Lúcio. I come to deliver a round, and the door is shut in my face! (sips)",
+        "And looking at the bigger picture of the game: mostly because my waveclear is low, I have a hard time when the enemy team has Heroes who can completely warp the game and let their team play in a different way than usual (such as Abathur and The Lost Vikings). Hmm, a wise man once said a brewmaster cannot be in every tavern at once... I believe that wise man was me."
       ]
     }
   },

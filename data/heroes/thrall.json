@@ -27,6 +27,9 @@
       ],
       "text": [
         "Thrall's Earthquake synergizes really well with other strong area of effect Abilities who benefit from the Slow to connect on enemy Heroes (such as Ring of Frost by Jaina), to deal bonus damage to them (for example Purification Salvo by Fenix), or to stop their retreat and engage them with powerful buffs for your team (for example Bloodlust by Rehgar)."
+      ],
+      "immersive_text": [
+        "My Earthquake shakes the ground and Slows all who stand on it. Friends with strong area of effect Abilities, use it well. The Slow lets your strikes connect on enemy Heroes, like Jaina's Ring of Frost. It holds them for bonus damage, like Fenix's Purification Salvo. And it stops their retreat, so you can engage with powerful buffs for the team, like Rehgar's Bloodlust. The Earth holds them; you finish them. Lok'tar ogar!"
       ]
     },
     "counters": {
@@ -39,6 +42,9 @@
       ],
       "text": [
         "Thrall suffers against Heroes who can kite (such as Lunara) as a consequence of him lacking mobility, even if he can overcome it by using his Heroic Abilities to engage. Well-timed Blind effects (like Blinding Wind by Li Li) will annoy him for sure, so try to play around them by holding your Windfury when they are debuffing you. Like most Heroes, he also suffers against crowd control followed by burst damage (for example Kael'thas)."
+      ],
+      "immersive_text": [
+        "Hmm. I lack mobility, so Heroes who kite me, like Lunara, test my patience. I can overcome it: my Heroic Abilities let me engage. Well-timed Blind effects, like Li Li's Blinding Wind, will surely annoy me. Play around them: while they debuff me, I hold my Windfury. And like most Heroes, I suffer against crowd control followed by burst damage, as Kael'thas delivers. Respect it, warrior, and the spirits will guide us."
       ]
     }
   },

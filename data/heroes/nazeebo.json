@@ -28,6 +28,9 @@
       ],
       "text": [
         "In order to make Nazeebo work, we recommend picking a Marksman (such as Sylvanas) to guarantee your team a good damage output when your Abilities are on cooldown and a Tank who can provide crowd control (such as Mal'Ganis) that Nazeebo will be able to follow up with Zombie Wall. There are also some Healers who can get value from Zombie Wall after it spawns, usually by adding crowd control (for example Auriel using Detainment Strike)."
+      ],
+      "immersive_text": [
+        "The spirits counsel me well: I do not walk into battle alone. Bring a Marksman, such as Sylvanas, so our damage stays steady while my Abilities rest on cooldown. Bring a Tank with crowd control, such as Mal'Ganis... when he holds them still, my Zombie Wall rises to seal their fate. Some Healers also feast on my Wall once it spawns, adding crowd control of their own, as Auriel does with Detainment Strike. Trapped, cursed, finished. <laugh>"
       ]
     },
     "counters": {
@@ -37,6 +40,9 @@
       ],
       "text": [
         "Nazeebo is countered by Heroes who can punish his weak early game (such as Sylvanas that can enable her team to push by using Haunting Arrows to disable Structures) and he is rendered almost useless by Heroes who can easily get out from Zombie Wall and eventually dodge his other Abilities (for example E.T.C. can use Face Melt to Knockback the Zombies surrounding himself or a nearby allied Hero)."
+      ],
+      "immersive_text": [
+        "Even a doctor has weaknesses, friend. My early game is frail, and Heroes who punish it trouble me: Sylvanas uses Haunting Arrows to disable Structures and lets her team push before my power has grown. Worse are those who slip easily out of my Zombie Wall and dodge my other Abilities... then I am almost useless. E.T.C. uses Face Melt to Knockback the Zombies around himself or a nearby allied Hero. The spirits will be... unkind to me that day."
       ]
     }
   },

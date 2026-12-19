@@ -30,6 +30,9 @@
       ],
       "text": [
         "Leoric pairs off really well with Heroes who can follow up on his Entomb with a huge amount of burst damage (for example Orphea using Eternal Feast and all her Basic Abilities) or complementary crowd control (such as Lurking Arm by Stukov)."
+      ],
+      "immersive_text": [
+        "Kneel and serve me well, and you shall share in my justice. Once my Entomb has walled a traitor in, I need loyal subjects who can follow up with a huge amount of burst damage, as Orphea does when she unleashes Eternal Feast and all her Basic Abilities, or who add complementary crowd control, as Stukov does with his Lurking Arm. Together we make the tomb their grave."
       ]
     },
     "counters": {
@@ -43,6 +46,10 @@
       "text": [
         "Leoric struggles against high-mobility Heroes (such as Tracer) who can simply dodge Entomb and/or disconnect his Drain Hope (like Samuro using Mirror Image or Image Transmission).",
         "Due to having self-healing in his kit, Leoric does not like to face Heroes who have access to healing reduction Abilities (for example Biotic Grenade by Ana)."
+      ],
+      "immersive_text": [
+        "I will not pretend the cowards trouble me not. High-mobility Heroes such as Tracer simply dodge my Entomb, and others disconnect my Drain Hope before I can take what is owed, as Samuro does with Mirror Image or Image Transmission. Fleet-footed treason is still treason, yet it is hard to punish.",
+        "My unlife is sustained by the self-healing in my own kit, so I loathe facing Heroes who carry healing reduction Abilities, for example Ana with her Biotic Grenade. Without my healing, even a king who cannot die finds himself returning to the grave sooner than he would like."
       ]
     }
   },

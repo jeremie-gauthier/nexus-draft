@@ -32,6 +32,10 @@
       "text": [
         "When going for Leap as Heroic Ability, having a powerful follow-up is crucial. As such, she does better when paired with Heroes who can dive together with her and/or deal a lot of burst damage on the same target.",
         "When going for Wrath of the Berserker as Heroic Ability, survival means damage and damage means survival. As a consequence, she works well with any Hero that can keep her alive for longer with healing, damage mitigation effects, added mobility, or who can reliably crowd control enemy Heroes."
+      ],
+      "immersive_text": [
+        "When I take Leap as my Heroic Ability, I need a powerful follow-up. Crash down alone and I am just one Barbarian in a crowd of dogs. Give me Heroes who dive in with me and/or pour a lot of burst damage into the same target, and together we break them!",
+        "When I take Wrath of the Berserker as my Heroic Ability, survival means damage and damage means survival. The longer I stand, the harder I hit. So bring me any Hero who keeps me alive longer with healing, damage mitigation effects or added mobility, or who can reliably crowd control enemy Heroes. Keep me swinging, friend, and Bul-Kathos will do the rest."
       ]
     },
     "counters": {
@@ -45,6 +49,10 @@
       "text": [
         "Sonya can be easily punished after engaging because she relies on the self-sustain from her Abilities and Talents. For this reason, Heroes that have crowd control and/or burst damage in their kit are a respectable threat for her.",
         "Wrath of the Berserker only reduces the duration of Stun, Root, and Slow effects. As such, Heroes with access to Silence effects (including Taunt and Fear) are better for crowd controlling her."
+      ],
+      "immersive_text": [
+        "I can be easily punished after I engage, because I rely on the self-sustain from my Abilities and Talents to stay standing. Cut that off and I bleed like anyone else. That is why Heroes with crowd control and/or burst damage in their kit are a respectable threat to me. (growls) Even a Barbarian must respect that.",
+        "Wrath of the Berserker only reduces the duration of Stun, Root, and Slow effects. Silence is another matter. Heroes with access to Silence effects, including Taunt and Fear, are better at crowd controlling me. Being dragged about by a Taunt or sent running by Fear... I hate it, and they know it."
       ]
     }
   },

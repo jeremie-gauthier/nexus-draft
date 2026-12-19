@@ -33,6 +33,10 @@
       "text": [
         "Johanna pairs extremely well with Heroes that can follow up her slow but powerful engage with any kind of area of effect Ability to deal burst damage to enemy Heroes and/or to crowd control them.",
         "Due to her weak engage when her Heroic Ability is not available, Johanna greatly benefits from Heroes that can help her with that in the 4-man (such as Maiev) and/or from the offlane (for example Leoric with Entomb at Level 10)."
+      ],
+      "immersive_text": [
+        "My engage is slow, friend, but when I land it, it lands hard. I pair extremely well with Heroes who follow it up with any kind of area of effect Ability, whether to deal burst damage to the enemy Heroes or to crowd control them. I gather the wicked in one place; you smite them all at once. Akarat wills it.",
+        "Without my Heroic Ability ready, I admit my engage is weak. So I greatly benefit from Heroes who help me start the fight, in the 4-man, such as Maiev, and/or from the offlane, for example Leoric with Entomb at Level 10. A shield needs a hammer, friend. Even a grumpy, undead one."
       ]
     },
     "counters": {
@@ -46,6 +50,10 @@
       "text": [
         "Johanna can be countered by constantly depleting her Health with sustain damage, targeting her while Iron Skin is on cooldown, or using high-mobility Heroes to target her backline.",
         "Varian, due to Shattering Throw at Level 13, can completely destroy Johanna's main defensive tools: Iron Skin baseline and either Indestructible or Blinded By The Light at Level 20."
+      ],
+      "immersive_text": [
+        "I can be countered, I confess. Constant sustain damage that keeps draining my Health, attacks timed while Iron Skin is on cooldown, or high-mobility Heroes slipping past me to strike my backline. Faith is my shield, friend, but even a shield cannot be everywhere at once.",
+        "Varian is a problem. With Shattering Throw at Level 13, he can completely destroy my main defensive tools: Iron Skin baseline, and either Indestructible or Blinded By The Light at Level 20. A king who breaks shields for sport. How very... royal."
       ]
     }
   },

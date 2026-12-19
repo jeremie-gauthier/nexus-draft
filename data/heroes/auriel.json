@@ -34,6 +34,12 @@
         "Detainment Strike benefits from impassable terrain, making Auriel better when paired with Heroes that can push enemy Heroes on it (like Diablo with Shadow Charge) or create it out of nowhere (for example Nazeebo with Zombie Wall).",
         "As she can fight for long periods of time without having Mana issues, Auriel likes to be in team with Heroes who can take care of multiple lanes at the same time by double soaking (like Yrel) while the rest of her team puts a lot of pressure on a single lane.",
         "Since she heals using Energy instead of Mana, Auriel is one of the best Healers to pair with Cho'Gall, another Hero without Mana. Furthermore, using Bestow Hope on them will convert both Cho's and Gall's damage into Energy."
+      ],
+      "immersive_text": [
+        "To draw the most from Bestow Hope, my friend, it would be wise to pair me with a Hero who deals damage steadily from a distance, such as Valla, without leaning too heavily on skillshots. Their constant strikes feed my light without fail.",
+        "Detainment Strike delights in impassable terrain. Verily, I shine brightest beside Heroes who can push foes against it, like Diablo with Shadow Charge, or raise it out of nothing, as Nazeebo does with Zombie Wall.",
+        "I know not the want of Mana, and so I may hold the line for long stretches. It would be wise to place me with Heroes who tend several lanes at once by double soaking, like Yrel, while the rest of us press hard upon a single lane.",
+        "I heal through Energy, not Mana, which makes me one of the finest Healers to stand with Cho'Gall, who needs no Mana either. And should I Bestow Hope upon them, both Cho's and Gall's damage become Energy for me. Two heads, twice the hope."
       ]
     },
     "counters": {
@@ -49,6 +55,12 @@
         "Heroes who have access to Knockback effects (like Junkrat with Concussion Mine) can use them to split Auriel's team so that she cannot use Ray of Heaven on multiple Heroes at the same time.",
         "Auriel's Heroic Abilities allows the enemy team to easily follow up with their Abilities (for example Entangling Roots by Malfurion).",
         "Due to her dependency on dealing damage to get Energy for healing, Auriel does not perform that well against poke damage (such as Hanzo), especially when the enemy team has the lead."
+      ],
+      "immersive_text": [
+        "Ray of Heaven rests for 4 seconds between castings, so I cannot save my allies from sudden burst damage. A well-timed crowd control, such as Wailing Arrow, landed 3 seconds after my previous Ray of Heaven, stretches that window of peril further still.",
+        "Beware those with Knockback effects, like Junkrat with Concussion Mine. They scatter my allies so that I cannot touch many Heroes at once with Ray of Heaven. Harmony needs us close, my friends.",
+        "I confess my Heroic Abilities leave an opening, and the enemy team may easily follow up with their own Abilities, for example Entangling Roots by Malfurion. Strike swiftly, lest they seize that moment.",
+        "I must deal damage to gather the Energy that fuels my healing. Thus I fare poorly against poke damage, such as Hanzo's, all the more when the enemy team holds the lead. Even then, hope is not lost, only harder earned."
       ]
     }
   },

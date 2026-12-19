@@ -31,6 +31,12 @@
         "While not really a synergy, Li Li also does well with Heroes who have strong waveclear as she is not able to directly contribute to macro pressure in a meaningful way.",
         "Last but not the least, Li Li does not have access to hard crowd control effects, therefore she will perform way better when paired with Heroes who can provide it.",
         "Considering how her Abilities and Talents work, Li Li is pretty interesting to play together with a burst Healer, but make sure to still have a well-rounded team composition when doing so."
+      ],
+      "immersive_text": [
+        "Ooh, I do so much better next to friends who can stop burst damage on their own! Big burst is, like, my weak spot, so with them around I can totally handle it. But hey, if the meanies don't even have burst damage in their team comp, then it's no big deal at all!",
+        "Okay, it's not really a synergy, but I love having friends with strong waveclear! I can't really add much macro pressure myself, you know, so someone else has to keep those lanes clean while I'm out adventuring.",
+        "And last but not least: I don't have any hard crowd control effects, so I do waaay better when I'm paired with Heroes who can bring it. You lock those weirdos down, I'll keep you going!",
+        "Ooh, with how my Abilities and Talents work, teaming up with a burst Healer is, like, super interesting! Just make sure the rest of our gang is still a well-rounded team composition, okie dokie?"
       ]
     },
     "counters": {
@@ -44,6 +50,10 @@
       "text": [
         "Healing Brew is not very effective against burst damage because it does not heal that much and has a relatively slow animation.",
         "Li Li is also countered by crowd control that can interrupt her Heroic Abilities."
+      ],
+      "immersive_text": [
+        "Aww man, my Healing Brew isn't very good against burst damage! It doesn't heal that much and the animation is kinda slow, so when the meanies hit everything at once, it just can't keep up.",
+        "And rats, crowd control that interrupts my Heroic Abilities totally counters me! Getting stopped in the middle of my big moves is the worst."
       ]
     }
   },

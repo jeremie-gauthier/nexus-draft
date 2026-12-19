@@ -32,6 +32,9 @@
       ],
       "text": [
         "Tassadar relies on hitting Shock Ray, so he excels with E.T.C. or Johanna, Heroes with powerful crowd controls, that can easily setup enemies for his Abilities. Tassadar also has a hard time finishing enemies, so Assassins with high mobility can be used with him in order to kill the low-Health targets."
+      ],
+      "immersive_text": [
+        "My Shock Ray must strike true, friend, so I fight best beside E.T.C. or Johanna. Their powerful crowd control holds the enemy still and sets them up for my Abilities. Yet I struggle to finish what I begin. Let Assassins with high mobility walk with me; they shall hunt down the low-Health targets I leave behind. In unity, there is strength."
       ]
     },
     "counters": {
@@ -44,6 +47,9 @@
       ],
       "text": [
         "Tassadar is countered by highly mobile Heroes who can easily dive or stun him. His lack of mobility and low health pool turns him into an easy target for mobile Heroes, being very dependent of allies to peel him against those."
+      ],
+      "immersive_text": [
+        "Beware, young one: I am countered by highly mobile Heroes who can easily dive me or stun me. I lack mobility and my health pool is low, so such foes find me an easy target. Against them I depend on my allies to peel for me. Even a Templar must trust his brothers."
       ]
     }
   },

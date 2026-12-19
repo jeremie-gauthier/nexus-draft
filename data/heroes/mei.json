@@ -30,6 +30,12 @@
         "Similarly, Mei benefits from Heroes that can help her to keep enemy Heroes within Blizzard by creating impassable terrain (like Tassadar with Force Wall) or by Knocking back enemy Heroes nearby (such as Maiev with Umbral Bind).",
         "As she provides a lot of crowd control, Mei performs better with Heroes that can follow-up her Abilities with burst damage (for example Jaina).",
         "Mei's high Slow uptime is good for allied Heroes who get increased damage from it (such as Ace In The Hole at Level 1 on Raynor) as the condition for triggering their increased damage will easily be met."
+      ],
+      "immersive_text": [
+        "Ooh, honest data time: my Basic Abilities aren't the most reliable way to engage enemy Heroes. So I love allies who can initiate for me, like Maiev! Once they start the experiment, Snowball and I follow up with Blizzard. Whee!",
+        "Same idea here! I really appreciate Heroes who help me keep enemy Heroes inside my Blizzard, either by creating impassable terrain (like Tassadar with Force Wall) or by Knocking back nearby enemy Heroes (such as Maiev with Umbral Bind). Nobody escapes the cold front!",
+        "I bring lots and lots of crowd control, so I do best next to Heroes who can follow up my Abilities with burst damage, like Jaina! I freeze them, she shatters them. A-Mei-zing teamwork!",
+        "My readings show a very high Slow uptime, which is great for allies who deal increased damage to Slowed targets (such as Ace In The Hole at Level 1 on Raynor). Their bonus-damage condition will be met easily. Chill them first, then let them have it!"
       ]
     },
     "counters": {
@@ -46,6 +52,12 @@
         "Roots (such as Entangling Roots by Malfurion) and Knockbacks (like Face Melt by E.T.C.) can stop her while trying to engage with Icing.",
         "While she does not gets completely shut down by them, Mei also does not like effects that reduce healing (for example Biotic Grenade by Ana), deal percent-based damage (such as Cursed Bullet at Level 10 by Greymane), or deal bonus damage to Shields (like EMP Grenade at Level 13 by Lt. Morales). The same is true for Heroes who can poke her team from a long distance (such as Li-Ming).",
         "Last but not the least, you can combine crowd control and burst damage to kill Mei before she can even use Cryo-Freeze defensively."
+      ],
+      "immersive_text": [
+        "Oh no... Heroes with any kind of mobility give me a really hard time (for example Tracer). I struggle to engage on them, and my peeling tools just don't accomplish anything. They zip away faster than my data can record!",
+        "Hm, careful! Roots (such as Entangling Roots by Malfurion) and Knockbacks (like Face Melt by E.T.C.) can stop me while I'm trying to engage with Icing. So rude, just when I was sliding in!",
+        "They don't shut me down completely, but I really don't like effects that reduce healing (for example Biotic Grenade by Ana), deal percent-based damage (such as Cursed Bullet at Level 10 by Greymane), or deal bonus damage to Shields (like EMP Grenade at Level 13 by Lt. Morales). Same goes for Heroes who poke my team from a long distance, such as Li-Ming. Phooey!",
+        "And last but not least, a warning from the field: if enemies combine crowd control and burst damage, they can take me down before I can even use Cryo-Freeze defensively. Ice block timing is everything!"
       ]
     }
   },

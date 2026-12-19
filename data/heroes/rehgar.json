@@ -26,6 +26,9 @@
       ],
       "text": [
         "Rehgar is a strong enabler for Bruisers (such as Sonya) and Melee Assassins (for example Illidan) because they benefit a lot from his whole kit: Lightning Shield is great on them, Ancestral Healing can be used to keep them alive, and Bloodlust provides them mobility, damage, and survivability."
+      ],
+      "immersive_text": [
+        "Bruisers like Sonya and Melee Assassins like Illidan? Now those are fighters I can bet on, gladiator. They get the most out of my whole kit: my Lightning Shield crackles best wrapped around them, my Ancestral Healing keeps them breathing when they dive too deep, and my Bloodlust gives them speed, damage and survivability. Back them, and the smart money's on us. Hah!"
       ]
     },
     "counters": {
@@ -38,6 +41,10 @@
       "text": [
         "Due to his limited single-target sustain healing, Rehgar is not that good against poke compositions who can whittle down a single target (usually the Tank) with constant damage.",
         "Although he is great against burst-compositions, some of them will have access to healing reduction effects (notably Biotic Grenade by Ana), which can partially or completely shut down his main anti-burst tool when timed correctly: Ancestral Healing."
+      ],
+      "immersive_text": [
+        "Hear me, pup: my single-target sustain healing is limited. Poke compositions that whittle down one fighter, usually our Tank, with constant damage will grind me down. Against that kind of slow bleed, the odds turn against ol' Rehgar.",
+        "Burst compositions? I eat those for breakfast. But some of them carry healing reduction, like Ana's Biotic Grenade. Timed right, it partially or completely shuts down Ancestral Healing, my main anti-burst tool. Watch for that grenade, or it comes out of your take!"
       ]
     }
   },

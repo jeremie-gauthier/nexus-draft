@@ -38,6 +38,9 @@
       ],
       "text": [
         "Cho'gall's nature makes him thrive when teamed up with a strong Healer, particularly those who possesses great single target healing, like Alexstrasza's Life-Binder, Brightwing's Phase Shift, or Ana's constant Healing. Furthermore, a good bruiser or tank to be with Cho'gall in the frontline is a great addition to the composition."
+      ],
+      "immersive_text": [
+        "*Cackle* Brother, listen! Our nature makes us thrive beside a strong Healer! Single target healing, yes, that's what we crave! Alexstrasza's Life-Binder! Brightwing's Phase Shift! Ana's constant Healing, more, more! And give us a good bruiser or tank in the frontline with Cho'gall, a great addition to the slaughter!"
       ]
     },
     "counters": {
@@ -54,6 +57,9 @@
       ],
       "text": [
         "Cho'gall's nature makes him particularly vulnerable to most forms of crowd control, strong single-target damage, and percent-based damage sources. Fortunately, Cho'gall has plenty of Talent choices and maneuvers that allow him to adapt to a variety of less-than-ideal situations. However, Anub'arak's Cocoon or Maiev's Containment Disc can turn the fight into a 5v3, and are a major threat to Cho'gall."
+      ],
+      "immersive_text": [
+        "Bah! Our nature, brother, leaves us vulnerable! Most forms of crowd control, strong single-target damage, percent-based damage sources, ugh! But plenty of Talent choices and maneuvers let us adapt to less-than-ideal situations. Still! Anub'arak's Cocoon, Maiev's Containment Disc, they lock us away and turn the fight into a 5v3! A major threat to Cho'gall!"
       ]
     }
   },

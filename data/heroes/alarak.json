@@ -30,6 +30,9 @@
       ],
       "text": [
         "Alarak has terrible waveclear, but excels at displacing enemies, while silencing them. Therefore, Assassins with decent waveclear and good damage to follow his combo are excellent with him, such as Jaina or Raynor. E.T.C. and Garrosh are also decent with Alarak, since their displacement and crowdcontrol are good for following his combo, or to setup for it."
+      ],
+      "immersive_text": [
+        "Hm. I confess my waveclear is terrible; clearing minions is beneath your Highlord. My gift is displacing enemies while silencing them. So I require Assassins with decent waveclear and good damage to follow my combo and finish what I start, such as Jaina or Raynor. Even a primate can be of use. E.T.C. and Garrosh are also decent servants: their displacement and crowd control are good for following my combo, or for setting it up. Serve me well, and you may yet climb the Chain of Ascension."
       ]
     },
     "counters": {
@@ -41,6 +44,9 @@
       ],
       "text": [
         "Alarak is countered by crowd control. Johanna and E.T.C. are a threat, since their stuns will not allow Counter-Strike or Telekinesis to be used, turning him into an easy kill. Medivh is also a nuisance, since his Force of Will may protect against Discord Strike, and Poly Bomb is a great follow up to kill you. Deathwing can ignore Alarak, since he is constantly unstoppable and will not be displaced or silenced."
+      ],
+      "immersive_text": [
+        "Ugh. Crowd control is what counters me. Johanna and E.T.C. are a threat: their stuns will not allow me to use Counter-Strike or Telekinesis, and without them I become an easy kill. Unacceptable. Medivh is also a nuisance, since his Force of Will may protect against my Discord Strike, and his Poly Bomb is a great follow-up to kill me. And Deathwing can simply ignore me; he is constantly unstoppable, so I can neither displace nor silence him. Tiresome."
       ]
     }
   },

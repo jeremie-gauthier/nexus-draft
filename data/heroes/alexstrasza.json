@@ -34,6 +34,10 @@
       "text": [
         "Alexstrasza has an affinity with Heroes that have high maximum Health (such as Diablo) because Abundance baseline, Life-Binder at Level 10, and Life Unbound at Level 13 provide percent-based healing.",
         "As she lack crowd control, she should be played together with a few Heroes who can provide that (such as Kael'thas thanks to Gravity Lapse), in addition to similar effects provided by the main Tank of your team to peel for her."
+      ],
+      "immersive_text": [
+        "I favour champions of great vigour, friend, those with high maximum Health such as Diablo. My Abundance baseline, Life-Binder at Level 10 and Life Unbound at Level 13 heal by a percentage of their life, so the deeper the well, the more my gift restores.",
+        "I hold no chains with which to bind my foes. I must stand beside allies who can, such as Kael'thas and his Gravity Lapse, and our main Tank must offer the same, to peel the mortals away from me. Guard your queen, and I shall keep you all alive."
       ]
     },
     "counters": {
@@ -49,6 +53,12 @@
         "She suffers against area of effect Abilities (such as Concussion Mine by Junkrat) and/or burst damage (for example Flamestrike by Kael'thas) used on Abundance's location.",
         "Heroes that can stick to Alexstrasza and interrupt (such as Yrel) Dragonqueen and/or Cleansing Flame can put serious pressure on her.",
         "Dragonqueen can be countered by making Alexstrasza unable to act (for example Cocoon by Anub'arak) or by forcing a disengage (like Mighty Gust by Falstad)."
+      ],
+      "immersive_text": [
+        "My gift is raw healing, young one, with barely any utility beside it. So I struggle against enemy Heroes who wield healing reduction, such as Deckard Cain with Emerald at Level 7. Life cannot bloom where they poison the soil.",
+        "I suffer against area of effect Abilities, like Junkrat's Concussion Mine, and against burst damage, like Kael'thas's Flamestrike, cast upon the place where my Abundance blooms. My allies gather there to heal, and the enemy knows it.",
+        "Mortals who can stick to me and interrupt Dragonqueen and/or Cleansing Flame, as Yrel can, put serious pressure on me. Break my flight or smother my flame, and the Dragonqueen is diminished.",
+        "Even as Dragonqueen I may be countered: render me unable to act, as Anub'arak does with Cocoon, or force me to disengage, as Falstad does with Mighty Gust. A queen who cannot act, or is driven from the fight, protects no one."
       ]
     }
   },

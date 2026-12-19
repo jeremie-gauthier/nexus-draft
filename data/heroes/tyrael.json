@@ -36,6 +36,11 @@
         "Tyrael has synergy with allied Heroes who want to dive (such as Kerrigan), lack mobility (like Alarak), or want to constantly hit enemy Heroes with Basic Attacks (for example Valla).",
         "Due to his lack of crowd control outside of Judgment, we suggest pairing Tyrael with Heroes who have some crowd control for helping to engage and/or peel. You can play without too, however, it is easier with.",
         "Together with Lt. Morales, Tyrael is a fundamental piece of the famous Juice Pirates team composition. This backdoor strategy relies on Medivac Dropships to quickly reach enemy Structures as a team and Sanctification to push uncontested, unless they have a counter for it."
+      ],
+      "immersive_text": [
+        "Well met, friends. I stand gladly beside those who dive into the fray, as Kerrigan does; beside those who lack mobility, as Alarak does, for I shall carry the fight to them; and beside those who would strike the enemy relentlessly with Basic Attacks, as Valla does. Together, justice comes swiftly.",
+        "Hear me, mortal: outside of Judgment, El'druin brings little crowd control. Pair me with heroes who can hold the wicked in place, to help me engage and to peel for our allies. I can fight without them, but the reckoning is easier with them at my side.",
+        "With Lt. Morales, I am a fundamental piece of the famous Juice Pirates team composition. Her Medivac Dropships carry us swiftly to the enemy Structures as one, and my Sanctification lets us push uncontested, unless the foe holds a counter for it. Justice, delivered by air."
       ]
     },
     "counters": {
@@ -50,6 +55,11 @@
         "Tyrael with Judgment is countered by Heroes who can protect the targeted Hero with Shields and similar effects (notably Medivh with Force of Will), who can quickly deny the dive with disengage tools (for example Mighty Gust by Falstad), or who have access to cleanse effects (such as Purge by Rehgar).",
         "Tyrael with Sanctification is countered by Heroes who can interrupt it, protect Heroes during it (for example Bunker Drop by Blaze), or nullify it by using Time Stop on the Heroes protected by it (only Medivh, Mei, and Zeratul can do it, with Ley Line Seal, Ice Wall, and Void Prison respectively).",
         "Tyrael with Holy Ground is countered by displacement effects (notably Mighty Gust by Falstad) as it will mainly be used to secure Boss Camp by standing on the Capture Point uncontested. For obvious reasons, this part is only relevant on Maps where Boss Camps are a win condition."
+      ],
+      "immersive_text": [
+        "When I take Judgment, beware those who shield the hero I target with Shields and similar effects, notably Medivh with Force of Will; those who swiftly deny my dive with disengage tools, such as Falstad's Mighty Gust; and those who wield cleanse effects, such as Rehgar's Purge. Against them, my sentence may be overturned.",
+        "When I take Sanctification, I am countered by heroes who can interrupt it, who protect their allies during it, as Blaze does with Bunker Drop, or who nullify it by casting Time Stop on the heroes I protect. Only Medivh, Mei, and Zeratul can do this, with Ley Line Seal, Ice Wall, and Void Prison respectively. Mark them, friend.",
+        "When I take Holy Ground, displacement effects are my bane, notably Falstad's Mighty Gust, for I mainly use it to secure a Boss Camp by standing on the Capture Point uncontested. Naturally, this matters only on Maps where Boss Camps are a win condition. Elsewhere, I shall find other ways to judge."
       ]
     }
   },

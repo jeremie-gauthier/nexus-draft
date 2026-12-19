@@ -27,6 +27,9 @@
       ],
       "text": [
         "Azmodan's dependency on stacking up Annihilation makes him particularly effective with Heroes that can \"cook up\" Minion waves for him to last-hit. Otherwise, he works well with anyone that provides reliable crowd control, particularly over an area of effect. Since Azmodan's early-game presence tends to be limited, avoid picking him along other lacklustre early-game Heroes such as Abathur or Murky."
+      ],
+      "immersive_text": [
+        "Mmm... my might grows with every stack of Annihilation, so I favour minions who \"cook up\" Minion waves for me to last-hit. Otherwise, give me anyone with reliable crowd control, ideally over an area of effect, to hold the wretches in place. My early-game presence is limited, a minor delay in my plan, so do not saddle me with other lacklustre early-game Heroes such as Abathur or Murky."
       ]
     },
     "counters": {
@@ -42,6 +45,9 @@
       ],
       "text": [
         "Given his reliance upon channeling, as both Globe of Annihilation and All Shall Burn are put on a full Cooldown after interruption, Azmodan is naturally countered by Heroes that provide reliable means of Stunning or Silencing him. His tendency to split push also leaves him vulnerable to aggressive gankers, especially due to his large collision that makes him easy to hit and body block."
+      ],
+      "immersive_text": [
+        "My power demands channeling, and interrupting Globe of Annihilation or All Shall Burn puts them on a full Cooldown. Insolent! So Heroes with reliable means of Stunning or Silencing me are my natural counters. While I split push to besiege their lanes, aggressive gankers will come for me, and my large collision makes me easy to hit and body block. Mind that, minion."
       ]
     }
   },

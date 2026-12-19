@@ -32,6 +32,9 @@
       ],
       "text": [
         "Kael'thas requires allies who are going to be able to provide him good peel and healing when he is targeted in team fights. A solid frontline with ample crowd-control will help keep enemies at bay, while Healers who can provide a source of Health or damage mitigation can keep him from being immediately picked off."
+      ],
+      "immersive_text": [
+        "When the enemy dares to target me in team fights, I require allies who can offer proper peel and healing. A solid frontline with ample crowd-control keeps those lesser beings at bay while I burn them, and Healers who provide a source of Health or damage mitigation ensure I am not immediately picked off. Serve me well, and the Sun shall reward you."
       ]
     },
     "counters": {
@@ -43,6 +46,9 @@
       ],
       "text": [
         "Kael'thas is countered by highly mobile assassins who are able to dive him behind the allied frontline. He will need to rely heavily on the assistance of his team to survive once engaged on by means of peel or damage mitigation abilities."
+      ],
+      "immersive_text": [
+        "Highly mobile assassins who dive me behind my allied frontline are the true threat to my glory. Once they engage, I must rely heavily on my team's peel and damage mitigation abilities to survive... and if I fall, it is merely a setback."
       ]
     }
   },

@@ -31,6 +31,11 @@
         "E.T.C.'s aggressive crowd control-oriented Ability set makes him particularly useful to any Hero who is able to follow up on said crowd control with powerful damaging and/or crowd controlling Abilities.",
         "If you pair E.T.C. with a Hero who, like him, is capable of playing as either Tank and Offlaner, you can keep E.T.C. in the 4-man until Stage Dive gets unlocked and then swap.",
         "Healers who can provide Unstoppable during Mosh Pit (such as Kharazim with Cleansing Touch) are great to deny enemy interrupts which will otherwise shut it down."
+      ],
+      "immersive_text": [
+        "My crowd control Abilities hit hard and lock the crowd in place, bro. That's where you come in: any Hero who can follow up on my crowd control with powerful damaging and/or crowd controlling Abilities turns my opening riff into a face-meltin' show.",
+        "Got a bandmate who, like me, can play either Tank or Offlaner? Then keep me rockin' in the 4-man until Stage Dive gets unlocked, and then we swap. That's how a tour runs, baby.",
+        "Healers who can give me Unstoppable during Mosh Pit, like Kharazim with Cleansing Touch, are the real rockstars. They deny the enemy interrupts that would otherwise shut my Mosh Pit down. No pulling the plug on this encore!"
       ]
     },
     "counters": {
@@ -43,6 +48,9 @@
       ],
       "text": [
         "E.T.C. struggles against Heroes who can easily dodge, quickly interrupt, or completely ignore his crowd control Abilities."
+      ],
+      "immersive_text": [
+        "Real talk, bro: I struggle against Heroes who can easily dodge, quickly interrupt, or completely ignore my crowd control Abilities. Posers who won't stay in the mosh ruin the whole show."
       ]
     }
   },

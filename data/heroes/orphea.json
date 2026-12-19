@@ -34,6 +34,9 @@
       ],
       "text": [
         "Since Orphea depends highly on skillshots to deal damage, she works well with any Hero that can provide reliable crowd control. Her frailty also makes her dependent on other Heroes to peel for her against melee Assassins particularly; Tanks tend to fulfill these two needs, though other Hero types can too."
+      ],
+      "immersive_text": [
+        "Ugh, fine, I'll admit it: my damage lives and dies on skillshots, so I work well with any Hero that brings reliable crowd control to hold my targets still. I'm also a bit... frail, so I depend on other Heroes to peel for me, especially against melee Assassins. Tanks tend to handle both jobs, though other Hero types can too. Help me out, would you, champion?"
       ]
     },
     "counters": {
@@ -47,6 +50,9 @@
       ],
       "text": [
         "Since Orphea relies heavily on skillshots with a cast time to deal damage and on hitting her charged Basic Attacks to heal herself, she is countered by many heroes. Her damage and survivability can be significantly reduced by canceling her abilities, blinding or evading her basic attacks, dashing out of her abilities, chaining crowd control, or using very high range attacks."
+      ],
+      "immersive_text": [
+        "Oh great, lots of heroes counter me. My damage relies heavily on skillshots with a cast time, and I heal myself only by landing my charged Basic Attacks. So my damage and survivability drop hard when someone cancels my abilities, blinds or evades my basic attacks, dashes out of my abilities, chains crowd control on me, or just pokes me with very high range attacks. Hmph. My father would love that."
       ]
     }
   },

@@ -29,6 +29,10 @@
       "text": [
         "Scroll Of Sealing makes Deckard excellent at following up on Heroes that can provide their own source of reliable crowd control (for example Johanna) and similarly good at setting up enemy Heroes for allied skillshot-based Abilities (such as Kel'Thuzad).",
         "Healing Potion is extremely easy to use for healing allied Heroes without mobility, so they are great to have on Deckard's side. For the same reason, you should avoid picking high-mobility Heroes and/or dive Heroes."
+      ],
+      "immersive_text": [
+        "Ah, stay awhile, my friend. My Scroll Of Sealing is at its finest following up on Heroes who bring their own reliable crowd control, such as Johanna. Just as well, I can bind a foe in place for an ally's skillshot-based Abilities, as Kel'Thuzad's are. The old texts agree: one seal leads to another.",
+        "My Healing Potion is ever so easy to use on allied Heroes without mobility, so I am glad to have them at my side. For the same reason, I pray you avoid picking high-mobility Heroes and dive Heroes with me; these old arms cannot throw a potion after friends who never stand still."
       ]
     },
     "counters": {
@@ -43,6 +47,11 @@
         "With little in the way of mobility, Deckard struggles against Heroes who can easily engage on him, especially if they are ranged.",
         "Heroes who have access to Unstoppable effects have easy life against Deckard as they can ignore all his offensive Abilities. Similarly, Cleanse effects (for example Intercession by Whitemane) are good against Deckard because they basically deny his main strength: crowd control.",
         "Deckard can make up for his weakness to burst damage by taking short fights, however, the enemy team will usually still have an edge during them."
+      ],
+      "immersive_text": [
+        "Alas, I have little in the way of mobility, so I struggle against Heroes who can easily engage on me, especially foul fiends who strike from range. These old legs cannot outrun them.",
+        "Heroes with Unstoppable effects have an easy life against me, for they ignore all my offensive Abilities. Likewise, Cleanse effects, such as Whitemane's Intercession, serve them well against me: they all but deny my main strength, crowd control. Even the Horadrim's bindings have their limits.",
+        "I am frail against burst damage, my friend, so I make up for it by taking short fights. Quickly in and quickly out is all the advice I can give you, though the enemy team will usually still have the edge in those skirmishes."
       ]
     }
   },

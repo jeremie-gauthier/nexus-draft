@@ -31,6 +31,11 @@
         "Stitches works well with Heroes who can quickly respond to any successful Hook by locking the target enemy Hero in place with crowd control (for example Malfurion with Entangling Roots) and that have access to burst damage to get a kill before the enemy team can react (such as Jaina).",
         "To compensate his lack of peeling, Stitches likes to be in team with Heroes that have access to crowd control. We recommend an Offlaner who can act as a secondary Tank during team fights (for example Blaze).",
         "If your team has access to a disengage tool (such as Mighty Gust), they can use it either to save you from danger or to knock the rest of the enemy team away right after you Hook someone."
+      ],
+      "immersive_text": [
+        "Stitches throw Hook, catch playmate! Then friends must hold it quick! Friend with crowd control, like Malfurion with Entangling Roots, lock it in place. Friend with burst damage, like Jaina, smash it fast, before other weaklings help. Good kill! Mmmm!",
+        "Stitches no good at peeling. Stitches need friends with crowd control! Best friend: Offlaner who play secondary Tank in team fights, like Blaze. Two big friends, more smash! (laughs)",
+        "Friend have disengage tool, like Mighty Gust? Good! Friend push Stitches out of danger. Or after Stitches Hook someone, friend knock other weaklings away. Then playmate alone with Stitches. Get in my belly!"
       ]
     },
     "counters": {
@@ -44,6 +49,10 @@
       "text": [
         "Because so much of Stitches's ability to impact a match is baked into Hook, he can be challenged by frontline Heroes who are bad targets for it as they may use Unstoppable on demand, put a Summon on the trajectory, easily dodge the skillshot, or run away right after. Heroes who can save the target right after they get caught are good counters as well.",
         "Due to his high Health pool and lack of mobility, Stitches is also susceptible to percent-based damage (for example Leoric with Drain Hope and Entomb)."
+      ],
+      "immersive_text": [
+        "Stitches need Hook to play. Hook is everything! But some frontline Heroes bad for Hook. They use Unstoppable when they want, or put Summon on the trajectory, or dodge skillshot easy, or run away right after. Heroes who save playmate right after Stitches catch it, also bad. Stitches not happy! (growls)",
+        "Stitches have big Health pool. Not fat, big boned! But Stitches slow, no mobility. So percent-based damage hurt Stitches lots. Like Leoric with Drain Hope and Entomb. Ow! Stitches not like dat."
       ]
     }
   },

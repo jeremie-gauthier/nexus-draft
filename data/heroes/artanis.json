@@ -32,6 +32,12 @@
         "Artanis can get more value when paired with Heroes who can easily and consistently keep enemy Heroes at melee distance with their crowd-control effects (for example Arthas with his Root and Slow).",
         "After a successful Blade Dash plus Phase Prism combo, it is nice to have a follow-up crowd-control effect to keep the target enemy Hero in place (like Kael'thas with Gravity Lapse).",
         "Heroes who can mitigate his lack of mobility (such as Zarya with Speed Barrier at Level 4) can be very helpful to help Artanis stick on enemy Heroes, thus getting more cooldown reduction for Shield Overload."
+      ],
+      "immersive_text": [
+        "My Shields stand firm against burst damage, but they do not mend my wounds. A Healer with sustained healing, such as Malfurion, restores my Health slowly while my Shields guard me from sudden strikes. Strength in unity.",
+        "I fight best at blade's reach. Allies whose crowd-control effects easily and consistently hold enemy Heroes at melee distance, such as Arthas with his Root and Slow, let my blades of a templar deliver far more value.",
+        "When my Blade Dash and Phase Prism combo lands, the foe is mine, but only for a moment. Let a friend follow with crowd control to keep that Hero in place, as Kael'thas does with Gravity Lapse. Our path is clear.",
+        "I confess I am not swift. Heroes who make up for my lack of mobility, like Zarya with Speed Barrier at Level 4, help me stick to enemy Heroes, and every strike I land brings more cooldown reduction for Shield Overload."
       ]
     },
     "counters": {
@@ -46,6 +52,11 @@
         "While laning, Artanis does poorly against Heroes with high waveclear (for example Xul), that can easily poke him from the distance, or that can win trades against him.",
         "Blinds, crowd-control effects, and distance hinder Artanis's ability to deal damage and reduce Shield Overload's cooldown. Knocbacks (such as Face Melt by E.T.C.) can be used to put Artanis in an unwanted position by stopping Blade Dash mid-animation.",
         "Heroes who can deal burst damage in the form of percent-based damage and/or bonus damage to Shields (notably Varian with Shattering Throw at Level 13) are very good at killing Artanis before he can get another Shield from Shield Overload."
+      ],
+      "immersive_text": [
+        "In the lane, I struggle against Heroes with high waveclear, such as Xul, against those who poke me from a distance, and against those who simply win their trades with me. Patience, warriors; this is but the darkness before the dawn.",
+        "Blinds, crowd-control effects and distance keep my blades from their mark, so I deal less damage and Shield Overload's cooldown shrinks more slowly. Beware Knockbacks as well: E.T.C.'s Face Melt can stop my Blade Dash mid-animation and leave me where I do not wish to stand.",
+        "I fear the foe who strikes hard and fast with percent-based damage or bonus damage to Shields. Varian with Shattering Throw at Level 13 is notably dangerous; such Heroes can slay me before Shield Overload grants me another Shield."
       ]
     }
   },

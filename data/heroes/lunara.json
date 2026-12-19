@@ -27,6 +27,9 @@
       ],
       "text": [
         "Lunara works with a variety of different Heroes and team compositions, however, she truly shines if paired with crowd control heavy Heroes such as Arthas, Jaina, or Muradin who all provide plenty of Slow for Lunara's Unfair Advantage talent at Level 16 to get value from."
+      ],
+      "immersive_text": [
+        "Ah, I can hunt alongside almost any mortal you bring into the wilds. But I truly flourish beside friends who love crowd control: Arthas, Jaina or Muradin. They hand out plenty of Slow, and at Level 16 my Unfair Advantage talent feeds on every slowed little weed. Slow prey is the tastiest prey."
       ]
     },
     "counters": {
@@ -38,6 +41,9 @@
       ],
       "text": [
         "Lunara gets countered by two things: mobile Assassins like Illidan or Genji that can chase her down even after she used Leaping Strike and strong AoE healing provided by Healers like Malfurion or Stukov who can shut down Nature's Toxin's poison damage."
+      ],
+      "immersive_text": [
+        "Only two things can make me wilt. First, mobile Assassins like Illidan or Genji, who keep chasing me down even after I've used Leaping Strike. Rude. Second, strong AoE healing from Healers like Malfurion or Stukov, who can shut down my Nature's Toxin poison damage before it does its work. Weeding is so tedious when someone keeps watering the weeds."
       ]
     }
   },

@@ -35,6 +35,9 @@
       ],
       "text": [
         "Innervate makes Malfurion a natural ally to any Hero that heavily relies on cooldowns or Mana. Entangling Roots also makes him excellent at following up on anything that can provide their own source of reliable crowd control."
+      ],
+      "immersive_text": [
+        "My Innervate restores the strength of any friend who leans heavily on cooldowns or Mana; let them draw upon the wilds through me. And when an ally brings their own reliable crowd control, my Entangling Roots shall follow swiftly, binding the foe for nature's wrath to finish."
       ]
     },
     "counters": {
@@ -49,6 +52,9 @@
       ],
       "text": [
         "Although not particularly vulnerable to any specific Hero himself, Malfurion tends to struggle against burst damage. His sub-par waveclear can also be problematic if your team composition does not make up for this weakness somewhere else."
+      ],
+      "immersive_text": [
+        "(sighs) No single Hero truly threatens me, friend, yet burst damage can lay me low before the land can mend me. My waveclear is sub-par as well; unless our team composition makes up for this weakness elsewhere, the enemy waves shall press upon us."
       ]
     }
   },
