@@ -1,3 +1,6 @@
 .DS_Store
 .playwright-mcp/
 data/quotes/
+# Local secrets written by `elevenlabs onboard`
+/.env
+scripts/clone_voices.py
