@@ -1,6 +1,6 @@
 // Builds src/data/hots.json, the data the app ships with, from the scraped Icy Veins files in ../data.
 // Usage: npm run build-data
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import type { Hero, HotsData, Mode } from '../src/model.ts'
 
 type Guide = {
@@ -28,6 +28,7 @@ const heroes: Hero[] = guides
     map_score: g.maps.stronger.length - g.maps.weaker.length,
     ranks: {},
     voice: g.synergies_and_counters.synergies.immersive_text,
+    audio: existsSync(new URL(`../public/voices/${g.slug}.mp3`, import.meta.url)) || undefined,
   }))
   .toSorted((a, b) => a.name.localeCompare(b.name))
 const bySlug = new Map(heroes.map((h) => [h.slug, h]))
