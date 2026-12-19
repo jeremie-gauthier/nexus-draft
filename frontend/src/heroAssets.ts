@@ -13,3 +13,6 @@ export const roleIcon = (role: string) => `${base}roles/${roleKey(role)}.png`
 
 /** Display order of roles; a mode uses either Offlaner or Bruiser. */
 export const ROLES = ['Tank', 'Bruiser', 'Offlaner', 'Healer', 'Support', 'Ranged Assassin', 'Melee Assassin']
+
+/** A hero's recorded voice line, when Hero.audio says it exists. */
+export const voiceAudio = (slug: string) => `${base}voices/${slug}.mp3`
