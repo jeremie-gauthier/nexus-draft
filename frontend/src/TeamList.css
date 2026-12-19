@@ -4,6 +4,7 @@
   padding: 0;
 }
 .team-list .slot {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -13,6 +14,9 @@
 }
 
 .team-list .hero {
+  /* A long press makes the hero speak: no text selection or system menu. */
+  -webkit-touch-callout: none;
+  user-select: none;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -153,4 +157,13 @@
     sans-serif;
   color: var(--abyss);
   background: var(--ember);
+}
+
+.team-list .speech {
+  position: absolute;
+  top: calc(100% - 10px);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  --tail: 38px;
 }

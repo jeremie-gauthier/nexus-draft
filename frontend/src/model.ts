@@ -9,7 +9,14 @@ export type Mode = keyof typeof MODES
 
 export type Rank = { tier: string; roles: string[] }
 
-export type Hero = { slug: string; name: string; map_score: number; ranks: Partial<Record<Mode, Rank>> }
+export type Hero = {
+  slug: string
+  name: string
+  map_score: number
+  ranks: Partial<Record<Mode, Rank>>
+  /** Synergy advice in the hero's own voice, one line per guide paragraph. */
+  voice?: string[]
+}
 
 export type Link = { a: string; b: string; mutual: boolean }
 

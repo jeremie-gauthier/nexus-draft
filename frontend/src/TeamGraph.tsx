@@ -1,4 +1,4 @@
-import type { KeyboardEvent, ReactNode } from 'react'
+import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { Candidate, Hero, Link, Mode } from './model'
 import { signed } from './format'
 import { portrait, roleIcon } from './heroAssets'
@@ -6,6 +6,7 @@ import NexusDefs from './NexusDefs'
 import RoleFrame from './RoleFrame'
 import Summon from './Summon'
 import Vortex from './Vortex'
+import { voiceLine } from './voice'
 import { cssVars } from './cssVars'
 import './TeamGraph.css'
 
@@ -201,6 +202,30 @@ function HeroDisc({
   )
 }
 
+// Room for the speech bubble; it sits against the hero's side of this box, its tail in the 10px margin.
+const SPEECH_W = 440,
+  SPEECH_H = 320
+
+/** A hero speaking: a bubble above the hero, or below for the top heroes so it stays in view. */
+function Speech({ at: [x, y], text }: { at: Point; text: string }) {
+  const below = y < CY
+  const left = Math.min(Math.max(x - SPEECH_W / 2, 0), W - SPEECH_W)
+  return (
+    <foreignObject
+      className={`speech-box${below ? ' below' : ''}`}
+      x={left}
+      y={below ? y + R + 8 : y - R - 8 - SPEECH_H}
+      width={SPEECH_W}
+      height={SPEECH_H}
+      aria-hidden="true"
+    >
+      <p className={`speech${below ? ' below' : ''}`} style={cssVars({ '--tail': `${x - left}px` })}>
+        {text}
+      </p>
+    </foreignObject>
+  )
+}
+
 export default function TeamGraph({
   slots,
   mode,
@@ -217,6 +242,9 @@ export default function TeamGraph({
   const slotOf = (slug: string) => slots.findIndex((h) => h?.slug === slug)
   const rank = (slug: string) => heroBySlug[slug]?.ranks[mode]
   const leaving = preview && slots[preview.slot]?.slug
+  const [speaker, setSpeaker] = useState<number | null>(null)
+  const speaking = speaker === null || preview ? null : slots[speaker]
+  const line = speaking && voiceLine(speaking, slots)
 
   return (
     <svg
@@ -294,6 +322,7 @@ export default function TeamGraph({
               label={hero ? `Changer ${hero.name}` : 'Choisir un héros pour cette place'}
               className={`hero${hero ? '' : ' empty'}${ghost ? ' ghost' : ''}`}
               onPress={() => onOpen(i)}
+              onHover={(on) => setSpeaker(on ? i : null)}
             >
               {/* Keyed and only hidden under a preview, so the arrival plays once per hero, not after each hover. */}
               {hero && (
@@ -346,6 +375,9 @@ export default function TeamGraph({
           </g>
         )
       })}
+
+      {/* Last, so it sits above every slot. */}
+      {line && speaker !== null && <Speech at={pos(speaker)} text={line} />}
     </svg>
   )
 }

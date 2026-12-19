@@ -204,6 +204,46 @@ h1 {
 .tier-seal.t-D {
   color: #a98bbd;
 }
+.speech {
+  position: relative;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1.5px solid #d9ccff66;
+  border-radius: 14px;
+  background: #181c55f2;
+  box-shadow:
+    0 0 18px #7b5cff55,
+    0 8px 24px #0006;
+  color: var(--text);
+  font:
+    italic 500 16px/1.45 'Barlow Semi Condensed',
+    sans-serif;
+  animation: speak 0.2s ease-out;
+}
+/* Tail pointing at the speaker, at --tail from the bubble's left edge; below the hero, it points up. */
+.speech::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--tail, 50%) - 8px);
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  rotate: 45deg;
+  background: inherit;
+  border: inherit;
+  border-width: 0 1.5px 1.5px 0;
+}
+.speech.below::after {
+  top: -9px;
+  bottom: auto;
+  border-width: 1.5px 0 0 1.5px;
+}
+@keyframes speak {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -267,7 +307,8 @@ h1 {
     transition: none;
   }
   body::before,
-  body::after {
+  body::after,
+  .speech {
     animation: none;
   }
 }

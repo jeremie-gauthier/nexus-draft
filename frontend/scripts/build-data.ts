@@ -6,7 +6,7 @@ import type { Hero, HotsData, Mode } from '../src/model.ts'
 type Guide = {
   slug: string
   name: string
-  synergies_and_counters: { synergies: { heroes: string[] } }
+  synergies_and_counters: { synergies: { heroes: string[]; immersive_text?: string[] } }
   maps: { stronger: string[]; weaker: string[] }
 }
 // The scrape names Quick Match "quick-match"; the app uses Mode keys.
@@ -27,6 +27,7 @@ const heroes: Hero[] = guides
     // Stronger maps minus weaker maps: a map-agnostic tie-breaker.
     map_score: g.maps.stronger.length - g.maps.weaker.length,
     ranks: {},
+    voice: g.synergies_and_counters.synergies.immersive_text,
   }))
   .toSorted((a, b) => a.name.localeCompare(b.name))
 const bySlug = new Map(heroes.map((h) => [h.slug, h]))

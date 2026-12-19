@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import type { Candidate, Hero, Link, Mode } from './model'
 import { signed } from './format'
 import { portrait, roleIcon } from './heroAssets'
@@ -5,7 +6,11 @@ import NexusDefs from './NexusDefs'
 import RoleFrame from './RoleFrame'
 import Summon from './Summon'
 import Vortex from './Vortex'
+import { voiceLine } from './voice'
 import './TeamList.css'
+
+// How long a press on a hero lasts before they speak.
+const LONG_PRESS = 450
 
 // The graph's slot geometry, scaled down to the disc by each slot's SVG viewBox.
 const R = 52
@@ -24,6 +29,29 @@ type Props = {
 
 /** Small-screen version of TeamGraph: one row per slot, synergies as partner portraits. */
 export default function TeamList({ slots, mode, links, suggestions, heroBySlug, onApply, onOpen, onRemove }: Props) {
+  // A long press makes the hero speak, until the next touch anywhere; that press must not also open the picker.
+  const [speaker, setSpeaker] = useState<number | null>(null)
+  const timer = useRef(0)
+  const spoke = useRef(false)
+  useEffect(() => {
+    if (speaker === null) return
+    const hush = () => setSpeaker(null)
+    document.addEventListener('pointerdown', hush)
+    return () => document.removeEventListener('pointerdown', hush)
+  }, [speaker])
+  const press = (i: number) => {
+    spoke.current = false
+    timer.current = window.setTimeout(() => {
+      spoke.current = true
+      setSpeaker(i)
+    }, LONG_PRESS)
+  }
+  const release = () => clearTimeout(timer.current)
+  const open = (i: number) => {
+    if (spoke.current) spoke.current = false
+    else onOpen(i)
+  }
+
   const partnersOf = (slug: string) =>
     links
       .filter((l) => l.a === slug || l.b === slug)
@@ -38,11 +66,20 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
         {slots.map((hero, i) => {
           const rank = hero?.ranks[mode]
           const partners = hero ? partnersOf(hero.slug) : []
+          const line = speaker === i && hero ? voiceLine(hero, slots) : undefined
           return (
             // The slot position is its identity: index keys are correct here.
             // oxlint-disable-next-line react/no-array-index-key
             <li key={i} className="slot">
-              <button className={hero ? 'hero' : 'hero empty'} onClick={() => onOpen(i)}>
+              <button
+                className={hero ? 'hero' : 'hero empty'}
+                onClick={() => open(i)}
+                onPointerDown={() => hero && press(i)}
+                onPointerUp={release}
+                onPointerLeave={release}
+                onPointerCancel={release}
+                onContextMenu={(e) => e.preventDefault()}
+              >
                 <span className="disc">
                   {/* Keyed by hero so the arrival plays when the hero changes. */}
                   {hero && <img key={hero.slug} className="portrait arrive" src={portrait(hero.slug)} alt="" />}
@@ -81,6 +118,8 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
                   )}
                 </span>
               </button>
+
+              {line && <p className="speech below">{line}</p>}
 
               {hero && (
                 <button className="remove" aria-label={`Retirer ${hero.name}`} onClick={() => onRemove(i)}>

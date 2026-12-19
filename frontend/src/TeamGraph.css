@@ -283,3 +283,18 @@
     opacity: 0;
   }
 }
+
+/* The speech bubble's box is larger than the bubble: let the hover pass through, and pin the bubble to the hero's side. */
+.team-graph .speech-box {
+  pointer-events: none;
+}
+.team-graph .speech-box > .speech {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+}
+.team-graph .speech-box.below > .speech {
+  top: 10px;
+  bottom: auto;
+}
