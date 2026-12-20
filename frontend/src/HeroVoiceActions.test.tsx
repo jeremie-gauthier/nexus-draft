@@ -9,7 +9,9 @@ const speakerState = vi.hoisted(() => ({ active: false }))
 vi.mock('./useHeroSpeaker', () => ({
   useHeroSpeaker: () => ({
     speaker: speakerState.active ? 0 : null,
-    hero: speakerState.active ? { slug: 'malfurion', name: 'Malfurion', map_score: 0, ranks: {}, audio: true } : null,
+    hero: speakerState.active
+      ? { slug: 'malfurion', name: 'Malfurion', map_score: 0, ranks: {}, audio: true, voice: ['Recorded line'] }
+      : null,
     line: null,
     playing: speakerState.active,
     audio: null,
@@ -24,22 +26,22 @@ const hero: Hero = {
   map_score: 0,
   ranks: { quick_match: { tier: 'D', roles: ['Healer'] } },
   audio: true,
+  voice: ['Recorded line'],
 }
-const slots = [hero, null, null, null, null]
+const textOnlyHero: Hero = { ...hero, audio: undefined, voice: ['Texte immersif'] }
 const suggestions = [[], [], [], [], []]
-const heroBySlug = { malfurion: hero }
 const noop = () => {}
 
-const renderGraph = () =>
+const renderGraph = (currentHero: Hero = hero) =>
   renderToStaticMarkup(
     <TeamGraph
-      slots={slots}
+      slots={[currentHero, null, null, null, null]}
       mode="quick_match"
       score={null}
       links={[]}
       suggestions={suggestions}
       preview={null}
-      heroBySlug={heroBySlug}
+      heroBySlug={{ [currentHero.slug]: currentHero }}
       onPreview={noop}
       onApply={noop}
       onOpen={noop}
@@ -47,14 +49,14 @@ const renderGraph = () =>
     />,
   )
 
-const renderList = () =>
+const renderList = (currentHero: Hero = hero) =>
   renderToStaticMarkup(
     <TeamList
-      slots={slots}
+      slots={[currentHero, null, null, null, null]}
       mode="quick_match"
       links={[]}
       suggestions={suggestions}
-      heroBySlug={heroBySlug}
+      heroBySlug={{ [currentHero.slug]: currentHero }}
       onApply={noop}
       onOpen={noop}
       onRemove={noop}
@@ -89,6 +91,20 @@ describe('Hero voice actions', () => {
     for (const html of [renderGraph(), renderList()]) {
       expect(html).toContain('aria-label="Arrêter Malfurion"')
       expect(html).toContain('aria-pressed="true"')
+    }
+  })
+
+  it('shows a read action when immersive text has no audio', () => {
+    for (const html of [renderGraph(textOnlyHero), renderList(textOnlyHero)]) {
+      expect(html).toContain('aria-label="Lire Malfurion"')
+      expect(html).toContain('voice-icon')
+    }
+  })
+
+  it('hides the action when the hero has no immersive text', () => {
+    const silentHero = { ...textOnlyHero, voice: undefined }
+    for (const html of [renderGraph(silentHero), renderList(silentHero)]) {
+      expect(html).not.toContain('voice-icon')
     }
   })
 })

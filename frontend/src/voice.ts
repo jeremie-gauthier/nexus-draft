@@ -1,10 +1,18 @@
 import type { Hero } from './model'
 
+/** Whether the hero has any immersive text to display. */
+export const hasImmersiveText = (hero: Hero): boolean => Boolean(hero.voice?.length)
+
+/** Whether an English recording and its matching text are available. */
+export const hasVoiceAudio = (hero: Hero): boolean => Boolean(hero.audio && hero.voice?.length)
+
 /** What a hero says about their team: the recorded line if any, else the synergy line naming a teammate, else their first one. */
-export const voiceLine = (hero: Hero, team: (Hero | null)[]): string | undefined =>
-  hero.audio
+export const voiceLine = (hero: Hero, team: (Hero | null)[]): string | undefined => {
+  const recorded = hasVoiceAudio(hero)
+  return recorded
     ? hero.voice?.[0]
     : (hero.voice?.find((line) => team.some((t) => t && t !== hero && line.includes(t.name))) ?? hero.voice?.[0])
+}
 
 /** Whether this portrait belongs to the hero whose recorded voice is currently playing. */
 export const isSpeaking = (voiced: boolean, speaker: Hero | null | undefined, hero: Hero | null | undefined): boolean =>

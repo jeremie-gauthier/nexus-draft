@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Hero } from './model'
 import { useVoice } from './useVoice'
-import { shouldDismissOnKey, voiceLine } from './voice'
+import { hasImmersiveText, shouldDismissOnKey, voiceLine } from './voice'
 
 const AUTO_HIDE_MS = 2000
 
@@ -25,7 +25,7 @@ export function useHeroSpeaker(slots: (Hero | null)[]) {
       const active = document.activeElement
       if (active instanceof HTMLElement || active instanceof SVGElement) returnFocus.current = active
       const hero = slots[slot]
-      if (!hero?.audio) {
+      if (!hero || !hasImmersiveText(hero)) {
         setSpeaker(null)
         stop()
         return

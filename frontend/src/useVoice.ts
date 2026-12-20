@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { voiceAudio } from './heroAssets'
 import type { Hero } from './model'
+import { hasVoiceAudio } from './voice'
 
 export type VoiceAudio = { slug: string; element: HTMLAudioElement }
 
@@ -23,7 +24,7 @@ export function useVoice() {
     request.current += 1
     const id = request.current
     current.current?.element.pause()
-    if (!hero.audio) {
+    if (!hasVoiceAudio(hero)) {
       current.current = null
       setAudio(null)
       setPlaying(false)
