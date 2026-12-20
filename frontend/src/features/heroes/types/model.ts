@@ -1,0 +1,28 @@
+// Data model shared by the engine and the UI.
+export const MODES = {
+  quick_match: 'Partie rapide',
+  master: 'Master',
+  general: 'Général',
+  aram: 'ARAM',
+} as const
+export type Mode = keyof typeof MODES
+
+export type Rank = { tier: string; roles: string[] }
+
+export type Hero = {
+  slug: string
+  name: string
+  map_score: number
+  ranks: Partial<Record<Mode, Rank>>
+  /** Synergy advice in the hero's own voice, one line per guide paragraph. */
+  voice?: string[]
+  /** The first voice line is recorded, at public/voices/<slug>.mp3. */
+  audio?: boolean
+}
+
+/** The dataset the app ships with (src/features/heroes/api/hots.json, from scripts/build-data.ts). */
+export type HotsData = {
+  heroes: Hero[]
+  /** [hero, partner]: hero's guide lists partner as a synergy. */
+  synergies: [string, string][]
+}

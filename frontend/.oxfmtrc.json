@@ -3,5 +3,5 @@
   "printWidth": 120,
   "semi": false,
   "singleQuote": true,
-  "ignorePatterns": ["dist/**", "src/data/**"]
+  "ignorePatterns": ["dist/**", "src/features/heroes/api/hots.json"]
 }

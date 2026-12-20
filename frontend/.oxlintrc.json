@@ -21,7 +21,82 @@
       {
         "allow": ["**/*.css"]
       }
+    ],
+    "import/no-cycle": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": [
+              "**/features/*/api/**",
+              "**/features/*/components/**",
+              "**/features/*/hooks/**",
+              "**/features/*/types/**",
+              "**/features/*/utils/**",
+              "**/app",
+              "**/app/**"
+            ],
+            "message": "Use a feature public API (features/<name>/index.ts); lower layers cannot import app/."
+          }
+        ]
+      }
     ]
   },
+  "overrides": [
+    {
+      "files": ["scripts/build-data.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/features/*/api/**",
+                  "**/features/*/components/**",
+                  "**/features/*/hooks/**",
+                  "**/features/*/types/**",
+                  "**/features/*/utils/**"
+                ],
+                "allowTypeImports": true,
+                "message": "The Node data generator can import feature types only; runtime code must use public APIs."
+              },
+              {
+                "group": ["**/app", "**/app/**"],
+                "message": "The data generator cannot import app/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/features",
+                  "**/features/**",
+                  "**/features/*/api/**",
+                  "**/features/*/components/**",
+                  "**/features/*/hooks/**",
+                  "**/features/*/types/**",
+                  "**/features/*/utils/**",
+                  "**/app",
+                  "**/app/**"
+                ],
+                "message": "shared/ must stay independent from features/ and app/."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
   "ignorePatterns": ["dist/**"]
 }

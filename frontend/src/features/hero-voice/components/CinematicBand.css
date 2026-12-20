@@ -1,0 +1,185 @@
+/* The role-frame class supplies currentColor; the band reuses the graph's role palette. */
+.cinematic-band {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: 16px;
+  width: min(1000px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 28px;
+  gap: 16px;
+  align-items: start;
+  min-height: 150px;
+  padding: 20px 26px 22px;
+  pointer-events: auto;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #11152cf5, #05061af5);
+  box-shadow:
+    0 12px 40px #000a,
+    0 0 24px color-mix(in srgb, currentColor 12%, transparent);
+  backdrop-filter: blur(10px);
+  animation: cinematic-in 0.3s ease-out;
+}
+.cinematic-band .medal {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 12px color-mix(in srgb, currentColor 45%, transparent);
+  transition: box-shadow 0.2s;
+}
+.cinematic-band.playing .medal {
+  box-shadow: 0 0 20px color-mix(in srgb, currentColor 65%, transparent);
+}
+.cinematic-band .band-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+}
+.cinematic-band .band-close:hover {
+  color: var(--text);
+  background: #ffffff0d;
+}
+.cinematic-band .who {
+  color: currentColor;
+  font:
+    400 17px 'Marcellus',
+    serif;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+.cinematic-band .said {
+  position: relative;
+  max-width: 72ch;
+  margin: 4px 0 0;
+  color: var(--text);
+  font:
+    500 18px/1.45 'Barlow Semi Condensed',
+    sans-serif;
+}
+.cinematic-band.playing .said {
+  max-height: 104px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.cinematic-band .said::-webkit-scrollbar {
+  display: none;
+}
+.cinematic-band .word {
+  transition: opacity 0.15s;
+}
+.cinematic-band.playing .word {
+  opacity: 0.18;
+}
+.cinematic-band.playing .word.lit {
+  opacity: 1;
+}
+@keyframes cinematic-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.speech {
+  position: relative;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1.5px solid #d9ccff66;
+  border-radius: 14px;
+  background: #181c55f2;
+  box-shadow:
+    0 0 18px #7b5cff55,
+    0 8px 24px #0006;
+  color: var(--text);
+  font:
+    italic 500 16px/1.45 'Barlow Semi Condensed',
+    sans-serif;
+  animation: speak 0.2s ease-out;
+}
+/* Tail pointing at the speaker, at --tail from the bubble's left edge; below the hero, it points up. */
+.speech::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--tail, 50%) - 8px);
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  rotate: 45deg;
+  background: inherit;
+  border: inherit;
+  border-width: 0 1.5px 1.5px 0;
+}
+.speech.below::after {
+  top: -9px;
+  bottom: auto;
+  border-width: 1.5px 0 0 1.5px;
+}
+@keyframes speak {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+/* While the recorded line plays, the bubble's glow breathes. */
+.speech.voiced {
+  animation:
+    speak 0.2s ease-out,
+    voiced 1.6s ease-in-out infinite;
+}
+@keyframes voiced {
+  50% {
+    border-color: #d9ccffcc;
+    box-shadow:
+      0 0 28px #7b5cffaa,
+      0 8px 24px #0006;
+  }
+}
+
+@media (max-width: 900px) {
+  .cinematic-band {
+    grid-template-columns: 56px minmax(0, 1fr) 24px;
+    gap: 12px;
+    padding: 16px 18px 18px;
+  }
+  .cinematic-band .medal {
+    width: 56px;
+    height: 56px;
+  }
+  .cinematic-band .who {
+    font-size: 15px;
+  }
+  .cinematic-band .said {
+    font-size: 16px;
+  }
+  .cinematic-band.playing .said {
+    max-height: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-band {
+    animation: none;
+  }
+  .cinematic-band .word {
+    transition: none;
+  }
+  .speech,
+  .speech.voiced {
+    animation: none;
+  }
+}

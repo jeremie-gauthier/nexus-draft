@@ -1,7 +1,8 @@
-// Builds src/data/hots.json, the data the app ships with, from the scraped Icy Veins files in ../data.
+// Builds src/features/heroes/api/hots.json from the scraped Icy Veins files in ../data.
 // Usage: npm run build-data
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import type { Hero, HotsData, Mode } from '../src/model.ts'
+// Type-only import: the Node generator must not load the React/CSS public barrel.
+import type { Hero, HotsData, Mode } from '../src/features/heroes/types/model.ts'
 
 type Guide = {
   slug: string
@@ -57,5 +58,5 @@ const synergies = guides
   .toSorted(([a1, b1], [a2, b2]) => a1.localeCompare(a2) || b1.localeCompare(b2))
 
 const data: HotsData = { heroes, synergies }
-writeFileSync(new URL('../src/data/hots.json', import.meta.url), `${JSON.stringify(data, null, 2)}\n`)
-console.log(`src/data/hots.json: ${heroes.length} heroes, ${synergies.length} synergies`)
+writeFileSync(new URL('../src/features/heroes/api/hots.json', import.meta.url), `${JSON.stringify(data, null, 2)}\n`)
+console.log(`src/features/heroes/api/hots.json: ${heroes.length} heroes, ${synergies.length} synergies`)
