@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Hero } from './model'
-import { isSpeaking, spokenWordCount, voiceLine, voiceWords } from './voice'
+import { isSpeaking, shouldDismissOnKey, spokenWordCount, voiceLine, voiceWords } from './voice'
 
 const hero = (name: string, voice?: string[]): Hero => ({ slug: name, name, map_score: 0, ranks: {}, voice })
 
@@ -78,5 +78,17 @@ describe('spokenWordCount', () => {
   })
   it('handles an empty line', () => {
     expect(spokenWordCount([], 0, 1)).toBe(0)
+  })
+})
+
+describe('shouldDismissOnKey', () => {
+  it('accepts Escape while a speaker is active', () => {
+    expect(shouldDismissOnKey('Escape', true)).toBe(true)
+  })
+  it('ignores Escape without an active speaker', () => {
+    expect(shouldDismissOnKey('Escape', false)).toBe(false)
+  })
+  it('ignores other keys', () => {
+    expect(shouldDismissOnKey('e', true)).toBe(false)
   })
 })

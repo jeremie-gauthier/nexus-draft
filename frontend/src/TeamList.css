@@ -14,8 +14,9 @@
 }
 
 .team-list .hero {
-  /* A long press makes the hero speak: no text selection or system menu. */
+  /* Keep the portrait tap target stable without selection or system callouts. */
   -webkit-touch-callout: none;
+  touch-action: manipulation;
   user-select: none;
   display: flex;
   align-items: center;
@@ -99,27 +100,64 @@
   box-shadow: 0 0 9px var(--nexus);
 }
 
-/* Remove: the diamond badge from the graph, always visible on touch screens. */
-.team-list .remove {
-  width: 32px;
-  height: 32px;
+/* Actions sit at the row's right edge, with voice immediately left of remove. */
+.team-list .actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
   margin-right: 8px;
+}
+.team-list .voice,
+.team-list .remove {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+.team-list .remove {
+  color: var(--danger);
+}
+.team-list .voice::before,
+.team-list .remove::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
   rotate: 45deg;
-  border-radius: 3px;
-  background: var(--panel);
   border: 1.5px solid var(--arcane);
-  color: var(--muted);
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: 0 0 8px #7b5cff44;
+}
+.team-list .remove::before {
+  border-color: var(--danger);
+  box-shadow: 0 0 8px #ff6b8b44;
+}
+.team-list .voice svg,
+.team-list .remove span {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
 }
 .team-list .remove span {
-  display: block;
-  rotate: -45deg;
   font-size: 22px;
   line-height: 1;
 }
-.team-list .remove:active {
-  border-color: var(--danger);
-  color: var(--danger);
+.team-list .voice.playing {
+  color: var(--abyss);
+}
+.team-list .voice.playing::before {
+  background: var(--arcane);
+}
+.team-list .voice:active::before {
+  border-color: var(--text);
 }
 
 .team-list .suggestions {

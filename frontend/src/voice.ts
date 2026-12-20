@@ -10,6 +10,9 @@ export const voiceLine = (hero: Hero, team: (Hero | null)[]): string | undefined
 export const isSpeaking = (voiced: boolean, speaker: Hero | null | undefined, hero: Hero | null | undefined): boolean =>
   voiced && !!speaker && speaker.slug === hero?.slug
 
+/** Escape only dismisses speech when a speaker or caption is active. */
+export const shouldDismissOnKey = (key: string, active: boolean): boolean => active && key === 'Escape'
+
 export type VoiceWord = { text: string; start: number }
 
 /** Words and their character offsets, used both as stable keys and as approximate speech timestamps. */

@@ -7,12 +7,12 @@
   width: min(1000px, calc(100vw - 32px));
   transform: translateX(-50%);
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: 64px minmax(0, 1fr) 28px;
   gap: 16px;
   align-items: start;
   min-height: 150px;
   padding: 20px 26px 22px;
-  pointer-events: none;
+  pointer-events: auto;
   border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
   border-radius: 14px;
   background: linear-gradient(145deg, #11152cf5, #05061af5);
@@ -33,6 +33,22 @@
 }
 .cinematic-band.playing .medal {
   box-shadow: 0 0 20px color-mix(in srgb, currentColor 65%, transparent);
+}
+.cinematic-band .band-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+}
+.cinematic-band .band-close:hover {
+  color: var(--text);
+  background: #ffffff0d;
 }
 .cinematic-band .who {
   color: currentColor;
@@ -81,7 +97,7 @@
 
 @media (max-width: 900px) {
   .cinematic-band {
-    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr) 24px;
     gap: 12px;
     padding: 16px 18px 18px;
   }

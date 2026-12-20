@@ -1,36 +1,64 @@
-import { useEffect, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { voiceAudio } from './heroAssets'
 import type { Hero } from './model'
 
 export type VoiceAudio = { slug: string; element: HTMLAudioElement }
 
-/** Plays a speaking hero's recorded line until they stop speaking; true while it plays. */
-export function useVoice(hero: Hero | null | undefined, audioRef?: RefObject<VoiceAudio | null>): boolean {
+/** Explicit audio controller: nothing plays until play(hero) is called. */
+export function useVoice() {
   const [playing, setPlaying] = useState(false)
-  const slug = hero?.audio ? hero.slug : null
-  useEffect(() => {
-    if (!slug) return
-    let active = true
-    const next = new Audio(voiceAudio(slug))
-    const ended = () => {
-      if (active) setPlaying(false)
-    }
-    if (audioRef) audioRef.current = { slug, element: next }
-    next.addEventListener('ended', ended)
-    // A blocked autoplay (no click on the page yet) just leaves the captions silent.
-    next.play().then(
-      () => {
-        if (active) setPlaying(true)
-      },
-      () => {},
-    )
-    return () => {
-      active = false
-      next.pause()
-      next.removeEventListener('ended', ended)
-      if (audioRef?.current?.element === next) audioRef.current = null
+  const [audio, setAudio] = useState<VoiceAudio | null>(null)
+  const request = useRef(0)
+  const current = useRef<VoiceAudio | null>(null)
+
+  const stop = useCallback(() => {
+    request.current += 1
+    current.current?.element.pause()
+    current.current = null
+    setAudio(null)
+    setPlaying(false)
+  }, [])
+
+  const play = useCallback((hero: Hero) => {
+    request.current += 1
+    const id = request.current
+    current.current?.element.pause()
+    if (!hero.audio) {
+      current.current = null
+      setAudio(null)
       setPlaying(false)
+      return
     }
-  }, [slug, audioRef])
-  return playing
+    const element = new Audio(voiceAudio(hero.slug))
+    const next = { slug: hero.slug, element }
+    current.current = next
+    setAudio(next)
+    setPlaying(false)
+    element.addEventListener(
+      'ended',
+      () => {
+        if (request.current === id) setPlaying(false)
+      },
+      { once: true },
+    )
+    element.play().then(
+      () => {
+        if (request.current === id) setPlaying(true)
+      },
+      () => {
+        if (request.current === id) setPlaying(false)
+      },
+    )
+  }, [])
+
+  useEffect(
+    () => () => {
+      request.current += 1
+      current.current?.element.pause()
+      current.current = null
+    },
+    [],
+  )
+
+  return { playing, audio, play, stop }
 }

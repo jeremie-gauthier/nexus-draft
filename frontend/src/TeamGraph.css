@@ -7,6 +7,11 @@
   cursor: pointer;
   outline: none;
 }
+.team-graph .hero {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
 
 .team-graph .score {
   font:
@@ -145,31 +150,68 @@
   text-anchor: middle;
 }
 
-/* Quick remove button on a picked hero */
+/* Explicit voice and remove actions, revealed by the portrait rather than by a long press. */
+.team-graph .voice,
 .team-graph .remove {
+  opacity: 0;
   visibility: hidden;
+  transition:
+    opacity 0.15s,
+    visibility 0s linear 0.25s;
 }
-.team-graph .slot:hover .remove,
-.team-graph .slot:focus-within .remove {
+.team-graph
+  .slot:is(
+    :has(.hero .portrait:hover),
+    :has(.hero:focus-visible),
+    :has(.voice:hover),
+    :has(.voice:focus-visible),
+    :has(.remove:hover),
+    :has(.remove:focus-visible)
+  )
+  :is(.voice, .remove) {
+  opacity: 1;
   visibility: visible;
+  transition-delay: 0s;
 }
-.team-graph .remove rect {
+.team-graph .voice > rect,
+.team-graph .remove > rect {
   fill: var(--panel);
   stroke: var(--arcane);
   stroke-width: 1.5;
-  transition: stroke 0.15s;
+  filter: drop-shadow(0 0 5px #7b5cff55);
+  transition:
+    fill 0.15s,
+    stroke 0.15s;
 }
-.team-graph .remove path {
-  stroke: var(--muted);
+.team-graph .voice {
+  color: var(--text);
+}
+.team-graph .voice.playing {
+  color: var(--abyss);
+}
+.team-graph .voice.playing > rect {
+  fill: var(--arcane);
+}
+.team-graph .voice-icon {
+  pointer-events: none;
+}
+.team-graph .remove > rect {
+  stroke: var(--danger);
+  filter: drop-shadow(0 0 5px #ff6b8b55);
+}
+.team-graph .remove > path {
+  fill: none;
+  stroke: var(--danger);
   stroke-width: 2;
   stroke-linecap: round;
-  transition: stroke 0.15s;
 }
-.team-graph .remove:hover rect,
-.team-graph .remove:focus-visible rect,
-.team-graph .remove:hover path,
-.team-graph .remove:focus-visible path {
-  stroke: var(--danger);
+.team-graph .voice:hover > rect,
+.team-graph .voice:focus-visible > rect {
+  stroke: var(--text);
+}
+.team-graph .remove:hover > rect,
+.team-graph .remove:focus-visible > rect {
+  stroke-width: 2.5;
 }
 
 /* Suggestion bubbles */
@@ -279,6 +321,11 @@
 @media (prefers-reduced-motion: reduce) {
   .team-graph * {
     transition: none !important;
+  }
+  .team-graph .slot:hover :is(.voice, .remove),
+  .team-graph .slot:focus-within :is(.voice, .remove) {
+    opacity: 1;
+    visibility: visible;
   }
   .team-graph .stream {
     display: none;
