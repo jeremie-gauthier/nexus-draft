@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maquette H · losange de voix</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --abyss: #090b18;
+        --panel: #121629;
+        --text: #f2efff;
+        --muted: #9b9ab8;
+        --nexus: #65ddff;
+        --arcane: #9b8cff;
+        --healer: #5fe3b0;
+        --danger: #ff6b9d;
+        --line: #ffffff18;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 28px;
+        color: var(--text);
+        font:
+          500 16px/1.5 'Barlow Semi Condensed',
+          sans-serif;
+        background:
+          radial-gradient(ellipse 70% 42% at 15% 0%, #29205388, transparent 70%),
+          radial-gradient(ellipse 55% 40% at 100% 30%, #0c3b4d55, transparent 70%), var(--abyss);
+      }
+      button {
+        font: inherit;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--nexus);
+        outline-offset: 4px;
+      }
+      a {
+        color: var(--nexus);
+      }
+      .page {
+        max-width: 1120px;
+        margin: auto;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+      .topbar a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .topbar a:hover {
+        color: var(--text);
+      }
+      .tag {
+        padding: 5px 11px;
+        border: 1px solid #9b8cff55;
+        border-radius: 999px;
+        color: #c9c0ff;
+        font-size: 12px;
+      }
+      header {
+        max-width: 760px;
+        margin-bottom: 26px;
+      }
+      .eyebrow {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--arcane);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font:
+          400 clamp(32px, 5vw, 46px)/1.1 Marcellus,
+          serif;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+        gap: 22px;
+      }
+      .stage,
+      .notes {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #10132199;
+        box-shadow: 0 14px 40px #0003;
+      }
+      .stage {
+        position: relative;
+        min-height: 540px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 50% 42%, #27315a66, transparent 52%), linear-gradient(145deg, #0d1122, #0b0e1a);
+      }
+      .stage::before,
+      .stage::after {
+        content: '';
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--nexus);
+        box-shadow:
+          42px 68px 0 #65ddff88,
+          110px -32px 0 #9b8cff88,
+          280px 38px 0 #65ddff55,
+          390px 130px 0 #9b8cff66,
+          480px -20px 0 #65ddff88,
+          540px 190px 0 #65ddff55,
+          80px 410px 0 #9b8cff66,
+          460px 440px 0 #65ddff66;
+        left: 8%;
+        top: 12%;
+        opacity: 0.7;
+      }
+      .stage::after {
+        left: 70%;
+        top: 70%;
+        transform: scale(0.7);
+      }
+      .hero {
+        position: relative;
+        z-index: 2;
+        width: 240px;
+        height: 240px;
+        margin-top: -34px;
+      }
+      .orbit {
+        position: absolute;
+        inset: 2px;
+        border: 1px dashed #5fe3b044;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .cross {
+        position: absolute;
+        z-index: 1;
+        color: var(--healer);
+        font:
+          400 28px/1 Marcellus,
+          serif;
+        text-shadow: 0 0 8px #5fe3b088;
+        pointer-events: none;
+      }
+      .cross.top {
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .cross.right {
+        top: 50%;
+        right: -15px;
+        transform: translateY(-50%);
+      }
+      .cross.bottom {
+        bottom: -13px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .portrait {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 200px;
+        height: 200px;
+        padding: 0;
+        overflow: hidden;
+        cursor: pointer;
+        border: 3px solid var(--healer);
+        border-radius: 50%;
+        background: var(--panel);
+        box-shadow:
+          0 0 18px #5fe3b044,
+          inset 0 0 20px #0008;
+      }
+      .portrait img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .role {
+        position: absolute;
+        z-index: 4;
+        top: 12px;
+        left: 12px;
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 7px #5fe3b055);
+        pointer-events: none;
+      }
+      .diamond {
+        position: absolute;
+        z-index: 5;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        cursor: pointer;
+        border: 2px solid;
+        border-radius: 5px;
+        transform: rotate(45deg);
+        transition:
+          filter 0.15s,
+          background 0.15s;
+      }
+      .diamond > * {
+        transform: rotate(-45deg);
+      }
+      .diamond:hover {
+        filter: brightness(1.25);
+      }
+      .tier {
+        top: 17px;
+        right: 17px;
+        width: 46px;
+        height: 46px;
+        color: var(--text);
+        border-color: var(--arcane);
+        background: #121629f5;
+        box-shadow: 0 0 12px #9b8cff33;
+        font:
+          400 21px/1 Marcellus,
+          serif;
+        pointer-events: none;
+      }
+      .voice,
+      .remove {
+        bottom: 60px;
+        width: 42px;
+        height: 42px;
+        color: #fff;
+        background: #11152ff5;
+      }
+      .voice {
+        left: 10px;
+        border-color: var(--arcane);
+        box-shadow: 0 0 13px #9b8cff55;
+      }
+      .voice svg {
+        width: 21px;
+        height: 21px;
+      }
+      .voice.playing {
+        color: #0c1220;
+        background: var(--arcane);
+        box-shadow: 0 0 20px #9b8cff99;
+      }
+      .remove {
+        right: 10px;
+        width: 46px;
+        height: 46px;
+        bottom: 58px;
+        color: var(--danger);
+        border-color: var(--danger);
+        background: #17152bf5;
+        box-shadow: 0 0 13px #ff6b9d44;
+        font:
+          500 27px/1 'Barlow Semi Condensed',
+          sans-serif;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .hero:not(.mobile-hero) .voice,
+        .hero:not(.mobile-hero) .remove {
+          opacity: 0;
+          visibility: hidden;
+          transition:
+            opacity 0.15s,
+            visibility 0s linear 0.25s,
+            filter 0.15s,
+            background 0.15s;
+        }
+        .hero:not(.mobile-hero):is(:has(.portrait:hover), :has(.voice:hover), :has(.remove:hover), :has(:focus-visible))
+          :is(.voice, .remove) {
+          opacity: 1;
+          visibility: visible;
+          transition-delay: 0s;
+        }
+      }
+      .hero-name {
+        position: absolute;
+        z-index: 3;
+        left: 50%;
+        bottom: -5px;
+        transform: translateX(-50%);
+        display: grid;
+        place-items: center;
+        width: 210px;
+        min-height: 50px;
+        padding: 7px 18px;
+        border: 2px solid var(--arcane);
+        border-radius: 999px;
+        background: #121629f5;
+        box-shadow: 0 5px 16px #0007;
+        font:
+          400 26px/1.1 Marcellus,
+          serif;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .stage.playing .portrait {
+        animation: portrait-pulse 1.3s ease-in-out infinite;
+      }
+      @keyframes portrait-pulse {
+        50% {
+          transform: scale(1.035);
+        }
+      }
+      .helper {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 18px;
+        margin: 0;
+        color: var(--muted);
+        text-align: center;
+        font-size: 13px;
+        pointer-events: none;
+      }
+      .toast {
+        position: absolute;
+        z-index: 8;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100% - 32px);
+        padding: 7px 13px;
+        border: 1px solid #ffffff2b;
+        border-radius: 999px;
+        color: var(--text);
+        background: #11152cf5;
+        box-shadow: 0 6px 20px #0007;
+        font-size: 13px;
+        text-align: center;
+      }
+      .band {
+        position: absolute;
+        z-index: 7;
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr) 28px;
+        gap: 12px;
+        align-items: start;
+        padding: 14px 16px;
+        border: 1px solid #5fe3b099;
+        border-radius: 14px;
+        background: #080b1df5;
+        box-shadow: 0 12px 36px #000a;
+        backdrop-filter: blur(10px);
+      }
+      .band > img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border: 2px solid var(--healer);
+        border-radius: 50%;
+      }
+      .band .who {
+        color: var(--healer);
+        font:
+          400 14px/1.2 Marcellus,
+          serif;
+        font-variant: small-caps;
+        letter-spacing: 0.04em;
+      }
+      .band p {
+        margin: 4px 0 0;
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .band-close {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        cursor: pointer;
+        color: var(--muted);
+        border: 0;
+        background: none;
+        font-size: 22px;
+        line-height: 1;
+      }
+      .band-close:hover {
+        color: var(--text);
+      }
+      .notes {
+        padding: 24px;
+      }
+      .notes h2 {
+        margin: 0 0 8px;
+        font:
+          400 23px/1.2 Marcellus,
+          serif;
+      }
+      .notes > p {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .notes ul {
+        display: grid;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .notes li {
+        padding-left: 16px;
+        border-left: 2px solid #9b8cff55;
+      }
+      .notes strong {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--text);
+        font-size: 14px;
+      }
+      .notes li span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .swatches {
+        display: flex;
+        gap: 10px;
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+      .swatch {
+        flex: 1;
+        color: var(--muted);
+        font-size: 11px;
+        text-align: center;
+      }
+      .swatch::before {
+        content: '';
+        display: block;
+        height: 34px;
+        margin-bottom: 7px;
+        border: 1px solid #ffffff22;
+        border-radius: 8px;
+        background: var(--swatch);
+      }
+      .mobile-proposal {
+        display: grid;
+        grid-template-columns: 340px minmax(0, 1fr);
+        margin-top: 22px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #10132199;
+        box-shadow: 0 14px 40px #0003;
+      }
+      .phone-wrap {
+        display: grid;
+        place-items: center;
+        min-height: 500px;
+        padding: 26px;
+        background: radial-gradient(circle at 50% 42%, #27315a55, transparent 60%), #0b0e1a;
+      }
+      .phone {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 280px;
+        height: 440px;
+        overflow: hidden;
+        border: 5px solid #2b2e47;
+        border-radius: 38px;
+        background:
+          radial-gradient(circle at 50% 42%, #27315a66, transparent 55%), linear-gradient(145deg, #0d1122, #0b0e1a);
+        box-shadow: 0 18px 45px #0008;
+      }
+      .phone::before {
+        content: '';
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        width: 64px;
+        height: 5px;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        background: #3b3e58;
+      }
+      .phone::after {
+        content: '';
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        width: 82px;
+        height: 4px;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        background: #3b3e58;
+      }
+      .phone-label,
+      .phone-caption {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 11px;
+      }
+      .phone-label {
+        top: 28px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .phone-caption {
+        bottom: 28px;
+        font-size: 12px;
+      }
+      .mobile-hero {
+        margin-top: -10px;
+        transform: scale(0.82);
+        pointer-events: none;
+      }
+      .mobile-hero .portrait,
+      .mobile-hero .diamond {
+        cursor: default;
+      }
+      .mobile-copy {
+        align-self: center;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .touch-note {
+        display: inline-flex;
+        margin-top: 22px;
+        padding: 8px 12px;
+        border: 1px solid #65ddff44;
+        border-radius: 999px;
+        color: var(--nexus);
+        font-size: 12px;
+      }
+      .footnote {
+        margin: 18px 0 0;
+        color: #77758f;
+        text-align: center;
+        font-size: 12px;
+      }
+      @media (max-width: 800px) {
+        body {
+          padding: 18px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          min-height: 500px;
+        }
+        .mobile-proposal {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="topbar" aria-label="Maquettes">
+        <a href="audio-ux-2.html">← Série E–G</a>
+        <span class="tag">Maquette H · proposition</span>
+      </nav>
+
+      <header>
+        <span class="eyebrow">Déclencher la voix des héros</span>
+        <h1>Un losange discret, dans le langage du cadre.</h1>
+        <p>
+          La bulle de voix reprend la géométrie du bouton de suppression, avec une couleur violette pour la distinguer
+          de l’action destructive.
+        </p>
+      </header>
+
+      <div class="layout">
+        <section class="stage" id="stage" aria-label="Aperçu interactif de Malfurion">
+          <div class="hero">
+            <div class="orbit" aria-hidden="true"></div>
+            <span class="cross top" aria-hidden="true">+</span>
+            <span class="cross right" aria-hidden="true">+</span>
+            <span class="cross bottom" aria-hidden="true">+</span>
+
+            <button class="portrait" id="portrait" aria-label="Choisir un héros pour remplacer Malfurion">
+              <img src="/heroes/malfurion.jpg" alt="" />
+            </button>
+            <img class="role" src="/roles/healer.png" alt="Healer" />
+            <div class="diamond tier" aria-label="Tier D"><span>D</span></div>
+
+            <button class="diamond voice" id="voice" aria-label="Écouter Malfurion" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3.5" y="4" width="17" height="13" rx="3.5" />
+                <path d="M8 17l-3 4 7-4" fill="#11152f" stroke-linejoin="round" />
+                <circle cx="8" cy="10.5" r="1" fill="currentColor" stroke="none" />
+                <circle cx="12" cy="10.5" r="1" fill="currentColor" stroke="none" />
+                <circle cx="16" cy="10.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+            <button class="diamond remove" id="remove" aria-label="Retirer Malfurion"><span>×</span></button>
+            <div class="hero-name">Malfurion</div>
+          </div>
+
+          <div class="toast" id="toast" role="status" hidden></div>
+          <div class="band" id="band" role="status" aria-live="polite" hidden>
+            <img src="/heroes/malfurion.jpg" alt="" />
+            <div>
+              <span class="who">Malfurion</span>
+              <p>My Innervate restores the strength of any friend who leans heavily on cooldowns or Mana.</p>
+            </div>
+            <button class="band-close" id="band-close" aria-label="Fermer le bandeau" aria-keyshortcuts="Escape">
+              ×
+            </button>
+          </div>
+          <p class="helper" id="helper">
+            Survole le portrait pour révéler les actions · focus clavier accepté · Échap = arrêter
+          </p>
+        </section>
+
+        <aside class="notes">
+          <h2>Intention de design</h2>
+          <p>Une action explicite, secondaire visuellement, sans ajouter de texte permanent au cadre.</p>
+          <ul>
+            <li>
+              <strong>Même famille que « Retirer »</strong>
+              <span>Losange arrondi, fond sombre, fine bordure lumineuse et icône centrée.</span>
+            </li>
+            <li>
+              <strong>Violet plutôt que rouge</strong>
+              <span>Le rouge reste réservé à la suppression ; le violet annonce une action de lecture.</span>
+            </li>
+            <li>
+              <strong>Bas gauche, face au bouton existant</strong>
+              <span>Le nom, le tier, le rôle et le visage restent dégagés.</span>
+            </li>
+            <li>
+              <strong>Feedback à la lecture</strong>
+              <span>Le losange se remplit de violet et le portrait pulse pendant la voix.</span>
+            </li>
+          </ul>
+          <div class="swatches" aria-label="Couleurs de la proposition">
+            <span class="swatch" style="--swatch: #11152f">Fond<br />#11152F</span>
+            <span class="swatch" style="--swatch: #9b8cff">Voix<br />#9B8CFF</span>
+            <span class="swatch" style="--swatch: #ff6b9d">Retirer<br />#FF6B9D</span>
+          </div>
+        </aside>
+      </div>
+
+      <section class="mobile-proposal" aria-labelledby="mobile-title">
+        <div class="phone-wrap">
+          <div class="phone" aria-hidden="true">
+            <span class="phone-label">Aperçu mobile</span>
+            <div class="hero mobile-hero">
+              <div class="orbit"></div>
+              <span class="cross top">+</span>
+              <span class="cross right">+</span>
+              <span class="cross bottom">+</span>
+              <div class="portrait"><img src="/heroes/malfurion.jpg" alt="" /></div>
+              <img class="role" src="/roles/healer.png" alt="" />
+              <div class="diamond tier"><span>D</span></div>
+              <div class="diamond voice">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="3.5" y="4" width="17" height="13" rx="3.5" />
+                  <path d="M8 17l-3 4 7-4" fill="#11152f" stroke-linejoin="round" />
+                  <circle cx="8" cy="10.5" r="1" fill="currentColor" stroke="none" />
+                  <circle cx="12" cy="10.5" r="1" fill="currentColor" stroke="none" />
+                  <circle cx="16" cy="10.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div class="diamond remove"><span>×</span></div>
+              <div class="hero-name">Malfurion</div>
+            </div>
+            <span class="phone-caption">Tap voix = écouter · tap portrait = picker</span>
+          </div>
+        </div>
+        <div class="notes mobile-copy">
+          <span class="eyebrow">Proposition mobile</span>
+          <h2 id="mobile-title">Pas de hover : les actions restent visibles.</h2>
+          <p>
+            Sur tactile, je conserve les deux losanges en permanence. Ils restent compacts, mais leurs zones tactiles
+            sont élargies à 44 px sans agrandir le cadre.
+          </p>
+          <ul>
+            <li>
+              <strong>Tap sur la bulle = écouter / arrêter</strong>
+              <span>Une action directe, sans menu ni double tap. Le losange se remplit pendant la lecture.</span>
+            </li>
+            <li>
+              <strong>Tap sur le portrait = picker</strong>
+              <span>Le maintien de 550 ms reste disponible comme raccourci, avec son anneau de progression.</span>
+            </li>
+            <li>
+              <strong>Suppression toujours à droite</strong>
+              <span>Elle garde sa couleur rouge et sa position, comme sur le mobile actuel.</span>
+            </li>
+            <li>
+              <strong>Bandeau inchangé</strong>
+              <span>Il reste en bas de l’écran, avec fermeture explicite et masquage différé après la voix.</span>
+            </li>
+          </ul>
+          <span class="touch-note">Cibles tactiles · 44 × 44 px minimum</span>
+        </div>
+      </section>
+      <p class="footnote">
+        Extrait audio de 6 secondes · aucune lecture au survol ou au focus · maquette isolée de l’app.
+      </p>
+    </main>
+
+    <script>
+      const stage = document.querySelector('#stage')
+      const voice = document.querySelector('#voice')
+      const band = document.querySelector('#band')
+      const helper = document.querySelector('#helper')
+      const toast = document.querySelector('#toast')
+      let audio = null
+      let stopTimer = null
+      let hideTimer = null
+      let toastTimer = null
+
+      function showToast(message) {
+        clearTimeout(toastTimer)
+        toast.textContent = message
+        toast.hidden = false
+        toastTimer = setTimeout(() => {
+          toast.hidden = true
+        }, 2200)
+      }
+
+      function stop(restoreFocus = false, hideDelay = 0) {
+        clearTimeout(stopTimer)
+        clearTimeout(hideTimer)
+        if (audio) {
+          audio.pause()
+          audio = null
+        }
+        stage.classList.remove('playing')
+        voice.classList.remove('playing')
+        voice.setAttribute('aria-pressed', 'false')
+        voice.setAttribute('aria-label', 'Écouter Malfurion')
+        helper.hidden = false
+        hideTimer = setTimeout(() => {
+          band.hidden = true
+        }, hideDelay)
+        if (restoreFocus) voice.focus()
+      }
+
+      voice.addEventListener('click', () => {
+        if (audio) {
+          stop(true)
+          return
+        }
+        clearTimeout(hideTimer)
+        band.hidden = false
+        helper.hidden = true
+        stage.classList.add('playing')
+        voice.classList.add('playing')
+        voice.setAttribute('aria-pressed', 'true')
+        voice.setAttribute('aria-label', 'Arrêter Malfurion')
+        audio = new Audio('/voices/malfurion.mp3')
+        audio.addEventListener('ended', () => stop(false, 2000), { once: true })
+        audio.play().catch(() => {
+          stop()
+          showToast('Lecture audio bloquée par le navigateur')
+        })
+        stopTimer = setTimeout(() => stop(false, 2000), 6000)
+      })
+
+      document.querySelector('#band-close').addEventListener('click', () => stop(true))
+      document.querySelector('#portrait').addEventListener('click', () => {
+        stop()
+        showToast('Picker · Malfurion (simulation)')
+      })
+      document.querySelector('#remove').addEventListener('click', () => {
+        stop()
+        showToast('Retirer Malfurion (simulation)')
+      })
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return
+        stop(Boolean(audio))
+        toast.hidden = true
+      })
+    </script>
+  </body>
+</html>
