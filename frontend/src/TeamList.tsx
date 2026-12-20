@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
 import type { Candidate, Hero, Link, Mode } from './model'
 import { signed } from './format'
 import { portrait, roleIcon } from './heroAssets'
@@ -6,12 +5,10 @@ import NexusDefs from './NexusDefs'
 import RoleFrame from './RoleFrame'
 import Summon from './Summon'
 import Vortex from './Vortex'
-import { useVoice } from './useVoice'
-import { voiceLine } from './voice'
+import CinematicBand from './CinematicBand'
+import VoiceIcon from './VoiceIcon'
+import { useHeroSpeaker } from './useHeroSpeaker'
 import './TeamList.css'
-
-// How long a press on a hero lasts before they speak.
-const LONG_PRESS = 450
 
 // The graph's slot geometry, scaled down to the disc by each slot's SVG viewBox.
 const R = 52
@@ -30,29 +27,7 @@ type Props = {
 
 /** Small-screen version of TeamGraph: one row per slot, synergies as partner portraits. */
 export default function TeamList({ slots, mode, links, suggestions, heroBySlug, onApply, onOpen, onRemove }: Props) {
-  // A long press makes the hero speak, until the next touch anywhere; that press must not also open the picker.
-  const [speaker, setSpeaker] = useState<number | null>(null)
-  const timer = useRef(0)
-  const spoke = useRef(false)
-  const voiced = useVoice(speaker === null ? null : slots[speaker])
-  useEffect(() => {
-    if (speaker === null) return
-    const hush = () => setSpeaker(null)
-    document.addEventListener('pointerdown', hush)
-    return () => document.removeEventListener('pointerdown', hush)
-  }, [speaker])
-  const press = (i: number) => {
-    spoke.current = false
-    timer.current = window.setTimeout(() => {
-      spoke.current = true
-      setSpeaker(i)
-    }, LONG_PRESS)
-  }
-  const release = () => clearTimeout(timer.current)
-  const open = (i: number) => {
-    if (spoke.current) spoke.current = false
-    else onOpen(i)
-  }
+  const { hero: speaking, line: spokenLine, playing, audio, toggle, dismiss } = useHeroSpeaker(slots)
 
   const partnersOf = (slug: string) =>
     links
@@ -67,20 +42,22 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
       <ol>
         {slots.map((hero, i) => {
           const rank = hero?.ranks[mode]
+          const listening = !!hero && speaking?.slug === hero.slug
           const partners = hero ? partnersOf(hero.slug) : []
-          const line = speaker === i && hero ? voiceLine(hero, slots) : undefined
           return (
             // The slot position is its identity: index keys are correct here.
             // oxlint-disable-next-line react/no-array-index-key
             <li key={i} className="slot">
               <button
                 className={hero ? 'hero' : 'hero empty'}
-                onClick={() => open(i)}
-                onPointerDown={() => hero && press(i)}
-                onPointerUp={release}
-                onPointerLeave={release}
-                onPointerCancel={release}
-                onContextMenu={(e) => e.preventDefault()}
+                aria-description={hero?.audio ? 'Appuyer sur E pour écouter' : undefined}
+                onClick={() => onOpen(i)}
+                onKeyDown={(e) => {
+                  if (e.key.toLowerCase() === 'e' && hero?.audio) {
+                    e.preventDefault()
+                    toggle(i)
+                  }
+                }}
               >
                 <span className="disc">
                   {/* Keyed by hero so the arrival plays when the hero changes. */}
@@ -121,12 +98,30 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
                 </span>
               </button>
 
-              {line && <p className={`speech below${voiced ? ' voiced' : ''}`}>{line}</p>}
-
               {hero && (
-                <button className="remove" aria-label={`Retirer ${hero.name}`} onClick={() => onRemove(i)}>
-                  <span aria-hidden="true">×</span>
-                </button>
+                <div className="actions">
+                  {hero.audio && (
+                    <button
+                      className={`voice${listening ? ' playing' : ''}`}
+                      aria-label={listening ? `Arrêter ${hero.name}` : `Écouter ${hero.name}`}
+                      aria-pressed={listening}
+                      onClick={() => toggle(i)}
+                    >
+                      <VoiceIcon size={18} />
+                    </button>
+                  )}
+
+                  <button
+                    className="remove"
+                    aria-label={`Retirer ${hero.name}`}
+                    onClick={() => {
+                      dismiss()
+                      onRemove(i)
+                    }}
+                  >
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
               )}
 
               {suggestions[i].length > 0 && (
@@ -139,7 +134,10 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
                         key={c.slug}
                         className="bubble"
                         aria-label={`${action}, gain ${signed(c.gain)}`}
-                        onClick={() => onApply(i, c.slug)}
+                        onClick={() => {
+                          dismiss()
+                          onApply(i, c.slug)
+                        }}
                       >
                         <img className="portrait" src={portrait(c.slug)} alt="" />
                         {role && <img className="role" src={roleIcon(role)} alt="" />}
@@ -153,6 +151,17 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
           )
         })}
       </ol>
+      {spokenLine && speaking && (
+        <CinematicBand
+          key={speaking.slug}
+          hero={speaking}
+          role={speaking.ranks[mode]?.roles[0]}
+          text={spokenLine}
+          audio={audio}
+          playing={playing}
+          onClose={() => dismiss(true)}
+        />
+      )}
     </section>
   )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type RefObject } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { portrait, roleKey } from './heroAssets'
 import type { Hero } from './model'
 import type { VoiceAudio } from './useVoice'
@@ -9,12 +9,13 @@ type Props = {
   hero: Hero
   role?: string
   text: string
-  audio: RefObject<VoiceAudio | null>
+  audio: VoiceAudio | null
   playing: boolean
+  onClose: () => void
 }
 
 /** Cinematic subtitles: role-coloured hero medal, name and words lighting up with the recorded voice. */
-export default function CinematicBand({ hero, role, text, audio, playing }: Props) {
+export default function CinematicBand({ hero, role, text, audio, playing, onClose }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const words = useMemo(() => voiceWords(text), [text])
 
@@ -25,9 +26,8 @@ export default function CinematicBand({ hero, role, text, audio, playing }: Prop
     const spans = [...band.querySelectorAll<HTMLElement>('.word')]
     spans.forEach((span) => span.classList.remove('lit'))
     if (said) said.scrollTop = 0
-    const voice = audio.current
-    if (!playing || !voice || voice.slug !== hero.slug) return
-    const element = voice.element
+    if (!playing || !audio || audio.slug !== hero.slug) return
+    const element = audio.element
 
     let frame = 0
     let shown = -1
@@ -71,6 +71,15 @@ export default function CinematicBand({ hero, role, text, audio, playing }: Prop
           ))}
         </p>
       </div>
+      <button
+        type="button"
+        className="band-close"
+        aria-label="Fermer le bandeau"
+        aria-keyshortcuts="Escape"
+        onClick={onClose}
+      >
+        ×
+      </button>
     </div>
   )
 }

@@ -27,9 +27,15 @@ export default function HeroPicker({ team, replacing, mode, heroes, recommended,
   const bySlug = Object.fromEntries(engine.options(picked, replacing?.slug ?? null, mode).map((c) => [c.slug, c]))
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    // Capture Escape before the speech hook: the picker closes first, the band on the next press.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      onClose()
+    }
+    document.addEventListener('keydown', onKey, true)
+    return () => document.removeEventListener('keydown', onKey, true)
   }, [onClose])
 
   const q = query.trim().toLowerCase()

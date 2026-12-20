@@ -13,7 +13,7 @@ const hero: Hero = {
 }
 const render = (playing = false) =>
   renderToStaticMarkup(
-    <CinematicBand hero={hero} role="Tank" text="I bind them" audio={{ current: null }} playing={playing} />,
+    <CinematicBand hero={hero} role="Tank" text="I bind them" audio={null} playing={playing} onClose={() => {}} />,
   )
 
 describe('CinematicBand', () => {
@@ -37,5 +37,11 @@ describe('CinematicBand', () => {
   })
   it('announces the new line politely', () => {
     expect(render()).toContain('aria-live="polite"')
+  })
+  it('provides an explicit close button', () => {
+    expect(render()).toContain('aria-label="Fermer le bandeau"')
+  })
+  it('announces the Escape shortcut', () => {
+    expect(render()).toContain('aria-keyshortcuts="Escape"')
   })
 })

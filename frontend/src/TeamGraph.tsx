@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { type KeyboardEvent, type ReactNode } from 'react'
 import type { Candidate, Hero, Link, Mode } from './model'
 import { signed } from './format'
 import { portrait, roleIcon } from './heroAssets'
@@ -6,9 +6,10 @@ import NexusDefs from './NexusDefs'
 import RoleFrame from './RoleFrame'
 import Summon from './Summon'
 import Vortex from './Vortex'
-import { useVoice, type VoiceAudio } from './useVoice'
 import CinematicBand from './CinematicBand'
-import { isSpeaking, voiceLine } from './voice'
+import VoiceIcon from './VoiceIcon'
+import { useHeroSpeaker } from './useHeroSpeaker'
+import { isSpeaking } from './voice'
 import { cssVars } from './cssVars'
 import './TeamGraph.css'
 
@@ -120,13 +121,18 @@ function Stream({ from, to }: { from: Point; to: Point }) {
 
 type PressableProps = {
   label: string
+  description?: string
+  pressed?: boolean
   className: string
   onPress: () => void
   onHover?: (on: boolean) => void
+  onKeyDown?: (e: KeyboardEvent<SVGGElement>) => void
   children: ReactNode
 }
-function Pressable({ label, className, onPress, onHover, children }: PressableProps) {
-  const onKeyDown = (e: KeyboardEvent) => {
+function Pressable({ label, description, pressed, className, onPress, onHover, onKeyDown, children }: PressableProps) {
+  const handleKeyDown = (e: KeyboardEvent<SVGGElement>) => {
+    onKeyDown?.(e)
+    if (e.defaultPrevented) return
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
       onPress()
@@ -137,9 +143,11 @@ function Pressable({ label, className, onPress, onHover, children }: PressablePr
       role="button"
       tabIndex={0}
       aria-label={label}
+      aria-description={description}
+      aria-pressed={pressed}
       className={className}
       onClick={onPress}
-      onKeyDown={onKeyDown}
+      onKeyDown={handleKeyDown}
       onMouseEnter={() => onHover?.(true)}
       onMouseLeave={() => onHover?.(false)}
       onFocus={() => onHover?.(true)}
@@ -220,11 +228,7 @@ export default function TeamGraph({
   const slotOf = (slug: string) => slots.findIndex((h) => h?.slug === slug)
   const rank = (slug: string) => heroBySlug[slug]?.ranks[mode]
   const leaving = preview && slots[preview.slot]?.slug
-  const [speaker, setSpeaker] = useState<number | null>(null)
-  const speaking = speaker === null || preview ? null : slots[speaker]
-  const line = speaking && voiceLine(speaking, slots)
-  const audio = useRef<VoiceAudio | null>(null)
-  const voiced = useVoice(speaking, audio)
+  const { hero: speaking, line, playing: voiced, audio, toggle, dismiss } = useHeroSpeaker(slots)
 
   return (
     <>
@@ -269,6 +273,7 @@ export default function TeamGraph({
           const at = pos(i)
           const ghost = preview?.slot === i ? preview.candidate : null
           const talking = !ghost && isSpeaking(voiced, speaking, hero)
+          const listening = !ghost && !!hero && speaking?.slug === hero.slug
           return (
             // The slot position is its identity: index keys are correct here.
             // oxlint-disable-next-line react/no-array-index-key
@@ -283,7 +288,10 @@ export default function TeamGraph({
                     <Pressable
                       label={`${action}, gain ${signed(c.gain)}`}
                       className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
-                      onPress={() => onApply(i, c.slug)}
+                      onPress={() => {
+                        dismiss()
+                        onApply(i, c.slug)
+                      }}
                       onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
                     >
                       <RoundImage href={portrait(c.slug)} at={bp} r={BR} />
@@ -302,9 +310,15 @@ export default function TeamGraph({
 
               <Pressable
                 label={hero ? `Changer ${hero.name}` : 'Choisir un héros pour cette place'}
+                description={hero?.audio ? 'Appuyer sur E pour écouter' : undefined}
                 className={`hero${hero ? '' : ' empty'}${ghost ? ' ghost' : ''}${talking ? ' speaking' : ''}`}
                 onPress={() => onOpen(i)}
-                onHover={(on) => setSpeaker(on ? i : null)}
+                onKeyDown={(e) => {
+                  if (e.key.toLowerCase() === 'e' && hero?.audio) {
+                    e.preventDefault()
+                    toggle(i)
+                  }
+                }}
               >
                 {/* Keyed and only hidden under a preview, so the arrival plays once per hero, not after each hover. */}
                 {hero && (
@@ -339,19 +353,45 @@ export default function TeamGraph({
 
               {hero && <Summon key={hero.slug} at={at} r={R} />}
 
-              {/* Quick remove, shown while the slot is hovered or focused; a sibling, not nested in the slot button. */}
-              {hero && !ghost && (
-                <Pressable label={`Retirer ${hero.name}`} className="remove" onPress={() => onRemove(i)}>
-                  {/* Same diamond as the tier gem, mirrored at the bottom-right. */}
+              {hero?.audio && !ghost && (
+                <Pressable
+                  label={listening ? `Arrêter ${hero.name}` : `Écouter ${hero.name}`}
+                  pressed={listening}
+                  className={`voice${listening ? ' playing' : ''}`}
+                  onPress={() => toggle(i)}
+                >
                   <rect
-                    x={at[0] + 32}
-                    y={at[1] + 6}
+                    x={at[0] - 58}
+                    y={at[1] + 9}
                     width={22}
                     height={22}
                     rx={3}
-                    transform={`rotate(45 ${at[0] + 43} ${at[1] + 17})`}
+                    transform={`rotate(45 ${at[0] - 47} ${at[1] + 20})`}
                   />
-                  <path d={`M${at[0] + 39} ${at[1] + 13}l8 8m0 -8l-8 8`} />
+                  <VoiceIcon className="voice-icon" x={at[0] - 57} y={at[1] + 10} size={20} />
+                </Pressable>
+              )}
+
+              {/* Voice and remove are siblings of the portrait, shown while it is hovered or focused. */}
+              {hero && !ghost && (
+                <Pressable
+                  label={`Retirer ${hero.name}`}
+                  className="remove"
+                  onPress={() => {
+                    dismiss()
+                    onRemove(i)
+                  }}
+                >
+                  {/* Same diamond as the tier gem, mirrored at the bottom-right. */}
+                  <rect
+                    x={at[0] + 36}
+                    y={at[1] + 9}
+                    width={22}
+                    height={22}
+                    rx={3}
+                    transform={`rotate(45 ${at[0] + 47} ${at[1] + 20})`}
+                  />
+                  <path d={`M${at[0] + 43} ${at[1] + 16}l8 8m0 -8l-8 8`} />
                 </Pressable>
               )}
             </g>
@@ -366,6 +406,7 @@ export default function TeamGraph({
           text={line}
           audio={audio}
           playing={voiced}
+          onClose={() => dismiss(true)}
         />
       )}
     </>
