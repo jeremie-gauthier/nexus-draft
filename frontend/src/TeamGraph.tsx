@@ -9,7 +9,7 @@ import Vortex from './Vortex'
 import CinematicBand from './CinematicBand'
 import VoiceIcon from './VoiceIcon'
 import { useHeroSpeaker } from './useHeroSpeaker'
-import { isSpeaking } from './voice'
+import { hasImmersiveText, hasVoiceAudio, isSpeaking } from './voice'
 import { cssVars } from './cssVars'
 import './TeamGraph.css'
 
@@ -310,11 +310,15 @@ export default function TeamGraph({
 
               <Pressable
                 label={hero ? `Changer ${hero.name}` : 'Choisir un héros pour cette place'}
-                description={hero?.audio ? 'Appuyer sur E pour écouter' : undefined}
+                description={
+                  hero && hasImmersiveText(hero)
+                    ? `Appuyer sur E pour ${hasVoiceAudio(hero) ? 'écouter' : 'lire'}`
+                    : undefined
+                }
                 className={`hero${hero ? '' : ' empty'}${ghost ? ' ghost' : ''}${talking ? ' speaking' : ''}`}
                 onPress={() => onOpen(i)}
                 onKeyDown={(e) => {
-                  if (e.key.toLowerCase() === 'e' && hero?.audio) {
+                  if (e.key.toLowerCase() === 'e' && hero && hasImmersiveText(hero)) {
                     e.preventDefault()
                     toggle(i)
                   }
@@ -353,9 +357,11 @@ export default function TeamGraph({
 
               {hero && <Summon key={hero.slug} at={at} r={R} />}
 
-              {hero?.audio && !ghost && (
+              {hero && hasImmersiveText(hero) && !ghost && (
                 <Pressable
-                  label={listening ? `Arrêter ${hero.name}` : `Écouter ${hero.name}`}
+                  label={
+                    listening ? `Arrêter ${hero.name}` : `${hasVoiceAudio(hero) ? 'Écouter' : 'Lire'} ${hero.name}`
+                  }
                   pressed={listening}
                   className={`voice${listening ? ' playing' : ''}`}
                   onPress={() => toggle(i)}

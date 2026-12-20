@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import type { Hero } from './model'
-import { isSpeaking, shouldDismissOnKey, spokenWordCount, voiceLine, voiceWords } from './voice'
+import {
+  hasImmersiveText,
+  hasVoiceAudio,
+  isSpeaking,
+  shouldDismissOnKey,
+  spokenWordCount,
+  voiceLine,
+  voiceWords,
+} from './voice'
 
 const hero = (name: string, voice?: string[]): Hero => ({ slug: name, name, map_score: 0, ranks: {}, voice })
 
@@ -16,8 +24,30 @@ describe('voiceLine', () => {
   it('says the recorded line, so the text matches the audio', () => {
     expect(voiceLine({ ...dva, audio: true }, [dva, hero('Garrosh')])).toBe('Boosters are fun.')
   })
+  it('uses English text even if stale French metadata is present', () => {
+    const bilingual = {
+      ...dva,
+      audio: true,
+      audio_fr: true,
+      voice_fr: ['Les boosters, c’est parti.'],
+    } as Hero & { audio_fr: boolean; voice_fr: string[] }
+    expect(voiceLine(bilingual, [dva, hero('Garrosh')])).toBe('Boosters are fun.')
+  })
   it('is silent without lines', () => {
     expect(voiceLine(hero('Xul'), [])).toBeUndefined()
+  })
+})
+
+describe('voice availability', () => {
+  it('exposes immersive text without audio', () => {
+    const textOnly = hero('Xul', ['Read me'])
+    expect(hasImmersiveText(textOnly)).toBe(true)
+    expect(hasVoiceAudio(textOnly)).toBe(false)
+  })
+
+  it('requires matching text for audio playback', () => {
+    expect(hasVoiceAudio({ ...hero('Xul'), audio: true })).toBe(false)
+    expect(hasVoiceAudio({ ...hero('Xul', ['Read me']), audio: true })).toBe(true)
   })
 })
 

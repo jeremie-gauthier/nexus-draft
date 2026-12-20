@@ -8,6 +8,7 @@ import Vortex from './Vortex'
 import CinematicBand from './CinematicBand'
 import VoiceIcon from './VoiceIcon'
 import { useHeroSpeaker } from './useHeroSpeaker'
+import { hasImmersiveText, hasVoiceAudio } from './voice'
 import './TeamList.css'
 
 // The graph's slot geometry, scaled down to the disc by each slot's SVG viewBox.
@@ -50,10 +51,14 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
             <li key={i} className="slot">
               <button
                 className={hero ? 'hero' : 'hero empty'}
-                aria-description={hero?.audio ? 'Appuyer sur E pour écouter' : undefined}
+                aria-description={
+                  hero && hasImmersiveText(hero)
+                    ? `Appuyer sur E pour ${hasVoiceAudio(hero) ? 'écouter' : 'lire'}`
+                    : undefined
+                }
                 onClick={() => onOpen(i)}
                 onKeyDown={(e) => {
-                  if (e.key.toLowerCase() === 'e' && hero?.audio) {
+                  if (e.key.toLowerCase() === 'e' && hero && hasImmersiveText(hero)) {
                     e.preventDefault()
                     toggle(i)
                   }
@@ -100,10 +105,12 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
 
               {hero && (
                 <div className="actions">
-                  {hero.audio && (
+                  {hasImmersiveText(hero) && (
                     <button
                       className={`voice${listening ? ' playing' : ''}`}
-                      aria-label={listening ? `Arrêter ${hero.name}` : `Écouter ${hero.name}`}
+                      aria-label={
+                        listening ? `Arrêter ${hero.name}` : `${hasVoiceAudio(hero) ? 'Écouter' : 'Lire'} ${hero.name}`
+                      }
                       aria-pressed={listening}
                       onClick={() => toggle(i)}
                     >
