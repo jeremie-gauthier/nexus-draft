@@ -4,41 +4,7 @@ Team helper: pick a game mode and up to 5 heroes, get swaps that raise the team'
 
 > **Personal, non-commercial project.** Nexus Draft is an independent personal project and is not affiliated with or endorsed by Blizzard Entertainment or Icy Veins. Third-party assets and data remain the property of their respective rights holders and are **not covered by the project's license**. Their inclusion grants no reuse rights; commercial use requires the relevant rights holder's permission. See [NOTICE](NOTICE).
 
-- `data/heroes/*.json`: one file per hero, scraped from icy-veins.
-- `data/tier-lists.json`: icy-veins tier lists (general, master, aram, quick-match), one row per hero/mode/role.
-- `frontend/`: the whole app, static (React + Vite, no server). The team is a graph: click a slot to open the hero picker, hover a suggestion bubble or a hero to preview it, click to apply.
-  - `src/data/hots.json`: heroes, tier ranks and synergies, generated from `data/` by `scripts/build-data.ts`.
-  - `src/engine.ts`: scoring and recommendations, runs in the browser (tests: `src/engine.test.ts`).
-- `frontend/public/heroes/`, `frontend/public/roles/`: hero portraits (Icy Veins) and in-game role icons (Blizzard). All rights remain with their respective owners; see [NOTICE](NOTICE).
-
 Live: https://jeremie-gauthier.github.io/nexus-draft/ (deployed by `.github/workflows/pages.yml` on every push to `master`).
-
-## Run
-
-```sh
-cd frontend
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # static site in dist/
-```
-
-## Code hygiene (OX stack)
-
-```sh
-npm run check    # typecheck + oxlint (warnings fail) + oxfmt --check + tests
-npm run fmt      # format with oxfmt (.oxfmtrc.json)
-npm run lint     # oxlint (.oxlintrc.json)
-npm test         # vitest
-```
-
-## Update the data
-
-After a new scrape into `data/heroes/` and `data/tier-lists.json`:
-
-```sh
-cd frontend
-npm run build-data
-```
 
 ## Scoring
 
