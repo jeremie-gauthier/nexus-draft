@@ -1,0 +1,30 @@
+export type Link = { a: string; b: string; mutual: boolean }
+
+export type Candidate = {
+  slug: string
+  name: string
+  tier: string | null
+  gain: number
+  synergy_gain: number
+  tier_gain: number
+  role_gain: number
+  map_score: number
+  partners: string[]
+}
+
+export type Swap = { replace: string | null; candidates: Candidate[] }
+
+export type Recommendation = {
+  score: number
+  synergy: number
+  tier: number
+  role: number
+  missing_roles: string[]
+  links: Link[]
+  swaps: Swap[]
+}
+
+export const TEAM_SIZE = 5
+
+/** A hero shown in a slot before being picked: from a bubble or from the picker. */
+export type Preview = { slot: number; candidate: Candidate }

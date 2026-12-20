@@ -1,0 +1,207 @@
+.team-list ol {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.team-list .slot {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px 12px;
+  padding: 16px 4px;
+  border-bottom: 1px solid #ffffff14;
+}
+
+.team-list .hero {
+  /* Keep the portrait tap target stable without selection or system callouts. */
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+}
+.team-list .disc {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--panel);
+}
+.team-list .hero.empty .disc {
+  background: none;
+}
+/* Role frame, vortex and summon: the graph's SVG art, drawn over the portrait and spilling around it. */
+.team-list .art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+/* Holds the shared gradients; must not be display: none, or they stop rendering. */
+.team-list .defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.team-list .portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.team-list .role {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 28px;
+  height: 28px;
+}
+/* Tier seal (DraftPage.css), pinned to the portrait's corner. */
+.team-list .tier-seal {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+}
+
+.team-list .name {
+  display: block;
+  font:
+    400 20px/1.2 'Marcellus',
+    serif;
+}
+.team-list .hero.empty .name {
+  color: var(--nexus);
+}
+/* Synergies: partner portraits ringed like the graph edges, thicker when mutual. */
+.team-list .links {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.team-list .links img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--nexus);
+  box-shadow: 0 0 5px var(--nexus);
+}
+.team-list .links img.mutual {
+  border-width: 3px;
+  box-shadow: 0 0 9px var(--nexus);
+}
+
+/* Actions sit at the row's right edge, with voice immediately left of remove. */
+.team-list .actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+}
+.team-list .voice,
+.team-list .remove {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+.team-list .remove {
+  color: var(--danger);
+}
+.team-list .voice::before,
+.team-list .remove::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  rotate: 45deg;
+  border: 1.5px solid var(--arcane);
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: 0 0 8px #7b5cff44;
+}
+.team-list .remove::before {
+  border-color: var(--danger);
+  box-shadow: 0 0 8px #ff6b8b44;
+}
+.team-list .voice svg,
+.team-list .remove span {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.team-list .remove span {
+  font-size: 22px;
+  line-height: 1;
+}
+.team-list .voice.playing {
+  color: var(--abyss);
+}
+.team-list .voice.playing::before {
+  background: var(--arcane);
+}
+.team-list .voice:active::before {
+  border-color: var(--text);
+}
+
+.team-list .suggestions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 18px;
+  padding-left: 84px;
+}
+.team-list .bubble {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.team-list .bubble .portrait {
+  border: 2px solid var(--ember);
+}
+.team-list .bubble .role {
+  top: -7px;
+  left: -7px;
+  width: 22px;
+  height: 22px;
+}
+.team-list .bubble .gain {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0 7px;
+  border-radius: 9px;
+  font:
+    700 13px/17px 'Barlow Semi Condensed',
+    sans-serif;
+  color: var(--abyss);
+  background: var(--ember);
+}
+
+.team-list .speech {
+  position: absolute;
+  top: calc(100% - 10px);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  --tail: 38px;
+}
