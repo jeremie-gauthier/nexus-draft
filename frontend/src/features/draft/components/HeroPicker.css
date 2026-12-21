@@ -144,3 +144,10 @@
     animation: none;
   }
 }
+/* A map verdict over the chip's portrait (58px, centred at the top). */
+.hero-picker .chip .on-chip {
+  inset: 2px auto auto 50%;
+  width: 58px;
+  height: 58px;
+  translate: -50% 0;
+}

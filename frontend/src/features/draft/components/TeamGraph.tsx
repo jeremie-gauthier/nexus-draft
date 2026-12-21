@@ -1,5 +1,6 @@
 import { type KeyboardEvent, type ReactNode } from 'react'
 import { portrait, roleIcon, RoleFrame, type Hero, type Mode } from '@/features/heroes'
+import { mapVerdict, MapVerdictDefs, MapVerdictMark, verdictLabel, type MapVerdict } from '@/features/maps'
 import {
   CinematicBand,
   hasImmersiveText,
@@ -17,6 +18,8 @@ import './TeamGraph.css'
 type Props = {
   slots: (Hero | null)[]
   mode: Mode
+  /** Chosen map (ranked only): heroes strong or weak on it are marked. */
+  map: string | null
   score: number | null
   links: Link[]
   /** Suggested replacements per slot (bubbles). */
@@ -167,12 +170,14 @@ function HeroDisc({
   name,
   tier,
   role,
+  verdict,
 }: {
   at: Point
   slug: string
   name: string
   tier?: string
   role?: string
+  verdict: MapVerdict | null
 }) {
   const [x, y] = at
   const pill = Math.max(72, name.length * 9 + 26)
@@ -180,6 +185,7 @@ function HeroDisc({
     <>
       <circle className="disc" cx={x} cy={y} r={R} />
       <RoundImage href={portrait(slug)} at={at} r={R} />
+      {verdict && <MapVerdictMark verdict={verdict} at={at} r={R} />}
       <RoleFrame role={role} at={at} r={R} />
       <rect className="name-pill" x={x - pill / 2} y={y + R - 14} width={pill} height={26} rx={13} />
       <text className="name" x={x} y={y + R + 5}>
@@ -213,6 +219,7 @@ function HeroDisc({
 export default function TeamGraph({
   slots,
   mode,
+  map,
   score,
   links,
   suggestions,
@@ -225,6 +232,7 @@ export default function TeamGraph({
 }: Props) {
   const slotOf = (slug: string) => slots.findIndex((h) => h?.slug === slug)
   const rank = (slug: string) => heroBySlug[slug]?.ranks[mode]
+  const verdictOf = (slug: string) => mapVerdict(heroBySlug[slug], map)
   const leaving = preview && slots[preview.slot]?.slug
   const { hero: speaking, line, playing: voiced, audio, toggle, dismiss } = useHeroSpeaker(slots)
 
@@ -241,6 +249,7 @@ export default function TeamGraph({
           </clipPath>
         </defs>
         <NexusDefs />
+        <MapVerdictDefs />
 
         {score !== null && (
           <g aria-hidden="true">
@@ -279,12 +288,13 @@ export default function TeamGraph({
               {suggestions[i].map((c, k) => {
                 const bp = bubblePos(i, k)
                 const role = rank(c.slug)?.roles[0]
+                const verdict = verdictOf(c.slug)
                 const action = hero ? `Remplacer ${hero.name} par ${c.name}` : `Ajouter ${c.name}`
                 return (
                   <g key={c.slug}>
                     <Segment from={at} r1={R} to={bp} r2={BR} className="tether" />
                     <Pressable
-                      label={`${action}, gain ${signed(c.gain)}`}
+                      label={`${action}, gain ${signed(c.gain)}${verdictLabel(verdict)}`}
                       className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
                       onPress={() => {
                         dismiss()
@@ -293,6 +303,7 @@ export default function TeamGraph({
                       onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
                     >
                       <RoundImage href={portrait(c.slug)} at={bp} r={BR} />
+                      {verdict && <MapVerdictMark verdict={verdict} at={bp} r={BR} />}
                       <circle className="ring" cx={bp[0]} cy={bp[1]} r={BR} />
                       {role && (
                         <image href={roleIcon(role)} x={bp[0] - BR - 8} y={bp[1] - BR - 8} width={28} height={28} />
@@ -307,7 +318,11 @@ export default function TeamGraph({
               })}
 
               <Pressable
-                label={hero ? `Changer ${hero.name}` : 'Choisir un héros pour cette place'}
+                label={
+                  hero
+                    ? `Changer ${hero.name}${verdictLabel(verdictOf(hero.slug))}`
+                    : 'Choisir un héros pour cette place'
+                }
                 description={
                   hero && hasImmersiveText(hero)
                     ? `Appuyer sur E pour ${hasVoiceAudio(hero) ? 'écouter' : 'lire'}`
@@ -331,6 +346,7 @@ export default function TeamGraph({
                       name={hero.name}
                       tier={rank(hero.slug)?.tier}
                       role={rank(hero.slug)?.roles[0]}
+                      verdict={verdictOf(hero.slug)}
                     />
                   </g>
                 )}
@@ -341,6 +357,7 @@ export default function TeamGraph({
                     name={ghost.name}
                     tier={ghost.tier ?? undefined}
                     role={rank(ghost.slug)?.roles[0]}
+                    verdict={verdictOf(ghost.slug)}
                   />
                 ) : hero ? null : (
                   <>

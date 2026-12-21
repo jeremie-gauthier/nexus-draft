@@ -12,6 +12,8 @@ export type Hero = {
   name: string
   map_score: number
   ranks: Partial<Record<Mode, Rank>>
+  /** Map names where the hero's guide rates it stronger or weaker. */
+  maps?: { stronger: string[]; weaker: string[] }
   /** Synergy advice in the hero's own voice, one line per guide paragraph. */
   voice?: string[]
   /** The first voice line is recorded, at public/voices/<slug>.mp3. */

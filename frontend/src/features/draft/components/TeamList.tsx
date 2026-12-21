@@ -1,4 +1,5 @@
 import { portrait, roleIcon, RoleFrame, type Hero, type Mode } from '@/features/heroes'
+import { mapVerdict, MapVerdictOverlay, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, hasVoiceAudio, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import { signed } from '@/shared/utils/format'
@@ -11,6 +12,8 @@ const R = 52
 type Props = {
   slots: (Hero | null)[]
   mode: Mode
+  /** Chosen map (ranked only): heroes strong or weak on it are marked. */
+  map: string | null
   links: Link[]
   /** Suggested replacements per slot. */
   suggestions: Candidate[][]
@@ -21,7 +24,17 @@ type Props = {
 }
 
 /** Small-screen version of TeamGraph: one row per slot, synergies as partner portraits. */
-export default function TeamList({ slots, mode, links, suggestions, heroBySlug, onApply, onOpen, onRemove }: Props) {
+export default function TeamList({
+  slots,
+  mode,
+  map,
+  links,
+  suggestions,
+  heroBySlug,
+  onApply,
+  onOpen,
+  onRemove,
+}: Props) {
   const { hero: speaking, line: spokenLine, playing, audio, toggle, dismiss } = useHeroSpeaker(slots)
 
   const partnersOf = (slug: string) =>
@@ -39,6 +52,7 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
           const rank = hero?.ranks[mode]
           const listening = !!hero && speaking?.slug === hero.slug
           const partners = hero ? partnersOf(hero.slug) : []
+          const verdict = mapVerdict(hero ?? undefined, map)
           return (
             // The slot position is its identity: index keys are correct here.
             // oxlint-disable-next-line react/no-array-index-key
@@ -61,6 +75,7 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
                 <span className="disc">
                   {/* Keyed by hero so the arrival plays when the hero changes. */}
                   {hero && <img key={hero.slug} className="portrait arrive" src={portrait(hero.slug)} alt="" />}
+                  {verdict && <MapVerdictOverlay verdict={verdict} />}
                   <svg className="art" viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} aria-hidden="true">
                     {hero ? (
                       <>
@@ -80,6 +95,7 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
                 </span>
                 <span>
                   <span className="name">{hero?.name ?? 'Choisir'}</span>
+                  {verdict && <span className="sr-only">{verdictLabel(verdict)}</span>}
                   {partners.length > 0 && (
                     <span className="links">
                       <span className="sr-only">synergies :</span>
@@ -130,17 +146,19 @@ export default function TeamList({ slots, mode, links, suggestions, heroBySlug, 
                   {suggestions[i].map((c) => {
                     const role = heroBySlug[c.slug]?.ranks[mode]?.roles[0]
                     const action = hero ? `Remplacer ${hero.name} par ${c.name}` : `Ajouter ${c.name}`
+                    const cVerdict = mapVerdict(heroBySlug[c.slug], map)
                     return (
                       <button
                         key={c.slug}
                         className="bubble"
-                        aria-label={`${action}, gain ${signed(c.gain)}`}
+                        aria-label={`${action}, gain ${signed(c.gain)}${verdictLabel(cVerdict)}`}
                         onClick={() => {
                           dismiss()
                           onApply(i, c.slug)
                         }}
                       >
                         <img className="portrait" src={portrait(c.slug)} alt="" />
+                        {cVerdict && <MapVerdictOverlay verdict={cVerdict} />}
                         {role && <img className="role" src={roleIcon(role)} alt="" />}
                         <span className="gain">{signed(c.gain)}</span>
                       </button>
