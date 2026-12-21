@@ -1,9 +1,7 @@
 // Data model shared by the engine and the UI.
 export const MODES = {
   quick_match: 'Partie rapide',
-  master: 'Master',
-  general: 'Général',
-  aram: 'ARAM',
+  general: 'Classée',
 } as const
 export type Mode = keyof typeof MODES
 

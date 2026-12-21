@@ -1,7 +1,7 @@
 import { heroes, MODES, type Mode } from '@/features/heroes'
 import { Summon, Vortex } from '@/shared/components/nexus'
 import { useDraft } from '../hooks/useDraft'
-import { countsRoles, REQUIRED_ROLE_LABELS } from '../utils/engine'
+import { REQUIRED_ROLE_LABELS } from '../utils/engine'
 import HeroPicker from './HeroPicker'
 import RoleSeals from './RoleSeals'
 import TeamGraph from './TeamGraph'
@@ -46,7 +46,7 @@ export default function DraftPage() {
         </header>
 
         <p className="status">
-          {countsRoles(mode) && <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />}
+          <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
           {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
           {narrow && current && (
             <span className="score">

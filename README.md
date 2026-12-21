@@ -13,7 +13,7 @@ Live: https://jeremie-gauthier.github.io/nexus-draft/ (deployed by `.github/work
 - Tier: best tier in the chosen mode across the hero's roles, S=+2, A=+1, B=0, C=-1, D=-2 (unranked = 0).
 - Swap gain: team score with the candidate minus with the replaced hero; shown only if > 0 and the candidate has a synergy with a teammate, top 3 per slot.
 - Ties: `map_score` (stronger maps − weaker maps), since the map is unknown in Quick Match.
-- Roles: Icy Veins' well-rounded team = 1 Tank, 1 Offlaner/Bruiser, 1 Ranged Assassin, 1 Healer + 1 flex. Each required role covered (a multi-role hero fills one) is worth 3 points in Master, 0 in ARAM (heroes are imposed), 1 in other modes.
+- Roles: Icy Veins' well-rounded team = 1 Tank, 1 Offlaner/Bruiser, 1 Ranged Assassin, 1 Healer + 1 flex. Each required role covered (a multi-role hero fills one) is worth 1 point.
 
 ## License
 

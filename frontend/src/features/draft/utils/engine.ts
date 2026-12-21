@@ -7,7 +7,7 @@ const CANDIDATES_PER_SLOT = 3
 
 /**
  * Icy Veins' well-rounded team: 1 Tank, 1 Offlaner, 1 Ranged Assassin, 1 Healer + 1 flex (any role).
- * Quick Match and ARAM tier lists call the Offlaner role "Bruiser".
+ * The Quick Match tier list calls the Offlaner role "Bruiser".
  */
 const REQUIRED_ROLES: [label: string, roles: string[]][] = [
   ['Tank', ['Tank']],
@@ -16,18 +16,8 @@ const REQUIRED_ROLES: [label: string, roles: string[]][] = [
   ['Healer', ['Healer']],
 ]
 
-/**
- * Points per required role covered. Composition matters most in Master (drafted games);
- * elsewhere it only nudges the ranking; ARAM heroes are imposed, so roles are ignored there.
- * Judgment call: 3 = more than a full synergy pair.
- */
 /** At most this many heroes per role (2 otherwise): the flex slot never takes a second Tank, Melee Assassin or Support. */
 const ROLE_CAP: Record<string, number> = { Tank: 1, 'Melee Assassin': 1, Support: 1 }
-
-const roleWeight = (mode: Mode) => (mode === 'master' ? 3 : mode === 'aram' ? 0 : 1)
-
-/** Whether the team composition counts in this mode. */
-export const countsRoles = (mode: Mode) => roleWeight(mode) > 0
 
 export const REQUIRED_ROLE_LABELS = REQUIRED_ROLES.map(([label]) => label)
 
@@ -60,7 +50,8 @@ export function createEngine({ heroes, synergies }: HotsData) {
     others.reduce((sum, o) => sum + (o === hero ? 0 : edge(hero, o) + edge(o, hero)), 0)
   const tierPoints = (slug: string, mode: Mode) => TIER_POINTS[tierOf(bySlug.get(slug), mode) ?? ''] ?? 0
   const cover = (team: string[], mode: Mode) => bestCover(team.map((s) => bySlug.get(s)?.ranks[mode]?.roles ?? []))
-  const rolePoints = (team: string[], mode: Mode) => bits(cover(team, mode)) * roleWeight(mode)
+  // 1 point per required role covered: it only nudges the ranking.
+  const rolePoints = (team: string[], mode: Mode) => bits(cover(team, mode))
   const mainRole = (slug: string, mode: Mode) => bySlug.get(slug)?.ranks[mode]?.roles[0] ?? ''
 
   /** Whether a team still fits the well-rounded template: role caps, and a single flex role doubled. */
@@ -163,21 +154,15 @@ export function createEngine({ heroes, synergies }: HotsData) {
     const tier = team.reduce((sum, s) => sum + tierPoints(s, mode), 0)
     const role = rolePoints(team, mode)
     const covered = cover(team, mode)
-    // Roles that do not count in this mode are not reported missing.
-    const missing_roles = REQUIRED_ROLES.filter((_, i) => countsRoles(mode) && !(covered & (1 << i))).map(
-      ([label]) => label,
-    )
+    const missing_roles = REQUIRED_ROLES.filter((_, i) => !(covered & (1 << i))).map(([label]) => label)
 
     const slots: (string | null)[] = team.length < TEAM_SIZE ? [null, ...team] : team
     const swaps: Swap[] = slots.map((replace) => ({
       replace,
-      // A swap must improve the team, keep or add at least one synergy and, where roles count, fit the template.
+      // A swap must improve the team, keep or add at least one synergy and, fit the template.
       candidates: pick(
         candidates(team, replace, mode).filter(
-          (c) =>
-            c.gain > 0 &&
-            c.partners.length &&
-            (!countsRoles(mode) || fitsTemplate([...team.filter((s) => s !== replace), c.slug], mode)),
+          (c) => c.gain > 0 && c.partners.length && fitsTemplate([...team.filter((s) => s !== replace), c.slug], mode),
         ),
         mode,
       ),
