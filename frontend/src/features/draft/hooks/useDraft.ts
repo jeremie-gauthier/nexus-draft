@@ -7,6 +7,10 @@ import { place } from '../utils/twins'
 
 export function useDraft() {
   const [mode, setMode] = useState<Mode>('quick_match')
+  // In ranked (Icy Veins' general tier list) the map is known before the draft: it is picked first.
+  const [map, setMap] = useState<string | null>(null)
+  const ranked = mode === 'general'
+  const choosingMap = ranked && !map
   const [team, setTeam] = useState<string[]>(Array(TEAM_SIZE).fill(''))
   const [pickerSlot, setPickerSlot] = useState<number | null>(null)
   const [preview, setPreview] = useState<Preview | null>(null)
@@ -38,6 +42,10 @@ export function useDraft() {
   return {
     mode,
     setMode,
+    map,
+    setMap,
+    ranked,
+    choosingMap,
     team,
     pickerSlot,
     setPickerSlot,

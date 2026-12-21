@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maquettes · choix de la carte en Classée</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --abyss: #0d0f2e;
+        --panel: #181c55;
+        --arcane: #7b5cff;
+        --nexus: #36d6ff;
+        --gold: #e8c46a;
+        --text: #eae6ff;
+        --muted: #9a96c8;
+        --line: #36d6ff33;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+        color: var(--text);
+        font:
+          500 16px/1.5 'Barlow Semi Condensed',
+          sans-serif;
+        background:
+          radial-gradient(ellipse 80% 50% at 50% -10%, #3a2a9a 0%, transparent 60%),
+          radial-gradient(ellipse 60% 40% at 100% 100%, #0f3a6b 0%, transparent 70%), var(--abyss);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .page {
+        max-width: 1180px;
+        margin: auto;
+      }
+      .intro h1 {
+        margin: 0 0 4px;
+        font:
+          400 34px/1.1 Marcellus,
+          serif;
+        color: var(--gold);
+      }
+      .intro p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+      .switch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .switch button {
+        background: #070920cc;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 16px;
+        color: var(--muted);
+      }
+      .switch button[aria-pressed='true'] {
+        color: #fff;
+        font-weight: 700;
+        border-color: var(--nexus);
+        box-shadow: 0 0 12px #36d6ff55;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 20px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .notes {
+        border: 1px solid #ffffff18;
+        border-radius: 16px;
+        background: #10132199;
+        padding: 16px 18px;
+      }
+      .notes h2 {
+        margin: 0 0 6px;
+        font:
+          400 22px/1.2 Marcellus,
+          serif;
+      }
+      .notes ul {
+        margin: 6px 0 12px;
+        padding-left: 18px;
+      }
+      .notes .plus {
+        color: #7ee8b0;
+      }
+      .notes .minus {
+        color: #ff9ab0;
+      }
+      .notes small {
+        color: var(--muted);
+      }
+
+      /* ---------- The fake app ---------- */
+      .app {
+        position: relative;
+        min-height: 600px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0a0c26aa;
+        padding: 18px 20px;
+      }
+      .app header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font:
+          400 30px/1.1 Marcellus,
+          serif;
+        letter-spacing: 0.08em;
+        background: linear-gradient(180deg, #fff6d2 0%, var(--gold) 45%, #a07a2e 55%, #f3d98a 100%);
+        background-clip: text;
+        color: transparent;
+      }
+      .modes {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        background: #070920cc;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+      }
+      .modes span {
+        padding: 4px 14px;
+        border-radius: 999px;
+        color: var(--muted);
+      }
+      .modes .on {
+        color: #fff;
+        font-weight: 700;
+        background: radial-gradient(ellipse at center, #1e2470, #0b0d29);
+        box-shadow: inset 0 0 0 1.5px #36d6ffaa;
+      }
+
+      /* A schematic team graph: 5 nodes around a score. */
+      .graph {
+        position: relative;
+        width: 420px;
+        max-width: 100%;
+        aspect-ratio: 1;
+        margin: 18px auto 0;
+        transition:
+          opacity 0.35s,
+          filter 0.35s;
+      }
+      .graph.locked {
+        opacity: 0.25;
+        filter: blur(3px) grayscale(0.6);
+        pointer-events: none;
+      }
+      .graph svg {
+        position: absolute;
+        inset: 0;
+      }
+      .node {
+        position: absolute;
+        width: 74px;
+        height: 74px;
+        translate: -50% -50%;
+        border-radius: 50%;
+        border: 2px dashed #36d6ff66;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 28px;
+        background: #0b0d29;
+      }
+      .core {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: radial-gradient(circle, #2a2f8a, #0b0d29 70%);
+        box-shadow:
+          0 0 0 2px #36d6ff88,
+          0 0 30px #36d6ff44;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .core b {
+        display: block;
+        font-size: 30px;
+        color: #fff;
+        line-height: 1;
+      }
+
+      /* Map tiles: abstract gradients, no game art. */
+      .tile {
+        --c1: #3a2a9a;
+        --c2: #0f3a6b;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border: 1px solid #ffffff22;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--c1), var(--c2));
+        color: #fff;
+        text-align: left;
+        padding: 10px 12px;
+        font-weight: 700;
+        line-height: 1.15;
+        text-shadow: 0 1px 2px #000a;
+        transition:
+          transform 0.15s,
+          box-shadow 0.2s;
+      }
+      /* Key art from ../maps/ on ::before (it can zoom), darkened at the bottom by ::after so the name stays readable. */
+      .tile::before,
+      .tile::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        transition:
+          transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+          filter 0.4s,
+          background-position 0.8s;
+      }
+      .tile::before {
+        background: var(--img) center / cover;
+      }
+      .tile::after {
+        background: linear-gradient(180deg, transparent 30%, #000c 100%);
+      }
+      .tile small {
+        display: block;
+        font-weight: 500;
+        opacity: 0.8;
+        font-size: 12px;
+        transition:
+          opacity 0.3s,
+          translate 0.3s;
+      }
+
+      /* Hover variants, switched from the notes panel. */
+      .h0 .tile:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px #0008;
+      }
+      /* 1 · Révélation: muted art comes alive and zooms. */
+      .h1 .tile::before {
+        filter: saturate(0.45) brightness(0.7);
+      }
+      .h1 .tile:hover::before,
+      .h1 .tile:focus-visible::before,
+      .h1 .tile[aria-pressed='true']::before {
+        filter: none;
+        transform: scale(1.08);
+      }
+      /* 2 · Halo du Nexus: a cyan-violet glow breathes around the tile, like the selected mode tab. */
+      .h2 .tile:hover {
+        border-color: var(--nexus);
+        animation: halo 1.6s ease-in-out infinite;
+      }
+      .h2 .tile:hover::before {
+        transform: scale(1.04);
+      }
+      @keyframes halo {
+        0%,
+        100% {
+          box-shadow:
+            inset 0 0 0 2px #36d6ffcc,
+            0 0 14px #36d6ffaa,
+            0 0 30px #7b5cff88;
+        }
+        50% {
+          box-shadow:
+            inset 0 0 0 3px #7ee8ff,
+            0 0 24px #36d6ff,
+            0 0 50px #7b5cffcc;
+        }
+      }
+      /* 3 · Éclat doré: a gold sheen sweeps across once, gold edge. */
+      .h3 .tile::after {
+        background:
+          linear-gradient(105deg, transparent 42%, #fff3d088 50%, transparent 58%) -50% 0 / 250% 100% no-repeat,
+          linear-gradient(180deg, transparent 30%, #000c 100%);
+      }
+      .h3 .tile:hover::after {
+        background-position:
+          150% 0,
+          0 0;
+      }
+      .h3 .tile:hover {
+        border-color: #e8c46acc;
+        box-shadow: 0 0 14px #e8c46a55;
+      }
+      /* 4 · Parallaxe: the tile tilts toward the pointer, the art moves the other way. */
+      .h4 .tile {
+        transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        transition:
+          transform 0.15s,
+          box-shadow 0.2s;
+      }
+      .h4 .tile::before {
+        inset: -8%;
+        transform: translate(var(--px, 0), var(--py, 0));
+        transition: transform 0.15s;
+      }
+      .h4 .tile:hover {
+        box-shadow: 0 10px 24px #000a;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tile,
+        .tile::before,
+        .tile::after {
+          animation: none !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+      .hovers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 4px 0 10px;
+      }
+      .hovers button {
+        background: #070920cc;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .hovers button[aria-pressed='true'] {
+        color: #fff;
+        border-color: var(--nexus);
+      }
+      .tile[aria-pressed='true'] {
+        box-shadow:
+          0 0 0 3px var(--gold),
+          0 0 22px #e8c46a77;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 8px 5px 14px;
+        border-radius: 999px;
+        background: #070920cc;
+        border: 1px solid #e8c46a88;
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .chip button {
+        border: 0;
+        background: #e8c46a22;
+        border-radius: 999px;
+        padding: 2px 10px;
+        color: var(--text);
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .hint {
+        text-align: center;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+
+      /* A — header dropdown */
+      .dd {
+        position: relative;
+      }
+      .dd > button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #070920cc;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 14px;
+      }
+      .dd > button.need {
+        border-color: var(--gold);
+        color: var(--gold);
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          box-shadow: 0 0 16px #e8c46a88;
+        }
+      }
+      .dd ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        z-index: 5;
+        width: 260px;
+        max-height: 340px;
+        overflow: auto;
+        margin: 0;
+        padding: 6px;
+        list-style: none;
+        background: #0b0d29f5;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 12px 30px #000a;
+      }
+      .dd li button {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        background: none;
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+      .dd li button:hover {
+        background: #36d6ff22;
+      }
+      .lock {
+        position: absolute;
+        left: 50%;
+        top: 58%;
+        translate: -50% -50%;
+        text-align: center;
+        z-index: 2;
+        font:
+          400 22px/1.3 Marcellus,
+          serif;
+        color: var(--gold);
+      }
+      .lock small {
+        display: block;
+        font: 500 15px 'Barlow Semi Condensed';
+        color: var(--muted);
+      }
+
+      /* B — full gate screen */
+      .gate h3 {
+        margin: 22px 0 14px;
+        text-align: center;
+        font:
+          400 28px/1.2 Marcellus,
+          serif;
+        color: var(--gold);
+      }
+      .gate > p {
+        text-align: center;
+        margin: 0 0 16px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .grid .tile {
+        aspect-ratio: 16 / 10;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .gate input {
+        display: block;
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto 14px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #070920cc;
+        color: var(--text);
+        font: inherit;
+      }
+      .b-top {
+        display: flex;
+        justify-content: center;
+        margin-top: 14px;
+      }
+
+      /* C — map in the graph's core */
+      .core.pick {
+        cursor: pointer;
+        border: 0;
+        color: var(--gold);
+        font-weight: 700;
+        box-shadow:
+          0 0 0 2px var(--gold),
+          0 0 30px #e8c46a66;
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      .orbit {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+      }
+      .orbit .tile {
+        position: absolute;
+        width: 108px;
+        translate: -50% -50%;
+        padding: 6px 8px;
+        font-size: 13px;
+        text-align: center;
+      }
+      .graph.dim .node {
+        opacity: 0.15;
+      }
+
+      /* D — carousel strip */
+      .strip {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 14px 2px 10px;
+        scroll-snap-type: x mandatory;
+      }
+      .strip .tile {
+        flex: 0 0 132px;
+        height: 76px;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .strip .tile:not([aria-pressed='true']) {
+        filter: saturate(0.5) brightness(0.8);
+      }
+      .strip-label {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 12px;
+      }
+
+      /* Effect of a chosen map: badges on the graph. */
+      .badge {
+        position: absolute;
+        translate: -50% -50%;
+        font-size: 12px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .badge.up {
+        background: #1d5c3f;
+        color: #9ff3c6;
+      }
+      .badge.down {
+        background: #5c1d2e;
+        color: #ffb3c4;
+      }
+      .node.hero {
+        border-style: solid;
+        border-color: #36d6ffaa;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      /* Mobile preview */
+      .phone {
+        width: 360px;
+        max-width: 100%;
+        margin: 0 auto;
+        min-height: 640px;
+        padding: 14px;
+      }
+      .phone .logo {
+        font-size: 22px;
+      }
+      .sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-height: 70%;
+        overflow: auto;
+        background: #0b0d29f8;
+        border-top: 1px solid var(--line);
+        border-radius: 18px 18px 0 0;
+        padding: 10px 14px 18px;
+        box-shadow: 0 -12px 30px #000a;
+      }
+      .sheet::before {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 4px;
+        margin: 0 auto 10px;
+        border-radius: 4px;
+        background: #ffffff44;
+      }
+      .sheet .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      /* Mobile 2: full-width banners, the art's own 3.4:1 shape. */
+      .gate-m {
+        margin: 10px -14px 0;
+      }
+      .gate-m .bar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding: 6px 14px 10px;
+        background: #0a0c26f2;
+      }
+      .gate-m h3 {
+        margin: 0 0 6px;
+        font:
+          400 22px/1.2 Marcellus,
+          serif;
+        color: var(--gold);
+      }
+      .gate-m input {
+        width: 100%;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #070920cc;
+        color: var(--text);
+        font: inherit;
+      }
+      .rows {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 0 14px;
+        max-height: 470px;
+        overflow: auto;
+      }
+      .rows .tile {
+        aspect-ratio: 566 / 168;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        font-size: 18px;
+      }
+      /* Chosen map: a thin strip of its art above the team. */
+      .mapbar {
+        --img: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 12px -14px 0;
+        padding: 0 14px;
+        height: 56px;
+        background:
+          linear-gradient(90deg, #0a0c26ee 0%, #0a0c2655 60%, #0a0c26cc 100%),
+          var(--img) center / cover;
+        border-block: 1px solid #e8c46a66;
+        font-weight: 700;
+      }
+      .app:not(.phone) .mapbar {
+        margin: 14px -20px 0;
+        padding: 0 20px;
+        height: 64px;
+        font-size: 18px;
+      }
+      .mapbar small {
+        display: block;
+        color: var(--gold);
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .mapbar button {
+        border: 1px solid #ffffff44;
+        background: #0008;
+        border-radius: 999px;
+        padding: 3px 12px;
+      }
+      /* Mobile 3: one big card at a time. */
+      .carousel {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin: 0 -14px;
+        padding: 6px 14px 12px;
+      }
+      .carousel .tile {
+        flex: 0 0 78%;
+        aspect-ratio: 3 / 4;
+        scroll-snap-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        font:
+          400 24px/1.1 Marcellus,
+          serif;
+      }
+      .carousel .tile small {
+        font: 500 14px 'Barlow Semi Condensed';
+      }
+      .count {
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .list-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 12px;
+        border: 1px dashed #36d6ff55;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="intro">
+        <h1>Choisir la carte en Classée</h1>
+        <p>
+          4 pistes pour imposer le choix de la carte avant le graphe. Clique dans chaque maquette pour choisir une
+          carte.
+        </p>
+      </div>
+
+      <div class="switch" role="group" aria-label="Maquette">
+        <button data-v="a" aria-pressed="true">A · Menu dans l'en-tête</button>
+        <button data-v="b">B · Écran de choix</button>
+        <button data-v="c">C · Carte au cœur du graphe</button>
+        <button data-v="d">D · Bande de cartes</button>
+        <button data-v="m">Mobile 1 · Feuille</button>
+        <button data-v="m2">Mobile 2 · Bannières</button>
+        <button data-v="m3">Mobile 3 · Carrousel</button>
+      </div>
+
+      <div class="layout">
+        <div id="stage"></div>
+        <aside class="notes" id="notes"></aside>
+      </div>
+    </div>
+
+    <script>
+      const MAPS = [
+        ['Alterac Pass', 'Prisonniers', '#6b7fa8', '#2b3552'],
+        ['Battlefield of Eternity', 'Immortels', '#b8862f', '#4a2a6b'],
+        ["Blackheart's Bay", 'Doublons', '#2f8a8a', '#1a2f4a'],
+        ['Braxis Holdout', 'Balises', '#4fa8d8', '#3a1f5c'],
+        ['Cursed Hollow', 'Tributs', '#5c7a3a', '#2a1a4a'],
+        ['Dragon Shire', 'Chevalier dragon', '#a83a2f', '#3a2a1a'],
+        ['Garden of Terror', 'Semences', '#3a8a4f', '#1a3a2a'],
+        ['Hanamura Temple', 'Convois', '#d86a8a', '#3a1f3a'],
+        ['Haunted Mines', 'Golems', '#5a5a7a', '#1a1a2a'],
+        ['Infernal Shrines', 'Punisseurs', '#d8622f', '#4a1a1a'],
+        ['Sky Temple', 'Temples', '#d8b84f', '#6b4a1a'],
+        ['Tomb of the Spider Queen', 'Gemmes', '#7a4fa8', '#1a2a1a'],
+        ['Towers of Doom', 'Autels', '#4f5ad8', '#2a1a3a'],
+        ['Volskaya Foundry', 'Protecteur', '#a8a8b8', '#3a3a5a'],
+        ['Warhead Junction', 'Ogives', '#d8a82f', '#3a2a1a'],
+      ]
+      let map = null
+      let hover = 1
+      const HOVERS = [
+        ['Actuel', 'La tuile se soulève de 2 px avec une ombre.'],
+        [
+          '1 · Révélation',
+          "Au repos, les illustrations sont ternes. Au survol, l'illustration reprend ses couleurs et zoome lentement. La grille reste calme, la carte visée ressort.",
+        ],
+        [
+          '2 · Halo du Nexus',
+          "Un halo cyan et violet respire autour de la tuile, comme l'onglet de mode actif de l'app. Léger zoom de l'illustration.",
+        ],
+        ['3 · Éclat doré', "Un reflet doré balaie la tuile une fois, bordure or. Rappelle les titres dorés de l'app."],
+        [
+          '4 · Parallaxe',
+          "La tuile s'incline vers le pointeur et l'illustration glisse en sens inverse : effet de profondeur. Rien sur écran tactile.",
+        ],
+      ]
+      const slug = (name) => name.toLowerCase().replaceAll("'", '').replaceAll(' ', '-')
+      let view = 'a'
+
+      const tile = ([name, obj, c1, c2], style = '') =>
+        `<button class="tile" style="--c1:${c1};--c2:${c2};--img:url(../maps/${slug(name)}.jpg);${style}" data-map="${name}" aria-pressed="${map === name}">${name}<small>${obj}</small></button>`
+      const modes = `<div class="modes"><span>Partie rapide</span><span class="on">Classée</span></div>`
+      const POS = [
+        [50, 12],
+        [86, 38],
+        [72, 84],
+        [28, 84],
+        [14, 38],
+      ]
+      const lines = `<svg viewBox="0 0 100 100" aria-hidden="true">${POS.map(
+        ([x, y]) => `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#36d6ff33" stroke-width=".5"/>`,
+      ).join('')}</svg>`
+      // With a map, two example heroes show what the map changes: a badge above their node.
+      const heroes = () =>
+        map
+          ? POS.map(([x, y], i) =>
+              i < 2
+                ? `<div class="node hero" style="left:${x}%;top:${y}%">${['Jaina', 'Muradin'][i]}</div>` +
+                  `<span class="badge ${i ? 'down' : 'up'}" style="left:${x}%;top:${y - 13}%">${i ? '▼ faible ici' : '▲ forte ici'}</span>`
+                : `<div class="node" style="left:${x}%;top:${y}%">+</div>`,
+            ).join('')
+          : POS.map(([x, y]) => `<div class="node" style="left:${x}%;top:${y}%">+</div>`).join('')
+      const mapbar = () =>
+        `<div class="mapbar" style="--img:url(../maps/${slug(map)}.jpg)"><span><small>Carte</small>${map}</span><button data-act="change">changer</button></div>`
+      const team = () => ['', '', '', '', ''].map(() => `<div class="list-row">＋ Ajouter un héros</div>`).join('')
+      const chip = () => (map ? `<span class="chip">⌖ ${map} <button data-act="change">changer</button></span>` : '')
+
+      const VIEWS = {
+        a: {
+          title: "A · Menu dans l'en-tête",
+          html: () => `
+            <header><span class="logo">Nexus Draft</span>
+              <div style="display:flex;gap:8px;align-items:center">${modes}
+                <div class="dd"><button class="${map ? '' : 'need'}" data-act="dd">⌖ ${map ?? 'Choisir la carte'} ▾</button>
+                  <ul hidden id="ddl">${MAPS.map(([n]) => `<li><button data-map="${n}">${n}</button></li>`).join('')}</ul></div>
+              </div></header>
+            <div class="graph ${map ? '' : 'locked'}">${lines}${heroes()}<div class="core"><span><b>${map ? 7 : '—'}</b>score</span></div></div>
+            ${map ? '' : `<div class="lock">Choisis la carte de la partie<small>le menu ⌖ en haut à droite</small></div>`}`,
+          notes: `<h2>Menu dans l'en-tête</h2><p>Un menu déroulant à côté des onglets. Tant qu'aucune carte n'est choisie, le graphe est flouté et le bouton pulse.</p>
+            <ul><li class="plus">Le plus petit changement, rien ne bouge dans la page</li><li class="plus">Changer de carte = 1 clic, à tout moment</li>
+            <li class="minus">Facile à rater : le regard va vers le graphe</li><li class="minus">Liste de 15 noms, sans repère visuel</li></ul><small>Effort : ~½ journée.</small>`,
+        },
+        b: {
+          title: 'B · Écran de choix',
+          html: () => `
+            <header><span class="logo">Nexus Draft</span>${modes}</header>
+            ${
+              map
+                ? `${mapbar()}<div class="graph">${lines}${heroes()}<div class="core"><span><b>7</b>score</span></div></div>`
+                : `<div class="gate"><h3>Sur quelle carte jouez-vous ?</h3>
+                   <input placeholder="Rechercher une carte…" data-act="search" /><div class="grid">${MAPS.map((m) => tile(m)).join('')}</div></div>`
+            }`,
+          // A function: the hover switch inside must reflect the current choice.
+          notes:
+            () => `<h2>Écran de choix</h2><p>En Classée, le graphe est remplacé par une grille des 15 cartes. Une fois choisie, la carte devient un bandeau illustré « changer » au-dessus du graphe.</p>
+            <b>Survol des cartes</b><div class="hovers" role="group" aria-label="Animation au survol">${HOVERS.map((h, i) => `<button data-hover="${i}" aria-pressed="${hover === i}">${h[0]}</button>`).join('')}</div>
+            <p style="margin-top:0"><small>${HOVERS[hover][1]}</small></p>
+            <ul><li class="plus">Impossible à rater : c'est l'étape 1, comme dans le jeu</li><li class="plus">Tuiles visuelles, recherche au clavier</li><li class="plus">Se transpose bien sur mobile (Mobile 2 · Bannières)</li>
+            <li class="minus">Une étape de plus à chaque nouvelle partie</li><li class="minus">15 illustrations à charger (~380 Ko)</li></ul><small>Effort : ~1 journée. Ma recommandation.</small>`,
+        },
+        c: {
+          title: 'C · Carte au cœur du graphe',
+          html: () => `
+            <header><span class="logo">Nexus Draft</span>${modes}</header>
+            <div class="graph ${map ? '' : 'dim'}">${lines}${heroes()}
+              ${
+                map
+                  ? `<button class="core" data-act="change" style="border:0"><span style="color:var(--gold);font-weight:700;font-size:12px">${map}</span><b>7</b>score</button>`
+                  : `<button class="core pick" data-act="orbit">⌖<br />Choisir<br />la carte</button>`
+              }
+              <div class="orbit" id="orbit" hidden>${MAPS.map((m, i) => {
+                const a = (i / MAPS.length) * 2 * Math.PI - Math.PI / 2
+                return tile(m, `left:${50 + 44 * Math.cos(a)}%;top:${50 + 44 * Math.sin(a)}%`)
+              }).join('')}</div>
+            </div>
+            <p class="hint">${map ? 'Clique sur le centre pour changer de carte.' : 'Le centre du graphe attend la carte.'}</p>`,
+          notes: `<h2>Carte au cœur du graphe</h2><p>Le centre du graphe (là où s'affiche le score) devient le sélecteur. Au clic, les 15 cartes se déploient en anneau, façon vortex.</p>
+            <ul><li class="plus">Le plus « Nexus », dans l'esprit des animations existantes</li><li class="plus">Aucun écran ni contrôle en plus</li>
+            <li class="minus">15 tuiles en cercle : serré, et illisible sur mobile (vue liste)</li><li class="minus">Moins accessible au clavier</li></ul><small>Effort : ~1,5 journée + une variante mobile.</small>`,
+        },
+        d: {
+          title: 'D · Bande de cartes',
+          html: () => `
+            <header><span class="logo">Nexus Draft</span>${modes}</header>
+            <div class="strip-label"><span>Carte de la partie</span><span>${map ? '' : 'faire défiler →'}</span></div>
+            <div class="strip">${MAPS.map((m) => tile(m)).join('')}</div>
+            <div class="graph ${map ? '' : 'locked'}">${lines}${heroes()}<div class="core"><span><b>${map ? 7 : '—'}</b>score</span></div></div>`,
+          notes: `<h2>Bande de cartes</h2><p>Une bande de tuiles défilante sous les onglets, toujours visible en Classée. Le graphe s'allume quand une carte est choisie.</p>
+            <ul><li class="plus">Choix visible et modifiable en permanence</li><li class="plus">Pas d'étape séparée</li>
+            <li class="minus">Prend ~100 px de hauteur en continu</li><li class="minus">La carte choisie peut sortir de l'écran en défilant</li></ul><small>Effort : ~1 journée.</small>`,
+        },
+        m: {
+          title: 'Mobile',
+          phone: true,
+          html: () => `
+            <header><span class="logo">Nexus Draft</span>${modes}</header>
+            <div style="margin-top:12px">${map ? chip() : ''}</div>
+            ${team()}
+            ${map ? '' : `<div class="sheet"><b style="font-family:Marcellus;color:var(--gold);font-size:20px">Sur quelle carte ?</b><div class="grid" style="margin-top:10px">${MAPS.map((m) => tile(m)).join('')}</div></div>`}`,
+          notes: `<h2>Mobile 1 · Feuille</h2><p>Une feuille monte du bas par-dessus la liste des héros, avec la grille en 2 colonnes.</p>
+            <ul><li class="plus">On voit l'équipe derrière</li><li class="minus">Tuiles petites : l'illustration est coupée</li><li class="minus">La carte choisie n'est qu'une pastille</li></ul>`,
+        },
+        m2: {
+          title: 'Mobile 2',
+          phone: true,
+          html: () => `
+            <header><span class="logo">Nexus Draft</span>${modes}</header>
+            ${
+              map
+                ? mapbar() + team()
+                : `<div class="gate-m"><div class="bar"><h3>Sur quelle carte ?</h3><input placeholder="Rechercher…" data-act="search" /></div>
+                   <div class="rows grid">${MAPS.map((m) => tile(m)).join('')}</div></div>`
+            }`,
+          notes: `<h2>Mobile 2 · Bannières</h2><p>Plein écran : une liste verticale de bannières pleine largeur, au format exact des illustrations, avec la recherche collée en haut. Une fois choisie, la carte reste en bandeau au-dessus de l'équipe.</p>
+            <ul><li class="plus">Illustrations entières, rien de coupé</li><li class="plus">Défilement vertical naturel au pouce, recherche toujours visible</li><li class="plus">Le bandeau rappelle la carte en permanence</li>
+            <li class="minus">15 bannières : ~3 écrans de défilement</li></ul><small>Ma recommandation.</small>`,
+        },
+        m3: {
+          title: 'Mobile 3',
+          phone: true,
+          html: () => `
+            <header><span class="logo">Nexus Draft</span>${modes}</header>
+            ${
+              map
+                ? mapbar() + team()
+                : `<h3 style="font:400 22px/1.2 Marcellus,serif;color:var(--gold);margin:14px 0 8px">Sur quelle carte ?</h3>
+                   <div class="carousel">${MAPS.map((m) => tile(m)).join('')}</div><p class="count">15 cartes · glisse pour parcourir, touche pour choisir</p>`
+            }`,
+          notes: `<h2>Mobile 3 · Carrousel</h2><p>Une grande carte à la fois, façon écran de sélection du jeu. On glisse horizontalement, on touche pour choisir.</p>
+            <ul><li class="plus">Le plus immersif : l'illustration occupe l'écran</li><li class="minus">Lent pour atteindre la 12e carte, pas de recherche</li><li class="minus">Illustration très recadrée et agrandie ×2 : floue</li></ul>`,
+        },
+      }
+
+      const stage = document.getElementById('stage')
+      const render = () => {
+        const v = VIEWS[view]
+        stage.innerHTML = `<div class="app h${hover} ${v.phone ? 'phone' : ''}">${v.html()}</div>`
+        document.getElementById('notes').innerHTML = typeof v.notes === 'function' ? v.notes() : v.notes
+      }
+
+      document.querySelector('.switch').addEventListener('click', (e) => {
+        const b = e.target.closest('button')
+        if (!b) return
+        view = b.dataset.v
+        map = null
+        document.querySelectorAll('.switch button').forEach((x) => x.setAttribute('aria-pressed', x === b))
+        render()
+      })
+      stage.addEventListener('click', (e) => {
+        const b = e.target.closest('button')
+        if (!b) return
+        if (b.dataset.map) {
+          map = b.dataset.map
+          return render()
+        }
+        const act = b.dataset.act
+        if (act === 'dd') document.getElementById('ddl').hidden ^= 1
+        if (act === 'orbit') document.getElementById('orbit').hidden = false
+        if (act === 'change') {
+          map = null
+          render()
+          if (view === 'a') document.getElementById('ddl').hidden = false
+          if (view === 'c') document.getElementById('orbit').hidden = false
+        }
+      })
+      document.getElementById('notes').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-hover]')
+        if (!b) return
+        hover = +b.dataset.hover
+        render()
+      })
+      // Parallax: tilt toward the pointer.
+      stage.addEventListener('pointermove', (e) => {
+        const t = e.target.closest('.h4 .tile')
+        if (!t) return
+        const r = t.getBoundingClientRect()
+        const x = (e.clientX - r.left) / r.width - 0.5
+        const y = (e.clientY - r.top) / r.height - 0.5
+        t.style.setProperty('--ry', `${x * 14}deg`)
+        t.style.setProperty('--rx', `${-y * 14}deg`)
+        t.style.setProperty('--px', `${-x * 12}px`)
+        t.style.setProperty('--py', `${-y * 12}px`)
+      })
+      stage.addEventListener('pointerout', (e) => {
+        const t = e.target.closest?.('.tile')
+        if (t && !t.contains(e.relatedTarget))
+          ['--rx', '--ry', '--px', '--py'].forEach((v) => t.style.removeProperty(v))
+      })
+      stage.addEventListener('input', (e) => {
+        if (e.target.dataset.act !== 'search') return
+        const q = e.target.value.toLowerCase()
+        stage.querySelectorAll('.grid .tile').forEach((t) => (t.hidden = !t.dataset.map.toLowerCase().includes(q)))
+      })
+      render()
+    </script>
+  </body>
+</html>

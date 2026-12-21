@@ -1,0 +1,38 @@
+/* The chosen map: a full-width strip of its art, darkened behind the text. */
+.map-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 64px;
+  margin: 18px -24px 0;
+  padding: 0 24px;
+  background:
+    linear-gradient(90deg, #0d0f2eee 0%, #0d0f2e55 60%, #0d0f2ecc 100%),
+    var(--art) center / cover;
+  border-block: 1px solid #e8c46a66;
+}
+.map-banner p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.map-banner button {
+  padding: 3px 14px;
+  background: #0008;
+  border: 1px solid #ffffff44;
+  border-radius: 999px;
+}
+.map-banner button:hover {
+  border-color: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .map-banner {
+    height: 56px;
+    margin: 14px -16px 0;
+    padding: 0 16px;
+    font-size: 16px;
+  }
+}
