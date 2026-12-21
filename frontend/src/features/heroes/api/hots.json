@@ -16,12 +16,6 @@
           "roles": [
             "Support"
           ]
-        },
-        "master": {
-          "tier": "C",
-          "roles": [
-            "Support"
-          ]
         }
       },
       "voice": [
@@ -39,19 +33,7 @@
             "Melee Assassin"
           ]
         },
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
         "general": {
-          "tier": "B",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
-        "master": {
           "tier": "B",
           "roles": [
             "Melee Assassin"
@@ -74,20 +56,8 @@
             "Healer"
           ]
         },
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Healer"
-          ]
-        },
         "quick_match": {
           "tier": "B",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "master": {
-          "tier": "C",
           "roles": [
             "Healer"
           ]
@@ -103,19 +73,7 @@
       "name": "Ana",
       "map_score": -2,
       "ranks": {
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Healer"
-          ]
-        },
         "general": {
-          "tier": "C",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
           "tier": "C",
           "roles": [
             "Healer"
@@ -138,19 +96,7 @@
       "name": "Anduin",
       "map_score": 3,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Healer"
-          ]
-        },
         "general": {
-          "tier": "A",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "master": {
           "tier": "A",
           "roles": [
             "Healer"
@@ -180,20 +126,8 @@
             "Tank"
           ]
         },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Tank"
-          ]
-        },
         "quick_match": {
           "tier": "B",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "aram": {
-          "tier": "C",
           "roles": [
             "Tank"
           ]
@@ -208,19 +142,7 @@
       "name": "Artanis",
       "map_score": 0,
       "ranks": {
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Bruiser"
-          ]
-        },
         "general": {
-          "tier": "B",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "master": {
           "tier": "B",
           "roles": [
             "Offlaner"
@@ -252,19 +174,6 @@
             "Offlaner"
           ]
         },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Tank",
-            "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Tank"
-          ]
-        },
         "quick_match": {
           "tier": "A",
           "roles": [
@@ -282,19 +191,7 @@
       "name": "Auriel",
       "map_score": 1,
       "ranks": {
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Healer"
-          ]
-        },
         "general": {
-          "tier": "A",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "master": {
           "tier": "A",
           "roles": [
             "Healer"
@@ -319,12 +216,6 @@
       "name": "Azmodan",
       "map_score": 2,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -333,12 +224,6 @@
         },
         "quick_match": {
           "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "D",
           "roles": [
             "Ranged Assassin"
           ]
@@ -360,21 +245,8 @@
             "Tank"
           ]
         },
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Offlaner",
-            "Tank"
-          ]
-        },
         "quick_match": {
           "tier": "B",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "aram": {
-          "tier": "C",
           "roles": [
             "Tank"
           ]
@@ -389,12 +261,6 @@
       "name": "Brightwing",
       "map_score": 3,
       "ranks": {
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Healer"
-          ]
-        },
         "general": {
           "tier": "A",
           "roles": [
@@ -403,12 +269,6 @@
         },
         "quick_match": {
           "tier": "A",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
-          "tier": "B",
           "roles": [
             "Healer"
           ]
@@ -424,18 +284,6 @@
       "map_score": 0,
       "ranks": {
         "general": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -457,19 +305,7 @@
       "name": "Chen",
       "map_score": -1,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Bruiser"
-          ]
-        },
         "general": {
-          "tier": "A",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "master": {
           "tier": "A",
           "roles": [
             "Offlaner"
@@ -502,12 +338,6 @@
           "roles": [
             "Tank"
           ]
-        },
-        "master": {
-          "tier": "C",
-          "roles": [
-            "Tank"
-          ]
         }
       },
       "voice": [
@@ -519,19 +349,7 @@
       "name": "Chromie",
       "map_score": 2,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -559,22 +377,10 @@
             "Bruiser"
           ]
         },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Offlaner"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
             "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Bruiser"
           ]
         }
       },
@@ -594,22 +400,10 @@
             "Melee Assassin"
           ]
         },
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Bruiser"
-          ]
-        },
         "quick_match": {
           "tier": "A",
           "roles": [
             "Bruiser"
-          ]
-        },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Melee Assassin"
           ]
         }
       },
@@ -622,12 +416,6 @@
       "name": "Deckard Cain",
       "map_score": 2,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Healer"
-          ]
-        },
         "quick_match": {
           "tier": "A",
           "roles": [
@@ -635,12 +423,6 @@
           ]
         },
         "general": {
-          "tier": "B",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "master": {
           "tier": "B",
           "roles": [
             "Healer"
@@ -663,20 +445,8 @@
             "Offlaner"
           ]
         },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Offlaner"
-          ]
-        },
         "quick_match": {
           "tier": "A",
-          "roles": [
-            "Bruiser"
-          ]
-        },
-        "aram": {
-          "tier": "B",
           "roles": [
             "Bruiser"
           ]
@@ -692,12 +462,6 @@
       "name": "Diablo",
       "map_score": 2,
       "ranks": {
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Tank"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -706,12 +470,6 @@
         },
         "quick_match": {
           "tier": "B",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "aram": {
-          "tier": "C",
           "roles": [
             "Tank"
           ]
@@ -726,19 +484,6 @@
       "name": "E.T.C.",
       "map_score": -3,
       "ranks": {
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Tank",
-            "Offlaner"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -770,19 +515,7 @@
             "Ranged Assassin"
           ]
         },
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
           "tier": "S",
           "roles": [
             "Ranged Assassin"
@@ -809,18 +542,6 @@
           "roles": [
             "Ranged Assassin"
           ]
-        },
-        "master": {
-          "tier": "C",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Ranged Assassin"
-          ]
         }
       },
       "voice": [
@@ -843,12 +564,6 @@
           "roles": [
             "Ranged Assassin"
           ]
-        },
-        "master": {
-          "tier": "C",
-          "roles": [
-            "Ranged Assassin"
-          ]
         }
       },
       "voice": [
@@ -861,18 +576,6 @@
       "map_score": 0,
       "ranks": {
         "general": {
-          "tier": "A",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "aram": {
           "tier": "A",
           "roles": [
             "Tank"
@@ -896,12 +599,6 @@
       "name": "Gazlowe",
       "map_score": 3,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Bruiser"
-          ]
-        },
         "general": {
           "tier": "C",
           "roles": [
@@ -912,12 +609,6 @@
           "tier": "C",
           "roles": [
             "Bruiser"
-          ]
-        },
-        "master": {
-          "tier": "D",
-          "roles": [
-            "Offlaner"
           ]
         }
       },
@@ -930,12 +621,6 @@
       "name": "Genji",
       "map_score": 4,
       "ranks": {
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -944,12 +629,6 @@
         },
         "quick_match": {
           "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "C",
           "roles": [
             "Ranged Assassin"
           ]
@@ -964,12 +643,6 @@
       "name": "Greymane",
       "map_score": 5,
       "ranks": {
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -978,12 +651,6 @@
         },
         "quick_match": {
           "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "D",
           "roles": [
             "Ranged Assassin"
           ]
@@ -998,12 +665,6 @@
       "name": "Gul'dan",
       "map_score": 7,
       "ranks": {
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "A",
           "roles": [
@@ -1011,12 +672,6 @@
           ]
         },
         "quick_match": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -1033,18 +688,6 @@
       "name": "Hanzo",
       "map_score": 4,
       "ranks": {
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -1079,18 +722,6 @@
           "roles": [
             "Offlaner"
           ]
-        },
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Bruiser"
-          ]
         }
       },
       "voice": [
@@ -1110,22 +741,10 @@
             "Melee Assassin"
           ]
         },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Offlaner"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
             "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "D",
-          "roles": [
-            "Melee Assassin"
           ]
         }
       },
@@ -1139,20 +758,7 @@
       "name": "Imperius",
       "map_score": -1,
       "ranks": {
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Bruiser"
-          ]
-        },
         "general": {
-          "tier": "B",
-          "roles": [
-            "Melee Assassin",
-            "Offlaner"
-          ]
-        },
-        "master": {
           "tier": "B",
           "roles": [
             "Melee Assassin",
@@ -1176,18 +782,6 @@
       "name": "Jaina",
       "map_score": 6,
       "ranks": {
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -1218,19 +812,6 @@
             "Offlaner"
           ]
         },
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Tank",
-            "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Tank"
-          ]
-        },
         "quick_match": {
           "tier": "S",
           "roles": [
@@ -1248,18 +829,6 @@
       "name": "Junkrat",
       "map_score": 11,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -1282,12 +851,6 @@
       "name": "Kael'thas",
       "map_score": 5,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -1296,12 +859,6 @@
         },
         "quick_match": {
           "tier": "C",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "D",
           "roles": [
             "Ranged Assassin"
           ]
@@ -1316,19 +873,7 @@
       "name": "Kel'Thuzad",
       "map_score": 1,
       "ranks": {
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
-          "tier": "C",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
           "tier": "C",
           "roles": [
             "Ranged Assassin"
@@ -1361,18 +906,6 @@
           "roles": [
             "Melee Assassin"
           ]
-        },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Melee Assassin"
-          ]
         }
       },
       "voice": [
@@ -1395,18 +928,6 @@
           "roles": [
             "Healer"
           ]
-        },
-        "master": {
-          "tier": "C",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
-          "tier": "D",
-          "roles": [
-            "Healer"
-          ]
         }
       },
       "voice": [
@@ -1418,12 +939,6 @@
       "name": "Leoric",
       "map_score": 2,
       "ranks": {
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Offlaner"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -1446,12 +961,6 @@
       "name": "Li Li",
       "map_score": 2,
       "ranks": {
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Healer"
-          ]
-        },
         "quick_match": {
           "tier": "C",
           "roles": [
@@ -1460,12 +969,6 @@
         },
         "general": {
           "tier": "C",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "master": {
-          "tier": "D",
           "roles": [
             "Healer"
           ]
@@ -1483,18 +986,6 @@
       "name": "Li-Ming",
       "map_score": 3,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -1518,18 +1009,6 @@
       "name": "Lt. Morales",
       "map_score": 0,
       "ranks": {
-        "master": {
-          "tier": "C",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Healer"
-          ]
-        },
         "quick_match": {
           "tier": "C",
           "roles": [
@@ -1552,12 +1031,6 @@
       "name": "Lúcio",
       "map_score": 5,
       "ranks": {
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Healer"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -1566,12 +1039,6 @@
         },
         "general": {
           "tier": "B",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
-          "tier": "C",
           "roles": [
             "Healer"
           ]
@@ -1586,18 +1053,6 @@
       "name": "Lunara",
       "map_score": 0,
       "ranks": {
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "C",
           "roles": [
@@ -1620,12 +1075,6 @@
       "name": "Maiev",
       "map_score": 3,
       "ranks": {
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "A",
           "roles": [
@@ -1633,12 +1082,6 @@
           ]
         },
         "general": {
-          "tier": "A",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
-        "aram": {
           "tier": "A",
           "roles": [
             "Melee Assassin"
@@ -1660,18 +1103,6 @@
             "Tank"
           ]
         },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Tank"
-          ]
-        },
         "quick_match": {
           "tier": "A",
           "roles": [
@@ -1688,18 +1119,6 @@
       "name": "Malfurion",
       "map_score": 0,
       "ranks": {
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Healer"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -1723,18 +1142,6 @@
       "name": "Malthael",
       "map_score": 5,
       "ranks": {
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Bruiser"
-          ]
-        },
         "general": {
           "tier": "C",
           "roles": [
@@ -1758,18 +1165,6 @@
       "name": "Medivh",
       "map_score": 0,
       "ranks": {
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Support"
-          ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Support"
-          ]
-        },
         "general": {
           "tier": "D",
           "roles": [
@@ -1803,18 +1198,6 @@
           "roles": [
             "Tank"
           ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "master": {
-          "tier": "D",
-          "roles": [
-            "Tank"
-          ]
         }
       },
       "voice": [
@@ -1829,12 +1212,6 @@
       "name": "Mephisto",
       "map_score": 4,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "A",
           "roles": [
@@ -1842,12 +1219,6 @@
           ]
         },
         "quick_match": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -1869,19 +1240,7 @@
             "Tank"
           ]
         },
-        "master": {
-          "tier": "C",
-          "roles": [
-            "Tank"
-          ]
-        },
         "quick_match": {
-          "tier": "C",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "aram": {
           "tier": "C",
           "roles": [
             "Tank"
@@ -1909,18 +1268,6 @@
           "roles": [
             "Melee Assassin"
           ]
-        },
-        "master": {
-          "tier": "D",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "D",
-          "roles": [
-            "Melee Assassin"
-          ]
         }
       },
       "voice": [
@@ -1938,20 +1285,8 @@
             "Ranged Assassin"
           ]
         },
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "C",
           "roles": [
             "Ranged Assassin"
           ]
@@ -1978,18 +1313,6 @@
           "roles": [
             "Ranged Assassin"
           ]
-        },
-        "aram": {
-          "tier": "D",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "D",
-          "roles": [
-            "Ranged Assassin"
-          ]
         }
       },
       "voice": [
@@ -2002,18 +1325,6 @@
       "name": "Orphea",
       "map_score": 2,
       "ranks": {
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -2047,18 +1358,6 @@
           "roles": [
             "Ranged Assassin"
           ]
-        },
-        "aram": {
-          "tier": "D",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "D",
-          "roles": [
-            "Ranged Assassin"
-          ]
         }
       },
       "voice": [
@@ -2070,12 +1369,6 @@
       "name": "Qhira",
       "map_score": 3,
       "ranks": {
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "A",
           "roles": [
@@ -2083,12 +1376,6 @@
           ]
         },
         "general": {
-          "tier": "A",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
-        "aram": {
           "tier": "A",
           "roles": [
             "Melee Assassin"
@@ -2110,22 +1397,10 @@
             "Bruiser"
           ]
         },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Offlaner"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
             "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Bruiser"
           ]
         }
       },
@@ -2138,12 +1413,6 @@
       "name": "Raynor",
       "map_score": 5,
       "ranks": {
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -2152,12 +1421,6 @@
         },
         "general": {
           "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "C",
           "roles": [
             "Ranged Assassin"
           ]
@@ -2183,18 +1446,6 @@
           "roles": [
             "Healer"
           ]
-        },
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Healer"
-          ]
         }
       },
       "voice": [
@@ -2214,18 +1465,6 @@
         },
         "quick_match": {
           "tier": "A",
-          "roles": [
-            "Bruiser"
-          ]
-        },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "D",
           "roles": [
             "Bruiser"
           ]
@@ -2252,18 +1491,6 @@
           "roles": [
             "Offlaner"
           ]
-        },
-        "master": {
-          "tier": "C",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "D",
-          "roles": [
-            "Melee Assassin"
-          ]
         }
       },
       "voice": [
@@ -2276,12 +1503,6 @@
       "map_score": -3,
       "ranks": {
         "quick_match": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -2314,18 +1535,6 @@
           "roles": [
             "Bruiser"
           ]
-        },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Bruiser"
-          ]
         }
       },
       "voice": [
@@ -2338,19 +1547,7 @@
       "name": "Stitches",
       "map_score": 0,
       "ranks": {
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Tank"
-          ]
-        },
         "general": {
-          "tier": "C",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "master": {
           "tier": "C",
           "roles": [
             "Tank"
@@ -2374,18 +1571,6 @@
       "name": "Stukov",
       "map_score": 2,
       "ranks": {
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Healer"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -2414,20 +1599,8 @@
             "Ranged Assassin"
           ]
         },
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "B",
           "roles": [
             "Ranged Assassin"
           ]
@@ -2442,12 +1615,6 @@
       "name": "Tassadar",
       "map_score": 2,
       "ranks": {
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -2456,12 +1623,6 @@
         },
         "general": {
           "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "C",
           "roles": [
             "Ranged Assassin"
           ]
@@ -2487,18 +1648,6 @@
           "roles": [
             "Melee Assassin"
           ]
-        },
-        "master": {
-          "tier": "D",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "D",
-          "roles": [
-            "Melee Assassin"
-          ]
         }
       },
       "voice": [
@@ -2510,12 +1659,6 @@
       "name": "The Lost Vikings",
       "map_score": 2,
       "ranks": {
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Offlaner"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -2538,22 +1681,10 @@
       "name": "Thrall",
       "map_score": 1,
       "ranks": {
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
         "general": {
           "tier": "A",
           "roles": [
             "Melee Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Bruiser"
           ]
         },
         "quick_match": {
@@ -2583,18 +1714,6 @@
           "roles": [
             "Ranged Assassin"
           ]
-        },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "C",
-          "roles": [
-            "Ranged Assassin"
-          ]
         }
       },
       "voice": [
@@ -2606,18 +1725,6 @@
       "name": "Tychus",
       "map_score": 1,
       "ranks": {
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -2646,19 +1753,7 @@
             "Tank"
           ]
         },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Tank"
-          ]
-        },
         "quick_match": {
-          "tier": "A",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "aram": {
           "tier": "A",
           "roles": [
             "Tank"
@@ -2682,20 +1777,8 @@
             "Healer"
           ]
         },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Healer"
-          ]
-        },
         "quick_match": {
           "tier": "B",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
-          "tier": "C",
           "roles": [
             "Healer"
           ]
@@ -2710,12 +1793,6 @@
       "name": "Uther",
       "map_score": -1,
       "ranks": {
-        "master": {
-          "tier": "C",
-          "roles": [
-            "Healer"
-          ]
-        },
         "quick_match": {
           "tier": "C",
           "roles": [
@@ -2723,12 +1800,6 @@
           ]
         },
         "general": {
-          "tier": "C",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
           "tier": "C",
           "roles": [
             "Healer"
@@ -2756,18 +1827,6 @@
           "roles": [
             "Melee Assassin"
           ]
-        },
-        "master": {
-          "tier": "D",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "D",
-          "roles": [
-            "Melee Assassin"
-          ]
         }
       },
       "voice": [
@@ -2779,12 +1838,6 @@
       "name": "Valla",
       "map_score": 4,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "A",
           "roles": [
@@ -2792,12 +1845,6 @@
           ]
         },
         "quick_match": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -2813,22 +1860,6 @@
       "name": "Varian",
       "map_score": 5,
       "ranks": {
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Tank",
-            "Melee Assassin",
-            "Bruiser"
-          ]
-        },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Tank",
-            "Melee Assassin",
-            "Offlaner"
-          ]
-        },
         "general": {
           "tier": "B",
           "roles": [
@@ -2864,18 +1895,6 @@
             "Healer"
           ]
         },
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Healer"
-          ]
-        },
         "quick_match": {
           "tier": "A",
           "roles": [
@@ -2893,12 +1912,6 @@
       "name": "Xal'atath",
       "map_score": 2,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "general": {
           "tier": "A",
           "roles": [
@@ -2906,12 +1919,6 @@
           ]
         },
         "quick_match": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -2924,22 +1931,10 @@
       "name": "Xul",
       "map_score": 2,
       "ranks": {
-        "aram": {
-          "tier": "B",
-          "roles": [
-            "Bruiser"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
             "Bruiser"
-          ]
-        },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Offlaner"
           ]
         },
         "general": {
@@ -2969,18 +1964,6 @@
           "roles": [
             "Offlaner"
           ]
-        },
-        "master": {
-          "tier": "S",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Bruiser"
-          ]
         }
       },
       "voice": [
@@ -2995,18 +1978,6 @@
       "name": "Zagara",
       "map_score": 7,
       "ranks": {
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -3029,19 +2000,7 @@
       "name": "Zarya",
       "map_score": 1,
       "ranks": {
-        "aram": {
-          "tier": "A",
-          "roles": [
-            "Support"
-          ]
-        },
         "general": {
-          "tier": "C",
-          "roles": [
-            "Support"
-          ]
-        },
-        "master": {
           "tier": "C",
           "roles": [
             "Support"
@@ -3071,20 +2030,8 @@
             "Melee Assassin"
           ]
         },
-        "master": {
-          "tier": "A",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
         "general": {
           "tier": "B",
-          "roles": [
-            "Melee Assassin"
-          ]
-        },
-        "aram": {
-          "tier": "C",
           "roles": [
             "Melee Assassin"
           ]
@@ -3099,12 +2046,6 @@
       "name": "Zul'jin",
       "map_score": 0,
       "ranks": {
-        "aram": {
-          "tier": "S",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
         "quick_match": {
           "tier": "B",
           "roles": [
@@ -3113,12 +2054,6 @@
         },
         "general": {
           "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "master": {
-          "tier": "C",
           "roles": [
             "Ranged Assassin"
           ]

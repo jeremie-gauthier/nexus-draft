@@ -41,6 +41,7 @@ const rows = read<TierRow[]>('tier-lists.json').toSorted(
 )
 for (const { slug, tier, role, ...row } of rows) {
   const mode = row.mode.replace('-', '_') as Mode
+  if (row.mode === 'aram' || row.mode === 'master') continue // scraped, but not modes the app offers
   const hero = bySlug.get(slug)
   if (!hero) throw new Error(`tier-lists.json: unknown hero ${slug}`)
   const rank = (hero.ranks[mode] ??= { tier, roles: [] })
