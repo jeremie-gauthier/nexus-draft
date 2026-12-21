@@ -11,6 +11,8 @@ export function useDraft() {
   const [map, setMap] = useState<string | null>(null)
   const ranked = mode === 'general'
   const choosingMap = ranked && !map
+  /** The map heroes are rated on: only in ranked. */
+  const activeMap = ranked ? map : null
   const [team, setTeam] = useState<string[]>(Array(TEAM_SIZE).fill(''))
   const [pickerSlot, setPickerSlot] = useState<number | null>(null)
   const [preview, setPreview] = useState<Preview | null>(null)
@@ -46,6 +48,7 @@ export function useDraft() {
     setMap,
     ranked,
     choosingMap,
+    activeMap,
     team,
     pickerSlot,
     setPickerSlot,

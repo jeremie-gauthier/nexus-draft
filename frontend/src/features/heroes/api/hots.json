@@ -18,6 +18,22 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Sky Temple",
+          "Towers of Doom"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Hanamura Temple",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ]
+      },
       "voice": [
         "Organism Abathur: strong with ideal Symbiote hosts. Also with good targets for Ultimate Evolution. Ideal host: organism that naturally positions in melee range. Or mobile assassin. Symbiote attached, squishy targets easy to kill. Abuse encouraged. Host: improved."
       ]
@@ -39,6 +55,18 @@
             "Melee Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Towers of Doom"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Haunted Mines",
+          "Infernal Shrines",
+          "Sky Temple"
+        ]
       },
       "voice": [
         "Hm. I confess my waveclear is terrible; clearing minions is beneath your Highlord. My gift is displacing enemies while silencing them. So I require Assassins with decent waveclear and good damage to follow my combo and finish what I start, such as Jaina or Raynor. Even a primate can be of use. E.T.C. and Garrosh are also decent servants: their displacement and crowd control are good for following my combo, or for setting it up. Serve me well, and you may yet climb the Chain of Ascension."
@@ -63,6 +91,18 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Infernal Shrines"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Hanamura Temple",
+          "Haunted Mines"
+        ]
+      },
       "voice": [
         "I favour champions of great vigour, friend, those with high maximum Health such as Diablo. My Abundance baseline, Life-Binder at Level 10 and Life Unbound at Level 13 heal by a percentage of their life, so the deeper the well, the more my gift restores.",
         "I hold no chains with which to bind my foes. I must stand beside allies who can, such as Kael'thas and his Gravity Lapse, and our main Tank must offer the same, to peel the mortals away from me. Guard your queen, and I shall keep you all alive."
@@ -86,6 +126,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Hanamura Temple",
+          "Tomb of the Spider Queen",
+          "Towers of Doom"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Sky Temple",
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "My Nano Boost is wasted on someone who only swings a weapon. Give it to a Mage, like Mephisto, or to any Hero who deals most of their damage with Abilities rather than Basic Attacks. That is where my medicine does its best work. Mother knows best.",
         "My Sleep Dart and Biotic Grenade work on their own, of course. But they are far easier to land when an ally offers reliable crowd control with their Basic Abilities, like E.T.C. Hold them still, and I will not miss. Lights out."
@@ -108,6 +162,17 @@
             "Healer"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Cursed Hollow",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": [
+          "Braxis Holdout"
+        ]
       },
       "voice": [
         "My Chastise is not that easy to land, friend, so I am grateful for Heroes with reliable crowd control beside me. Draft me together with a Tank who brings a Stun, a Root, or a powerful Slow. Stitches is a unique ally in this regard too: when his Hook goes off, I must cast Chastise right away, without waiting to see if it will hit. If I hesitate, my projectile will arrive too late.",
@@ -133,6 +198,19 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Garden of Terror"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Tomb of the Spider Queen"
+        ]
+      },
       "voice": [
         "My aggressive, crowd control-oriented Abilities pin the living in my web. Any Hero able to follow up on that crowd control with their own Ability combo will find me most useful. I bind them; you finish them."
       ]
@@ -154,6 +232,18 @@
             "Bruiser"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Hanamura Temple"
+        ],
+        "weaker": [
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Towers of Doom"
+        ]
       },
       "voice": [
         "My Shields stand firm against burst damage, but they do not mend my wounds. A Healer with sustained healing, such as Malfurion, restores my Health slowly while my Shields guard me from sudden strikes. Strength in unity.",
@@ -181,6 +271,16 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Garden of Terror"
+        ]
+      },
       "voice": [
         "My grip holds them. Now someone must strike. Servants who follow up on my crowd control serve me best: Chromie, with A Proper Greeting, or Maiev, who initiates with her own. I need them most when my main Tank brings too little crowd control to peel. Stitches comes to mind.",
         "My armor is heavy. My steps are slow. Lend me mobility, as Zarya does with Speed Barrier at Level 4, and Frostmourne reaches its prey. Help me survive the burst damage, as Medivh can, and I endure. Such service is noted."
@@ -203,6 +303,19 @@
             "Healer"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Hanamura Temple",
+          "Haunted Mines"
+        ],
+        "weaker": [
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "To draw the most from Bestow Hope, my friend, it would be wise to pair me with a Hero who deals damage steadily from a distance, such as Valla, without leaning too heavily on skillshots. Their constant strikes feed my light without fail.",
@@ -229,6 +342,16 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Braxis Holdout"
+        ]
+      },
       "voice": [
         "Mmm... my might grows with every stack of Annihilation, so I favour minions who \"cook up\" Minion waves for me to last-hit. Otherwise, give me anyone with reliable crowd control, ideally over an area of effect, to hold the wretches in place. My early-game presence is limited, a minor delay in my plan, so do not saddle me with other lacklustre early-game Heroes such as Abathur or Murky."
       ]
@@ -252,6 +375,18 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Infernal Shrines",
+          "Sky Temple",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Dragon Shire"
+        ]
+      },
       "voice": [
         "Yo, my kit's got a little somethin' for every kitchen, so I fit in most team compositions with most other Heroes, long as you're pickin' me to roast the melee crowd. Mmhmm. My Oil Spill Slows 'em down nice and low, which means my Assassins get way more uptime on the grill. And any Hero with skillshots? Watch me charge in with Jet Propulsion and set 'em up for an accurate hit. Fire it up."
       ]
@@ -273,6 +408,19 @@
             "Healer"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Cursed Hollow",
+          "Sky Temple",
+          "Towers of Doom",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Haunted Mines",
+          "Tomb of the Spider Queen"
+        ]
       },
       "voice": [
         "Brightwing's Phase Shift heals based on friend's maximum Health, so big chunky friends like Diablo, Stitches, or Cho get lots and lots of heal! Yay! And Brightwing flutter, flutter anywhere on map with global mobility, so I help friends who dive, like Genji or Tracer. Quick, quick! Dive on bad guy together! (giggles)"
@@ -296,6 +444,10 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [],
+        "weaker": []
+      },
       "voice": [
         "Allies who can Blind my enemies serve me well, warrior: a Blinded foe takes increased damage from my javelins. And if those same allies can Slow the enemy, Martial Law grants me even more. Those who prepare, endure."
       ]
@@ -317,6 +469,21 @@
             "Bruiser"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Hanamura Temple",
+          "Sky Temple"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Towers of Doom",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "Ah, a good brew needs good company, friend! I like to share a round with Heroes who can empower my dive (such as Tyrael), dive in right beside me (for example Abathur), provide the waveclear I lack (like Rehgar), clear Mercenary Camps for us (for example Greymane), and/or offer crowd control to hold enemies still (such as Johanna). Pour those together and it is Pandamonium!"
@@ -340,6 +507,18 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "Our nature is simple, minion: we thrive beside a strong Healer, one with great single target healing. Alexstrasza's Life-Binder. Brightwing's Phase Shift. Ana's constant Healing. Keep us standing, servants. And send a good bruiser or tank to share the frontline with Cho. Gall: More bodies to crush beside us! Cho: Indeed, brother. A great addition to the composition."
       ]
@@ -362,6 +541,13 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Volskaya Foundry"
+        ],
+        "weaker": []
+      },
       "voice": [
         "Ooh, healers! My favorite has to be Malfurion, friend. His Innervate Trait gives me precious Mana regeneration and cooldown reduction, and his Regrowth keeps me in the battle for a long, long time... I've checked the timeline, twice! Ana works wonders with me too: her Nano Boost greatly empowers my damage for a short period of time. Yay, sands of time go boom! (giggles)"
       ]
@@ -383,6 +569,21 @@
             "Offlaner"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Hanamura Temple",
+          "Haunted Mines"
+        ]
       },
       "voice": [
         "My Self-Destruct is a total highlight-reel play, but it hits harder with teammates who keep the noobs stuck in the blast! Heroes with crowd control that displace or lock enemies in range are my faves, like Deckard Cain with Stay Awhile and Listen and/or Scroll Of Sealing. Or ones who can move my exploding Mech right into them, like Garrosh with Into the Fray. Nerf this, combo edition! Winky face!",
@@ -407,6 +608,18 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Dragon Shire",
+          "Sky Temple"
+        ]
+      },
       "voice": [
         "Behold, mortal: no lesser being can empower me, for I cannot be buffed or enhanced in any way. Nothing about the Worldbreaker can be improved. Yet some whelps have their uses, usually crowd control heavy Tanks that make it easier to land my devastating damage Abilities. E.T.C., Johanna and Arthas will serve. Their Stuns and Slows pin my prey in place, buying enough time for me to wipe the opposing team off the battlefield!"
       ]
@@ -428,6 +641,22 @@
             "Healer"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Battlefield of Eternity",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Hanamura Temple",
+          "Sky Temple",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "Ah, stay awhile, my friend. My Scroll Of Sealing is at its finest following up on Heroes who bring their own reliable crowd control, such as Johanna. Just as well, I can bind a foe in place for an ally's skillshot-based Abilities, as Kel'Thuzad's are. The old texts agree: one seal leads to another.",
@@ -452,6 +681,24 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Hanamura Temple",
+          "Haunted Mines",
+          "Volskaya Foundry"
+        ]
+      },
       "voice": [
         "I have no gap-closer. Need allies who bring prey close. Crowd control holds enemy Heroes still. Then Drag finds them easily. Or Isolation, if I choose it as Heroic Ability. They stop. I collect.",
         "I am global Hero. Move anywhere, yes. So poke Heroes serve pack well. They stall Objectives from range. I keep soaking lanes. More Experience for us than enemy team. We grow strong. They do not."
@@ -475,6 +722,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Hanamura Temple"
+        ]
+      },
       "voice": [
         "I, the Lord of Terror, open every slaughter... reliably. So my servants must strike where I lead. Any minion who Stuns, Roots or otherwise hinders the movement of my chosen prey is welcome at my side. But those whose Heroic Abilities feed into my Apocalypse... (laughs) together we make the most effective combos. Indeed."
       ]
@@ -497,6 +758,17 @@
             "Tank"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ]
       },
       "voice": [
         "My crowd control Abilities hit hard and lock the crowd in place, bro. That's where you come in: any Hero who can follow up on my crowd control with powerful damaging and/or crowd controlling Abilities turns my opening riff into a face-meltin' show.",
@@ -522,6 +794,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Hanamura Temple",
+          "Towers of Doom",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Haunted Mines",
+          "Tomb of the Spider Queen"
+        ]
+      },
       "voice": [
         "Oh ho! I'm at me best when somethin' big stands between me and the enemy, laddie! Large, healthy Tanks are just what I want: they draw the attention away from me and Swiftwing, and they often bring their own crowd control fer me hammers to follow up on. Failin' that, anythin' that can protect me is welcome. Shielding effects most of all, mind, since me Health pool's a wee bit limited. Haha!"
       ]
@@ -543,6 +829,14 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": []
       },
       "voice": [
         "My weapons strike many foes at once, so the closer my enemies stand together, the more of them fall. Bring me allies who can Pull the enemy into one tight mass and hold them there, as Johanna does with Condemn. I also fight best beside those who can slow the entire enemy team, for then my Purification Salvo strikes with full force in teamfights. Thrall with Earthquake or Diablo with Lightning Breath sets up my Purification Salvo gloriously. En taro Adun!"
@@ -566,6 +860,18 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "*Cackle* Brother, listen! Our nature makes us thrive beside a strong Healer! Single target healing, yes, that's what we crave! Alexstrasza's Life-Binder! Brightwing's Phase Shift! Ana's constant Healing, more, more! And give us a good bruiser or tank in the frontline with Cho'gall, a great addition to the slaughter!"
       ]
@@ -587,6 +893,20 @@
             "Tank"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Haunted Mines",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": [
+          "Alterac Pass",
+          "Blackheart's Bay",
+          "Hanamura Temple",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "Want more from your warchief? Then stand beside Heroes who can follow my engage! Crowd control, like Deckard Cain's, to pin the prey down, and/or burst damage, like Kael'thas brings, to finish what I start. I drag them in; you crush them. Lok-tar ogar!",
@@ -612,6 +932,21 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Braxis Holdout",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Volskaya Foundry",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Hanamura Temple",
+          "Haunted Mines",
+          "Towers of Doom"
+        ]
+      },
       "voice": [
         "Hey chief, here's the deal: I'm at my best with buddies who can set up or follow up my Grav-O-Bomb 3000- Xplodium Charge combo. Two for one sale, baby! No partner? No problem. My Turrets and Xplodium Charge still keep chumps off your squishy backline, so I'm pretty versatile. Versatile and cheap! Well... versatile, anyway. Hehe."
       ]
@@ -633,6 +968,18 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Hanamura Temple",
+          "Infernal Shrines"
+        ],
+        "weaker": [
+          "Tomb of the Spider Queen"
+        ]
       },
       "voice": [
         "Balance is found in allies. Heroes with both burst damage and crowd control, like Jaina or Kael'thas, hold my target still while we cut it down quickly, and each takedown resets the cooldown of my Swift Strike. Ikuzo! I also flow well beside burst Healers like Uther. His Armor buffs and Divine Shield keep me standing far longer than my own steel could. A steady blade needs a steady hand behind it."
@@ -656,6 +1003,16 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Sky Temple",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": []
+      },
       "voice": [
         "My damage is excellent, and it only grows with anything that sharpens my Attacks or grants me extra resistance while I hunt in Worgen form. Beyond that, give me a pack with strong initiation and team fight presence: they open the windows, and I pick off any Hero caught out of position. Malthael I tolerate gladly, for my Cursed Bullet is excellent with his Last Rites. Perhaps the reaper will have to do."
       ]
@@ -677,6 +1034,18 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry",
+          "Alterac Pass"
+        ],
+        "weaker": []
       },
       "voice": [
         "Like most ranged assassins, I am at my most terrible behind a sturdy frontline... fools who stand between me and the blades and give me reliable peel. And bring me a support, disciple, to keep my Health topped-off, for I shall spend it freely to Life Tap for Mana. Serve me well, and their souls are ours."
@@ -701,6 +1070,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Infernal Shrines",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Haunted Mines",
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "Both my Heroics are follow-ups, and they are devastating when the enemy is already caught. Zeratul's Void Prison, E.T.C.'s Mosh Pit: they hold the prey still, and my arrows do the rest. Hmph. Yet Dragon's Arrow need not wait. I can loose it to begin the engage, and the dragon hunts well beside Diablo's Apocalypse or Blaze's Jet Propulsion.",
         "Like every marksman, I need space to draw my bow. Johanna, Mal'Ganis, Blaze: they create it with ease, and I strike from behind them. A wall of steel, and my aim is true."
@@ -723,6 +1106,21 @@
             "Offlaner"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Haunted Mines",
+          "Infernal Shrines",
+          "Sky Temple"
+        ],
+        "weaker": [
+          "Hanamura Temple"
+        ]
       },
       "voice": [
         "*yips* Packmates who love impassable terrain get good value from Hogger's Loot Hoard! With terrain outlines, like Hanzo with Scatter Arrow, or without them, like Auriel with Detainment Strike. Hogger pile junk, pack bounce prey off it. Muahaha!",
@@ -748,6 +1146,21 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Sky Temple",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ]
+      },
       "voice": [
         "I thrive beside any Hero who keeps me standing: Shielding effects, Armor, or raw instant healing. Tch. Even I need these \"enablers\" to be at my best. Keep me alive, and I will do the rest.",
         "Medivh is one of my finest enablers. He covers my weakness to burst damage while I am under crowd control. But hear me, Raven: do not cast Force of Will during my Evasion. Two defensive Abilities stacked is a waste, and it cripples my survivability. Shield me right after Evasion runs out, so I can reset my cooldowns while protected. Acceptable."
@@ -772,6 +1185,19 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Hanamura Temple"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Garden of Terror",
+          "Sky Temple",
+          "Towers of Doom"
+        ]
+      },
       "voice": [
         "My legs are not swift, mortal; that is my one flaw, and I will not hear it spoken twice. So let Jaina or Fenix slow the vermin, and I will close the gap with Celestial Charge. Better still, let Mal'Ganis or E.T.C. hold them in place: my Charge must land, and a sleeping or stunned wretch is a guaranteed hit. And know this: as a tank I offer little peel, so I require another resistant Hero beside me in the frontline, a Yrel or a Blaze, to cover what I disdain to guard."
       ],
@@ -794,6 +1220,17 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Haunted Mines",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": []
       },
       "voice": [
         "My magic leans heavily on skillshots, friend, so I fight best beside any Hero who can land reliable crowd control on our kill target; hold them still and I'll follow up before they can blink. I'm also rather frail, so I need others to peel for me. Tanks usually meet both needs, though other Hero types can too. I freeze them, you keep them off me. Sound good?"
@@ -819,6 +1256,24 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Blackheart's Bay",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Volskaya Foundry",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Hanamura Temple",
+          "Haunted Mines"
+        ]
+      },
       "voice": [
         "My engage is slow, friend, but when I land it, it lands hard. I pair extremely well with Heroes who follow it up with any kind of area of effect Ability, whether to deal burst damage to the enemy Heroes or to crowd control them. I gather the wicked in one place; you smite them all at once. Akarat wills it.",
         "Without my Heroic Ability ready, I admit my engage is weak. So I greatly benefit from Heroes who help me start the fight, in the 4-man, such as Maiev, and/or from the offlane, for example Leoric with Entomb at Level 10. A shield needs a hammer, friend. Even a grumpy, undead one."
@@ -842,6 +1297,22 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Volskaya Foundry",
+          "Warhead Junction"
+        ],
+        "weaker": []
+      },
       "voice": [
         "Hooley dooley, I'm a squishy little bloke with a low Health pool, mate! So I hide behind a big, strong frontline that keeps the enemy Heroes busy while I lob the fireworks. Tanks and bruisers with reliable crowd-control are my best mates: they lock 'em down so I can set up the takedowns, or they peel the drongos off me when the enemy team comes lookin' for ol' Junkrat. And a support's not optional, too right it's mandatory! I need healin', or damage mitigation like a shield or buffs, 'cause there's no self-sustain anywhere in my whole kit. Just bombs! (laughs)"
       ]
@@ -863,6 +1334,21 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "When the enemy dares to target me in team fights, I require allies who can offer proper peel and healing. A solid frontline with ample crowd-control keeps those lesser beings at bay while I burn them, and Healers who provide a source of Health or damage mitigation ensure I am not immediately picked off. Serve me well, and the Sun shall reward you."
@@ -886,6 +1372,17 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Towers of Doom"
+        ],
+        "weaker": [
+          "Alterac Pass",
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "My power flows through skillshots, minion, so I favour any Hero who can land reliable crowd control on a kill target and hold them still for me to follow up. And yes, this mortal shell is frail... I depend on others to peel for me. Tanks tend to fulfil both needs admirably, though other Hero types may serve as well. All according to my designs."
       ]
@@ -907,6 +1404,20 @@
             "Melee Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "Follow your queen and keep me breathing. When I Ravage onto a target, I need allies who stop the enemy from killing me the instant I land. And when I chain Primal Grasp into Impaling Blades, I expect you to follow up with more crowd-control and burst damage. Do that, and nothing walks away."
@@ -930,6 +1441,19 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Dragon Shire",
+          "Hanamura Temple",
+          "Sky Temple"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Haunted Mines",
+          "Tomb of the Spider Queen"
+        ]
+      },
       "voice": [
         "A monk walks best beside a strong frontline, friend, one that runs swifter with my Movement Speed blessings. Give me allies who can drag or throw an enemy Hero out of position, like Garrosh or E.T.C., and Seven-Sided Strike will finish what they began. Divers also walk my path: together we fall upon any backliner and end them. But hear me. If our team holds too many backliners, I cannot keep them all alive. In that draft, do not choose me. It is fated to fail."
       ]
@@ -952,6 +1476,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Sky Temple",
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "Kneel and serve me well, and you shall share in my justice. Once my Entomb has walled a traitor in, I need loyal subjects who can follow up with a huge amount of burst damage, as Orphea does when she unleashes Eternal Feast and all her Basic Abilities, or who add complementary crowd control, as Stukov does with his Lurking Arm. Together we make the tomb their grave."
       ]
@@ -973,6 +1511,18 @@
             "Healer"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Dragon Shire",
+          "Hanamura Temple",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Sky Temple"
+        ]
       },
       "voice": [
         "Ooh, I do so much better next to friends who can stop burst damage on their own! Big burst is, like, my weak spot, so with them around I can totally handle it. But hey, if the meanies don't even have burst damage in their team comp, then it's no big deal at all!",
@@ -999,6 +1549,17 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Battlefield of Eternity",
+          "Cursed Hollow",
+          "Infernal Shrines"
+        ],
+        "weaker": [
+          "Blackheart's Bay"
+        ]
+      },
       "voice": [
         "Hah! My damage lives and dies by skillshots, so naturally I adore any Hero who can land reliable crowd control on a kill target, then I follow up and finish the demonstration. I'm also rather frail, I admit it, so I need someone to peel for me. Tanks usually handle both jobs, but other Hero types can too. Hold them still and keep them off me; I'll do the rest."
       ],
@@ -1022,6 +1583,18 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Hanamura Temple"
+        ],
+        "weaker": [
+          "Alterac Pass",
+          "Garden of Terror",
+          "Tomb of the Spider Queen"
+        ]
+      },
       "voice": [
         "Doctor's orders: I need a solid Tank on this squad, someone like E.T.C. who can consistently peel multiple enemy Heroes off me while I work. And if you want real value from my Stim Drone, soldier, bring a marksman to stim, like Sgt. Hammer. I patch, the Tank shields, the shooter pulls the trigger. That's teamwork."
       ]
@@ -1043,6 +1616,16 @@
             "Healer"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Battlefield of Eternity",
+          "Cursed Hollow",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": []
       },
       "voice": [
         "Oh yeah, I'm at my best jammin' with the low-mobility Heroes! I crank up the tempo with my Movement Speed so they can stick to their targets way easier, no more gettin' left behind on the beat. Add that I've got 2 powerful Heroic Abilities to drop, and that makes me one of the best dive Healers in the game. Let's dive in together!"
@@ -1066,6 +1649,14 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity"
+        ],
+        "weaker": [
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "Ah, I can hunt alongside almost any mortal you bring into the wilds. But I truly flourish beside friends who love crowd control: Arthas, Jaina or Muradin. They hand out plenty of Slow, and at Level 16 my Unfair Advantage talent feeds on every slowed little weed. Slow prey is the tastiest prey."
       ]
@@ -1087,6 +1678,21 @@
             "Melee Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Hanamura Temple",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "My Umbral Bind drags fugitives to me, several at once, and reliably. Give me Tanks who chain their crowd control onto the convicts I deliver; together we leave no gap to escape through. Assassins with heavy area of effect damage that is easy to dodge will find Umbral Bind most useful: I hold the guilty still, they land the sentence. And bring healers with strong AoE spells to sustain my engage. None shall flee my grasp."
@@ -1110,6 +1716,23 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Haunted Mines",
+          "Infernal Shrines",
+          "Towers of Doom"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Hanamura Temple",
+          "Volskaya Foundry",
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "Mortals are tools, and I choose mine with care. While I lull the enemy into Sleep with my crowd control, a Mage such as Kel'Thuzad follows up and finishes what I began. Some Bruisers, like Sonya, and some Melee Assassins, like Illidan, serve me just as well: they dive on the one Hero I have marked while the rest of the enemy team is Sleeping. All according to plan."
       ]
@@ -1131,6 +1754,18 @@
             "Healer"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Sky Temple"
+        ]
       },
       "voice": [
         "My Innervate restores the strength of any friend who leans heavily on cooldowns or Mana; let them draw upon the wilds through me. And when an ally brings their own reliable crowd control, my Entangling Roots shall follow swiftly, binding the foe for nature's wrath to finish."
@@ -1155,6 +1790,23 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Blackheart's Bay",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Hanamura Temple",
+          "Haunted Mines"
+        ]
+      },
       "voice": [
         "Garrosh... E.T.C.... they tear my prey from its allies. Isolated, it is easier to focus. Then Last Rites executes it. My flaw: I take too long to bring a soul down to Last Rites's threshold. Greymane's Cursed Bullet, or Tychus's The Bigger They Are..., shortens that wait. The end comes sooner.",
         "My damage and my self sustain are bound entirely to Soul Rip. Those who can reduce my Cooldowns serve death well. Ana's Nano Boost makes me an immortal killing machine. Malfurion's Innervate enhances my effectiveness... very often. So shall it be."
@@ -1178,6 +1830,16 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Cursed Hollow",
+          "Sky Temple"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout"
+        ]
+      },
       "voice": [
         "I have seen how this ends: I am a mighty enabler of aggressive, hard-engaging Assassins. My gift makes them Invulnerable for 1.5 seconds, enough to go for the big plays and to escape dangerous situations. Two combinations are written in the stars: the Stitches Gorge into my Portal, or my Ley-line Seal into Diablo's Apocalypse. Checkmate, as I used to say before I was murdered."
       ]
@@ -1199,6 +1861,21 @@
             "Tank"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Hanamura Temple"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ]
       },
       "voice": [
         "Ooh, honest data time: my Basic Abilities aren't the most reliable way to engage enemy Heroes. So I love allies who can initiate for me, like Maiev! Once they start the experiment, Snowball and I follow up with Blizzard. Whee!",
@@ -1225,6 +1902,18 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Infernal Shrines",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "Both of my Heroics are the perfect follow-up, acolyte. Let lesser servants bind the prey first: E.T.C.'s Mosh Pit, Zarya's Graviton Surge, Deckard's Stay Awhile and Listen, my brother Diablo's Apocalypse. Then I fall upon the trapped and they are devastated. My Basic Abilities feast on strong crowd-control as well. Hold them still... and let them suffer. (laughs)"
       ]
@@ -1246,6 +1935,18 @@
             "Tank"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Dragon Shire",
+          "Hanamura Temple"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen"
+        ]
       },
       "voice": [
         "Me Storm Bolt stuns 'em, laddie, but it's the follow-up that cracks the skull! That's why Mages (Li-Ming, for one) are me ideal partners: I land the bolt, they drop a devastatin' burst damage combo on the poor sod. Ha!",
@@ -1270,6 +1971,23 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Dragon Shire",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Hanamura Temple",
+          "Haunted Mines",
+          "Tomb of the Spider Queen"
+        ]
+      },
       "voice": [
         "Mrrgl mrgle! (Murky tiny, not much Health! Murky love any friend that stop the hurting: Blinds make dry-skins miss, Armor make Murky tough like shell, Shields wrap Murky like bubble. Then Murky smash forever! mrgl-hee!)"
       ]
@@ -1291,6 +2009,19 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Dragon Shire",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Sky Temple"
+        ]
       },
       "voice": [
         "The spirits counsel me well: I do not walk into battle alone. Bring a Marksman, such as Sylvanas, so our damage stays steady while my Abilities rest on cooldown. Bring a Tank with crowd control, such as Mal'Ganis... when he holds them still, my Zombie Wall rises to seal their fate. Some Healers also feast on my Wall once it spawns, adding crowd control of their own, as Auriel does with Detainment Strike. Trapped, cursed, finished. <laugh>"
@@ -1315,6 +2046,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Dragon Shire",
+          "Hanamura Temple",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Towers of Doom"
+        ]
+      },
       "voice": [
         "Target in sight. A target is easier to drop when someone else pins it down. Give me Heroes with engage or crowd control, one form or many, and my Snipe finds its mark far more often. Fewer misses, more kill shots confirmed. That's how I like my contracts.",
         "Acknowledged. More importantly: I don't do waveclear. At all. Pair me with Heroes who make up for that, or our team gets nothing done all game. Enemy Minions keep handing the enemy team vision and keep chipping our Structures until they fall. Ugh. Someone else sweeps the lanes; I keep my crosshairs on Heroes, not Minions."
@@ -1338,6 +2083,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Hanamura Temple"
+        ]
+      },
       "voice": [
         "Ugh, fine, I'll admit it: my damage lives and dies on skillshots, so I work well with any Hero that brings reliable crowd control to hold my targets still. I'm also a bit... frail, so I depend on other Heroes to peel for me, especially against melee Assassins. Tanks tend to handle both jobs, though other Hero types can too. Help me out, would you, champion?"
       ]
@@ -1359,6 +2118,21 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Braxis Holdout",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Haunted Mines"
+        ]
       },
       "voice": [
         "Chp Chp Chowuhowha? *I am a small worker: put me behind a strong frontline so I can build safely, and keep supports close who can peel away anyone diving me. Bring allies with reliable hard crowd-control too, because I have none of my own until Level 10 with Null Gate.* Shoo-wee!"
@@ -1382,6 +2156,14 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Dragon Shire",
+          "Hanamura Temple",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": []
+      },
       "voice": [
         "Healers who back a single hunter are worth their fee: ones that empower my damage or wrap me in heavy protection keep me on the mark. Tanks with strong crowd control earn their share too. Pin the target down, and my skillshots land. Simple subtraction."
       ]
@@ -1403,6 +2185,20 @@
             "Offlaner"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Blackheart's Bay",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Towers of Doom"
+        ]
       },
       "voice": [
         "THE FIRELORD BURNS BRIGHTEST WHEN MY MINIONS HOLD THE INSECTS IN PLACE! GIVE ME SERVANTS WITH RELIABLE CROWD CONTROL, SUCH AS E.T.C., AND I SHALL CONSUME WHAT THEY PIN DOWN. AH, A USEFUL SERVANT."
@@ -1426,6 +2222,16 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Dragon Shire",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Towers of Doom"
+        ],
+        "weaker": []
+      },
       "voice": [
         "Ol' Jimmy does his best work with friends who can keep me safe and carve out some space, so I can keep pourin' on the Basic Attacks. Besides tanks with decent peel, Thrall's a fine partner: Earthquake's slow helps me shrug off engages and lets me play free and easy in a fight. Raiders roll."
       ]
@@ -1448,6 +2254,22 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Haunted Mines",
+          "Sky Temple",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Hanamura Temple",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ]
+      },
       "voice": [
         "Bruisers like Sonya and Melee Assassins like Illidan? Now those are fighters I can bet on, gladiator. They get the most out of my whole kit: my Lightning Shield crackles best wrapped around them, my Ancestral Healing keeps them breathing when they dive too deep, and my Bloodlust gives them speed, damage and survivability. Back them, and the smart money's on us. Hah!"
       ]
@@ -1469,6 +2291,26 @@
             "Bruiser"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Dragon Shire"
+        ],
+        "weaker": [
+          "Alterac Pass",
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Hanamura Temple",
+          "Haunted Mines",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Towers of Doom",
+          "Volskaya Foundry",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "Hmph. Misha, Charge! stops my quarry cold. I hunt best beside those who bring more crowd control to the trap, in any order. Johanna groups enemy Heroes for me. Malfurion makes my engage last longer. Hunt as one, and we cannot fail.",
@@ -1493,6 +2335,21 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Sky Temple",
+          "Towers of Doom"
+        ],
+        "weaker": [
+          "Cursed Hollow",
+          "Hanamura Temple",
+          "Tomb of the Spider Queen"
+        ]
+      },
       "voice": [
         "This humble blademaster fights best beside those who make my Images stronger, or who mend my wounds from afar, as Malfurion and Deckard do. With Abathur, brother, the path is clear: the only thing better than Three Blade Style is Six Blade Style. Me, improved. Hmph. I am truly beside myselves."
       ]
@@ -1514,6 +2371,21 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Infernal Shrines"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Garden of Terror",
+          "Hanamura Temple",
+          "Haunted Mines",
+          "Tomb of the Spider Queen",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "Protect the Hammer, ladies! I'm a binary kinda gal: either I'm poundin' 'em flat or I'm gettin' flattened. So I thrive with partners who keep the punks offa me, like E.T.C., Johanna, Lt. Morales and Ana. Hold the line and I'll drop the hammer!"
@@ -1537,6 +2409,17 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Blackheart's Bay",
+          "Garden of Terror",
+          "Infernal Shrines"
+        ],
+        "weaker": [
+          "Hanamura Temple",
+          "Towers of Doom"
+        ]
+      },
       "voice": [
         "When I take Leap as my Heroic Ability, I need a powerful follow-up. Crash down alone and I am just one Barbarian in a crowd of dogs. Give me Heroes who dive in with me and/or pour a lot of burst damage into the same target, and together we break them!",
         "When I take Wrath of the Berserker as my Heroic Ability, survival means damage and damage means survival. The longer I stand, the harder I hit. So bring me any Hero who keeps me alive longer with healing, damage mitigation effects or added mobility, or who can reliably crowd control enemy Heroes. Keep me swinging, friend, and Bul-Kathos will do the rest."
@@ -1559,6 +2442,22 @@
             "Tank"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Cursed Hollow",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Sky Temple",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "Stitches throw Hook, catch playmate! Then friends must hold it quick! Friend with crowd control, like Malfurion with Entangling Roots, lock it in place. Friend with burst damage, like Jaina, smash it fast, before other weaklings help. Good kill! Mmmm!",
@@ -1584,6 +2483,16 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Haunted Mines"
+        ],
+        "weaker": [
+          "Battlefield of Eternity"
+        ]
+      },
       "voice": [
         "Fight close to me, comrade, and you will live. I favour Heroes who teamfight near their allies, not fools who dive out of range of my Healing Pathogen; I can not keep a corpse alive at that distance. And bring someone with some form of Executioner. I apply slows liberally, and they will finish what my infestation began."
       ]
@@ -1605,6 +2514,20 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Haunted Mines",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Hanamura Temple",
+          "Sky Temple"
+        ]
       },
       "voice": [
         "My arrows serve any banner, and my talents bend to whatever war I am dragged into, so almost any team composition will do. Give me allies who pull my enemies together or pin them in place with area of effect crowd control, and I will burst the huddled fools down in confined spaces with Wailing Arrow and Shadow Dagger. I also value those who swiftly finish off enemies left at low Health: my Talent builds either spread damage across many targets, or let my allies eliminate a single priority target through Mind Control. Useful pawns... for now."
@@ -1628,6 +2551,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Braxis Holdout",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Cursed Hollow",
+          "Hanamura Temple"
+        ]
+      },
       "voice": [
         "My Shock Ray must strike true, friend, so I fight best beside E.T.C. or Johanna. Their powerful crowd control holds the enemy still and sets them up for my Abilities. Yet I struggle to finish what I begin. Let Assassins with high mobility walk with me; they shall hunt down the low-Health targets I leave behind. In unity, there is strength."
       ]
@@ -1649,6 +2586,22 @@
             "Melee Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Dragon Shire",
+          "Garden of Terror",
+          "Sky Temple",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Warhead Junction",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Braxis Holdout"
+        ]
       },
       "voice": [
         "(growl) Ruthless Onslaught. I charge. Into the meat. (snarl) Then all meat hits me. Focus. Me. (roar) So allies keep me alive. Shields. Heals. More life. (dark laugh) And allies with hard crowd-control. Follow my charge. Stun the meat. Pin it. Slaughter!"
@@ -1672,6 +2625,24 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Sky Temple",
+          "Towers of Doom",
+          "Warhead Junction",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Tomb of the Spider Queen",
+          "Haunted Mines",
+          "Hanamura Temple"
+        ]
+      },
       "voice": [
         "Erik: We don't need allies to do our job, pal: grabbing all the experience and every Mercenary camp is OUR level! Baleog: So draft Heroes with great pushing potential, or excellent lane presence, who can easily push as 4. Olaf: And we Vikings handle all the soak... then snack time!"
       ]
@@ -1693,6 +2664,21 @@
             "Bruiser"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Cursed Hollow",
+          "Infernal Shrines",
+          "Volskaya Foundry",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Hanamura Temple",
+          "Haunted Mines"
+        ]
       },
       "voice": [
         "My Earthquake shakes the ground and Slows all who stand on it. Friends with strong area of effect Abilities, use it well. The Slow lets your strikes connect on enemy Heroes, like Jaina's Ring of Frost. It holds them for bonus damage, like Fenix's Purification Salvo. And it stops their retreat, so you can engage with powerful buffs for the team, like Rehgar's Bloodlust. The Earth holds them; you finish them. Lok'tar ogar!"
@@ -1716,6 +2702,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Sky Temple",
+          "Towers of Doom",
+          "Volskaya Foundry",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Infernal Shrines",
+          "Tomb of the Spider Queen"
+        ]
+      },
       "voice": [
         "Cheers, love! I'm brilliant alongside Heroes with strong waveclear who also dish out area damage over time. Malfurion's a crackin' pick for me: thanks to how Regrowth works, he can heal me from a long distance while I zip about. Anduin's tip-top too! With my high mobility, I can easily make his Lightbomb hit the opposing backline. Special delivery! (giggles)"
       ]
@@ -1738,6 +2738,19 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Cursed Hollow",
+          "Infernal Shrines",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Sky Temple",
+          "Warhead Junction"
+        ]
+      },
       "voice": [
         "Here's the deal, partner: park somebody in front o' me and I'll dump an incredible amount o' damage into 'em, so I want some strong crowd-control on my team. Heroes who can chain crowd-control or displace enemies on their own? Hell yeah. They lock some jerk down while Minigun does its work. Gimme a frontline o' disruptive Heroes that keep the enemy team from focusin' me safely, and I'll thrive. I spray, they pray."
       ]
@@ -1759,6 +2772,20 @@
             "Tank"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Cursed Hollow",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Hanamura Temple",
+          "Haunted Mines",
+          "Volskaya Foundry"
+        ]
       },
       "voice": [
         "Well met, friends. I stand gladly beside those who dive into the fray, as Kerrigan does; beside those who lack mobility, as Alarak does, for I shall carry the fight to them; and beside those who would strike the enemy relentlessly with Basic Attacks, as Valla does. Together, justice comes swiftly.",
@@ -1784,6 +2811,15 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Dragon Shire",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": []
+      },
       "voice": [
         "Elune favours those who strike first. Let Tanks like Diablo, E.T.C. or Varian open the fight with their initiation Abilities, and my Lunar Flare will finish what they begin with its Stun. When I lay Hunter's Mark upon a foe, its Armor Reduction is a gift to burst-oriented Assassins; let them strike hard and swift. And friends who live by their Basic Attacks shall gain 40% damage from my Trueshot Aura for 5 seconds. As the goddess wills."
       ]
@@ -1805,6 +2841,15 @@
             "Healer"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Infernal Shrines"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "Pay attention, soldier. My healing lands all at once, and I can grant Armor when it counts. That makes me the perfect partner for aggressive melee Heroes who sustain themselves but still need a shield against burst damage. Want even more out of that Armor? Pair me with a sustain Healer, such as Malfurion. Two healers, one wall. Still got it.",
@@ -1829,6 +2874,18 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Sky Temple",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Tomb of the Spider Queen"
+        ]
+      },
       "voice": [
         "Swift and silent works best with friends who bring reliable crowd-control, high burst damage, or both. Garrosh and E.T.C. in particular? Fine by me. They can easily displace an enemy right into my reach, and then I silence them and finish the job. And Abathur is a great pick at my side: he turns me into an even more dangerous roamer, able to kill targets anywhere on the map before they ever leave silence. Watch. Your. Back."
       ]
@@ -1850,6 +2907,15 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Volskaya Foundry"
+        ],
+        "weaker": []
       },
       "voice": [
         "I hunt best when something stands between me and my prey. Large, Healthy Tanks suit me well: they draw the enemy's attention away from me, and often bring their own crowd control I can follow up on. Otherwise, any friend who can protect me is welcome. Shielding effects matter most; my Health pool is limited, and discipline does not stop a blade."
@@ -1877,6 +2943,23 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Hanamura Temple",
+          "Towers of Doom",
+          "Volskaya Foundry",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Infernal Shrines",
+          "Sky Temple"
+        ]
+      },
       "voice": [
         "When I take up the Taunt Build, I want allies who strike the moment my challenge ends. Crowd control to follow up: Malfurion can land a Root just a moment before my Taunt is going to expire. Burst damage to finish: Jaina gets full damage from her Blizzard while they are held. I bind them. You break them. Stand together.",
         "My Colossus Smash Build serves a team that has crowd control but lacks burst damage to follow up. Your allies pin the foe; I deliver the burst they lack. I bring down the blade.",
@@ -1902,6 +2985,20 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Infernal Shrines",
+          "Towers of Doom"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Hanamura Temple",
+          "Haunted Mines",
+          "Sky Temple"
+        ]
+      },
       "voice": [
         "Champions who carve out space for me, like Johanna, or who revel in long, drawn-out team fights, like Sonya, serve my crusade well. I can keep pouring the Light into them for as long as the slaughter lasts. Be grateful.",
         "My Light flows in great, raw torrents of healing, acolyte, and it pairs best with sturdy hides. Give me Heroes with baseline Armor, like Garrosh, or with Armor at high uptime, notably Cassia, and every drop mends far more. (laughs) Efficient, isn't it?"
@@ -1924,6 +3021,20 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Dragon Shire",
+          "Infernal Shrines",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Hanamura Temple",
+          "Sky Temple"
+        ]
       }
     },
     {
@@ -1943,6 +3054,22 @@
             "Offlaner"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Tomb of the Spider Queen"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Haunted Mines",
+          "Hanamura Temple"
+        ]
       },
       "voice": [
         "Hmm... I have no means of escape, so I favour allies who can shield me when the burst damage and crowd control come for me, like the mage Medivh. And when my Bone Prison holds a victim in place, I expect a proper follow-up: Tyrande's Lunar Flare, Falstad's Hinterland Blast, or Li-Ming with any of her Abilities. I trap them... they finish the job. The Balance, as ever, is restored."
@@ -1965,6 +3092,18 @@
             "Offlaner"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Dragon Shire",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Haunted Mines"
+        ],
+        "weaker": [
+          "Hanamura Temple"
+        ]
       },
       "voice": [
         "Where a Tank's engage is weak, friend, I will find the flank and force the fight with them, in the Light's name. And where a Tank cannot peel, I will stand guard over our backline against any aggressive enemy Hero who dares to reach it!",
@@ -1991,6 +3130,21 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Sky Temple",
+          "Towers of Doom",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Hanamura Temple"
+        ]
+      },
       "voice": [
         "I have no wings, no burrow, no escape. My lack of mobility leaves me exposed, so one or two Tanks must stand before me as a strong frontline, my shield of flesh. Minions with reliable crowd-control are better still: they pin the fools in place, and my Devouring Maw swallows them whole. A devastating combo. For the Swarm!"
       ]
@@ -2012,6 +3166,19 @@
             "Support"
           ]
         }
+      },
+      "maps": {
+        "stronger": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Hanamura Temple",
+          "Haunted Mines"
+        ],
+        "weaker": [
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Warhead Junction"
+        ]
       },
       "voice": [
         "My Shields are strong, comrade, and I share them. Heroes who suffer against burst damage want me close: most Marksmen, Valla above all, and sustain Healers like Malfurion. Enemy bursts, I absorb. You keep shooting. You keep healing.",
@@ -2037,6 +3204,18 @@
           ]
         }
       },
+      "maps": {
+        "stronger": [
+          "Cursed Hollow",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Towers of Doom"
+        ],
+        "weaker": [
+          "Braxis Holdout",
+          "Tomb of the Spider Queen"
+        ]
+      },
       "voice": [
         "I move swiftly and my blade deals burst damage; I favor allies who can follow my dives. Otherwise, my Void Prison holds the enemy in place, so I pair well with allies whose strong Heroic Abilities need setup. Shadow, guide our blows."
       ]
@@ -2058,6 +3237,10 @@
             "Ranged Assassin"
           ]
         }
+      },
+      "maps": {
+        "stronger": [],
+        "weaker": []
       },
       "voice": [
         "Zul'jin fight best when big bruddahs stand in front as a strong frontline, and when Healers keep him alive while he bleed his own Health for power. Uther and Tyrael be da best: stack Divine Shield or Sanctification on top of Taz'dingo! and nobody can stop Zul'jin. Phenomenal killing, heh heh!"

@@ -41,6 +41,7 @@ const renderGraph = (currentHero: Hero = hero) =>
     <TeamGraph
       slots={[currentHero, null, null, null, null]}
       mode="quick_match"
+      map={null}
       score={null}
       links={[]}
       suggestions={suggestions}
@@ -58,6 +59,7 @@ const renderList = (currentHero: Hero = hero) =>
     <TeamList
       slots={[currentHero, null, null, null, null]}
       mode="quick_match"
+      map={null}
       links={[]}
       suggestions={suggestions}
       heroBySlug={{ [currentHero.slug]: currentHero }}

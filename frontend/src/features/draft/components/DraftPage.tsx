@@ -17,6 +17,7 @@ export default function DraftPage() {
     setMap,
     ranked,
     choosingMap,
+    activeMap,
     team,
     pickerSlot,
     setPickerSlot,
@@ -71,6 +72,7 @@ export default function DraftPage() {
               <TeamList
                 slots={slots}
                 mode={mode}
+                map={activeMap}
                 links={current?.links ?? []}
                 suggestions={suggestions}
                 heroBySlug={heroBySlug}
@@ -82,6 +84,7 @@ export default function DraftPage() {
               <TeamGraph
                 slots={slots}
                 mode={mode}
+                map={activeMap}
                 score={current?.score ?? null}
                 links={current?.links ?? []}
                 suggestions={suggestions}
@@ -102,6 +105,7 @@ export default function DraftPage() {
           team={team}
           replacing={slots[pickerSlot]}
           mode={mode}
+          map={activeMap}
           heroes={heroes}
           recommended={suggestions[pickerSlot]}
           onPreview={(c) => setPreview(c && { slot: pickerSlot, candidate: c })}

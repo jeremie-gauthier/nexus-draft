@@ -28,6 +28,7 @@ const heroes: Hero[] = guides
     // Stronger maps minus weaker maps: a map-agnostic tie-breaker.
     map_score: g.maps.stronger.length - g.maps.weaker.length,
     ranks: {},
+    maps: { stronger: g.maps.stronger, weaker: g.maps.weaker },
     voice: g.synergies_and_counters.synergies.immersive_text,
     audio: existsSync(new URL(`../public/voices/${g.slug}.mp3`, import.meta.url)) || undefined,
   }))

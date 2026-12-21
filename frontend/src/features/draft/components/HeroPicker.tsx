@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ROLES, portrait, roleIcon, type Hero, type Mode } from '@/features/heroes'
+import { mapVerdict, MapVerdictOverlay, verdictLabel } from '@/features/maps'
 import { signed } from '@/shared/utils/format'
 import { engine } from '../api/recommendations'
 import type { Candidate } from '../types/model'
@@ -10,6 +11,8 @@ type Props = {
   /** Hero whose slot is being changed; null for an empty slot. */
   replacing: Hero | null
   mode: Mode
+  /** Chosen map (ranked only): heroes strong or weak on it are marked. */
+  map: string | null
   heroes: Hero[]
   /** The slot's suggestion bubbles, shown first. */
   recommended: Candidate[]
@@ -20,7 +23,17 @@ type Props = {
 
 const TIERS = 'SABCD'
 
-export default function HeroPicker({ team, replacing, mode, heroes, recommended, onPreview, onPick, onClose }: Props) {
+export default function HeroPicker({
+  team,
+  replacing,
+  mode,
+  map,
+  heroes,
+  recommended,
+  onPreview,
+  onPick,
+  onClose,
+}: Props) {
   const [query, setQuery] = useState('')
   const picked = team.filter(Boolean)
   // Not memoized: scoring 91 heroes takes well under a millisecond.
@@ -56,16 +69,18 @@ export default function HeroPicker({ team, replacing, mode, heroes, recommended,
   const chip = (h: Hero) => {
     const c = bySlug[h.slug]
     const tier = h.ranks[mode]?.tier
+    const verdict = mapVerdict(h, map)
     return (
       <button
         key={h.slug}
         className={`chip${recoSlugs.has(h.slug) ? ' reco' : ''}`}
-        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}`}
+        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}`}
         onMouseEnter={() => c && onPreview(c)}
         onFocus={() => c && onPreview(c)}
         onClick={() => onPick(h.slug)}
       >
         <img src={portrait(h.slug)} alt="" />
+        {verdict && <MapVerdictOverlay verdict={verdict} className="on-chip" />}
         {tier && (
           <span className={`tier-seal t-${tier}`}>
             <span>{tier}</span>
