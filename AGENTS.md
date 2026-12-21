@@ -21,7 +21,7 @@ The pre-commit hook runs `npm run check` when frontend files are staged. `npm ci
 - Keep scoring and recommendations in `src/features/draft/utils/engine.ts`; `features/draft/api/recommendations.ts` creates the engine from `features/heroes/api/hots.ts`.
 - Never hand-edit `src/features/heroes/api/hots.json`. After changes to root `data/heroes/`, `data/tier-lists.json`, or `frontend/public/voices/`, run `npm run build-data`. `scripts/build-data.ts` regenerates it and derives `Hero.audio` from MP3 presence.
 - Features expose their public API through `features/<name>/index.ts`. Cross-feature imports must use that entry point; `shared/` and features must never import `app/`.
-- Use `src/features/heroes/utils/assets.ts` for portrait, role, and voice URLs. Vite uses `/` in dev but `/nexus-draft/` for builds; `roleKey()` also maps Offlaner to `bruiser`.
+- Use `src/features/heroes/utils/assets.ts` for portrait, role, and voice URLs, and `src/features/maps/utils/assets.ts` for map art (`public/maps/`). Vite uses `/` in dev but `/nexus-draft/` for builds; `roleKey()` also maps Offlaner to `bruiser`.
 
 ## Test and repository quirks
 

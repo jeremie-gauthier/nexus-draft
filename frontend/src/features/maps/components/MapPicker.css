@@ -1,0 +1,123 @@
+.map-picker {
+  margin-top: 28px;
+}
+.map-picker h2 {
+  margin: 0 0 14px;
+  text-align: center;
+  font:
+    400 30px/1.2 'Marcellus',
+    serif;
+  color: var(--gold);
+}
+.map-picker input {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 18px;
+  padding: 8px 14px;
+  font: inherit;
+  color: inherit;
+  background: var(--abyss);
+  border: 1px solid #ffffff2a;
+  border-radius: 999px;
+}
+.map-picker .empty {
+  text-align: center;
+  color: var(--muted);
+}
+.map-picker .tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* An illustrated tile: art on ::before (so it can zoom), darkened at the bottom by ::after for the name. */
+.map-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 1px 2px #000a;
+  background: var(--panel);
+  border: 1px solid #ffffff22;
+  border-radius: 12px;
+}
+.map-tile::before,
+.map-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+/* Révélation: the art rests muted, then comes alive and slowly zooms under the pointer. */
+.map-tile::before {
+  background: var(--art) center / cover;
+  filter: saturate(0.45) brightness(0.7);
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.4s;
+}
+.map-tile:hover::before,
+.map-tile:focus-visible::before {
+  filter: none;
+  transform: scale(1.08);
+}
+.map-tile::after {
+  background: linear-gradient(180deg, transparent 30%, #000c 100%);
+}
+.map-tile small {
+  font-weight: 500;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* Phone: full-width banners in the art's own 566×168 shape, the title and search stuck on top. */
+@media (max-width: 640px) {
+  .map-picker {
+    margin: 14px -16px 0;
+  }
+  .map-picker .bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 6px 16px 12px;
+    background: #0d0f2ecc;
+    backdrop-filter: blur(10px);
+  }
+  .map-picker h2 {
+    font-size: 22px;
+    text-align: left;
+    margin-bottom: 8px;
+  }
+  .map-picker input {
+    max-width: none;
+    margin: 0;
+  }
+  .map-picker .tiles {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 0 16px;
+  }
+  .map-tile {
+    aspect-ratio: 566 / 168;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-tile::before {
+    transition: none;
+  }
+  .map-tile:hover::before,
+  .map-tile:focus-visible::before {
+    transform: none;
+  }
+}

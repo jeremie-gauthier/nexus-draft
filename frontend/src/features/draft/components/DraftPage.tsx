@@ -1,4 +1,5 @@
 import { heroes, MODES, type Mode } from '@/features/heroes'
+import { MapBanner, MapPicker } from '@/features/maps'
 import { Summon, Vortex } from '@/shared/components/nexus'
 import { useDraft } from '../hooks/useDraft'
 import { REQUIRED_ROLE_LABELS } from '../utils/engine'
@@ -12,6 +13,10 @@ export default function DraftPage() {
   const {
     mode,
     setMode,
+    map,
+    setMap,
+    ranked,
+    choosingMap,
     team,
     pickerSlot,
     setPickerSlot,
@@ -27,7 +32,7 @@ export default function DraftPage() {
   } = useDraft()
 
   return (
-    <div className={pickerSlot === null ? 'app' : 'app picker-open'}>
+    <div className={pickerSlot === null || choosingMap ? 'app' : 'app picker-open'}>
       <main>
         <header>
           <h1>Nexus Draft</h1>
@@ -45,47 +50,54 @@ export default function DraftPage() {
           </div>
         </header>
 
-        <p className="status">
-          <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
-          {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
-          {narrow && current && (
-            <span className="score">
-              <span aria-hidden="true">score</span>
-              <span className="sr-only">score d'équipe</span>
-              <strong>{current.score}</strong>
-            </span>
-          )}
-        </p>
-
-        {narrow ? (
-          <TeamList
-            slots={slots}
-            mode={mode}
-            links={current?.links ?? []}
-            suggestions={suggestions}
-            heroBySlug={heroBySlug}
-            onApply={put}
-            onOpen={setPickerSlot}
-            onRemove={(slot) => put(slot, '')}
-          />
+        {choosingMap ? (
+          <MapPicker onPick={setMap} />
         ) : (
-          <TeamGraph
-            slots={slots}
-            mode={mode}
-            score={current?.score ?? null}
-            links={current?.links ?? []}
-            suggestions={suggestions}
-            preview={preview}
-            heroBySlug={heroBySlug}
-            onPreview={setPreview}
-            onApply={put}
-            onOpen={setPickerSlot}
-            onRemove={(slot) => put(slot, '')}
-          />
+          <>
+            {ranked && map && <MapBanner slug={map} onChange={() => setMap(null)} />}
+            <p className="status">
+              <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
+              {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
+              {narrow && current && (
+                <span className="score">
+                  <span aria-hidden="true">score</span>
+                  <span className="sr-only">score d'équipe</span>
+                  <strong>{current.score}</strong>
+                </span>
+              )}
+            </p>
+
+            {narrow ? (
+              <TeamList
+                slots={slots}
+                mode={mode}
+                links={current?.links ?? []}
+                suggestions={suggestions}
+                heroBySlug={heroBySlug}
+                onApply={put}
+                onOpen={setPickerSlot}
+                onRemove={(slot) => put(slot, '')}
+              />
+            ) : (
+              <TeamGraph
+                slots={slots}
+                mode={mode}
+                score={current?.score ?? null}
+                links={current?.links ?? []}
+                suggestions={suggestions}
+                preview={preview}
+                heroBySlug={heroBySlug}
+                onPreview={setPreview}
+                onApply={put}
+                onOpen={setPickerSlot}
+                onRemove={(slot) => put(slot, '')}
+              />
+            )}
+          </>
         )}
       </main>
 
-      {pickerSlot !== null && (
+      {pickerSlot !== null && !choosingMap && (
         <HeroPicker
           team={team}
           replacing={slots[pickerSlot]}
