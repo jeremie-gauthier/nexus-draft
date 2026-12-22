@@ -22,13 +22,20 @@ describe('maps', () => {
   })
 
   it('shows the chosen map with a way to change it', () => {
-    const html = renderToStaticMarkup(<MapBanner slug="sky-temple" onChange={() => {}} />)
+    const html = renderToStaticMarkup(<MapBanner slug="sky-temple" onPick={() => {}} />)
     expect(html).toContain('Sky Temple')
     expect(html).toContain('Changer')
+    expect(html).toMatch(/^<button class="map-banner"/)
+  })
+
+  it('marks the map in play among the tiles', () => {
+    const html = renderToStaticMarkup(<MapPicker current="sky-temple" onPick={() => {}} />)
+    expect(html.match(/aria-current="true"/g)).toHaveLength(1)
+    expect(html).toMatch(/aria-current="true"[^>]*>Sky Temple/)
   })
 
   it('explains the strong and weak marks', () => {
-    const html = renderToStaticMarkup(<MapBanner slug="sky-temple" onChange={() => {}} />)
+    const html = renderToStaticMarkup(<MapBanner slug="sky-temple" onPick={() => {}} />)
     expect(html).toContain('Fort')
     expect(html).toContain('flow weak')
   })
