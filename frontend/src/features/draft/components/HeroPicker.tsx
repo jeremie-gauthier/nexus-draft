@@ -9,7 +9,7 @@ import {
   type Hero,
   type Mode,
 } from '@/features/heroes'
-import { mapVerdict, MapVerdictOverlay, verdictLabel } from '@/features/maps'
+import { mapVerdict, verdictLabel } from '@/features/maps'
 import { signed } from '@/shared/utils/format'
 import { engine } from '../api/recommendations'
 import type { Candidate } from '../types/model'
@@ -20,7 +20,7 @@ type Props = {
   /** Hero whose slot is being changed; null for an empty slot. */
   replacing: Hero | null
   mode: Mode
-  /** Chosen map (ranked only): heroes strong or weak on it are marked. */
+  /** Chosen map (ranked only): labels say which heroes are strong or weak on it. */
   map: string | null
   heroes: Hero[]
   /** The slot's suggestion bubbles, shown first. */
@@ -90,7 +90,6 @@ export default function HeroPicker({
         onClick={() => onPick(h.slug)}
       >
         <img src={portrait(h.slug)} alt="" />
-        {verdict && <MapVerdictOverlay verdict={verdict} className="on-chip" />}
         {h.waveclear && <WaveclearBadge />}
         {tier && (
           <span className={`tier-seal t-${tier}`}>

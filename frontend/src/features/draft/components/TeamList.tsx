@@ -1,5 +1,5 @@
 import { portrait, roleIcon, RoleFrame, WaveclearBadge, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
-import { mapVerdict, MapVerdictOverlay, verdictLabel } from '@/features/maps'
+import { mapVerdict, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, hasVoiceAudio, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import { signed } from '@/shared/utils/format'
@@ -12,7 +12,7 @@ const R = 52
 type Props = {
   slots: (Hero | null)[]
   mode: Mode
-  /** Chosen map (ranked only): heroes strong or weak on it are marked. */
+  /** Chosen map (ranked only): labels say which heroes are strong or weak on it. */
   map: string | null
   links: Link[]
   /** Suggested replacements per slot. */
@@ -75,7 +75,6 @@ export default function TeamList({
                 <span className="disc">
                   {/* Keyed by hero so the arrival plays when the hero changes. */}
                   {hero && <img key={hero.slug} className="portrait arrive" src={portrait(hero.slug)} alt="" />}
-                  {verdict && <MapVerdictOverlay verdict={verdict} />}
                   <svg className="art" viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} aria-hidden="true">
                     {hero ? (
                       <>
@@ -160,7 +159,6 @@ export default function TeamList({
                         }}
                       >
                         <img className="portrait" src={portrait(c.slug)} alt="" />
-                        {cVerdict && <MapVerdictOverlay verdict={cVerdict} />}
                         {role && <img className="role" src={roleIcon(role)} alt="" />}
                         {heroBySlug[c.slug]?.waveclear && <WaveclearBadge />}
                         <span className="gain">{signed(c.gain)}</span>

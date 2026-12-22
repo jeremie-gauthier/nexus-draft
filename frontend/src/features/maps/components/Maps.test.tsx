@@ -5,7 +5,6 @@ import { MAPS } from '../api/maps'
 import { mapVerdict } from '../utils/verdict'
 import MapBanner from './MapBanner'
 import MapPicker from './MapPicker'
-import { MapVerdictMark, MapVerdictOverlay } from './MapVerdictMark'
 
 describe('maps', () => {
   it('has the art of every map in public/maps', () => {
@@ -33,12 +32,6 @@ describe('maps', () => {
     expect(html.match(/aria-current="true"/g)).toHaveLength(1)
     expect(html).toMatch(/aria-current="true"[^>]*>Sky Temple/)
   })
-
-  it('explains the strong and weak marks', () => {
-    const html = renderToStaticMarkup(<MapBanner slug="sky-temple" onPick={() => {}} />)
-    expect(html).toContain('Fort')
-    expect(html).toContain('flow weak')
-  })
 })
 
 describe('map verdicts', () => {
@@ -62,16 +55,5 @@ describe('map verdicts', () => {
     const names = new Set(MAPS.map((m) => m.name))
     const named = hotsData.heroes.flatMap((h) => (h.maps?.stronger ?? []).concat(h.maps?.weaker ?? []))
     expect(named.filter((n) => !names.has(n))).toEqual([])
-  })
-
-  it('draws a band of light clipped to the portrait, in SVG and over an <img>', () => {
-    const svg = renderToStaticMarkup(
-      <svg>
-        <MapVerdictMark verdict="strong" at={[0, 0]} r={50} />
-      </svg>,
-    )
-    expect(svg).toContain('url(#verdict-flow-strong)')
-    expect(svg).toMatch(/<clipPath id="([^"]+)">.*clip-path="url\(#\1\)"/)
-    expect(renderToStaticMarkup(<MapVerdictOverlay verdict="weak" />)).toContain('flow weak')
   })
 })
