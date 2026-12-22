@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maquette · repérer le waveclear</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --abyss: #0d0f2e;
+        --arcane: #7b5cff;
+        --nexus: #36d6ff;
+        --gold: #e8c46a;
+        --ember: #ff9a4d;
+        --text: #eae6ff;
+        --muted: #9a96c8;
+        --line: #36d6ff33;
+        /* The waveclear colour: sea spray, told apart from Tank blue and A-tier cyan by its shape. */
+        --tide: #a9ecff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+        color: var(--text);
+        font:
+          500 16px/1.5 'Barlow Semi Condensed',
+          sans-serif;
+        background:
+          radial-gradient(ellipse 80% 50% at 50% -10%, #3a2a9a 0%, transparent 60%),
+          radial-gradient(ellipse 60% 40% at 100% 100%, #0f3a6b 0%, transparent 70%), var(--abyss);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .page {
+        max-width: 1180px;
+        margin: auto;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font:
+          400 34px/1.1 Marcellus,
+          serif;
+        color: var(--gold);
+      }
+      .intro {
+        margin: 0 0 14px;
+        color: var(--muted);
+        max-width: 70ch;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        color: var(--muted);
+      }
+      .controls button {
+        background: #070920cc;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 14px;
+        color: var(--muted);
+      }
+      .controls button[aria-pressed='true'] {
+        color: #fff;
+        font-weight: 700;
+        border-color: var(--nexus);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 420px;
+        gap: 20px;
+        align-items: start;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #0a0c26aa;
+        overflow: hidden;
+      }
+      .notes {
+        margin-top: 20px;
+        border: 1px solid #ffffff18;
+        border-radius: 16px;
+        background: #10132199;
+        padding: 16px 18px;
+      }
+      .notes h2 {
+        margin: 0 0 6px;
+        font:
+          400 22px/1.2 Marcellus,
+          serif;
+      }
+      .notes h3 {
+        margin: 14px 0 2px;
+        font-size: 17px;
+      }
+      .notes ul {
+        margin: 2px 0 0;
+        padding-left: 18px;
+      }
+      .plus {
+        color: #7ee8b0;
+      }
+      .minus {
+        color: #ff9ab0;
+      }
+
+      /* Status bar: the role seals of the app, then the new waveclear seal (design B). */
+      .status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 22px;
+        padding: 22px 20px 16px;
+        border-bottom: 1px solid #ffffff10;
+      }
+      .seal {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        font-size: 14px;
+        line-height: 1;
+      }
+      .seal:not(.on) {
+        color: var(--muted);
+      }
+      .role-gem {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        rotate: 45deg;
+        border-radius: 5px;
+        border: 2px solid #d9ccff44;
+        background: var(--abyss);
+        transition:
+          background 0.3s,
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .role-gem .icon {
+        width: 22px;
+        height: 22px;
+        rotate: -45deg;
+        background: #d9ccff44;
+        mask: center / contain no-repeat;
+      }
+      .on .role-gem {
+        border-color: transparent;
+        background: currentColor;
+        box-shadow: 0 0 12px color-mix(in srgb, currentColor 70%, transparent);
+      }
+      .on .role-gem .icon {
+        background: var(--abyss);
+      }
+      .tank {
+        color: #5fb8ff;
+      }
+      .offlaner {
+        color: var(--ember);
+      }
+      .healer {
+        color: #5fe3b0;
+      }
+      .ranged-assassin {
+        color: #c08bff;
+      }
+      .divider {
+        align-self: stretch;
+        width: 1px;
+        background: #ffffff1a;
+      }
+
+      /* B: a socket of the same shape that fills with water, half per waveclear hero. */
+      .wave-seal {
+        --level: 0%;
+      }
+      .wave-seal.half {
+        --level: 50%;
+        color: var(--text);
+      }
+      .wave-seal.full {
+        --level: 100%;
+        color: var(--tide);
+      }
+      .tide-glow,
+      .tide-gem .inner,
+      .tide-gem .water {
+        display: block;
+      }
+      .tide-gem {
+        display: block;
+        position: relative;
+        width: 45px;
+        height: 45px;
+        margin: -6.5px 0;
+        clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+        background: #d9ccff44;
+        transition: background 0.3s;
+      }
+      .full .tide-gem {
+        background: var(--tide);
+      }
+      .full .tide-glow {
+        filter: drop-shadow(0 0 8px color-mix(in srgb, var(--tide) 70%, transparent));
+      }
+      .tide-gem .inner {
+        position: absolute;
+        inset: 3px;
+        clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+        background: var(--abyss);
+        overflow: hidden;
+      }
+      .tide-gem .water {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: var(--level);
+        background: linear-gradient(180deg, #a9ecffdd, #4fb6e0dd);
+        transition: height 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+      }
+      /* The water surface: a wave line drifting sideways. */
+      .tide-gem .water::before {
+        content: '';
+        position: absolute;
+        left: -20px;
+        right: -20px;
+        top: -4px;
+        height: 6px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6'%3E%3Cpath d='M0 3c5 0 5-3 10-3s5 3 10 3v3H0z' fill='%23a9ecff'/%3E%3C/svg%3E")
+          repeat-x;
+        animation: drift 2.4s linear infinite;
+      }
+      @keyframes drift {
+        to {
+          translate: 20px 0;
+        }
+      }
+      .tide-gem svg {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 22px;
+        height: 22px;
+        color: #d9ccff66;
+      }
+      .half .tide-gem svg {
+        color: #fff;
+      }
+      .full .tide-gem svg {
+        color: var(--abyss);
+      }
+      .wave-seal b {
+        font-weight: 700;
+      }
+
+      /* Team: five round slots, as in the graph's hero nodes. */
+      .team {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 22px;
+        padding: 34px 20px 38px;
+      }
+      .slot {
+        position: relative;
+        width: 96px;
+        padding: 0;
+        background: none;
+        border: 0;
+        text-align: center;
+      }
+      .slot .portrait {
+        position: relative;
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 6px;
+      }
+      .slot img {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 3px solid #ffffff33;
+        display: block;
+      }
+      .slot.empty .portrait {
+        border-radius: 50%;
+        border: 2px dashed #ffffff30;
+      }
+      .slot.empty span {
+        color: var(--muted);
+      }
+      .team-help {
+        margin: -24px 0 18px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* A: the wave badge, top left of the portrait, facing the tier seal. */
+      .wave-mark {
+        position: absolute;
+        display: none;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--abyss);
+        color: var(--tide);
+        border: 1.5px solid var(--tide);
+        box-shadow: 0 0 6px color-mix(in srgb, var(--tide) 55%, transparent);
+      }
+      .wave-mark svg {
+        width: 14px;
+        height: 14px;
+      }
+      [data-mark='corner'] .wc .wave-mark {
+        display: grid;
+      }
+      .chip .wave-mark {
+        top: 1px;
+        left: 6px;
+      }
+      .slot .wave-mark {
+        top: 0;
+        left: 2px;
+        width: 26px;
+        height: 26px;
+      }
+      .slot .wave-mark svg {
+        width: 18px;
+        height: 18px;
+      }
+      /* D: a spray-coloured ring instead of the badge. */
+      [data-mark='ring'] .wc img {
+        border-color: var(--tide);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--tide) 60%, transparent);
+      }
+
+      /* Picker, as in the app's side panel (static here). */
+      .picker {
+        background: linear-gradient(180deg, #1d2266, var(--abyss));
+        max-height: 760px;
+        display: flex;
+        flex-direction: column;
+      }
+      .picker .head {
+        padding: 18px 22px 14px;
+        border-bottom: 1px solid #ffffff14;
+      }
+      .picker h2 {
+        font:
+          400 24px Marcellus,
+          serif;
+        margin: 0;
+      }
+      .search {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 14px;
+        font: inherit;
+        color: inherit;
+        background: var(--abyss);
+        border: 1px solid #ffffff2a;
+        border-radius: 999px;
+      }
+      /* C: the filter toggle. */
+      .filter {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px 6px 10px;
+        border-radius: 999px;
+        border: 1px solid #ffffff2a;
+        background: var(--abyss);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      [data-filter='on'] .filter {
+        display: flex;
+      }
+      .filter svg {
+        width: 18px;
+        height: 18px;
+      }
+      .filter[aria-pressed='true'] {
+        color: var(--abyss);
+        background: var(--tide);
+        border-color: var(--tide);
+        font-weight: 700;
+      }
+      .picker .body {
+        overflow-y: auto;
+        padding: 4px 22px 28px;
+      }
+      .picker h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font:
+          600 17px 'Barlow Semi Condensed',
+          sans-serif;
+        margin: 18px 0 10px;
+      }
+      .picker h3 img {
+        width: 30px;
+        height: 30px;
+      }
+      .picker h3 small {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .chips {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+        gap: 8px 6px;
+      }
+      .chip {
+        position: relative;
+        min-width: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        text-align: center;
+        font-size: 13px;
+      }
+      .chip img {
+        display: block;
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 3px;
+        border-radius: 50%;
+        border: 2px solid #ffffff22;
+        transition: border-color 0.15s;
+      }
+      .chip:hover img,
+      .chip:focus-visible img {
+        border-color: var(--gold);
+      }
+      .chip .n {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tier-seal {
+        position: absolute;
+        top: 2px;
+        right: 8px;
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        rotate: 45deg;
+        border-radius: 3px;
+        border: 2px solid currentColor;
+        background: var(--abyss);
+        color: #bdb8e8;
+        box-shadow: 0 0 5px color-mix(in srgb, currentColor 60%, transparent);
+      }
+      .tier-seal span {
+        rotate: -45deg;
+        font:
+          400 13px/1 Marcellus,
+          serif;
+      }
+      .t-S {
+        color: var(--gold);
+      }
+      .t-A {
+        color: var(--nexus);
+      }
+      .t-C,
+      .t-D {
+        color: #a98bbd;
+      }
+      .g {
+        position: absolute;
+        top: 40px;
+        left: 50%;
+        translate: -50% 0;
+        padding: 0 6px;
+        border-radius: 8px;
+        font:
+          700 12px/16px 'Barlow Semi Condensed',
+          sans-serif;
+        color: var(--abyss);
+        background: var(--ember);
+      }
+      .g.flat {
+        background: #3a3f7a;
+        color: var(--muted);
+      }
+
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tide-gem .water,
+        .tide-gem .water::before {
+          animation: none;
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="page" data-mark="corner" data-filter="on">
+      <h1>Repérer le waveclear</h1>
+      <p class="intro">
+        Draft classé, données réelles : 43 héros ont un bon waveclear. Clique un héros du sélecteur pour l'ajouter à
+        l'équipe, clique un portrait de l'équipe pour le retirer. La gemme des vagues se remplit à moitié par héros, et
+        elle est pleine à deux, comme le score.
+      </p>
+
+      <div class="controls" role="group" aria-label="Marque sur le portrait">
+        <span>Marque sur le portrait</span>
+        <button data-mark="corner" aria-pressed="true">A · Badge vague</button>
+        <button data-mark="ring" aria-pressed="false">D · Liseré</button>
+        <button data-mark="none" aria-pressed="false">Aucune</button>
+      </div>
+      <div class="controls" role="group" aria-label="Filtre du sélecteur">
+        <span>Filtre du sélecteur</span>
+        <button data-filter="on" aria-pressed="true">C · Affiché</button>
+        <button data-filter="off" aria-pressed="false">Masqué</button>
+      </div>
+
+      <div class="layout">
+        <div>
+          <section class="panel" aria-label="Équipe">
+            <div class="status">
+              <div class="seals" id="roles" style="display: flex; gap: 22px"></div>
+              <span class="divider" aria-hidden="true"></span>
+              <span class="seal wave-seal" id="wave" role="img">
+                <span class="tide-glow">
+                  <span class="tide-gem">
+                    <span class="inner"><span class="water"></span></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wave-glyph" /></svg>
+                  </span>
+                </span>
+                <span>Vagues <b id="wave-count">0/2</b></span>
+              </span>
+            </div>
+            <div class="team" id="team"></div>
+            <p class="team-help">Un clic sur un portrait le retire de l'équipe.</p>
+          </section>
+          <section class="notes">
+            <h2>Ce qu'il faut regarder</h2>
+            <h3>A · Badge vague sur le portrait</h3>
+            <ul>
+              <li class="plus">Se lit partout : sélecteur, équipe, suggestions. Il fait face au sceau de tier.</li>
+              <li class="minus">Une marque de plus sur des vignettes de 58 px déjà chargées (tier, gain, carte).</li>
+            </ul>
+            <h3>B · Gemme des vagues</h3>
+            <ul>
+              <li class="plus">
+                Montre le besoin de l'équipe avec le même vocabulaire que les rôles, et colle au score.
+              </li>
+              <li class="minus">Ne dit pas qui apporte le waveclear : à combiner avec A ou D.</li>
+            </ul>
+            <h3>C · Filtre du sélecteur</h3>
+            <ul>
+              <li class="plus">Quand la gemme est vide, les 43 héros sont à un clic.</li>
+              <li class="minus">N'existe que dans le sélecteur.</li>
+            </ul>
+            <h3>D · Liseré</h3>
+            <ul>
+              <li class="plus">Aucune icône en plus.</li>
+              <li class="minus">
+                L'info ne passe que par la couleur, et le liseré se confond avec celui des héros recommandés et du
+                survol.
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="panel picker" aria-labelledby="picker-title">
+          <div class="head">
+            <h2 id="picker-title">Choisir un héros</h2>
+            <div class="search">
+              <input id="q" type="search" placeholder="Rechercher un héros" aria-label="Rechercher un héros" />
+              <button class="filter" id="filter" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wave-glyph" /></svg>Waveclear
+              </button>
+            </div>
+          </div>
+          <div class="body" id="picker"></div>
+        </aside>
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="wave-glyph" viewBox="0 0 24 24">
+        <path
+          d="M2 9c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+
+    <script>
+      // [slug, name, main ranked role, ranked tier, good waveclear] from src/features/heroes/api/hots.json.
+      const HEROES = [
+        ['abathur', 'Abathur', 'Support', 'C', 0],
+        ['alarak', 'Alarak', 'Melee Assassin', 'B', 0],
+        ['alexstrasza', 'Alexstrasza', 'Healer', 'B', 1],
+        ['ana', 'Ana', 'Healer', 'C', 0],
+        ['anduin', 'Anduin', 'Healer', 'A', 0],
+        ['anubarak', "Anub'arak", 'Tank', 'B', 0],
+        ['artanis', 'Artanis', 'Offlaner', 'B', 0],
+        ['arthas', 'Arthas', 'Tank', 'A', 1],
+        ['auriel', 'Auriel', 'Healer', 'A', 1],
+        ['azmodan', 'Azmodan', 'Ranged Assassin', 'B', 1],
+        ['blaze', 'Blaze', 'Offlaner', 'S', 1],
+        ['brightwing', 'Brightwing', 'Healer', 'A', 0],
+        ['cassia', 'Cassia', 'Ranged Assassin', 'A', 1],
+        ['chen', 'Chen', 'Offlaner', 'A', 0],
+        ['cho', 'Cho', 'Tank', 'B', 1],
+        ['chromie', 'Chromie', 'Ranged Assassin', 'A', 0],
+        ['dva', 'D.Va', 'Offlaner', 'B', 1],
+        ['deathwing', 'Deathwing', 'Melee Assassin', 'A', 0],
+        ['deckard', 'Deckard Cain', 'Healer', 'B', 0],
+        ['dehaka', 'Dehaka', 'Offlaner', 'A', 1],
+        ['diablo', 'Diablo', 'Tank', 'B', 0],
+        ['e-t-c', 'E.T.C.', 'Tank', 'B', 0],
+        ['falstad', 'Falstad', 'Ranged Assassin', 'S', 1],
+        ['fenix', 'Fenix', 'Ranged Assassin', 'B', 1],
+        ['gall', 'Gall', 'Ranged Assassin', 'B', 1],
+        ['garrosh', 'Garrosh', 'Tank', 'A', 0],
+        ['gazlowe', 'Gazlowe', 'Offlaner', 'C', 0],
+        ['genji', 'Genji', 'Ranged Assassin', 'B', 0],
+        ['greymane', 'Greymane', 'Ranged Assassin', 'B', 1],
+        ['guldan', "Gul'dan", 'Ranged Assassin', 'A', 1],
+        ['hanzo', 'Hanzo', 'Ranged Assassin', 'B', 1],
+        ['hogger', 'Hogger', 'Offlaner', 'S', 1],
+        ['illidan', 'Illidan', 'Offlaner', 'B', 0],
+        ['imperius', 'Imperius', 'Melee Assassin', 'B', 0],
+        ['jaina', 'Jaina', 'Ranged Assassin', 'B', 1],
+        ['johanna', 'Johanna', 'Tank', 'S', 1],
+        ['junkrat', 'Junkrat', 'Ranged Assassin', 'B', 1],
+        ['kaelthas', "Kael'thas", 'Ranged Assassin', 'B', 1],
+        ['kel-thuzad', "Kel'Thuzad", 'Ranged Assassin', 'C', 0],
+        ['kerrigan', 'Kerrigan', 'Melee Assassin', 'B', 0],
+        ['kharazim', 'Kharazim', 'Healer', 'C', 0],
+        ['leoric', 'Leoric', 'Offlaner', 'B', 1],
+        ['li-li', 'Li Li', 'Healer', 'C', 0],
+        ['li-ming', 'Li-Ming', 'Ranged Assassin', 'B', 0],
+        ['lt-morales', 'Lt. Morales', 'Healer', 'C', 0],
+        ['lucio', 'Lúcio', 'Healer', 'B', 0],
+        ['lunara', 'Lunara', 'Ranged Assassin', 'C', 0],
+        ['maiev', 'Maiev', 'Melee Assassin', 'A', 1],
+        ['malganis', "Mal'Ganis", 'Tank', 'A', 1],
+        ['malfurion', 'Malfurion', 'Healer', 'B', 0],
+        ['malthael', 'Malthael', 'Offlaner', 'C', 1],
+        ['medivh', 'Medivh', 'Support', 'D', 0],
+        ['mei', 'Mei', 'Tank', 'C', 0],
+        ['mephisto', 'Mephisto', 'Ranged Assassin', 'A', 1],
+        ['muradin', 'Muradin', 'Tank', 'C', 0],
+        ['murky', 'Murky', 'Offlaner', 'D', 1],
+        ['nazeebo', 'Nazeebo', 'Ranged Assassin', 'A', 0],
+        ['nova', 'Nova', 'Ranged Assassin', 'D', 0],
+        ['orphea', 'Orphea', 'Ranged Assassin', 'B', 1],
+        ['probius', 'Probius', 'Ranged Assassin', 'D', 1],
+        ['qhira', 'Qhira', 'Melee Assassin', 'A', 0],
+        ['ragnaros', 'Ragnaros', 'Offlaner', 'B', 1],
+        ['raynor', 'Raynor', 'Ranged Assassin', 'B', 0],
+        ['rehgar', 'Rehgar', 'Healer', 'S', 1],
+        ['rexxar', 'Rexxar', 'Offlaner', 'A', 0],
+        ['samuro', 'Samuro', 'Offlaner', 'B', 0],
+        ['sgt-hammer', 'Sgt. Hammer', 'Ranged Assassin', 'C', 1],
+        ['sonya', 'Sonya', 'Offlaner', 'A', 1],
+        ['stitches', 'Stitches', 'Tank', 'C', 1],
+        ['stukov', 'Stukov', 'Healer', 'B', 0],
+        ['sylvanas', 'Sylvanas', 'Ranged Assassin', 'S', 1],
+        ['tassadar', 'Tassadar', 'Ranged Assassin', 'B', 1],
+        ['the-butcher', 'The Butcher', 'Melee Assassin', 'B', 0],
+        ['the-lost-vikings', 'The Lost Vikings', 'Offlaner', 'B', 1],
+        ['thrall', 'Thrall', 'Melee Assassin', 'A', 0],
+        ['tracer', 'Tracer', 'Ranged Assassin', 'A', 0],
+        ['tychus', 'Tychus', 'Ranged Assassin', 'B', 1],
+        ['tyrael', 'Tyrael', 'Tank', 'A', 1],
+        ['tyrande', 'Tyrande', 'Healer', 'A', 0],
+        ['uther', 'Uther', 'Healer', 'C', 0],
+        ['valeera', 'Valeera', 'Melee Assassin', 'C', 0],
+        ['valla', 'Valla', 'Ranged Assassin', 'A', 1],
+        ['varian', 'Varian', 'Tank', 'B', 0],
+        ['whitemane', 'Whitemane', 'Healer', 'S', 0],
+        ['xalatath', "Xal'atath", 'Ranged Assassin', 'A', 0],
+        ['xul', 'Xul', 'Offlaner', 'B', 1],
+        ['yrel', 'Yrel', 'Offlaner', 'S', 1],
+        ['zagara', 'Zagara', 'Ranged Assassin', 'B', 1],
+        ['zarya', 'Zarya', 'Support', 'C', 0],
+        ['zeratul', 'Zeratul', 'Melee Assassin', 'B', 0],
+        ['zuljin', "Zul'jin", 'Ranged Assassin', 'B', 1],
+      ].map(([slug, name, role, tier, wc]) => ({ slug, name, role, tier, wc: !!wc }))
+      const bySlug = Object.fromEntries(HEROES.map((h) => [h.slug, h]))
+      // Ranked weights of the engine: required roles, then 1 point per waveclear hero up to 2.
+      const REQUIRED = [
+        ['Tank', 'tank', 2],
+        ['Offlaner', 'offlaner', 2],
+        ['Ranged Assassin', 'ranged-assassin', 2],
+        ['Healer', 'healer', 3],
+      ]
+      const TIER_POINTS = { S: 2, A: 1, C: -1, D: -2 }
+      const GROUPS = ['Tank', 'Offlaner', 'Ranged Assassin', 'Melee Assassin', 'Healer', 'Support']
+      const ICON = (role) =>
+        '/roles/' + (role === 'Offlaner' ? 'bruiser' : role.toLowerCase().replace(' ', '-')) + '.png'
+      const WAVE =
+        '<span class="wave-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#wave-glyph" /></svg></span>'
+
+      const page = document.getElementById('page')
+      let team = ['johanna', 'tracer', 'uther']
+      let onlyWaves = false
+
+      const waves = () => Math.min(team.filter((s) => bySlug[s].wc).length, 2)
+      const gain = (h) => {
+        if (team.length === 5) return null
+        const roles = team.map((s) => bySlug[s].role)
+        const req = REQUIRED.find(([r]) => r === h.role)
+        const role = req && !roles.includes(h.role) ? req[2] : 0
+        return (TIER_POINTS[h.tier] ?? 0) + role + (h.wc && waves() < 2 ? 1 : 0)
+      }
+      const label = (h) => h.name + ', ' + h.role + (h.wc ? ', bon waveclear' : '')
+
+      function render() {
+        const roles = team.map((s) => bySlug[s].role)
+        document.getElementById('roles').innerHTML = REQUIRED.map(([r, key]) => {
+          const on = roles.includes(r)
+          return (
+            '<span class="seal ' +
+            key +
+            (on ? ' on' : '') +
+            '" role="img" aria-label="' +
+            r +
+            ' : ' +
+            (on ? 'couvert' : 'manquant') +
+            '"><span class="role-gem"><span class="icon" style="mask-image:url(' +
+            ICON(r) +
+            ')"></span></span>' +
+            (r === 'Ranged Assassin' ? 'Ranged' : r) +
+            '</span>'
+          )
+        }).join('')
+
+        const n = waves()
+        const seal = document.getElementById('wave')
+        seal.className = 'seal wave-seal' + (n === 1 ? ' half' : n === 2 ? ' full on' : '')
+        seal.setAttribute('aria-label', 'Waveclear : ' + n + ' héros sur 2')
+        document.getElementById('wave-count').textContent = n + '/2'
+
+        const slots = [...team, ...Array(5 - team.length).fill(null)]
+        document.getElementById('team').innerHTML = slots
+          .map((s) => {
+            if (!s) return '<div class="slot empty"><div class="portrait"></div><span>Libre</span></div>'
+            const h = bySlug[s]
+            return (
+              '<button class="slot' +
+              (h.wc ? ' wc' : '') +
+              '" data-remove="' +
+              s +
+              '" aria-label="Retirer ' +
+              label(h) +
+              '"><div class="portrait"><img src="/heroes/' +
+              s +
+              '.jpg" alt="" />' +
+              WAVE +
+              '</div><span>' +
+              h.name +
+              '</span></button>'
+            )
+          })
+          .join('')
+
+        const q = document.getElementById('q').value.trim().toLowerCase()
+        const shown = HEROES.filter(
+          (h) => !team.includes(h.slug) && h.name.toLowerCase().includes(q) && (!onlyWaves || h.wc),
+        )
+        document.getElementById('picker').innerHTML =
+          GROUPS.map((g) => {
+            const list = shown
+              .filter((h) => h.role === g)
+              .sort((a, b) => 'SABCD'.indexOf(a.tier) - 'SABCD'.indexOf(b.tier))
+            if (!list.length) return ''
+            return (
+              '<h3><img src="' +
+              ICON(g) +
+              '" alt="" />' +
+              g +
+              ' <small>' +
+              list.length +
+              '</small></h3><div class="chips">' +
+              list
+                .map((h) => {
+                  const g = gain(h)
+                  return (
+                    '<button class="chip' +
+                    (h.wc ? ' wc' : '') +
+                    '" data-add="' +
+                    h.slug +
+                    '" aria-label="Ajouter ' +
+                    label(h) +
+                    '"><img src="/heroes/' +
+                    h.slug +
+                    '.jpg" alt="" />' +
+                    WAVE +
+                    '<span class="tier-seal t-' +
+                    h.tier +
+                    '"><span>' +
+                    h.tier +
+                    '</span></span>' +
+                    (g === null
+                      ? ''
+                      : '<span class="g' + (g > 0 ? '' : ' flat') + '">' + (g > 0 ? '+' : '') + g + '</span>') +
+                    '<span class="n">' +
+                    h.name +
+                    '</span></button>'
+                  )
+                })
+                .join('') +
+              '</div>'
+            )
+          }).join('') || '<p style="color:var(--muted)">Aucun héros.</p>'
+      }
+
+      document.addEventListener('click', (e) => {
+        const add = e.target.closest('[data-add]')
+        const remove = e.target.closest('[data-remove]')
+        const control = e.target.closest('.controls button')
+        if (add && team.length < 5) team = [...team, add.dataset.add]
+        if (remove) team = team.filter((s) => s !== remove.dataset.remove)
+        if (e.target.closest('#filter')) {
+          onlyWaves = !onlyWaves
+          document.getElementById('filter').setAttribute('aria-pressed', onlyWaves)
+        }
+        if (control) {
+          const key = control.dataset.mark ? 'mark' : 'filter'
+          page.dataset[key] = control.dataset[key]
+          control.parentElement.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === control))
+          if (key === 'filter' && control.dataset.filter === 'off') onlyWaves = false
+        }
+        if (add || remove || control || e.target.closest('#filter')) render()
+      })
+      document.getElementById('q').addEventListener('input', render)
+      render()
+    </script>
+  </body>
+</html>
