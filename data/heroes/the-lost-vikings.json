@@ -23,6 +23,7 @@
       "Very weak early game while your opponents are still in lane. Usually the case until an important battleground objective requires contesting"
     ]
   },
+  "waveclear": true,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

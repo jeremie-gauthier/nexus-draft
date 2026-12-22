@@ -19,6 +19,7 @@
       "Needs constant healing"
     ]
   },
+  "waveclear": false,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

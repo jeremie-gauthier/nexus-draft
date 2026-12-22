@@ -22,6 +22,7 @@
       "Has difficulty self-peeling enemy Heroes; consistantly requires allies' assistance"
     ]
   },
+  "waveclear": true,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

@@ -21,6 +21,7 @@
       "Peculiar playstyle around which your team must play"
     ]
   },
+  "waveclear": true,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

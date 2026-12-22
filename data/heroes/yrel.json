@@ -21,6 +21,7 @@
       "Bad at clearing Mercenary Camps"
     ]
   },
+  "waveclear": true,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

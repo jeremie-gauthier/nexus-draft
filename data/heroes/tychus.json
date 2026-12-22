@@ -19,6 +19,7 @@
       "Dealing meaningful damage with Minigun can be unsafe, as using Basic Attacks means being somewhat immobile."
     ]
   },
+  "waveclear": true,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

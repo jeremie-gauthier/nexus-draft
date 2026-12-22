@@ -17,6 +17,7 @@
       "Mana management can be crucial to win the solo lane sometimes"
     ]
   },
+  "waveclear": false,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

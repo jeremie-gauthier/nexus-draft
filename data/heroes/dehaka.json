@@ -21,6 +21,7 @@
       "Limited mobility when Brushstalker is on cooldown"
     ]
   },
+  "waveclear": true,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

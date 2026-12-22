@@ -17,6 +17,7 @@
       "Main Abilities are skillshots that can be avoided"
     ]
   },
+  "waveclear": false,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

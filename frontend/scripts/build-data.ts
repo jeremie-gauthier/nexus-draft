@@ -7,6 +7,7 @@ import type { Hero, HotsData, Mode } from '../src/features/heroes/types/model.ts
 type Guide = {
   slug: string
   name: string
+  waveclear: boolean
   synergies_and_counters: { synergies: { heroes: string[]; immersive_text?: string[] } }
   maps: { stronger: string[]; weaker: string[] }
 }
@@ -28,6 +29,7 @@ const heroes: Hero[] = guides
     // Stronger maps minus weaker maps: a map-agnostic tie-breaker.
     map_score: g.maps.stronger.length - g.maps.weaker.length,
     ranks: {},
+    waveclear: g.waveclear || undefined,
     maps: { stronger: g.maps.stronger, weaker: g.maps.weaker },
     voice: g.synergies_and_counters.synergies.immersive_text,
     audio: existsSync(new URL(`../public/voices/${g.slug}.mp3`, import.meta.url)) || undefined,
