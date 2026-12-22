@@ -3,10 +3,17 @@ import { bestCover, createEngine } from './engine'
 import type { Hero, Mode } from '@/features/heroes'
 import type { Recommendation } from '../types/model'
 
-const ranked = (slug: string, tier: string | null, map_score: number, role = 'Ranged Assassin'): Hero => ({
+const ranked = (
+  slug: string,
+  tier: string | null,
+  map_score: number,
+  role = 'Ranged Assassin',
+  maps: Hero['maps'] = undefined,
+): Hero => ({
   slug,
   name: slug.toUpperCase(),
   map_score,
+  maps,
   ranks: tier
     ? Object.fromEntries((['quick_match', 'general'] as Mode[]).map((m) => [m, { tier, roles: [role] }]))
     : {},
@@ -53,21 +60,21 @@ describe('recommend', () => {
 
   it('reorders candidates by tier', () => {
     const r = qm(['a', 'x'])
-    // f: 1 synergy + S (+2) = 3 beats b: 2 synergies; d: 1 synergy + D (-2) < 0, dropped; e beats c on map_score.
-    expect(slugs(r, 'x')).toEqual(['f', 'b', 'e'])
-    const [f] = swap(r, 'x').candidates
+    // h fills the missing Healer first; then f: 1 synergy + S (+2) = 3 beats b: 2 synergies.
+    expect(slugs(r, 'x')).toEqual(['h', 'f', 'b'])
+    const f = swap(r, 'x').candidates.find((c) => c.slug === 'f')!
     expect([f.synergy_gain, f.tier_gain]).toEqual([1, 2])
   })
 
-  it('never suggests a hero without synergy', () => {
-    // s is S tier but has no synergy with a or b.
-    expect(slugs(qm(['a', 'b', 'x']), 'x')).not.toContain('s')
+  it('suggests a hero without synergy when it improves the team', () => {
+    // h has no synergy with a or b but fills the Healer role; c, e, s would be a third Ranged Assassin.
+    expect(slugs(qm(['a', 'b', 'x']), 'x')).toEqual(['h'])
   })
 
   it('offers to fill an empty slot first', () => {
     const r = qm(['a'])
     expect(r.swaps[0].replace).toBeNull()
-    expect(slugs(r, null)[0]).toBe('f')
+    expect(slugs(r, null)).toEqual(['h', 'f', 'b'])
   })
 
   it('keeps a hero nobody beats', () => {
@@ -88,11 +95,12 @@ describe('recommend', () => {
   })
 
   it('counts a missing role', () => {
-    // c's partners: a (c->a) and h (h->c, Healer filling a missing role).
+    // c's partners: a (c->a) and h (h->c, Healer filling a missing role); f (S, no synergy) comes last.
     const r = qm(['c', 'x'])
     expect(swap(r, 'x').candidates.map((c) => [c.slug, c.role_gain, c.gain])).toEqual([
       ['h', 1, 2],
       ['a', 0, 1],
+      ['f', 0, 2],
     ])
   })
 })
@@ -133,6 +141,45 @@ describe('recommend: role variety', () => {
     const r = varied.recommend(['a', 't', 'u'], 'quick_match')
     expect(r.swaps[0].candidates).toEqual([])
     expect(r.swaps.find((s) => s.replace === 'u')!.candidates.map((c) => c.slug)).toEqual(['g', 'f', 'e'])
+  })
+})
+
+describe('recommend: map', () => {
+  // Around a (Ranged Assassin), on Dragon Shire, five Tanks: strong with a synergy (p), strong alone (q),
+  // a synergy on a neutral map (r), S tier but weak with a synergy (w), S tier neutral alone (n), weak alone (z).
+  const strong = { stronger: ['Dragon Shire'], weaker: [] }
+  const weak = { stronger: [], weaker: ['Dragon Shire'] }
+  const onMap = createEngine({
+    heroes: [
+      ranked('a', 'B', 0),
+      ranked('p', 'B', 0, 'Tank', strong),
+      ranked('q', 'B', 0, 'Tank', strong),
+      ranked('r', 'B', 0, 'Tank'),
+      ranked('w', 'S', 0, 'Tank', weak),
+      ranked('n', 'S', 0, 'Tank'),
+      ranked('z', 'B', 0, 'Tank', weak),
+    ],
+    synergies: [
+      ['p', 'a'],
+      ['r', 'a'],
+      ['w', 'a'],
+    ],
+  })
+  const order = (map: string | null) => onMap.options(['a'], null, 'general', map).map((c) => c.slug)
+
+  it('ranks strong with a synergy, strong alone, a synergy, then the rest by gain', () => {
+    // n (S, +2) beats w: w's synergy (+1) does not make up for its weakness (-2).
+    expect(order('dragon-shire')).toEqual(['p', 'q', 'r', 'n', 'w', 'z'])
+  })
+
+  it('runs the same rules without a map: synergy first', () => {
+    expect(order(null)).toEqual(['w', 'p', 'r', 'n', 'q', 'z'])
+  })
+
+  it('counts the map in the team score', () => {
+    const r = onMap.recommend(['a', 'p'], 'general', 'dragon-shire')
+    expect([r.map, r.score]).toEqual([2, 1 + 2 + 2])
+    expect(onMap.recommend(['a', 'p'], 'general').map).toBe(0)
   })
 })
 

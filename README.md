@@ -8,11 +8,13 @@ Live: https://jeremie-gauthier.github.io/nexus-draft/ (deployed by `.github/work
 
 ## Scoring
 
-- Team score = synergy points + tier points + role points, for the chosen mode (Quick Match by default).
+- Team score = synergy points + tier points + role points + map points, for the chosen mode (Quick Match by default). Every mode runs the same rules; only the map, picked first in Ranked, changes the result.
 - Synergy: 1 point per direction a hero's guide lists a teammate as a synergy (mutual pair = 2).
 - Tier: best tier in the chosen mode across the hero's roles, S=+2, A=+1, B=0, C=-1, D=-2 (unranked = 0).
-- Swap gain: team score with the candidate minus with the replaced hero; shown only if > 0 and the candidate has a synergy with a teammate, top 3 per slot.
-- Ties: `map_score` (stronger maps − weaker maps), since the map is unknown in Quick Match.
+- Map: +2 for a hero its guide rates stronger on the chosen map, -2 weaker, 0 otherwise or when the map is unknown (Quick Match).
+- Swap gain: team score with the candidate minus with the replaced hero; shown only if > 0, top 3 per slot.
+- Suggestion order: heroes filling a missing role first, aiming for 3 different roles; then strong on the map with a synergy, strong on the map, a synergy on a neutral map, the rest; then by gain.
+- Ties: `map_score` (stronger maps − weaker maps), a map-agnostic hint.
 - Roles: Icy Veins' well-rounded team = 1 Tank, 1 Offlaner/Bruiser, 1 Ranged Assassin, 1 Healer + 1 flex. Each required role covered (a multi-role hero fills one) is worth 1 point.
 
 ## License

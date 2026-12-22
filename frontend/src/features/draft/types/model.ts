@@ -8,6 +8,7 @@ export type Candidate = {
   synergy_gain: number
   tier_gain: number
   role_gain: number
+  map_gain: number
   map_score: number
   partners: string[]
 }
@@ -19,6 +20,7 @@ export type Recommendation = {
   synergy: number
   tier: number
   role: number
+  map: number
   missing_roles: string[]
   links: Link[]
   swaps: Swap[]
