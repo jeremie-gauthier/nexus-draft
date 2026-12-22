@@ -1,5 +1,5 @@
 // Images served from public/: Icy Veins portraits and the in-game role icons.
-// BASE_URL: the site lives under /nexus-draft/ on GitHub Pages.
+// BASE_URL: the site's root path, should it ever be served under a sub-path again.
 const base = import.meta.env.BASE_URL
 
 export const portrait = (slug: string) => `${base}heroes/${slug}.jpg`
