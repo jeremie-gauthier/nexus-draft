@@ -59,6 +59,7 @@ export default function DraftPage() {
             {ranked && map && <MapBanner slug={map} onPick={setMap} />}
             <p className="status">
               <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
+              <span className="divider" aria-hidden="true" />
               <WaveSeal count={current?.waveclear ?? 0} />
               {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
               {narrow && current && (

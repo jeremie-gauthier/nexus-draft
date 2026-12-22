@@ -21,7 +21,7 @@ export default function WaveSeal({ count }: { count: number }) {
         </span>
       </span>
       <span>
-        Vagues {count}/{WAVECLEAR_NEEDED}
+        Waveclear {count}/{WAVECLEAR_NEEDED}
       </span>
     </span>
   )
