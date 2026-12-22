@@ -20,7 +20,10 @@ export function useDraft() {
 
   const teamKey = team.filter(Boolean).join(',')
   // Memoized: hovering re-renders often, the team rarely changes.
-  const current = useMemo(() => (teamKey ? engine.recommend(teamKey.split(','), mode) : null), [teamKey, mode])
+  const current = useMemo(
+    () => (teamKey ? engine.recommend(teamKey.split(','), mode, activeMap) : null),
+    [teamKey, mode, activeMap],
+  )
   const heroBySlug = Object.fromEntries(heroes.map((h) => [h.slug, h]))
   const slots = team.map((slug) => heroBySlug[slug] ?? null)
   // Bubbles: the engine suggests one empty slot (the first one) plus each picked hero.
@@ -32,7 +35,7 @@ export function useDraft() {
   )
 
   const put = (slot: number, slug: string) => {
-    setTeam((t) => place(t, slot, slug, (next) => engine.recommend(next.filter(Boolean), mode).score))
+    setTeam((t) => place(t, slot, slug, (next) => engine.recommend(next.filter(Boolean), mode, activeMap).score))
     setPreview(null)
     setPickerSlot(null)
   }

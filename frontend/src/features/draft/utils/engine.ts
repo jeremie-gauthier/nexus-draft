@@ -1,6 +1,7 @@
-// Team scoring and swap recommendations (map and enemy team unknown).
-// Team score = synergy points + tier points + role points, for a given game mode.
+// Team scoring and swap recommendations (enemy team unknown).
+// Team score = synergy points + tier points + role points + map points, for a given game mode and, when known, map.
 import type { Hero, HotsData, Mode } from '@/features/heroes'
+import { mapVerdict } from '@/features/maps'
 import { TEAM_SIZE, type Candidate, type Link, type Recommendation, type Swap } from '../types/model'
 
 const CANDIDATES_PER_SLOT = 3
@@ -23,6 +24,9 @@ export const REQUIRED_ROLE_LABELS = REQUIRED_ROLES.map(([label]) => label)
 
 /** S=+2 … B=0 … D=-2: one tier step weighs as much as one synergy direction. */
 const TIER_POINTS: Record<string, number> = { S: 2, A: 1, C: -1, D: -2 }
+
+/** A hero its guide rates strong on the map weighs as much as a mutual synergy; weak, the opposite. */
+const MAP_POINTS: Record<string, number> = { strong: 2, weak: -2 }
 
 const tierOf = (h: Hero | undefined, mode: Mode) => h?.ranks[mode]?.tier ?? null
 
@@ -49,6 +53,8 @@ export function createEngine({ heroes, synergies }: HotsData) {
   const bond = (hero: string, others: string[]) =>
     others.reduce((sum, o) => sum + (o === hero ? 0 : edge(hero, o) + edge(o, hero)), 0)
   const tierPoints = (slug: string, mode: Mode) => TIER_POINTS[tierOf(bySlug.get(slug), mode) ?? ''] ?? 0
+  /** map: a map slug, or null when unknown (Quick Match): every hero is then neutral. */
+  const mapPoints = (slug: string, map: string | null) => MAP_POINTS[mapVerdict(bySlug.get(slug), map) ?? ''] ?? 0
   const cover = (team: string[], mode: Mode) => bestCover(team.map((s) => bySlug.get(s)?.ranks[mode]?.roles ?? []))
   // 1 point per required role covered: it only nudges the ranking.
   const rolePoints = (team: string[], mode: Mode) => bits(cover(team, mode))
@@ -63,6 +69,14 @@ export function createEngine({ heroes, synergies }: HotsData) {
     }
     const counted = [...counts]
     return counted.every(([role, n]) => n <= (ROLE_CAP[role] ?? 2)) && counted.filter(([, n]) => n > 1).length <= 1
+  }
+
+  /** Suggestion priority, lower first: strong on the map with a synergy, strong alone, a synergy on a neutral map, the rest. */
+  function priority(c: Candidate, map: string | null) {
+    const points = mapPoints(c.slug, map)
+    const synergy = c.partners.length > 0
+    if (points > 0) return synergy ? 0 : 1
+    return points === 0 && synergy ? 2 : 3
   }
 
   /**
@@ -96,32 +110,36 @@ export function createEngine({ heroes, synergies }: HotsData) {
   }
 
   /** Every hero outside the team, scored for one slot (`replace`, or an empty slot when null), best first. */
-  function candidates(team: string[], replace: string | null, mode: Mode): Candidate[] {
+  function candidates(team: string[], replace: string | null, mode: Mode, map: string | null): Candidate[] {
     const rest = team.filter((s) => s !== replace)
     const role = rolePoints(team, mode)
     // Filling an empty slot compares against an unranked (B-tier, no synergy) hero.
     const curSynergy = replace ? bond(replace, rest) : 0
     const curTier = replace ? tierPoints(replace, mode) : 0
+    const curMap = replace ? mapPoints(replace, map) : 0
     return heroes
       .filter((h) => !team.includes(h.slug))
       .map((h) => {
         const synergy_gain = bond(h.slug, rest) - curSynergy
         const tier_gain = tierPoints(h.slug, mode) - curTier
         const role_gain = rolePoints([...rest, h.slug], mode) - role
+        const map_gain = mapPoints(h.slug, map) - curMap
         return {
           slug: h.slug,
           name: h.name,
           tier: tierOf(h, mode),
-          gain: synergy_gain + tier_gain + role_gain,
+          gain: synergy_gain + tier_gain + role_gain + map_gain,
           synergy_gain,
           tier_gain,
           role_gain,
+          map_gain,
           map_score: h.map_score,
           partners: rest.filter((r) => bond(h.slug, [r]) > 0),
         }
       })
       .toSorted(
         (x, y) =>
+          priority(x, map) - priority(y, map) ||
           y.gain - x.gain ||
           y.synergy_gain - x.synergy_gain ||
           y.map_score - x.map_score ||
@@ -130,14 +148,15 @@ export function createEngine({ heroes, synergies }: HotsData) {
   }
 
   /** All heroes that could take one slot, with their effect on the team (the hero picker). */
-  function options(team: string[], replace: string | null, mode: Mode): Candidate[] {
+  function options(team: string[], replace: string | null, mode: Mode, map: string | null = null): Candidate[] {
     validate(team)
     if (replace !== null && !team.includes(replace)) throw new Error(`${replace} is not in the team`)
     if (replace === null && team.length === TEAM_SIZE) throw new Error('team is full')
-    return candidates(team, replace, mode)
+    return candidates(team, replace, mode, map)
   }
 
-  function recommend(team: string[], mode: Mode): Recommendation {
+  /** The same rules in every mode: only the map, when known, changes the result. */
+  function recommend(team: string[], mode: Mode, map: string | null = null): Recommendation {
     validate(team)
     if (!team.length) throw new Error('team must have at least 1 hero')
 
@@ -153,22 +172,23 @@ export function createEngine({ heroes, synergies }: HotsData) {
     )
     const tier = team.reduce((sum, s) => sum + tierPoints(s, mode), 0)
     const role = rolePoints(team, mode)
+    const mapTotal = team.reduce((sum, s) => sum + mapPoints(s, map), 0)
     const covered = cover(team, mode)
     const missing_roles = REQUIRED_ROLES.filter((_, i) => !(covered & (1 << i))).map(([label]) => label)
 
     const slots: (string | null)[] = team.length < TEAM_SIZE ? [null, ...team] : team
     const swaps: Swap[] = slots.map((replace) => ({
       replace,
-      // A swap must improve the team, keep or add at least one synergy and, fit the template.
+      // A swap must improve the team and fit the template.
       candidates: pick(
-        candidates(team, replace, mode).filter(
-          (c) => c.gain > 0 && c.partners.length && fitsTemplate([...team.filter((s) => s !== replace), c.slug], mode),
+        candidates(team, replace, mode, map).filter(
+          (c) => c.gain > 0 && fitsTemplate([...team.filter((s) => s !== replace), c.slug], mode),
         ),
         mode,
       ),
     }))
 
-    return { score: synergy + tier + role, synergy, tier, role, missing_roles, links, swaps }
+    return { score: synergy + tier + role + mapTotal, synergy, tier, role, map: mapTotal, missing_roles, links, swaps }
   }
 
   return { options, recommend }

@@ -37,7 +37,7 @@ export default function HeroPicker({
   const [query, setQuery] = useState('')
   const picked = team.filter(Boolean)
   // Not memoized: scoring 91 heroes takes well under a millisecond.
-  const bySlug = Object.fromEntries(engine.options(picked, replacing?.slug ?? null, mode).map((c) => [c.slug, c]))
+  const bySlug = Object.fromEntries(engine.options(picked, replacing?.slug ?? null, mode, map).map((c) => [c.slug, c]))
 
   useEffect(() => {
     // Capture Escape before the speech hook: the picker closes first, the band on the next press.
