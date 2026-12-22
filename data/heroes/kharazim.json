@@ -24,6 +24,7 @@
       "Both Heroic Abilities require experience to be properly used"
     ]
   },
+  "waveclear": false,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

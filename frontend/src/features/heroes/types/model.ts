@@ -12,6 +12,8 @@ export type Hero = {
   name: string
   map_score: number
   ranks: Partial<Record<Mode, Rank>>
+  /** The hero's guide rates its waveclear good. */
+  waveclear?: boolean
   /** Map names where the hero's guide rates it stronger or weaker. */
   maps?: { stronger: string[]; weaker: string[] }
   /** Synergy advice in the hero's own voice, one line per guide paragraph. */

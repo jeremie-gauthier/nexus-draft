@@ -20,6 +20,7 @@
       "Requires impassable terrain to shine"
     ]
   },
+  "waveclear": false,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

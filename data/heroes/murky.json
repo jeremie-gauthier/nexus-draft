@@ -21,6 +21,7 @@
       "Distinct playstyle to which your team must adapt"
     ]
   },
+  "waveclear": true,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

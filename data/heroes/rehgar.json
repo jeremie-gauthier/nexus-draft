@@ -17,6 +17,7 @@
       "Low range on Purge to save allied Heroes without risk"
     ]
   },
+  "waveclear": true,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

@@ -19,6 +19,7 @@
       "Dependent on completing a quest to have a reliable way to survive engages"
     ]
   },
+  "waveclear": true,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

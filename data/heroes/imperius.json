@@ -23,6 +23,7 @@
       "Weak against knockbacks, Roots, and Slows"
     ]
   },
+  "waveclear": false,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [

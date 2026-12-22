@@ -24,6 +24,7 @@
       "Is easily countered by Heroes with good ranged damage, such as Raynor or Sgt. Hammer"
     ]
   },
+  "waveclear": false,
   "synergies_and_counters": {
     "synergies": {
       "heroes": [
