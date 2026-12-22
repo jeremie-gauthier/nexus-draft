@@ -10,6 +10,7 @@ export type Candidate = {
   role_gain: number
   map_gain: number
   waveclear_gain: number
+  double_healer_gain: number
   map_score: number
   partners: string[]
 }
@@ -23,6 +24,8 @@ export type Recommendation = {
   role: number
   map: number
   waveclear: number
+  /** Penalty for two Healers on a 3-lane map, 0 otherwise. */
+  double_healer: number
   missing_roles: string[]
   links: Link[]
   swaps: Swap[]

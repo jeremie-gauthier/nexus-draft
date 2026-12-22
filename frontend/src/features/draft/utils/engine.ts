@@ -1,7 +1,7 @@
 // Team scoring and swap recommendations (enemy team unknown).
-// Team score = synergy + tier + role + map + waveclear points, for a given game mode and, when known, map.
+// Team score = synergy + tier + role + map + waveclear + double Healer points, for a given game mode and, when known, map.
 import type { Hero, HotsData, Mode } from '@/features/heroes'
-import { mapVerdict } from '@/features/maps'
+import { MAPS, mapVerdict } from '@/features/maps'
 import { TEAM_SIZE, type Candidate, type Link, type Recommendation, type Swap } from '../types/model'
 
 const CANDIDATES_PER_SLOT = 3
@@ -37,6 +37,12 @@ const MAP_POINTS: Record<string, number> = { strong: 1, weak: -1 }
 
 /** Experts want at least the Offlaner and one damage dealer clearing waves: 1 point per waveclear hero, up to 2. */
 const WAVECLEAR_NEEDED = 2
+
+/**
+ * Two Healers on a 3-lane map: one of them, or the main damage dealer, must then hold a lane alone
+ * ("double support is pretty weak on big maps", Dignitas). Weighs as much as a missing Healer in ranked.
+ */
+const DOUBLE_HEALER_POINTS = -3
 
 const tierOf = (h: Hero | undefined, mode: Mode) => h?.ranks[mode]?.tier ?? null
 
@@ -77,6 +83,11 @@ export function createEngine({ heroes, synergies }: HotsData) {
   const rolePoints = (team: string[], mode: Mode) => coverPoints(cover(team, mode), ROLE_POINTS[mode])
   const wavePoints = (team: string[]) => Math.min(team.filter((s) => bySlug.get(s)?.waveclear).length, WAVECLEAR_NEEDED)
   const mainRole = (slug: string, mode: Mode) => bySlug.get(slug)?.ranks[mode]?.roles[0] ?? ''
+  /** map: a map slug, or null when unknown (Quick Match): no lane count, no penalty. */
+  const doubleHealerPoints = (team: string[], mode: Mode, map: string | null) =>
+    MAPS.find((m) => m.slug === map)?.lanes === 3 && team.filter((s) => mainRole(s, mode) === 'Healer').length >= 2
+      ? DOUBLE_HEALER_POINTS
+      : 0
 
   /** Whether a team still fits the well-rounded template: role caps, and a single flex role doubled. */
   function fitsTemplate(team: string[], mode: Mode) {
@@ -124,6 +135,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
     const rest = team.filter((s) => s !== replace)
     const role = rolePoints(team, mode)
     const wave = wavePoints(team)
+    const healers = doubleHealerPoints(team, mode, map)
     // Filling an empty slot compares against an unranked (B-tier, no synergy) hero.
     const curSynergy = replace ? bond(replace, rest) : 0
     const curTier = replace ? tierPoints(replace, mode) : 0
@@ -136,16 +148,18 @@ export function createEngine({ heroes, synergies }: HotsData) {
         const role_gain = rolePoints([...rest, h.slug], mode) - role
         const map_gain = mapPoints(h.slug, map) - curMap
         const waveclear_gain = wavePoints([...rest, h.slug]) - wave
+        const double_healer_gain = doubleHealerPoints([...rest, h.slug], mode, map) - healers
         return {
           slug: h.slug,
           name: h.name,
           tier: tierOf(h, mode),
-          gain: synergy_gain + tier_gain + role_gain + map_gain + waveclear_gain,
+          gain: synergy_gain + tier_gain + role_gain + map_gain + waveclear_gain + double_healer_gain,
           synergy_gain,
           tier_gain,
           role_gain,
           map_gain,
           waveclear_gain,
+          double_healer_gain,
           map_score: h.map_score,
           partners: rest.filter((r) => bond(h.slug, [r]) > 0),
         }
@@ -186,6 +200,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
     const role = rolePoints(team, mode)
     const mapTotal = team.reduce((sum, s) => sum + mapPoints(s, map), 0)
     const waveclear = wavePoints(team)
+    const double_healer = doubleHealerPoints(team, mode, map)
     const covered = cover(team, mode)
     const missing_roles = REQUIRED_ROLES.filter((_, i) => !(covered & (1 << i))).map(([label]) => label)
 
@@ -202,12 +217,13 @@ export function createEngine({ heroes, synergies }: HotsData) {
     }))
 
     return {
-      score: synergy + tier + role + mapTotal + waveclear,
+      score: synergy + tier + role + mapTotal + waveclear + double_healer,
       synergy,
       tier,
       role,
       map: mapTotal,
       waveclear,
+      double_healer,
       missing_roles,
       links,
       swaps,
