@@ -50,6 +50,9 @@
   border: 1px solid #ffffff22;
   border-radius: 12px;
 }
+.map-tile[aria-current='true'] {
+  border: 2px solid var(--gold);
+}
 .map-tile::before,
 .map-tile::after {
   content: '';

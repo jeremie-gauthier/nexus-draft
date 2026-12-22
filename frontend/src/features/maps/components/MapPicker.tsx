@@ -4,10 +4,10 @@ import { cssVars } from '@/shared/utils/cssVars'
 import { mapArt } from '../utils/assets'
 import './MapPicker.css'
 
-type Props = { onPick: (slug: string) => void }
+type Props = { current?: string; onPick: (slug: string) => void }
 
 /** Ranked first step: the map, picked from illustrated tiles (a grid on desktop, banners on a phone). */
-export default function MapPicker({ onPick }: Props) {
+export default function MapPicker({ current, onPick }: Props) {
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()
   const shown = MAPS.filter((m) => m.name.toLowerCase().includes(q))
@@ -30,6 +30,7 @@ export default function MapPicker({ onPick }: Props) {
           <button
             key={m.slug}
             className="map-tile"
+            aria-current={m.slug === current || undefined}
             style={cssVars({ '--art': `url(${mapArt(m.slug)})` })}
             onClick={() => onPick(m.slug)}
           >

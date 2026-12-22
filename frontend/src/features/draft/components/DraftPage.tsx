@@ -55,7 +55,7 @@ export default function DraftPage() {
           <MapPicker onPick={setMap} />
         ) : (
           <>
-            {ranked && map && <MapBanner slug={map} onChange={() => setMap(null)} />}
+            {ranked && map && <MapBanner slug={map} onPick={setMap} />}
             <p className="status">
               <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
               {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
