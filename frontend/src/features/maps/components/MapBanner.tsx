@@ -3,7 +3,6 @@ import { MAPS } from '../api/maps'
 import { cssVars } from '@/shared/utils/cssVars'
 import { mapArt } from '../utils/assets'
 import MapPicker from './MapPicker'
-import { MapVerdictOverlay } from './MapVerdictMark'
 import './MapBanner.css'
 
 type Props = { slug: string; onPick: (slug: string) => void }
@@ -29,27 +28,10 @@ export default function MapBanner({ slug, onPick }: Props) {
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        <span>
-          {/* The art and the name say it is the map; the word "Carte" is left to screen readers. */}
-          <span className="name">
-            <span className="sr-only">Carte : </span>
-            {map.name}
-          </span>
-          {/* Hidden from screen readers: each hero's label already says whether it is strong or weak here. */}
-          <span className="legend" aria-hidden="true">
-            <span>
-              <i className="swatch strong">
-                <MapVerdictOverlay verdict="strong" />
-              </i>
-              Fort
-            </span>
-            <span>
-              <i className="swatch weak">
-                <MapVerdictOverlay verdict="weak" />
-              </i>
-              Faible
-            </span>
-          </span>
+        {/* The art and the name say it is the map; the word "Carte" is left to screen readers. */}
+        <span className="name">
+          <span className="sr-only">Carte : </span>
+          {map.name}
         </span>
         <span className="change">
           Changer de carte <span aria-hidden="true">›</span>

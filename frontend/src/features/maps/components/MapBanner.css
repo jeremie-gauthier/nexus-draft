@@ -28,39 +28,6 @@
   font-size: 18px;
   line-height: 1.2;
 }
-/* The legend: a tiny disc crossed by the same band as the portraits; the arrow keeps the meaning when still. */
-.map-banner .legend {
-  display: flex;
-  gap: 10px;
-  margin-top: 2px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.map-banner .legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.map-banner .swatch {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #2a2d5a;
-  border: 1px solid #ffffff44;
-  overflow: hidden;
-  font-size: 7px;
-  font-style: normal;
-  color: #fff;
-}
-.map-banner .swatch.strong::after {
-  content: '▲';
-}
-.map-banner .swatch.weak::after {
-  content: '▼';
-}
 /* A plain hint, not a second button: the whole strip is the button. */
 .map-banner .change {
   font-size: 14px;

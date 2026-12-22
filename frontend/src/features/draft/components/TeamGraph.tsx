@@ -1,6 +1,6 @@
 import { type KeyboardEvent, type ReactNode } from 'react'
 import { portrait, roleIcon, RoleFrame, waveclearLabel, WaveclearMark, type Hero, type Mode } from '@/features/heroes'
-import { mapVerdict, MapVerdictDefs, MapVerdictMark, verdictLabel, type MapVerdict } from '@/features/maps'
+import { mapVerdict, verdictLabel } from '@/features/maps'
 import {
   CinematicBand,
   hasImmersiveText,
@@ -18,7 +18,7 @@ import './TeamGraph.css'
 type Props = {
   slots: (Hero | null)[]
   mode: Mode
-  /** Chosen map (ranked only): heroes strong or weak on it are marked. */
+  /** Chosen map (ranked only): labels say which heroes are strong or weak on it. */
   map: string | null
   score: number | null
   links: Link[]
@@ -173,7 +173,6 @@ function HeroDisc({
   name,
   tier,
   role,
-  verdict,
   waveclear,
 }: {
   at: Point
@@ -181,7 +180,6 @@ function HeroDisc({
   name: string
   tier?: string
   role?: string
-  verdict: MapVerdict | null
   waveclear?: boolean
 }) {
   const [x, y] = at
@@ -190,7 +188,6 @@ function HeroDisc({
     <>
       <circle className="disc" cx={x} cy={y} r={R} />
       <RoundImage href={portrait(slug)} at={at} r={R} />
-      {verdict && <MapVerdictMark verdict={verdict} at={at} r={R} />}
       <RoleFrame role={role} at={at} r={R} />
       {waveclear && <WaveclearMark at={rim(at, R)} r={13} />}
       <rect className="name-pill" x={x - pill / 2} y={y + R - 14} width={pill} height={26} rx={13} />
@@ -255,7 +252,6 @@ export default function TeamGraph({
           </clipPath>
         </defs>
         <NexusDefs />
-        <MapVerdictDefs />
 
         {score !== null && (
           <g aria-hidden="true">
@@ -309,7 +305,6 @@ export default function TeamGraph({
                       onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
                     >
                       <RoundImage href={portrait(c.slug)} at={bp} r={BR} />
-                      {verdict && <MapVerdictMark verdict={verdict} at={bp} r={BR} />}
                       <circle className="ring" cx={bp[0]} cy={bp[1]} r={BR} />
                       {heroBySlug[c.slug]?.waveclear && <WaveclearMark at={rim(bp, BR)} r={9} />}
                       {role && (
@@ -353,7 +348,6 @@ export default function TeamGraph({
                       name={hero.name}
                       tier={rank(hero.slug)?.tier}
                       role={rank(hero.slug)?.roles[0]}
-                      verdict={verdictOf(hero.slug)}
                       waveclear={hero.waveclear}
                     />
                   </g>
@@ -365,7 +359,6 @@ export default function TeamGraph({
                     name={ghost.name}
                     tier={ghost.tier ?? undefined}
                     role={rank(ghost.slug)?.roles[0]}
-                    verdict={verdictOf(ghost.slug)}
                     waveclear={heroBySlug[ghost.slug]?.waveclear}
                   />
                 ) : hero ? null : (
