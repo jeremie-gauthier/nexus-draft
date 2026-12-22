@@ -83,11 +83,13 @@
 
 .hero-picker .chips {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  /* As many 62px columns as fit: 5 in the 420px panel, 4 on a narrow phone, never a sideways scroll. */
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
   gap: 8px 6px;
 }
 .hero-picker .chip {
   position: relative;
+  min-width: 0;
   padding: 0;
   background: none;
   border: 0;
