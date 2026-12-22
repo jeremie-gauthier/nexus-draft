@@ -9,11 +9,13 @@ const ranked = (
   map_score: number,
   role = 'Ranged Assassin',
   maps: Hero['maps'] = undefined,
+  waveclear = false,
 ): Hero => ({
   slug,
   name: slug.toUpperCase(),
   map_score,
   maps,
+  waveclear,
   ranks: tier
     ? Object.fromEntries((['quick_match', 'general'] as Mode[]).map((m) => [m, { tier, roles: [role] }]))
     : {},
@@ -95,13 +97,18 @@ describe('recommend', () => {
   })
 
   it('counts a missing role', () => {
-    // c's partners: a (c->a) and h (h->c, Healer filling a missing role); f (S, no synergy) comes last.
+    // h fills the missing Healer (+2 in Quick Match) with a synergy (h->c); f and s are S tier without one.
     const r = qm(['c', 'x'])
     expect(swap(r, 'x').candidates.map((c) => [c.slug, c.role_gain, c.gain])).toEqual([
-      ['h', 1, 2],
-      ['a', 0, 1],
+      ['h', 2, 3],
       ['f', 0, 2],
+      ['s', 0, 2],
     ])
+  })
+
+  it('weighs roles by mode: halved in Quick Match, the Healer above the others', () => {
+    expect(qm(['a', 'h']).role).toBe(1 + 2)
+    expect(engine.recommend(['a', 'h'], 'general').role).toBe(2 + 3)
   })
 })
 
@@ -167,19 +174,40 @@ describe('recommend: map', () => {
   })
   const order = (map: string | null) => onMap.options(['a'], null, 'general', map).map((c) => c.slug)
 
-  it('ranks strong with a synergy, strong alone, a synergy, then the rest by gain', () => {
-    // n (S, +2) beats w: w's synergy (+1) does not make up for its weakness (-2).
-    expect(order('dragon-shire')).toEqual(['p', 'q', 'r', 'n', 'w', 'z'])
+  it('ranks by gain, the map counting as much as a one-way synergy', () => {
+    // Every Tank fills the role (+2). p (+1 map, +1 synergy), w (+2 tier, +1 synergy, -1 map) and n (+2 tier)
+    // tie at 4: the synergy breaks it, then the name. r and q tie at 3, z (-1) comes last.
+    expect(order('dragon-shire')).toEqual(['p', 'w', 'n', 'r', 'q', 'z'])
   })
 
-  it('runs the same rules without a map: synergy first', () => {
-    expect(order(null)).toEqual(['w', 'p', 'r', 'n', 'q', 'z'])
+  it('runs the same rules without a map', () => {
+    expect(order(null)).toEqual(['w', 'n', 'p', 'r', 'q', 'z'])
   })
 
   it('counts the map in the team score', () => {
     const r = onMap.recommend(['a', 'p'], 'general', 'dragon-shire')
-    expect([r.map, r.score]).toEqual([2, 1 + 2 + 2])
+    // 1 synergy + 2 roles (Ranged Assassin and Tank, 2 each) + 1 map.
+    expect([r.map, r.score]).toEqual([1, 1 + 4 + 1])
     expect(onMap.recommend(['a', 'p'], 'general').map).toBe(0)
+  })
+})
+
+describe('recommend: waveclear', () => {
+  const waves = createEngine({
+    heroes: ['a', 'b', 'c']
+      .map((s) => ranked(s, 'B', 0, 'Ranged Assassin', undefined, true))
+      .concat(ranked('n', 'B', 0)),
+    synergies: [],
+  })
+  const options = (team: string[]) =>
+    Object.fromEntries(waves.options(team, null, 'quick_match').map((c) => [c.slug, c.waveclear_gain]))
+
+  it('counts 1 point per waveclear hero, up to 2', () => {
+    expect(waves.recommend(['n'], 'quick_match').waveclear).toBe(0)
+    expect(waves.recommend(['a', 'n'], 'quick_match').waveclear).toBe(1)
+    expect(waves.recommend(['a', 'b', 'c'], 'quick_match').waveclear).toBe(2)
+    expect(options(['a'])).toEqual({ b: 1, c: 1, n: 0 })
+    expect(options(['a', 'b'])).toEqual({ c: 0, n: 0 })
   })
 })
 
@@ -187,6 +215,11 @@ describe('bestCover', () => {
   it('lets a multi-role hero fill one role only', () => {
     expect(bits(bestCover([['Tank', 'Healer']]))).toBe(1)
     expect(bits(bestCover([['Tank'], ['Tank', 'Healer']]))).toBe(2)
+  })
+
+  it('prefers the role worth the most points', () => {
+    // Required roles: Tank, Offlaner/Bruiser, Ranged Assassin, Healer.
+    expect(bestCover([['Tank', 'Healer']], [1, 1, 1, 2])).toBe(0b1000)
   })
 })
 
