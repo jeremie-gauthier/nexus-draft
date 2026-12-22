@@ -4,7 +4,7 @@ Team helper: pick a game mode and up to 5 heroes, get swaps that raise the team'
 
 > **Personal, non-commercial project.** Nexus Draft is an independent personal project and is not affiliated with or endorsed by Blizzard Entertainment or Icy Veins. Third-party assets and data remain the property of their respective rights holders and are **not covered by the project's license**. Their inclusion grants no reuse rights; commercial use requires the relevant rights holder's permission. See [NOTICE](NOTICE).
 
-Live: https://jeremie-gauthier.github.io/nexus-draft/ (deployed by `.github/workflows/pages.yml` on every push to `master`).
+Live: https://nexus-draft.jergauth.fr/ (deployed by `.github/workflows/pages.yml` on every push to `master`).
 
 ## Scoring
 
