@@ -72,6 +72,17 @@
   top: -5px;
   right: -5px;
 }
+/* Waveclear badge: bottom left, clear of the role icon (top left) and the tier seal (top right). */
+.team-list .waveclear-badge {
+  bottom: -3px;
+  left: -5px;
+}
+.team-list .bubble .waveclear-badge {
+  bottom: -2px;
+  left: -9px;
+  width: 18px;
+  height: 18px;
+}
 
 .team-list .name {
   display: block;
