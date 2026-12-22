@@ -36,7 +36,7 @@ const ROLE_POINTS: Record<Mode, number[]> = { general: [2, 2, 2, 3], quick_match
 const MAP_POINTS: Record<string, number> = { strong: 1, weak: -1 }
 
 /** Experts want at least the Offlaner and one damage dealer clearing waves: 1 point per waveclear hero, up to 2. */
-const WAVECLEAR_NEEDED = 2
+export const WAVECLEAR_NEEDED = 2
 
 /**
  * Two Healers on a 3-lane map: one of them, or the main damage dealer, must then hold a lane alone

@@ -8,6 +8,8 @@
   --text: #eae6ff;
   --muted: #9a96c8;
   --danger: #ff6b8b;
+  /* Waveclear: sea spray, told apart from Tank blue and A-tier cyan by the waves' shape. */
+  --tide: #a9ecff;
   color-scheme: dark;
   color: var(--text);
   font:

@@ -1,5 +1,14 @@
 import { useEffect, useState } from 'react'
-import { ROLES, portrait, roleIcon, type Hero, type Mode } from '@/features/heroes'
+import {
+  ROLES,
+  portrait,
+  roleIcon,
+  WaveclearBadge,
+  WaveclearIcon,
+  waveclearLabel,
+  type Hero,
+  type Mode,
+} from '@/features/heroes'
 import { mapVerdict, MapVerdictOverlay, verdictLabel } from '@/features/maps'
 import { signed } from '@/shared/utils/format'
 import { engine } from '../api/recommendations'
@@ -35,6 +44,7 @@ export default function HeroPicker({
   onClose,
 }: Props) {
   const [query, setQuery] = useState('')
+  const [wavesOnly, setWavesOnly] = useState(false)
   const picked = team.filter(Boolean)
   // Not memoized: scoring 91 heroes takes well under a millisecond.
   const bySlug = Object.fromEntries(engine.options(picked, replacing?.slug ?? null, mode, map).map((c) => [c.slug, c]))
@@ -53,7 +63,7 @@ export default function HeroPicker({
 
   const q = query.trim().toLowerCase()
   const shown = heroes
-    .filter((h) => !picked.includes(h.slug) && h.name.toLowerCase().includes(q))
+    .filter((h) => !picked.includes(h.slug) && h.name.toLowerCase().includes(q) && (!wavesOnly || h.waveclear))
     .toSorted(
       (a, b) =>
         TIERS.indexOf(a.ranks[mode]?.tier ?? 'Z') - TIERS.indexOf(b.ranks[mode]?.tier ?? 'Z') ||
@@ -74,13 +84,14 @@ export default function HeroPicker({
       <button
         key={h.slug}
         className={`chip${recoSlugs.has(h.slug) ? ' reco' : ''}`}
-        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}`}
+        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}`}
         onMouseEnter={() => c && onPreview(c)}
         onFocus={() => c && onPreview(c)}
         onClick={() => onPick(h.slug)}
       >
         <img src={portrait(h.slug)} alt="" />
         {verdict && <MapVerdictOverlay verdict={verdict} className="on-chip" />}
+        {h.waveclear && <WaveclearBadge />}
         {tier && (
           <span className={`tier-seal t-${tier}`}>
             <span>{tier}</span>
@@ -101,17 +112,27 @@ export default function HeroPicker({
             ×
           </button>
         </div>
-        <input
-          type="search"
-          autoFocus
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Rechercher un héros"
-          aria-label="Rechercher un héros"
-        />
+        <div className="search">
+          <input
+            type="search"
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Rechercher un héros"
+            aria-label="Rechercher un héros"
+          />
+          <button className="waves-filter" aria-pressed={wavesOnly} onClick={() => setWavesOnly(!wavesOnly)}>
+            <WaveclearIcon />
+            Waveclear
+          </button>
+        </div>
       </div>
       <div className="body" onMouseLeave={() => onPreview(null)}>
-        {groups.length === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}
+        {groups.length === 0 && (
+          <p className="empty">
+            {wavesOnly ? 'Aucun héros avec un bon waveclear' : 'Aucun héros'} ne correspond à « {query} ».
+          </p>
+        )}
         {groups.map((g) => (
           <section key={g.title} className={g.reco ? 'reco' : undefined}>
             <h3>

@@ -1,0 +1,32 @@
+.waveclear-icon path,
+.waveclear-mark path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.waveclear-badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--abyss);
+  color: var(--tide);
+  border: 1.5px solid var(--tide);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--tide) 55%, transparent);
+  pointer-events: none;
+}
+
+.waveclear-mark {
+  color: var(--tide);
+  pointer-events: none;
+}
+.waveclear-mark circle {
+  fill: var(--abyss);
+  stroke: var(--tide);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tide) 55%, transparent));
+}

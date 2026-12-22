@@ -1,4 +1,4 @@
-import { portrait, roleIcon, RoleFrame, type Hero, type Mode } from '@/features/heroes'
+import { portrait, roleIcon, RoleFrame, WaveclearBadge, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, MapVerdictOverlay, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, hasVoiceAudio, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
@@ -87,6 +87,7 @@ export default function TeamList({
                     )}
                   </svg>
                   {rank && <img className="role" src={roleIcon(rank.roles[0])} alt={rank.roles[0]} />}
+                  {hero?.waveclear && <WaveclearBadge />}
                   {rank && (
                     <span className={`tier-seal t-${rank.tier}`}>
                       <span>{rank.tier}</span>
@@ -96,6 +97,7 @@ export default function TeamList({
                 <span>
                   <span className="name">{hero?.name ?? 'Choisir'}</span>
                   {verdict && <span className="sr-only">{verdictLabel(verdict)}</span>}
+                  {hero?.waveclear && <span className="sr-only">{waveclearLabel(hero)}</span>}
                   {partners.length > 0 && (
                     <span className="links">
                       <span className="sr-only">synergies :</span>
@@ -151,7 +153,7 @@ export default function TeamList({
                       <button
                         key={c.slug}
                         className="bubble"
-                        aria-label={`${action}, gain ${signed(c.gain)}${verdictLabel(cVerdict)}`}
+                        aria-label={`${action}, gain ${signed(c.gain)}${verdictLabel(cVerdict)}${waveclearLabel(heroBySlug[c.slug])}`}
                         onClick={() => {
                           dismiss()
                           onApply(i, c.slug)
@@ -160,6 +162,7 @@ export default function TeamList({
                         <img className="portrait" src={portrait(c.slug)} alt="" />
                         {cVerdict && <MapVerdictOverlay verdict={cVerdict} />}
                         {role && <img className="role" src={roleIcon(role)} alt="" />}
+                        {heroBySlug[c.slug]?.waveclear && <WaveclearBadge />}
                         <span className="gain">{signed(c.gain)}</span>
                       </button>
                     )

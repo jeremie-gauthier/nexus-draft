@@ -7,6 +7,7 @@ import HeroPicker from './HeroPicker'
 import RoleSeals from './RoleSeals'
 import TeamGraph from './TeamGraph'
 import TeamList from './TeamList'
+import WaveSeal from './WaveSeal'
 import './DraftPage.css'
 
 export default function DraftPage() {
@@ -58,6 +59,7 @@ export default function DraftPage() {
             {ranked && map && <MapBanner slug={map} onPick={setMap} />}
             <p className="status">
               <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
+              <WaveSeal count={current?.waveclear ?? 0} />
               {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
               {narrow && current && (
                 <span className="score">

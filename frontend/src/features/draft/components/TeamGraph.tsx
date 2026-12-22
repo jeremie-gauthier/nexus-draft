@@ -1,5 +1,5 @@
 import { type KeyboardEvent, type ReactNode } from 'react'
-import { portrait, roleIcon, RoleFrame, type Hero, type Mode } from '@/features/heroes'
+import { portrait, roleIcon, RoleFrame, waveclearLabel, WaveclearMark, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, MapVerdictDefs, MapVerdictMark, verdictLabel, type MapVerdict } from '@/features/maps'
 import {
   CinematicBand,
@@ -51,6 +51,9 @@ const bubblePos = (i: number, k: number): Point => {
   const a = angle(i) + (k - 1) * FAN
   return [x + ORBIT * Math.cos(a), y + ORBIT * Math.sin(a)]
 }
+
+/** The waveclear badge's place: on the portrait's rim, left and a little below, clear of the role icon and name. */
+const rim = ([x, y]: Point, r: number): Point => [x - r * 0.94, y + r * 0.34]
 
 /** Ends of the line between two circles, stopping at their edges. */
 function ends([x1, y1]: Point, r1: number, [x2, y2]: Point, r2: number): [Point, Point] {
@@ -171,6 +174,7 @@ function HeroDisc({
   tier,
   role,
   verdict,
+  waveclear,
 }: {
   at: Point
   slug: string
@@ -178,6 +182,7 @@ function HeroDisc({
   tier?: string
   role?: string
   verdict: MapVerdict | null
+  waveclear?: boolean
 }) {
   const [x, y] = at
   const pill = Math.max(72, name.length * 9 + 26)
@@ -187,6 +192,7 @@ function HeroDisc({
       <RoundImage href={portrait(slug)} at={at} r={R} />
       {verdict && <MapVerdictMark verdict={verdict} at={at} r={R} />}
       <RoleFrame role={role} at={at} r={R} />
+      {waveclear && <WaveclearMark at={rim(at, R)} r={13} />}
       <rect className="name-pill" x={x - pill / 2} y={y + R - 14} width={pill} height={26} rx={13} />
       <text className="name" x={x} y={y + R + 5}>
         {name}
@@ -294,7 +300,7 @@ export default function TeamGraph({
                   <g key={c.slug}>
                     <Segment from={at} r1={R} to={bp} r2={BR} className="tether" />
                     <Pressable
-                      label={`${action}, gain ${signed(c.gain)}${verdictLabel(verdict)}`}
+                      label={`${action}, gain ${signed(c.gain)}${verdictLabel(verdict)}${waveclearLabel(heroBySlug[c.slug])}`}
                       className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
                       onPress={() => {
                         dismiss()
@@ -305,6 +311,7 @@ export default function TeamGraph({
                       <RoundImage href={portrait(c.slug)} at={bp} r={BR} />
                       {verdict && <MapVerdictMark verdict={verdict} at={bp} r={BR} />}
                       <circle className="ring" cx={bp[0]} cy={bp[1]} r={BR} />
+                      {heroBySlug[c.slug]?.waveclear && <WaveclearMark at={rim(bp, BR)} r={9} />}
                       {role && (
                         <image href={roleIcon(role)} x={bp[0] - BR - 8} y={bp[1] - BR - 8} width={28} height={28} />
                       )}
@@ -320,7 +327,7 @@ export default function TeamGraph({
               <Pressable
                 label={
                   hero
-                    ? `Changer ${hero.name}${verdictLabel(verdictOf(hero.slug))}`
+                    ? `Changer ${hero.name}${verdictLabel(verdictOf(hero.slug))}${waveclearLabel(hero)}`
                     : 'Choisir un héros pour cette place'
                 }
                 description={
@@ -347,6 +354,7 @@ export default function TeamGraph({
                       tier={rank(hero.slug)?.tier}
                       role={rank(hero.slug)?.roles[0]}
                       verdict={verdictOf(hero.slug)}
+                      waveclear={hero.waveclear}
                     />
                   </g>
                 )}
@@ -358,6 +366,7 @@ export default function TeamGraph({
                     tier={ghost.tier ?? undefined}
                     role={rank(ghost.slug)?.roles[0]}
                     verdict={verdictOf(ghost.slug)}
+                    waveclear={heroBySlug[ghost.slug]?.waveclear}
                   />
                 ) : hero ? null : (
                   <>

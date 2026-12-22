@@ -43,9 +43,14 @@
   line-height: 1;
   padding: 4px 8px;
 }
-.hero-picker input {
-  width: 100%;
+.hero-picker .search {
+  display: flex;
+  gap: 8px;
   margin-top: 12px;
+}
+.hero-picker input {
+  flex: 1;
+  min-width: 0;
   padding: 8px 14px;
   font: inherit;
   color: inherit;
@@ -152,4 +157,27 @@
   width: 58px;
   height: 58px;
   translate: -50% 0;
+}
+/* Shows only the heroes with good waveclear; filled while on. */
+.hero-picker .waves-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #ffffff2a;
+  background: var(--abyss);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.hero-picker .waves-filter[aria-pressed='true'] {
+  color: var(--abyss);
+  background: var(--tide);
+  border-color: var(--tide);
+  font-weight: 700;
+}
+/* The waveclear badge faces the tier seal, top left of the portrait. */
+.hero-picker .chip .waveclear-badge {
+  top: 1px;
+  left: 6px;
 }
