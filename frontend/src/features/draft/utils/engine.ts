@@ -1,5 +1,5 @@
 // Team scoring and swap recommendations (enemy team unknown).
-// Team score = synergy points + tier points + role points + map points, for a given game mode and, when known, map.
+// Team score = synergy + tier + role + map + waveclear points, for a given game mode and, when known, map.
 import type { Hero, HotsData, Mode } from '@/features/heroes'
 import { mapVerdict } from '@/features/maps'
 import { TEAM_SIZE, type Candidate, type Link, type Recommendation, type Swap } from '../types/model'
@@ -25,21 +25,35 @@ export const REQUIRED_ROLE_LABELS = REQUIRED_ROLES.map(([label]) => label)
 /** S=+2 … B=0 … D=-2: one tier step weighs as much as one synergy direction. */
 const TIER_POINTS: Record<string, number> = { S: 2, A: 1, C: -1, D: -2 }
 
-/** A hero its guide rates strong on the map weighs as much as a mutual synergy; weak, the opposite. */
-const MAP_POINTS: Record<string, number> = { strong: 2, weak: -2 }
+/**
+ * Points per required role covered, in REQUIRED_ROLES order: roles predict wins better than synergies or maps,
+ * and a team without a Healer facing one falls to ~42% (Blizzard stats). Quick Match halves them: its matchmaker
+ * already looks for a Tank and a Healer.
+ */
+const ROLE_POINTS: Record<Mode, number[]> = { general: [2, 2, 2, 3], quick_match: [1, 1, 1, 2] }
+
+/** A hero its guide rates strong on the map weighs as much as a one-way synergy; weak, the opposite. */
+const MAP_POINTS: Record<string, number> = { strong: 1, weak: -1 }
+
+/** Experts want at least the Offlaner and one damage dealer clearing waves: 1 point per waveclear hero, up to 2. */
+const WAVECLEAR_NEEDED = 2
 
 const tierOf = (h: Hero | undefined, mode: Mode) => h?.ranks[mode]?.tier ?? null
 
-const bits = (n: number) => n.toString(2).replaceAll('0', '').length
+/** The points of the REQUIRED_ROLES a cover bitmask holds. */
+const coverPoints = (mask: number, points: number[]) => points.reduce((sum, p, i) => sum + (mask & (1 << i) ? p : 0), 0)
 
-/** Bitmask of REQUIRED_ROLES covered, each hero filling at most one (multi-role heroes pick the best fit). */
-export function bestCover(heroes: string[][], slot = 0, used = 0): number {
+/**
+ * Bitmask of REQUIRED_ROLES covered for the most points, each hero filling at most one
+ * (multi-role heroes pick the best fit). `points` weighs each required role, 1 each by default.
+ */
+export function bestCover(heroes: string[][], points = REQUIRED_ROLES.map(() => 1), slot = 0, used = 0): number {
   if (slot === REQUIRED_ROLES.length) return 0
-  let best = bestCover(heroes, slot + 1, used)
+  let best = bestCover(heroes, points, slot + 1, used)
   heroes.forEach((roles, i) => {
     if (used & (1 << i) || !roles.some((r) => REQUIRED_ROLES[slot][1].includes(r))) return
-    const mask = (1 << slot) | bestCover(heroes, slot + 1, used | (1 << i))
-    if (bits(mask) > bits(best)) best = mask
+    const mask = (1 << slot) | bestCover(heroes, points, slot + 1, used | (1 << i))
+    if (coverPoints(mask, points) > coverPoints(best, points)) best = mask
   })
   return best
 }
@@ -55,9 +69,13 @@ export function createEngine({ heroes, synergies }: HotsData) {
   const tierPoints = (slug: string, mode: Mode) => TIER_POINTS[tierOf(bySlug.get(slug), mode) ?? ''] ?? 0
   /** map: a map slug, or null when unknown (Quick Match): every hero is then neutral. */
   const mapPoints = (slug: string, map: string | null) => MAP_POINTS[mapVerdict(bySlug.get(slug), map) ?? ''] ?? 0
-  const cover = (team: string[], mode: Mode) => bestCover(team.map((s) => bySlug.get(s)?.ranks[mode]?.roles ?? []))
-  // 1 point per required role covered: it only nudges the ranking.
-  const rolePoints = (team: string[], mode: Mode) => bits(cover(team, mode))
+  const cover = (team: string[], mode: Mode) =>
+    bestCover(
+      team.map((s) => bySlug.get(s)?.ranks[mode]?.roles ?? []),
+      ROLE_POINTS[mode],
+    )
+  const rolePoints = (team: string[], mode: Mode) => coverPoints(cover(team, mode), ROLE_POINTS[mode])
+  const wavePoints = (team: string[]) => Math.min(team.filter((s) => bySlug.get(s)?.waveclear).length, WAVECLEAR_NEEDED)
   const mainRole = (slug: string, mode: Mode) => bySlug.get(slug)?.ranks[mode]?.roles[0] ?? ''
 
   /** Whether a team still fits the well-rounded template: role caps, and a single flex role doubled. */
@@ -69,14 +87,6 @@ export function createEngine({ heroes, synergies }: HotsData) {
     }
     const counted = [...counts]
     return counted.every(([role, n]) => n <= (ROLE_CAP[role] ?? 2)) && counted.filter(([, n]) => n > 1).length <= 1
-  }
-
-  /** Suggestion priority, lower first: strong on the map with a synergy, strong alone, a synergy on a neutral map, the rest. */
-  function priority(c: Candidate, map: string | null) {
-    const points = mapPoints(c.slug, map)
-    const synergy = c.partners.length > 0
-    if (points > 0) return synergy ? 0 : 1
-    return points === 0 && synergy ? 2 : 3
   }
 
   /**
@@ -113,6 +123,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
   function candidates(team: string[], replace: string | null, mode: Mode, map: string | null): Candidate[] {
     const rest = team.filter((s) => s !== replace)
     const role = rolePoints(team, mode)
+    const wave = wavePoints(team)
     // Filling an empty slot compares against an unranked (B-tier, no synergy) hero.
     const curSynergy = replace ? bond(replace, rest) : 0
     const curTier = replace ? tierPoints(replace, mode) : 0
@@ -124,22 +135,23 @@ export function createEngine({ heroes, synergies }: HotsData) {
         const tier_gain = tierPoints(h.slug, mode) - curTier
         const role_gain = rolePoints([...rest, h.slug], mode) - role
         const map_gain = mapPoints(h.slug, map) - curMap
+        const waveclear_gain = wavePoints([...rest, h.slug]) - wave
         return {
           slug: h.slug,
           name: h.name,
           tier: tierOf(h, mode),
-          gain: synergy_gain + tier_gain + role_gain + map_gain,
+          gain: synergy_gain + tier_gain + role_gain + map_gain + waveclear_gain,
           synergy_gain,
           tier_gain,
           role_gain,
           map_gain,
+          waveclear_gain,
           map_score: h.map_score,
           partners: rest.filter((r) => bond(h.slug, [r]) > 0),
         }
       })
       .toSorted(
         (x, y) =>
-          priority(x, map) - priority(y, map) ||
           y.gain - x.gain ||
           y.synergy_gain - x.synergy_gain ||
           y.map_score - x.map_score ||
@@ -173,6 +185,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
     const tier = team.reduce((sum, s) => sum + tierPoints(s, mode), 0)
     const role = rolePoints(team, mode)
     const mapTotal = team.reduce((sum, s) => sum + mapPoints(s, map), 0)
+    const waveclear = wavePoints(team)
     const covered = cover(team, mode)
     const missing_roles = REQUIRED_ROLES.filter((_, i) => !(covered & (1 << i))).map(([label]) => label)
 
@@ -188,7 +201,17 @@ export function createEngine({ heroes, synergies }: HotsData) {
       ),
     }))
 
-    return { score: synergy + tier + role + mapTotal, synergy, tier, role, map: mapTotal, missing_roles, links, swaps }
+    return {
+      score: synergy + tier + role + mapTotal + waveclear,
+      synergy,
+      tier,
+      role,
+      map: mapTotal,
+      waveclear,
+      missing_roles,
+      links,
+      swaps,
+    }
   }
 
   return { options, recommend }
