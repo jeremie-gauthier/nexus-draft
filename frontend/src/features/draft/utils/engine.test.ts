@@ -211,6 +211,26 @@ describe('recommend: waveclear', () => {
   })
 })
 
+describe('recommend: double Healer', () => {
+  const healers = createEngine({
+    heroes: [ranked('a', 'B', 0), ranked('h', 'B', 0, 'Healer'), ranked('k', 'B', 0, 'Healer')],
+    synergies: [],
+  })
+  const penalty = (map: string | null) => healers.recommend(['a', 'h', 'k'], 'general', map).double_healer
+
+  it('penalizes two Healers on a 3-lane map only', () => {
+    expect(penalty('dragon-shire')).toBe(-3)
+    expect(penalty('haunted-mines')).toBe(0)
+    expect(penalty(null)).toBe(0)
+    expect(healers.recommend(['a', 'h'], 'general', 'dragon-shire').double_healer).toBe(0)
+  })
+
+  it('counts it in the gain of a second Healer', () => {
+    const k = healers.options(['a', 'h'], null, 'general', 'dragon-shire').find((c) => c.slug === 'k')!
+    expect([k.double_healer_gain, k.gain]).toEqual([-3, -3])
+  })
+})
+
 describe('bestCover', () => {
   it('lets a multi-role hero fill one role only', () => {
     expect(bits(bestCover([['Tank', 'Healer']]))).toBe(1)
