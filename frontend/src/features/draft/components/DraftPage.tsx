@@ -1,27 +1,42 @@
 import { heroes, MODES, type Mode } from '@/features/heroes'
-import { MapBanner, MapPicker } from '@/features/maps'
+import { mapArt, MapPicker } from '@/features/maps'
 import { Summon, Vortex } from '@/shared/components/nexus'
+import { cssVars } from '@/shared/utils/cssVars'
 import { useDraft } from '../hooks/useDraft'
+import { isOwnPick, stepLabel, stepTone } from '../utils/draftOrder'
 import { REQUIRED_ROLE_LABELS } from '../utils/engine'
+import { stepTransition } from '../utils/stepTransition'
+import DraftDock from './DraftDock'
 import HeroPicker from './HeroPicker'
+import Initiative from './Initiative'
 import RoleSeals from './RoleSeals'
 import TeamGraph from './TeamGraph'
 import TeamList from './TeamList'
 import WaveSeal from './WaveSeal'
+import WizardTrail from './WizardTrail'
 import './DraftPage.css'
+import './stepTransition.css'
 
 export default function DraftPage() {
   const {
     mode,
     setMode,
     map,
-    setMap,
+    pickMap,
+    editMap,
     ranked,
-    choosingMap,
+    stage,
     activeMap,
     team,
-    pickerSlot,
-    setPickerSlot,
+    taken,
+    order,
+    step,
+    startDrafting,
+    play,
+    undo,
+    target,
+    intents,
+    openSlot,
     preview,
     setPreview,
     narrow,
@@ -30,11 +45,24 @@ export default function DraftPage() {
     slots,
     suggestions,
     put,
+    apply,
     closePicker,
   } = useDraft()
 
+  const pickerOpen = stage === 'draft' && (step !== undefined || target !== null)
+
+  // In ranked a confirmed hero is locked: only the next pick and the intents get advice.
+  const bubbles = suggestions.map((s, i) => (order.confirmed.includes(team[i]) && ranked ? [] : s))
+
+  const editInitiative = () => stepTransition(() => order.setFirst(null))
+
   return (
-    <div className={pickerSlot === null || choosingMap ? 'app' : 'app picker-open'}>
+    <div
+      className={`app${pickerOpen ? ' picker-open' : ''}${stage === 'initiative' ? ' at-initiative' : ''}`}
+      style={activeMap ? cssVars({ '--art': `url(${mapArt(activeMap)})` }) : undefined}
+    >
+      {/* The chosen map becomes the place: its tile grows into it (stepTransition). */}
+      {activeMap && <div className={`scene${stage === 'draft' ? ' dim' : ''}`} data-land="map" />}
       <main>
         <header>
           <h1>Nexus Draft</h1>
@@ -52,67 +80,115 @@ export default function DraftPage() {
           </div>
         </header>
 
-        {choosingMap ? (
-          <MapPicker onPick={setMap} />
-        ) : (
-          <>
-            {ranked && map && <MapBanner slug={map} onPick={setMap} />}
-            <p className="status">
-              <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
-              <span className="divider" aria-hidden="true" />
-              <WaveSeal count={current?.waveclear ?? 0} />
-              {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
-              {narrow && current && (
-                <span className="score">
-                  <span aria-hidden="true">score</span>
-                  <span className="sr-only">score d'équipe</span>
-                  <strong>{current.score}</strong>
-                </span>
-              )}
-            </p>
-
-            {narrow ? (
-              <TeamList
-                slots={slots}
-                mode={mode}
-                map={activeMap}
-                links={current?.links ?? []}
-                suggestions={suggestions}
-                heroBySlug={heroBySlug}
-                onApply={put}
-                onOpen={setPickerSlot}
-                onRemove={(slot) => put(slot, '')}
-              />
-            ) : (
-              <TeamGraph
-                slots={slots}
-                mode={mode}
-                map={activeMap}
-                score={current?.score ?? null}
-                links={current?.links ?? []}
-                suggestions={suggestions}
-                preview={preview}
-                heroBySlug={heroBySlug}
-                onPreview={setPreview}
-                onApply={put}
-                onOpen={setPickerSlot}
-                onRemove={(slot) => put(slot, '')}
-              />
-            )}
-          </>
+        {ranked && (
+          <WizardTrail
+            stage={stage}
+            map={map}
+            first={order.first}
+            now={order.now}
+            turns={order.steps.length}
+            onEditMap={() => stepTransition(editMap)}
+            onEditInitiative={editInitiative}
+          />
         )}
+
+        <div className="stage">
+          {stage === 'map' && (
+            <MapPicker
+              current={map ?? undefined}
+              onPick={(slug, tile) => stepTransition(() => pickMap(slug), { picked: tile, land: 'map' })}
+            />
+          )}
+          {stage === 'initiative' && (
+            <Initiative
+              onChoose={(first, side) =>
+                stepTransition(() => order.setFirst(first), { picked: side, land: 'initiative' })
+              }
+            />
+          )}
+          {stage === 'draft' && (
+            <>
+              <div className="board">
+                <p className="status">
+                  <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
+                  <span className="divider" aria-hidden="true" />
+                  <WaveSeal count={current?.waveclear ?? 0} />
+                  {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
+                  {narrow && current && (
+                    <span className="score">
+                      <span aria-hidden="true">score</span>
+                      <span className="sr-only">score d'équipe</span>
+                      <strong>{current.score}</strong>
+                    </span>
+                  )}
+                </p>
+                {narrow ? (
+                  <TeamList
+                    slots={slots}
+                    intents={intents}
+                    confirming={ranked && isOwnPick(order.steps[order.now])}
+                    onConfirm={(slug) => play(slug)}
+                    mode={mode}
+                    map={activeMap}
+                    links={current?.links ?? []}
+                    suggestions={bubbles}
+                    heroBySlug={heroBySlug}
+                    onApply={apply}
+                    onOpen={openSlot}
+                    onRemove={(slot) => put(slot, '')}
+                  />
+                ) : (
+                  <TeamGraph
+                    slots={slots}
+                    intents={intents}
+                    mode={mode}
+                    map={activeMap}
+                    score={current?.score ?? null}
+                    links={current?.links ?? []}
+                    suggestions={bubbles}
+                    preview={preview}
+                    heroBySlug={heroBySlug}
+                    onPreview={setPreview}
+                    onApply={apply}
+                    onOpen={openSlot}
+                    onRemove={(slot) => put(slot, '')}
+                  />
+                )}
+              </div>
+              {ranked && (
+                <DraftDock
+                  steps={order.steps}
+                  now={order.now}
+                  heroBySlug={heroBySlug}
+                  intent={heroBySlug[intents[0]] ?? null}
+                  onPlay={startDrafting}
+                  onConfirm={play}
+                  onUndo={undo}
+                  compact={narrow}
+                />
+              )}
+            </>
+          )}
+        </div>
       </main>
 
-      {pickerSlot !== null && !choosingMap && (
+      {pickerOpen && (
         <HeroPicker
+          turn={
+            step && {
+              label: `${stepLabel(step)} · ${order.now + 1}/${order.steps.length}`,
+              tone: stepTone(step),
+            }
+          }
           team={team}
-          replacing={slots[pickerSlot]}
+          intents={step ? intents : []}
+          replacing={target === null ? null : slots[target]}
           mode={mode}
           map={activeMap}
-          heroes={heroes}
-          recommended={suggestions[pickerSlot]}
-          onPreview={(c) => setPreview(c && { slot: pickerSlot, candidate: c })}
-          onPick={(slug) => put(pickerSlot, slug)}
+          heroes={heroes.filter((h) => !taken.includes(h.slug))}
+          recommended={target === null ? [] : suggestions[target]}
+          onPreview={(c) => setPreview(c && target !== null ? { slot: target, candidate: c } : null)}
+          onPick={(slug) => (step ? play(slug) : target !== null && put(target, slug))}
           onClose={closePicker}
         />
       )}

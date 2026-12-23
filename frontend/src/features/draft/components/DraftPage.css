@@ -1,3 +1,25 @@
+/* The ranked draft's map, all over the page behind the stars; darker once there is a team to read. */
+.app {
+  /* The two sides of the initiative are as wide as the window, scrollbar included. */
+  overflow-x: clip;
+}
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #0d0f2ecc 0%, #0d0f2e80 35%, #0d0f2ee6 100%),
+    var(--art) center / cover;
+}
+.scene.dim {
+  background:
+    linear-gradient(180deg, #0d0f2ee0 0%, #0d0f2ec4 40%, #0d0f2ef2 100%),
+    var(--art) center / cover;
+}
+.at-initiative main {
+  padding-bottom: 0;
+}
+
 main {
   max-width: 1100px;
   margin: 0 auto;
@@ -108,7 +130,28 @@ h1 {
   background: #ffffff1a;
 }
 
+/* The seals and the team. */
+.board {
+  container-type: inline-size;
+}
+/* Wide enough: the seals sit in the graph's empty top left corner. */
+@container (min-width: 860px) {
+  .status {
+    position: absolute;
+  }
+}
+/* Ranked: the whole graph fits between the ribbon and the dock. */
+main:has(.dock) {
+  padding-bottom: 130px;
+}
+main:has(.dock) .team-graph {
+  max-height: max(380px, calc(100vh - 262px));
+}
+
 @media (max-width: 900px) {
+  main:has(.dock) {
+    padding-bottom: 180px;
+  }
   .picker-open main {
     margin-right: 0;
   }
@@ -145,16 +188,31 @@ h1 {
 
 @media (max-width: 640px) {
   main {
-    padding: 20px 16px 40px;
+    padding: 12px 16px 40px;
+  }
+  /* The title and the modes share one line, to leave the height to the draft. */
+  header {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  h1 {
+    font-size: clamp(19px, 6.4vw, 28px);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
   }
   .modes {
-    width: 100%;
+    gap: 2px;
+    padding: 3px;
   }
   /* A frosted bar that stays on top while scrolling the team: role seals on the left, score on the right. */
   .status {
     position: sticky;
     top: 0;
-    z-index: 5;
+    /* Above the heroes' buttons that scroll under it. */
+    z-index: 6;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: clamp(8px, 3vw, 20px);
     align-items: center;
     margin: 14px -16px 0;
     padding: 10px 16px;
@@ -170,15 +228,15 @@ h1 {
     display: grid;
     justify-items: center;
     gap: 2px;
-    margin-left: auto;
+    min-width: 34px;
     font:
-      600 11px/1 'Barlow Semi Condensed',
+      600 12px/1 'Barlow Semi Condensed',
       sans-serif;
   }
   /* Hammered gold, like the title. */
   .status .score strong {
     font:
-      400 38px/1 'Marcellus',
+      400 clamp(28px, 9.5vw, 38px) / 1 'Marcellus',
       serif;
     background: linear-gradient(180deg, #fff6d2 0%, var(--gold) 45%, #a07a2e 55%, #f3d98a 100%);
     background-clip: text;
@@ -187,7 +245,24 @@ h1 {
   /* Sized by label, so "Partie rapide" is not clipped by the vortex's overflow: hidden. */
   .modes button {
     flex: auto;
-    padding: 6px 8px;
+    min-height: 40px;
+    padding: 4px clamp(8px, 2.8vw, 14px);
+    font-size: clamp(14px, 4vw, 16px);
+  }
+  main:has(.dock) {
+    padding-bottom: 88px;
+  }
+}
+/* A phone on its side: every line of height counts. */
+@media (max-height: 500px) {
+  main {
+    padding-top: 10px;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  main:has(.dock) {
+    padding-bottom: 76px;
   }
 }
 

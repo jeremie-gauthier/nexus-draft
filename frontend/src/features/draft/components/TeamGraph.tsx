@@ -17,6 +17,8 @@ import './TeamGraph.css'
 
 type Props = {
   slots: (Hero | null)[]
+  /** Heroes placed ahead of their ranked turn: shown as drafts of a pick. */
+  intents: string[]
   mode: Mode
   /** Chosen map (ranked only): labels say which heroes are strong or weak on it. */
   map: string | null
@@ -221,6 +223,7 @@ function HeroDisc({
 
 export default function TeamGraph({
   slots,
+  intents,
   mode,
   map,
   score,
@@ -269,7 +272,7 @@ export default function TeamGraph({
               r1={R}
               to={pos(slotOf(l.b))}
               r2={R}
-              className={`edge${l.mutual ? ' mutual' : ''}${leaving === l.a || leaving === l.b ? ' cut' : ''}`}
+              className={`edge${l.mutual ? ' mutual' : ''}${leaving === l.a || leaving === l.b ? ' cut' : ''}${intents.includes(l.a) || intents.includes(l.b) ? ' tentative' : ''}`}
             />
             <Stream from={pos(slotOf(l.a))} to={pos(slotOf(l.b))} />
           </g>
@@ -281,6 +284,7 @@ export default function TeamGraph({
         {slots.map((hero, i) => {
           const at = pos(i)
           const ghost = preview?.slot === i ? preview.candidate : null
+          const intent = !!hero && intents.includes(hero.slug)
           const talking = !ghost && isSpeaking(voiced, speaking, hero)
           const listening = !ghost && !!hero && speaking?.slug === hero.slug
           return (
@@ -322,7 +326,7 @@ export default function TeamGraph({
               <Pressable
                 label={
                   hero
-                    ? `Changer ${hero.name}${verdictLabel(verdictOf(hero.slug))}${waveclearLabel(hero)}`
+                    ? `Changer ${hero.name}${intent ? ', intention à confirmer' : ''}${verdictLabel(verdictOf(hero.slug))}${waveclearLabel(hero)}`
                     : 'Choisir un héros pour cette place'
                 }
                 description={
@@ -330,7 +334,7 @@ export default function TeamGraph({
                     ? `Appuyer sur E pour ${hasVoiceAudio(hero) ? 'écouter' : 'lire'}`
                     : undefined
                 }
-                className={`hero${hero ? '' : ' empty'}${ghost ? ' ghost' : ''}${talking ? ' speaking' : ''}`}
+                className={`hero${hero ? '' : ' empty'}${intent && !ghost ? ' intent' : ''}${ghost ? ' ghost' : ''}${talking ? ' speaking' : ''}`}
                 onPress={() => onOpen(i)}
                 onKeyDown={(e) => {
                   if (e.key.toLowerCase() === 'e' && hero && hasImmersiveText(hero)) {
@@ -350,6 +354,11 @@ export default function TeamGraph({
                       role={rank(hero.slug)?.roles[0]}
                       waveclear={hero.waveclear}
                     />
+                    {intent && (
+                      <text className="intent-label" x={at[0]} y={at[1] - R - 16}>
+                        Intention
+                      </text>
+                    )}
                   </g>
                 )}
                 {ghost ? (
@@ -372,7 +381,8 @@ export default function TeamGraph({
                 )}
               </Pressable>
 
-              {hero && <Summon key={hero.slug} at={at} r={R} />}
+              {/* An intent is only summoned once confirmed. */}
+              {hero && !intent && <Summon key={hero.slug} at={at} r={R} />}
 
               {hero && hasImmersiveText(hero) && !ghost && (
                 <Pressable

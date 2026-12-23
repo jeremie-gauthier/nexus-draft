@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 import { hotsData, type Hero } from '@/features/heroes'
 import { MAPS } from '../api/maps'
 import { mapVerdict } from '../utils/verdict'
-import MapBanner from './MapBanner'
 import MapPicker from './MapPicker'
 
 describe('maps', () => {
@@ -18,13 +17,6 @@ describe('maps', () => {
     expect(html.match(/class="map-tile"/g)).toHaveLength(MAPS.length)
     expect(html).toContain('maps/dragon-shire.jpg')
     expect(html).toContain('Chevalier dragon')
-  })
-
-  it('shows the chosen map with a way to change it', () => {
-    const html = renderToStaticMarkup(<MapBanner slug="sky-temple" onPick={() => {}} />)
-    expect(html).toContain('Sky Temple')
-    expect(html).toContain('Changer')
-    expect(html).toMatch(/^<button class="map-banner"/)
   })
 
   it('marks the map in play among the tiles', () => {

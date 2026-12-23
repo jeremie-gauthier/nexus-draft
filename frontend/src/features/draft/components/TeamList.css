@@ -9,7 +9,7 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 14px 12px;
-  padding: 16px 4px;
+  padding: 13px 4px;
   border-bottom: 1px solid #ffffff14;
 }
 
@@ -92,6 +92,34 @@
 }
 .team-list .hero.empty .name {
   color: var(--nexus);
+}
+/* An intent: faded in a still dashed ring, until its turn confirms it (as in TeamGraph.css). */
+.team-list .hero.intent .portrait {
+  opacity: 0.55;
+  filter: saturate(0.35);
+}
+.team-list .hero.intent .frame {
+  stroke: #b9b5e0;
+  stroke-width: 2.5;
+  stroke-dasharray: 9 7;
+  filter: none;
+}
+.team-list .hero.intent .ornaments {
+  display: none;
+}
+.team-list .intent-label {
+  color: #b9b5e0;
+}
+/* Your turn: the intent waits for a tap. */
+.team-list .hero.ready .frame {
+  stroke: var(--gold);
+}
+.team-list .hero.ready .portrait {
+  opacity: 0.8;
+  filter: none;
+}
+.team-list .hero.ready .intent-label {
+  color: var(--gold);
 }
 /* Synergies: partner portraits ringed like the graph edges, thicker when mutual. */
 .team-list .links {

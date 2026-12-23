@@ -4,7 +4,7 @@ import { cssVars } from '@/shared/utils/cssVars'
 import { mapArt } from '../utils/assets'
 import './MapPicker.css'
 
-type Props = { current?: string; onPick: (slug: string) => void }
+type Props = { current?: string; onPick: (slug: string, tile: HTMLElement) => void }
 
 /** Ranked first step: the map, picked from illustrated tiles (a grid on desktop, banners on a phone). */
 export default function MapPicker({ current, onPick }: Props) {
@@ -32,7 +32,7 @@ export default function MapPicker({ current, onPick }: Props) {
             className="map-tile"
             aria-current={m.slug === current || undefined}
             style={cssVars({ '--art': `url(${mapArt(m.slug)})` })}
-            onClick={() => onPick(m.slug)}
+            onClick={(e) => onPick(m.slug, e.currentTarget)}
           >
             {m.name}
             <small>{m.objective}</small>

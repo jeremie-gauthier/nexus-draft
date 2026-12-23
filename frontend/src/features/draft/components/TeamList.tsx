@@ -11,6 +11,8 @@ const R = 52
 
 type Props = {
   slots: (Hero | null)[]
+  /** Heroes placed ahead of their ranked turn: shown as drafts of a pick. */
+  intents: string[]
   mode: Mode
   /** Chosen map (ranked only): labels say which heroes are strong or weak on it. */
   map: string | null
@@ -18,6 +20,9 @@ type Props = {
   /** Suggested replacements per slot. */
   suggestions: Candidate[][]
   heroBySlug: Record<string, Hero>
+  /** Your turn to pick: tapping an intent confirms it. */
+  confirming: boolean
+  onConfirm: (slug: string) => void
   onApply: (slot: number, slug: string) => void
   onOpen: (slot: number) => void
   onRemove: (slot: number) => void
@@ -26,11 +31,14 @@ type Props = {
 /** Small-screen version of TeamGraph: one row per slot, synergies as partner portraits. */
 export default function TeamList({
   slots,
+  intents,
   mode,
   map,
   links,
   suggestions,
   heroBySlug,
+  confirming,
+  onConfirm,
   onApply,
   onOpen,
   onRemove,
@@ -51,6 +59,7 @@ export default function TeamList({
         {slots.map((hero, i) => {
           const rank = hero?.ranks[mode]
           const listening = !!hero && speaking?.slug === hero.slug
+          const intent = !!hero && intents.includes(hero.slug)
           const partners = hero ? partnersOf(hero.slug) : []
           const verdict = mapVerdict(hero ?? undefined, map)
           return (
@@ -58,13 +67,13 @@ export default function TeamList({
             // oxlint-disable-next-line react/no-array-index-key
             <li key={i} className="slot">
               <button
-                className={hero ? 'hero' : 'hero empty'}
+                className={`hero${hero ? '' : ' empty'}${intent ? ' intent' : ''}${intent && confirming ? ' ready' : ''}`}
                 aria-description={
                   hero && hasImmersiveText(hero)
                     ? `Appuyer sur E pour ${hasVoiceAudio(hero) ? 'écouter' : 'lire'}`
                     : undefined
                 }
-                onClick={() => onOpen(i)}
+                onClick={() => (intent && confirming ? onConfirm(hero.slug) : onOpen(i))}
                 onKeyDown={(e) => {
                   if (e.key.toLowerCase() === 'e' && hero && hasImmersiveText(hero)) {
                     e.preventDefault()
@@ -79,7 +88,8 @@ export default function TeamList({
                     {hero ? (
                       <>
                         <RoleFrame role={rank?.roles[0]} at={[0, 0]} r={R} />
-                        <Summon key={hero.slug} at={[0, 0]} r={R} />
+                        {/* An intent is only summoned once confirmed. */}
+                        {!intent && <Summon key={hero.slug} at={[0, 0]} r={R} />}
                       </>
                     ) : (
                       <Vortex at={[0, 0]} r={R} />
@@ -95,6 +105,7 @@ export default function TeamList({
                 </span>
                 <span>
                   <span className="name">{hero?.name ?? 'Choisir'}</span>
+                  {intent && <span className="intent-label">{confirming ? 'Confirmer' : 'Intention'}</span>}
                   {verdict && <span className="sr-only">{verdictLabel(verdict)}</span>}
                   {hero?.waveclear && <span className="sr-only">{waveclearLabel(hero)}</span>}
                   {partners.length > 0 && (

@@ -12,6 +12,7 @@
   border-left: 1px solid var(--arcane);
   box-shadow: -20px 0 60px #0008;
   animation: picker-in 0.25s ease-out;
+  outline: none;
 }
 @keyframes picker-in {
   from {
@@ -35,13 +36,25 @@
     serif;
   margin: 0;
 }
+.hero-picker h2.ours {
+  color: var(--gold);
+}
+.hero-picker h2.ban {
+  color: var(--muted);
+}
+.hero-picker h2.enemy {
+  color: var(--danger);
+}
 .hero-picker .close {
   background: none;
   border: 0;
   color: var(--muted);
   font-size: 28px;
   line-height: 1;
-  padding: 4px 8px;
+  width: 44px;
+  height: 44px;
+  margin: -4px -10px -4px 0;
+  padding: 0;
 }
 .hero-picker .search {
   display: flex;
@@ -60,6 +73,8 @@
 }
 .hero-picker .body {
   overflow-y: auto;
+  /* The page behind stays where it is. */
+  overscroll-behavior: contain;
   padding: 4px 22px 28px;
 }
 .hero-picker .empty {

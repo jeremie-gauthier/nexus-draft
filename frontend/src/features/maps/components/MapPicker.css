@@ -1,11 +1,11 @@
 .map-picker {
-  margin-top: 28px;
+  margin-top: 24px;
 }
 .map-picker h2 {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   text-align: center;
   font:
-    400 30px/1.2 'Marcellus',
+    400 32px/1.2 'Marcellus',
     serif;
   color: var(--gold);
 }
@@ -13,7 +13,8 @@
   display: block;
   width: 100%;
   max-width: 360px;
-  margin: 0 auto 18px;
+  height: 44px;
+  margin: 0 auto 20px;
   padding: 8px 14px;
   font: inherit;
   color: inherit;
@@ -42,16 +43,22 @@
   justify-content: flex-end;
   padding: 10px 12px;
   text-align: left;
-  font-weight: 700;
-  line-height: 1.15;
+  font:
+    400 19px/1.15 'Marcellus',
+    serif;
   color: #fff;
   text-shadow: 0 1px 2px #000a;
   background: var(--panel);
-  border: 1px solid #ffffff22;
-  border-radius: 12px;
+  border: 1px solid #e8c46a4d;
+  border-radius: 14px;
 }
 .map-tile[aria-current='true'] {
   border: 2px solid var(--gold);
+}
+.map-tile:hover,
+.map-tile:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 0 24px #e8c46a55;
 }
 .map-tile::before,
 .map-tile::after {
@@ -77,8 +84,9 @@
   background: linear-gradient(180deg, transparent 30%, #000c 100%);
 }
 .map-tile small {
-  font-weight: 500;
-  font-size: 13px;
+  font:
+    500 14px/1.4 'Barlow Semi Condensed',
+    sans-serif;
   opacity: 0.85;
 }
 
