@@ -43,6 +43,7 @@ const engine = createEngine({
     ['f', 'a'],
     ['h', 'c'],
   ],
+  counters: [],
 })
 
 const bits = (n: number) => n.toString(2).replaceAll('0', '').length
@@ -132,6 +133,7 @@ describe('recommend: role variety', () => {
       ['g', 'a'],
       ['u', 'a'],
     ],
+    counters: [],
   })
   const suggested = (team: string[], mode: Mode = 'quick_match', taken: string[] = []) =>
     varied.recommend(team, mode, null, taken).swaps[0].candidates.map((c) => c.slug)
@@ -176,6 +178,7 @@ describe('recommend: map', () => {
       ['r', 'a'],
       ['w', 'a'],
     ],
+    counters: [],
   })
   const order = (map: string | null) => onMap.options(['a'], null, 'general', map).map((c) => c.slug)
 
@@ -203,6 +206,7 @@ describe('recommend: waveclear', () => {
       .map((s) => ranked(s, 'B', 0, 'Ranged Assassin', undefined, true))
       .concat(ranked('n', 'B', 0)),
     synergies: [],
+    counters: [],
   })
   const options = (team: string[]) =>
     Object.fromEntries(waves.options(team, null, 'quick_match').map((c) => [c.slug, c.waveclear_gain]))
@@ -220,6 +224,7 @@ describe('recommend: double Healer', () => {
   const healers = createEngine({
     heroes: [ranked('a', 'B', 0), ranked('h', 'B', 0, 'Healer'), ranked('k', 'B', 0, 'Healer')],
     synergies: [],
+    counters: [],
   })
   const penalty = (map: string | null) => healers.recommend(['a', 'h', 'k'], 'general', map).double_healer
 

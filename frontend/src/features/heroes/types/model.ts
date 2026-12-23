@@ -27,4 +27,6 @@ export type HotsData = {
   heroes: Hero[]
   /** [hero, partner]: hero's guide lists partner as a synergy. */
   synergies: [string, string][]
+  /** [hero, counter]: hero's guide lists counter as strong against it. */
+  counters: [string, string][]
 }
