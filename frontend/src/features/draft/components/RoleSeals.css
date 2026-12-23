@@ -49,7 +49,7 @@
 /* Mobile: smaller seals, to share the sticky status bar with the score. */
 @media (max-width: 640px) {
   .role-seals {
-    gap: 14px;
+    gap: clamp(8px, 3.2vw, 14px);
     padding-left: 0;
   }
   .role-seals .seal {

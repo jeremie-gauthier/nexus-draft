@@ -90,7 +90,7 @@
   opacity: 0.85;
 }
 
-/* Phone: full-width banners in the art's own 566×168 shape, the title and search stuck on top. */
+/* Phone: two columns, so the 15 maps take two screens at most; the title and search stick on top. */
 @media (max-width: 640px) {
   .map-picker {
     margin: 14px -16px 0;
@@ -104,8 +104,7 @@
     backdrop-filter: blur(10px);
   }
   .map-picker h2 {
-    font-size: 22px;
-    text-align: left;
+    font-size: clamp(20px, 6vw, 24px);
     margin-bottom: 8px;
   }
   .map-picker input {
@@ -113,13 +112,14 @@
     margin: 0;
   }
   .map-picker .tiles {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 0 16px;
   }
   .map-tile {
-    aspect-ratio: 566 / 168;
-    font-size: 18px;
+    aspect-ratio: 16 / 9;
+    padding: 8px 10px;
+    font-size: 17px;
   }
 }
 
