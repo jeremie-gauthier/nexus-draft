@@ -1,6 +1,8 @@
 /** Heroes that are only ever played together: Cho'gall is two heroes sharing one body. */
 const TWIN: Record<string, string> = { cho: 'gall', gall: 'cho' }
 
+export const twinOf = (slug: string): string | undefined => TWIN[slug]
+
 /**
  * Puts `slug` in `slot` ('' empties it) and keeps twins together: a twin left alone leaves too,
  * and a new twin brings its other half, into the first empty slot or, in a full team,
