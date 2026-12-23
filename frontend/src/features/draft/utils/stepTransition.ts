@@ -30,7 +30,16 @@ export function stepTransition(update: () => void, handover?: Handover) {
   })
   // A second click during a transition skips the first: `finished` still settles, and only then are names dropped.
   void run.finished.finally(() => {
+    document.removeEventListener('click', hurry)
     setName(landing, '')
     if (!document.activeViewTransition) delete dataset.move
   })
+  /** The animation covers the page and swallows clicks: one made meanwhile ends it and goes to the button below. */
+  const hurry = ({ target, detail, clientX, clientY }: MouseEvent) => {
+    // A double click on a map must not choose a side too.
+    if (target !== document.documentElement || detail > 1) return
+    run.skipTransition()
+    void run.finished.then(() => document.elementFromPoint(clientX, clientY)?.closest('button')?.click())
+  }
+  document.addEventListener('click', hurry)
 }

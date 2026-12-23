@@ -62,6 +62,21 @@
     animation-duration: 0.8s;
   }
 }
+/* From the map to the initiative: over in a blink, a regular already knows which side to click. */
+[data-move='map'] {
+  &::view-transition-old(stage) {
+    animation-duration: 0.1s;
+  }
+  &::view-transition-new(stage) {
+    animation-duration: 0.2s;
+    animation-delay: 0s;
+  }
+  &::view-transition-group(pick),
+  &::view-transition-old(pick),
+  &::view-transition-new(pick) {
+    animation-duration: 0.25s;
+  }
+}
 [data-move='initiative']::view-transition-group(pick) {
   z-index: 5;
 }
