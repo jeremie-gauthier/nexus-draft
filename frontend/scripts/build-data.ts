@@ -8,7 +8,10 @@ type Guide = {
   slug: string
   name: string
   waveclear: boolean
-  synergies_and_counters: { synergies: { heroes: string[]; immersive_text?: string[] } }
+  synergies_and_counters: {
+    synergies: { heroes: string[]; immersive_text?: string[] }
+    counters: { heroes: string[] }
+  }
   maps: { stronger: string[]; weaker: string[] }
 }
 // The scrape names Quick Match "quick-match"; the app uses Mode keys.
@@ -51,16 +54,23 @@ for (const { slug, tier, role, ...row } of rows) {
   if (!rank.roles.includes(role)) rank.roles.push(role)
 }
 
-const synergies = guides
-  .flatMap((g) =>
-    g.synergies_and_counters.synergies.heroes.map((name): [string, string] => {
-      const partner = slugByName.get(name)
-      if (!partner) throw new Error(`${g.slug}: unknown synergy hero ${name}`)
-      return [g.slug, partner]
-    }),
-  )
-  .toSorted(([a1, b1], [a2, b2]) => a1.localeCompare(a2) || b1.localeCompare(b2))
+type Relation = keyof Guide['synergies_and_counters']
+/** [hero, other] for each hero its guide names as a synergy or a counter. */
+const pairs = (relation: Relation) =>
+  guides
+    .flatMap((g) =>
+      g.synergies_and_counters[relation].heroes.map((name): [string, string] => {
+        const other = slugByName.get(name)
+        if (!other) throw new Error(`${g.slug}: unknown hero ${name} in ${relation}`)
+        return [g.slug, other]
+      }),
+    )
+    .toSorted(([a1, b1], [a2, b2]) => a1.localeCompare(a2) || b1.localeCompare(b2))
+const synergies = pairs('synergies')
+const counters = pairs('counters')
 
-const data: HotsData = { heroes, synergies }
+const data: HotsData = { heroes, synergies, counters }
 writeFileSync(new URL('../src/features/heroes/api/hots.json', import.meta.url), `${JSON.stringify(data, null, 2)}\n`)
-console.log(`src/features/heroes/api/hots.json: ${heroes.length} heroes, ${synergies.length} synergies`)
+console.log(
+  `src/features/heroes/api/hots.json: ${heroes.length} heroes, ${synergies.length} synergies, ${counters.length} counters`,
+)
