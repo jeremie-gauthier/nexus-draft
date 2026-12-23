@@ -1,0 +1,80 @@
+.score-ring {
+  pointer-events: none;
+}
+.score-ring .k-role {
+  color: #b9a6ff;
+}
+.score-ring .k-waveclear {
+  color: var(--tide);
+}
+.score-ring .k-map {
+  color: #8fe0a4;
+}
+.score-ring .k-tier {
+  color: var(--gold);
+}
+.score-ring .k-synergy {
+  color: var(--nexus);
+}
+.score-ring .k-counter {
+  color: var(--danger);
+}
+.score-ring .malus {
+  color: #ff2f5e;
+}
+.score-ring .track {
+  fill: none;
+  stroke: var(--abyss);
+}
+.score-ring .share {
+  fill: none;
+  stroke: currentColor;
+}
+.score-ring .plate {
+  fill: var(--abyss);
+  stroke: currentColor;
+}
+.score-ring .glyph {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.score-ring .who {
+  clip-path: circle(50%);
+}
+.score-ring .malus .who {
+  filter: grayscale(1);
+}
+.score-ring .tier {
+  color: #bdb8e8;
+}
+.score-ring .tier.t-S {
+  color: var(--gold);
+}
+.score-ring .tier.t-A {
+  color: var(--nexus);
+}
+.score-ring .malus .tier {
+  color: #ff2f5e;
+}
+.score-ring text {
+  font-family: 'Marcellus', serif;
+  fill: currentColor;
+  text-anchor: middle;
+}
+.score-ring .note circle {
+  fill: currentColor;
+}
+.score-ring .note text {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 700;
+  fill: var(--abyss);
+}
+
+.score-ring-overlay {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}

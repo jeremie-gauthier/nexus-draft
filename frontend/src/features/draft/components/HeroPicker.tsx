@@ -16,6 +16,8 @@ import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
 import { banReasons } from '../utils/banReasons'
 import { matchupLabel } from '../utils/matchupLabel'
 import type { Tone } from '../utils/draftOrder'
+import { banBonuses, pickBonuses } from '../utils/bonuses'
+import { ScoreRingOverlay } from './ScoreRing'
 import './HeroPicker.css'
 
 type Props = {
@@ -66,7 +68,7 @@ export default function HeroPicker({
   const options =
     replacing || picked.length < TEAM_SIZE ? engine.options(picked, replacing?.slug ?? null, mode, map, enemy) : []
   const bySlug = Object.fromEntries(options.map((c) => [c.slug, c]))
-  const threat = bans && Object.fromEntries(bans.all.map((b) => [b.slug, b.score]))
+  const threats = bans && Object.fromEntries(bans.all.map((b) => [b.slug, b]))
   const panel = useRef<HTMLElement>(null)
   const search = useRef<HTMLInputElement>(null)
   /** Ready to type; on a touch screen the keyboard would hide half the heroes, so it waits for a tap. */
@@ -111,13 +113,16 @@ export default function HeroPicker({
 
   const chip = (h: Hero, reason?: string) => {
     const c = bySlug[h.slug]
-    const points = threat ? threat[h.slug] : c?.gain
+    const threat = threats?.[h.slug]
+    const points = threats ? threat?.score : c?.gain
+    /** A scored hero wears its score's ring in place of its tier and waveclear badges. */
+    const bonuses = threats ? threat && banBonuses(threat) : c && pickBonuses(c)
     const tier = h.ranks[mode]?.tier
     const verdict = mapVerdict(h, map)
     return (
       <button
         key={h.slug}
-        className={`chip${recoSlugs.has(h.slug) ? (bans ? ' reco to-ban' : ' reco') : ''}`}
+        className={`chip${bonuses ? ' ringed' : ''}${recoSlugs.has(h.slug) ? (bans ? ' reco to-ban' : ' reco') : ''}`}
         title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}${c && !bans ? matchupLabel(c) : ''}`}
         onMouseEnter={() => c && onPreview(c)}
         onFocus={() => c && onPreview(c)}
@@ -129,8 +134,9 @@ export default function HeroPicker({
         }}
       >
         <img src={portrait(h.slug)} alt="" />
-        {h.waveclear && <WaveclearBadge />}
-        {tier && (
+        {bonuses && <ScoreRingOverlay bonuses={bonuses} />}
+        {!bonuses && h.waveclear && <WaveclearBadge />}
+        {!bonuses && tier && (
           <span className={`tier-seal t-${tier}`}>
             <span>{tier}</span>
           </span>
