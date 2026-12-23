@@ -18,6 +18,8 @@ export function useDraftOrder(slots: string[]) {
   const confirmed = keepConfirmed(picks, team)
 
   const steps = first === null ? [] : draftSteps(first, confirmed, drafted)
+  /** The enemy's picks so far. */
+  const enemy = steps.filter((s) => !s.ours && !s.ban && s.slug).map((s) => s.slug)
   /** The turn being played; -1 once the draft is over. */
   const now = steps.findIndex((s) => !s.slug)
 
@@ -33,5 +35,5 @@ export function useDraftOrder(slots: string[]) {
     setDrafted(drafted.map((s, i) => (i === step || (s && s === twinOf(slug)) ? '' : s)))
   }
 
-  return { first, setFirst, steps, now, taken, team, confirmed, setPicks, record, erase }
+  return { first, setFirst, steps, now, taken, enemy, team, confirmed, setPicks, record, erase }
 }

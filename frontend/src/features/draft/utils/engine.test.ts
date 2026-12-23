@@ -270,3 +270,51 @@ describe('options', () => {
     expect(() => engine.options(['a'], 'b', 'quick_match')).toThrow('b is not in the team')
   })
 })
+
+describe('recommend: enemy picks', () => {
+  const duel = createEngine({
+    heroes: [
+      ranked('a', 'B', 0),
+      ranked('killer', 'B', 0, 'Tank'),
+      ranked('prey', 'B', 0, 'Tank'),
+      ranked('even', 'B', 0, 'Tank'),
+      ranked('foe', 'B', 0),
+      ranked('other', 'B', 0),
+    ],
+    synergies: [],
+    counters: [
+      ['foe', 'killer'],
+      ['prey', 'foe'],
+      ['even', 'foe'],
+      ['foe', 'even'],
+    ],
+  })
+  const gains = (enemy: string[], replace: string | null = null) =>
+    Object.fromEntries(
+      duel
+        .options(replace ? ['a', replace] : ['a'], replace, 'general', null, enemy)
+        .map((c) => [c.slug, c.matchup_gain]),
+    )
+  const against = (enemy: string[]) => duel.recommend(['a', 'prey'], 'general', null, enemy, enemy)
+
+  it('rewards the counters of an enemy pick and penalizes its preys', () => {
+    expect(gains(['foe'])).toMatchObject({ killer: 2, prey: -2, even: 0, other: 0 })
+    expect(gains(['other'])).toMatchObject({ killer: 0, prey: 0 })
+  })
+
+  it('counts leaving a bad matchup as a gain', () => {
+    expect(gains(['foe'], 'prey')).toMatchObject({ killer: 4, even: 2 })
+  })
+
+  it('counts in the team score and orders the suggestions', () => {
+    expect([against(['foe']).matchup, against([]).matchup]).toEqual([-2, 0])
+    expect(against(['foe']).score).toBe(against([]).score - 2)
+    expect(swap(against([]), 'prey').candidates).toEqual([])
+    const best = swap(against(['foe']), 'prey').candidates
+    expect(best.map((c) => [c.slug, c.gain])).toEqual([
+      ['killer', 4],
+      ['even', 2],
+    ])
+    expect(best[0].beats).toEqual(['foe'])
+  })
+})

@@ -11,8 +11,12 @@ export type Candidate = {
   map_gain: number
   waveclear_gain: number
   double_healer_gain: number
+  matchup_gain: number
   map_score: number
   partners: string[]
+  /** Enemy picks it counters, and those that counter it. */
+  beats: string[]
+  fears: string[]
 }
 
 export type Swap = { replace: string | null; candidates: Candidate[] }
@@ -26,6 +30,8 @@ export type Recommendation = {
   waveclear: number
   /** Penalty for two Healers on a 3-lane map, 0 otherwise. */
   double_healer: number
+  /** Enemy picks your team counters minus those countering it; 0 while the enemy is unknown. */
+  matchup: number
   missing_roles: string[]
   links: Link[]
   swaps: Swap[]

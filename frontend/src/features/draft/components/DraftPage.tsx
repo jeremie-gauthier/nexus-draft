@@ -29,6 +29,7 @@ export default function DraftPage() {
     activeMap,
     team,
     taken,
+    enemy,
     order,
     step,
     startDrafting,
@@ -181,6 +182,7 @@ export default function DraftPage() {
             }
           }
           team={team}
+          enemy={enemy}
           intents={step ? intents : []}
           replacing={target === null ? null : slots[target]}
           mode={mode}
