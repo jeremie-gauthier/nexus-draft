@@ -14,6 +14,8 @@ import { cssVars } from '@/shared/utils/cssVars'
 import { signed } from '@/shared/utils/format'
 import type { Candidate, Link, Preview } from '../types/model'
 import { matchupLabel } from '../utils/matchupLabel'
+import { pickBonuses } from '../utils/bonuses'
+import { ScoreRing } from './ScoreRing'
 import './TeamGraph.css'
 
 type Props = {
@@ -294,7 +296,6 @@ export default function TeamGraph({
             <g key={i} className="slot">
               {suggestions[i].map((c, k) => {
                 const bp = bubblePos(i, k)
-                const role = rank(c.slug)?.roles[0]
                 const verdict = verdictOf(c.slug)
                 const action = hero ? `Remplacer ${hero.name} par ${c.name}` : `Ajouter ${c.name}`
                 return (
@@ -310,11 +311,7 @@ export default function TeamGraph({
                       onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
                     >
                       <RoundImage href={portrait(c.slug)} at={bp} r={BR} />
-                      <circle className="ring" cx={bp[0]} cy={bp[1]} r={BR} />
-                      {heroBySlug[c.slug]?.waveclear && <WaveclearMark at={rim(bp, BR)} r={9} />}
-                      {role && (
-                        <image href={roleIcon(role)} x={bp[0] - BR - 8} y={bp[1] - BR - 8} width={28} height={28} />
-                      )}
+                      <ScoreRing bonuses={pickBonuses(c)} at={bp} r={BR} />
                       <rect className="pill" x={bp[0] - 16} y={bp[1] + BR - 10} width={32} height={18} rx={9} />
                       <text className="bgain" x={bp[0]} y={bp[1] + BR + 4}>
                         {signed(c.gain)}

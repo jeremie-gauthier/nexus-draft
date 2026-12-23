@@ -242,16 +242,13 @@
 }
 
 /* Suggestion bubbles */
-.team-graph .bubble .ring {
-  fill: none;
-  stroke: var(--ember);
-  stroke-width: 2;
+.team-graph .bubble .share {
   transition: stroke-width 0.15s;
 }
-.team-graph .bubble:hover .ring,
-.team-graph .bubble:focus-visible .ring,
-.team-graph .bubble.active .ring {
-  stroke-width: 5;
+.team-graph .bubble:hover .share,
+.team-graph .bubble:focus-visible .share,
+.team-graph .bubble.active .share {
+  stroke-width: 6;
 }
 .team-graph .bubble .pill {
   fill: var(--ember);

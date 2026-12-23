@@ -103,9 +103,10 @@
 
 .hero-picker .chips {
   display: grid;
-  /* As many 62px columns as fit: 5 in the 420px panel, 4 on a narrow phone, never a sideways scroll. */
-  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
-  gap: 8px 6px;
+  /* As many 80px columns as fit, a portrait and its ring's badges: 4 in the 420px panel, never a sideways scroll. */
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 18px 6px;
+  padding-top: 6px;
 }
 .hero-picker .chip {
   position: relative;
@@ -130,11 +131,29 @@
 .hero-picker .chip:focus-visible img {
   border-color: var(--gold);
 }
-.hero-picker .chip.reco img {
-  border: 3px solid var(--ember);
+/* A recommended hero stands out in its role's list too. */
+.hero-picker .chip.reco .n {
+  color: var(--ember);
 }
-.hero-picker .chip.to-ban img {
-  border-color: var(--danger);
+.hero-picker .chip.to-ban .n {
+  color: var(--danger);
+}
+/* Its ring stands for the outline. */
+.hero-picker .chip.ringed img {
+  border: 0;
+}
+.hero-picker .chip .score-ring-overlay {
+  top: 0;
+  left: calc(50% - 29px);
+  width: 58px;
+  height: 58px;
+}
+.hero-picker .chip .share {
+  transition: stroke-width 0.15s;
+}
+.hero-picker .chip:hover .share,
+.hero-picker .chip:focus-visible .share {
+  stroke-width: 9;
 }
 .hero-picker .chip .n {
   display: block;
@@ -205,16 +224,17 @@
 }
 .hero-picker .bans .chips {
   grid-template-columns: 1fr;
-  row-gap: 14px;
+  row-gap: 8px;
+  padding-top: 0;
 }
 .hero-picker .bans .chip {
   display: grid;
-  grid-template-columns: 74px 1fr;
+  grid-template-columns: 82px 1fr;
   align-content: center;
-  min-height: 62px;
-  padding-right: 8px;
+  min-height: 82px;
+  padding: 0 8px 0 11px;
   text-align: left;
-  border-radius: 31px 12px 12px 31px;
+  border-radius: 41px 12px 12px 41px;
   background: #ffffff0a;
 }
 .hero-picker .bans .chip:hover {
@@ -223,7 +243,7 @@
 .hero-picker .bans .chip img {
   grid-row: 1 / 3;
   align-self: center;
-  margin: 2px 0;
+  margin: 0;
 }
 .hero-picker .bans .chip .n {
   align-self: end;
@@ -236,16 +256,13 @@
   line-height: 1.2;
   color: var(--muted);
 }
-.hero-picker .bans .chip .tier-seal {
-  right: auto;
-  left: 42px;
-}
-.hero-picker .bans .chip .waveclear-badge {
-  left: 0;
+.hero-picker .bans .chip .score-ring-overlay {
+  top: calc(50% - 29px);
+  left: 11px;
 }
 .hero-picker .bans .chip .g {
-  top: 50px;
-  left: 29px;
+  top: calc(50% + 19px);
+  left: 40px;
 }
 @media (max-width: 640px) {
   .hero-picker {

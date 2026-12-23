@@ -5,6 +5,8 @@ import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import { signed } from '@/shared/utils/format'
 import type { Candidate, Link } from '../types/model'
 import { matchupLabel } from '../utils/matchupLabel'
+import { pickBonuses } from '../utils/bonuses'
+import { ScoreRingOverlay } from './ScoreRing'
 import './TeamList.css'
 
 // The graph's slot geometry, scaled down to the disc by each slot's SVG viewBox.
@@ -157,7 +159,6 @@ export default function TeamList({
               {suggestions[i].length > 0 && (
                 <div className="suggestions">
                   {suggestions[i].map((c) => {
-                    const role = heroBySlug[c.slug]?.ranks[mode]?.roles[0]
                     const action = hero ? `Remplacer ${hero.name} par ${c.name}` : `Ajouter ${c.name}`
                     const cVerdict = mapVerdict(heroBySlug[c.slug], map)
                     return (
@@ -171,8 +172,7 @@ export default function TeamList({
                         }}
                       >
                         <img className="portrait" src={portrait(c.slug)} alt="" />
-                        {role && <img className="role" src={roleIcon(role)} alt="" />}
-                        {heroBySlug[c.slug]?.waveclear && <WaveclearBadge />}
+                        <ScoreRingOverlay bonuses={pickBonuses(c)} />
                         <span className="gain">{signed(c.gain)}</span>
                       </button>
                     )

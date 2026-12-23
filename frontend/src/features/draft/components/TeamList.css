@@ -202,8 +202,9 @@
 .team-list .suggestions {
   grid-column: 1 / -1;
   display: flex;
-  gap: 18px;
-  padding-left: 84px;
+  /* The rings' badges reach past the portraits. */
+  gap: 26px;
+  padding: 6px 0 0 84px;
 }
 .team-list .bubble {
   position: relative;
@@ -214,13 +215,10 @@
   border: 0;
 }
 .team-list .bubble .portrait {
-  border: 2px solid var(--ember);
+  border: 0;
 }
-.team-list .bubble .role {
-  top: -7px;
-  left: -7px;
-  width: 22px;
-  height: 22px;
+.team-list .bubble .score-ring-overlay {
+  inset: 0;
 }
 .team-list .bubble .gain {
   position: absolute;
