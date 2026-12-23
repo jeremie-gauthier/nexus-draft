@@ -189,3 +189,23 @@
   top: 1px;
   left: 6px;
 }
+@media (max-width: 640px) {
+  .hero-picker {
+    border-left: 0;
+  }
+  .hero-picker .head {
+    padding: 12px 16px;
+  }
+  .hero-picker h2 {
+    font-size: clamp(19px, 6vw, 24px);
+  }
+  .hero-picker .search {
+    margin-top: 8px;
+  }
+  .hero-picker .search > * {
+    min-height: 44px;
+  }
+  .hero-picker .body {
+    padding: 0 16px 28px;
+  }
+}
