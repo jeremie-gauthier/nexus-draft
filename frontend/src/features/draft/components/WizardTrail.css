@@ -199,9 +199,6 @@
   width: 11px;
 }
 @container (max-width: 640px) {
-  .wizard-trail .long {
-    display: none;
-  }
   /* The map's name is the longest answer: it takes the room the others leave. */
   .wizard-trail.slim ol {
     grid-template-columns: minmax(0, 1fr) auto auto;

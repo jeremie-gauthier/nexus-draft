@@ -86,7 +86,7 @@ export default function DraftPage() {
             map={map}
             first={order.first}
             now={order.now}
-            turns={order.steps.length}
+            turns={order.steps}
             onEditMap={() => stepTransition(editMap)}
             onEditInitiative={editInitiative}
           />
