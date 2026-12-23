@@ -133,12 +133,17 @@ describe('recommend: role variety', () => {
       ['u', 'a'],
     ],
   })
-  const suggested = (team: string[], mode: Mode = 'quick_match') =>
-    varied.recommend(team, mode).swaps[0].candidates.map((c) => c.slug)
+  const suggested = (team: string[], mode: Mode = 'quick_match', taken: string[] = []) =>
+    varied.recommend(team, mode, null, taken).swaps[0].candidates.map((c) => c.slug)
 
   it('puts heroes filling a missing role first, one per role', () => {
     // t (+2) comes before f (+3, the best gain) because it fills the missing Tank; u is a second Tank.
     expect(suggested(['a'])).toEqual(['g', 't', 'f'])
+  })
+
+  it('replaces a banned or enemy hero with the next of its role', () => {
+    // t is taken by the other team: u, the other Tank, fills its place.
+    expect(suggested(['a'], 'quick_match', ['t'])).toEqual(['g', 'u', 'f'])
   })
 
   it('caps the roles: one Tank, and a single flex role doubled', () => {
