@@ -122,6 +122,13 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
       ROLE_POINTS[mode],
     )
   const rolePoints = (team: string[], mode: Mode) => coverPoints(cover(team, mode), ROLE_POINTS[mode])
+  /** The role a hero plays next to `others` for the team to cover the most: a multi-role hero leaves its main one if taken. */
+  const fills = (slug: string, others: string[], mode: Mode) => {
+    const roles = (s: string) => bySlug.get(s)?.ranks[mode]?.roles ?? []
+    const points = (own: string[]) =>
+      coverPoints(bestCover([...others.map(roles), own], ROLE_POINTS[mode]), ROLE_POINTS[mode])
+    return roles(slug).find((r) => points([r]) === points(roles(slug))) ?? null
+  }
   const wavePoints = (team: string[]) => Math.min(team.filter((s) => bySlug.get(s)?.waveclear).length, WAVECLEAR_NEEDED)
   const mainRole = (slug: string, mode: Mode) => bySlug.get(slug)?.ranks[mode]?.roles[0] ?? ''
   /** map: a map slug, or null when unknown (Quick Match): no lane count, no penalty. */
@@ -215,6 +222,8 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
           double_healer_gain,
           matchup_gain,
           map_score: h.map_score,
+          role:
+            role_gain > 0 ? fills(h.slug, rest, mode) : role_gain < 0 && replace ? fills(replace, rest, mode) : null,
           partners: rest.filter((r) => bond(h.slug, [r]) > 0),
           beats: beats(h.slug, enemy),
           fears: fears(h.slug, enemy),
@@ -308,16 +317,20 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
       .map((h) => {
         const [picks, plans] = [beats(h.slug, confirmed), beats(h.slug, intents)]
         const mapScore = mapPoints(h.slug, map)
+        const tier_gain = tierPoints(h.slug, mode)
+        const synergy_gain = bond(h.slug, enemy)
         const ban: BanCandidate = {
           slug: h.slug,
           tier: tierOf(h, mode),
           score:
-            tierPoints(h.slug, mode) +
+            tier_gain +
             mapScore +
             picks.length * COUNTER_POINTS.confirmed +
             plans.length * COUNTER_POINTS.intent +
-            bond(h.slug, enemy),
+            synergy_gain,
           map: mapScore,
+          tier_gain,
+          synergy_gain,
           counters: [...picks, ...plans],
           partners: enemy.filter((e) => bond(h.slug, [e]) > 0),
         }
