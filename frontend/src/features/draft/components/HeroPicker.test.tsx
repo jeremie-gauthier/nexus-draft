@@ -44,6 +44,8 @@ it('suggests bans with their reasons, scored as threats', () => {
     tier: 'B',
     score: 7,
     map: 1,
+    tier_gain: 0,
+    synergy_gain: 2,
     counters: ['jaina', 'uther'],
     partners: ['blaze'],
   }

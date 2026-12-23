@@ -13,6 +13,8 @@ export type Candidate = {
   double_healer_gain: number
   matchup_gain: number
   map_score: number
+  /** Which of its roles the team was missing; or, when the swap costs a role, the one the replaced hero filled. */
+  role: string | null
   partners: string[]
   /** Enemy picks it counters, and those that counter it. */
   beats: string[]
@@ -43,6 +45,8 @@ export type BanCandidate = {
   tier: string | null
   score: number
   map: number
+  tier_gain: number
+  synergy_gain: number
   /** Heroes of your team it counters, the confirmed ones first. */
   counters: string[]
   /** Enemy picks it has a synergy with. */
