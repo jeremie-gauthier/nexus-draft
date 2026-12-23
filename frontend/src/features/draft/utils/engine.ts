@@ -130,8 +130,17 @@ export function createEngine({ heroes, synergies }: HotsData) {
     if (new Set(team).size !== team.length) throw new Error('duplicate hero in team')
   }
 
-  /** Every hero outside the team, scored for one slot (`replace`, or an empty slot when null), best first. */
-  function candidates(team: string[], replace: string | null, mode: Mode, map: string | null): Candidate[] {
+  /**
+   * Every hero outside the team and not `taken` (banned or picked by the other team),
+   * scored for one slot (`replace`, or an empty slot when null), best first.
+   */
+  function candidates(
+    team: string[],
+    replace: string | null,
+    mode: Mode,
+    map: string | null,
+    taken: string[] = [],
+  ): Candidate[] {
     const rest = team.filter((s) => s !== replace)
     const role = rolePoints(team, mode)
     const wave = wavePoints(team)
@@ -141,7 +150,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
     const curTier = replace ? tierPoints(replace, mode) : 0
     const curMap = replace ? mapPoints(replace, map) : 0
     return heroes
-      .filter((h) => !team.includes(h.slug))
+      .filter((h) => !team.includes(h.slug) && !taken.includes(h.slug))
       .map((h) => {
         const synergy_gain = bond(h.slug, rest) - curSynergy
         const tier_gain = tierPoints(h.slug, mode) - curTier
@@ -181,8 +190,8 @@ export function createEngine({ heroes, synergies }: HotsData) {
     return candidates(team, replace, mode, map)
   }
 
-  /** The same rules in every mode: only the map, when known, changes the result. */
-  function recommend(team: string[], mode: Mode, map: string | null = null): Recommendation {
+  /** The same rules in every mode: only the map, when known, changes the result. `taken` heroes are never suggested. */
+  function recommend(team: string[], mode: Mode, map: string | null = null, taken: string[] = []): Recommendation {
     validate(team)
     if (!team.length) throw new Error('team must have at least 1 hero')
 
@@ -209,7 +218,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
       replace,
       // A swap must improve the team and fit the template.
       candidates: pick(
-        candidates(team, replace, mode, map).filter(
+        candidates(team, replace, mode, map, taken).filter(
           (c) => c.gain > 0 && fitsTemplate([...team.filter((s) => s !== replace), c.slug], mode),
         ),
         mode,
