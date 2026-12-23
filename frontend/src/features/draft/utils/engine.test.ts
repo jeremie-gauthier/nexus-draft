@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { bestCover, createEngine } from './engine'
 import type { Hero, Mode } from '@/features/heroes'
+import { hotsData } from '@/features/heroes'
 import type { Recommendation } from '../types/model'
 
 const ranked = (
@@ -268,6 +269,63 @@ describe('options', () => {
     expect(engine.options([], null, 'quick_match')[0].slug).toBe('f')
     expect(() => engine.options(['a', 'b', 'c', 'd', 'e'], null, 'quick_match')).toThrow('team is full')
     expect(() => engine.options(['a'], 'b', 'quick_match')).toThrow('b is not in the team')
+  })
+})
+
+describe('bans', () => {
+  const strongOn = { stronger: ['Cursed Hollow'], weaker: [] }
+  const threats = createEngine({
+    heroes: [
+      ranked('mine', 'B', 0),
+      ranked('plan', 'B', 0),
+      ranked('foe', 'B', 0, 'Tank'),
+      ranked('tank', 'S', 0, 'Tank'),
+      ranked('top', 'S', 0, 'Healer'),
+      ranked('map', 'B', 0, 'Healer', strongOn),
+      ranked('nemesis', 'B', 0),
+      ranked('rival', 'B', 0),
+      ranked('friend', 'B', 0, 'Healer'),
+      ranked('plain', 'B', 5),
+    ],
+    synergies: [
+      ['friend', 'foe'],
+      ['foe', 'friend'],
+    ],
+    counters: [
+      ['mine', 'nemesis'],
+      ['plan', 'rival'],
+      ['plan', 'mine'],
+    ],
+  })
+  const draft = { confirmed: ['mine'], intents: ['plan'], enemy: ['foe'], taken: ['foe'], mode: 'general' as Mode }
+  const advice = threats.bans({ ...draft, map: 'cursed-hollow' })
+  const score = Object.fromEntries(advice.all.map((b) => [b.slug, b.score]))
+
+  it('adds tier, map, counters of your team and synergies with the enemy', () => {
+    expect(score).toEqual({ tank: 2, top: 2, nemesis: 2, friend: 2, map: 1, rival: 1, plain: 0 })
+    expect(advice.all.find((b) => b.slug === 'nemesis')?.counters).toEqual(['mine'])
+    expect(advice.all.find((b) => b.slug === 'friend')?.partners).toEqual(['foe'])
+  })
+
+  it('suggests 3 heroes that still fit the enemy team, the most feared first', () => {
+    // tank would be their second Tank; nemesis is a counter in one guide, top and friend in none.
+    expect(advice.top.map((b) => b.slug)).toEqual(['nemesis', 'friend', 'top'])
+  })
+
+  it('puts the counter of the whole team first with the real guides, and leaves out heroes out of reach', () => {
+    const real = createEngine(hotsData)
+    const confirmed = ['illidan', 'rehgar', 'johanna']
+    const enemy = ['falstad', 'blaze']
+    const { all, top } = real.bans({
+      confirmed,
+      intents: [],
+      enemy,
+      taken: [...enemy, 'yrel'],
+      mode: 'general',
+      map: 'cursed-hollow',
+    })
+    expect(top[0]).toMatchObject({ slug: 'varian', score: 7, counters: confirmed })
+    expect(all.filter((b) => [...confirmed, ...enemy, 'yrel'].includes(b.slug))).toEqual([])
   })
 })
 

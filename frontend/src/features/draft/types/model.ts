@@ -37,6 +37,20 @@ export type Recommendation = {
   swaps: Swap[]
 }
 
+/** A hero to deny the enemy, with what makes it a threat. */
+export type BanCandidate = {
+  slug: string
+  tier: string | null
+  score: number
+  map: number
+  /** Heroes of your team it counters, the confirmed ones first. */
+  counters: string[]
+  /** Enemy picks it has a synergy with. */
+  partners: string[]
+}
+/** Every hero worth a ban score, best first, and the few to suggest. */
+export type BanAdvice = { all: BanCandidate[]; top: BanCandidate[] }
+
 /** The ranked steps, in order. Quick Match has only the last. */
 export type Stage = 'map' | 'initiative' | 'draft'
 

@@ -54,6 +54,18 @@ export function useDraft() {
 
   /** Heroes placed ahead of their turn, still to be confirmed. */
   const intents = ranked ? team.filter((s) => s && !order.confirmed.includes(s)) : []
+  /** Whom to ban, on your own ban turns only. */
+  const bans =
+    step?.ours && step.ban
+      ? engine.bans({
+          confirmed: order.confirmed,
+          intents,
+          enemy,
+          taken,
+          mode,
+          map: activeMap,
+        })
+      : null
   /** Where the pick being made lands: the clicked slot, else the first empty one, else over the last intent. */
   const landing = pickerSlot ?? (firstEmpty >= 0 ? firstEmpty : team.indexOf(intents.at(-1) ?? ''))
   /** The slot the picker fills; null for a ban or an enemy pick. */
@@ -136,6 +148,7 @@ export function useDraft() {
     undo,
     target,
     intents,
+    bans,
     openSlot,
     preview,
     setPreview,

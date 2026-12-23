@@ -37,6 +37,7 @@ export default function DraftPage() {
     undo,
     target,
     intents,
+    bans,
     openSlot,
     preview,
     setPreview,
@@ -189,6 +190,7 @@ export default function DraftPage() {
           map={activeMap}
           heroes={heroes.filter((h) => !taken.includes(h.slug))}
           recommended={target === null ? [] : suggestions[target]}
+          bans={bans}
           onPreview={(c) => setPreview(c && target !== null ? { slot: target, candidate: c } : null)}
           onPick={(slug) => (step ? play(slug) : target !== null && put(target, slug))}
           onClose={closePicker}
