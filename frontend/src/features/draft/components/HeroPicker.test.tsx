@@ -10,6 +10,7 @@ const picker = (tone: Tone, intents: string[]) =>
     <HeroPicker
       turn={{ label: 'Le tour', tone }}
       team={team}
+      enemy={[]}
       intents={intents}
       replacing={null}
       mode="general"

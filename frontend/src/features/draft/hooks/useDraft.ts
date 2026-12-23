@@ -23,6 +23,7 @@ export function useDraft() {
   const stage: Stage = !ranked ? 'draft' : !map || editingMap ? 'map' : order.first === null ? 'initiative' : 'draft'
   /** Banned or picked by the enemy: out of the picker and the suggestions. Quick Match has neither. */
   const taken = ranked ? order.taken : []
+  const enemy = ranked ? order.enemy : []
   const [pickerSlot, setPickerSlot] = useState<number | null>(null)
   /** The picker follows the ranked draft, turn after turn, instead of one slot. */
   const [drafting, setDrafting] = useState(false)
@@ -34,10 +35,12 @@ export function useDraft() {
 
   const teamKey = team.filter(Boolean).join(',')
   const takenKey = taken.join(',')
+  const enemyKey = enemy.join(',')
   // Memoized: hovering re-renders often, the team rarely changes.
   const current = useMemo(
-    () => (teamKey ? engine.recommend(teamKey.split(','), mode, activeMap, takenKey.split(',')) : null),
-    [teamKey, mode, activeMap, takenKey],
+    () =>
+      teamKey ? engine.recommend(teamKey.split(','), mode, activeMap, takenKey.split(','), enemyKey.split(',')) : null,
+    [teamKey, mode, activeMap, takenKey, enemyKey],
   )
   const heroBySlug = Object.fromEntries(heroes.map((h) => [h.slug, h]))
   const slots = team.map((slug) => heroBySlug[slug] ?? null)
@@ -61,7 +64,7 @@ export function useDraft() {
     place(team, slot, slug, (next) =>
       ranked && order.confirmed.some((c) => c !== team[slot] && !next.includes(c))
         ? -Infinity
-        : engine.recommend(next.filter(Boolean), mode, activeMap).score,
+        : engine.recommend(next.filter(Boolean), mode, activeMap, [], enemy).score,
     )
   const save = (next: string[], picks: string[]) => {
     setTeam(next)
@@ -125,6 +128,7 @@ export function useDraft() {
     activeMap,
     team,
     taken,
+    enemy,
     order,
     step,
     startDrafting,

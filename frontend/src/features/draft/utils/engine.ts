@@ -1,5 +1,6 @@
-// Team scoring and swap recommendations (enemy team unknown).
-// Team score = synergy + tier + role + map + waveclear + double Healer points, for a given game mode and, when known, map.
+// Team scoring and swap recommendations.
+// Team score = synergy + tier + role + map + waveclear + double Healer + matchup points,
+// for a given game mode and, when known, map and enemy picks.
 import type { Hero, HotsData, Mode } from '@/features/heroes'
 import { MAPS, mapVerdict } from '@/features/maps'
 import { TEAM_SIZE, type Candidate, type Link, type Recommendation, type Swap } from '../types/model'
@@ -44,6 +45,9 @@ export const WAVECLEAR_NEEDED = 2
  */
 const DOUBLE_HEALER_POINTS = -3
 
+/** A counter between two picks is certain: it weighs a full S tier. */
+const COUNTER_POINTS = 2
+
 const tierOf = (h: Hero | undefined, mode: Mode) => h?.ranks[mode]?.tier ?? null
 
 /** The points of the REQUIRED_ROLES a cover bitmask holds. */
@@ -64,9 +68,18 @@ export function bestCover(heroes: string[][], points = REQUIRED_ROLES.map(() => 
   return best
 }
 
-export function createEngine({ heroes, synergies }: HotsData) {
+export function createEngine({ heroes, synergies, counters }: HotsData) {
   const bySlug = new Map(heroes.map((h) => [h.slug, h]))
   const pairs = new Set(synergies.map(([a, b]) => `${a}>${b}`))
+
+  const counterPairs = new Set(counters.map(([hero, counter]) => `${hero}>${counter}`))
+  /** Whether `hero`'s guide lists `other` as a counter. */
+  const losesTo = (hero: string, other: string) => counterPairs.has(`${hero}>${other}`)
+  /** The enemies a hero counters, and those that counter it. */
+  const beats = (slug: string, enemy: string[]) => enemy.filter((e) => losesTo(e, slug))
+  const fears = (slug: string, enemy: string[]) => enemy.filter((e) => losesTo(slug, e))
+  const matchupPoints = (slug: string, enemy: string[]) =>
+    (beats(slug, enemy).length - fears(slug, enemy).length) * COUNTER_POINTS
 
   const edge = (a: string, b: string) => (pairs.has(`${a}>${b}`) ? 1 : 0)
   /** Synergy points between `hero` and the others: 1 per direction listed in the guides. */
@@ -132,13 +145,14 @@ export function createEngine({ heroes, synergies }: HotsData) {
 
   /**
    * Every hero outside the team and not `taken` (banned or picked by the other team),
-   * scored for one slot (`replace`, or an empty slot when null), best first.
+   * scored for one slot (`replace`, or an empty slot when null) against the `enemy` picks, best first.
    */
   function candidates(
     team: string[],
     replace: string | null,
     mode: Mode,
     map: string | null,
+    enemy: string[],
     taken: string[] = [],
   ): Candidate[] {
     const rest = team.filter((s) => s !== replace)
@@ -149,6 +163,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
     const curSynergy = replace ? bond(replace, rest) : 0
     const curTier = replace ? tierPoints(replace, mode) : 0
     const curMap = replace ? mapPoints(replace, map) : 0
+    const curMatchup = replace ? matchupPoints(replace, enemy) : 0
     return heroes
       .filter((h) => !team.includes(h.slug) && !taken.includes(h.slug))
       .map((h) => {
@@ -158,19 +173,23 @@ export function createEngine({ heroes, synergies }: HotsData) {
         const map_gain = mapPoints(h.slug, map) - curMap
         const waveclear_gain = wavePoints([...rest, h.slug]) - wave
         const double_healer_gain = doubleHealerPoints([...rest, h.slug], mode, map) - healers
+        const matchup_gain = matchupPoints(h.slug, enemy) - curMatchup
         return {
           slug: h.slug,
           name: h.name,
           tier: tierOf(h, mode),
-          gain: synergy_gain + tier_gain + role_gain + map_gain + waveclear_gain + double_healer_gain,
+          gain: synergy_gain + tier_gain + role_gain + map_gain + waveclear_gain + double_healer_gain + matchup_gain,
           synergy_gain,
           tier_gain,
           role_gain,
           map_gain,
           waveclear_gain,
           double_healer_gain,
+          matchup_gain,
           map_score: h.map_score,
           partners: rest.filter((r) => bond(h.slug, [r]) > 0),
+          beats: beats(h.slug, enemy),
+          fears: fears(h.slug, enemy),
         }
       })
       .toSorted(
@@ -183,15 +202,27 @@ export function createEngine({ heroes, synergies }: HotsData) {
   }
 
   /** All heroes that could take one slot, with their effect on the team (the hero picker). */
-  function options(team: string[], replace: string | null, mode: Mode, map: string | null = null): Candidate[] {
+  function options(
+    team: string[],
+    replace: string | null,
+    mode: Mode,
+    map: string | null = null,
+    enemy: string[] = [],
+  ): Candidate[] {
     validate(team)
     if (replace !== null && !team.includes(replace)) throw new Error(`${replace} is not in the team`)
     if (replace === null && team.length === TEAM_SIZE) throw new Error('team is full')
-    return candidates(team, replace, mode, map)
+    return candidates(team, replace, mode, map, enemy)
   }
 
-  /** The same rules in every mode: only the map, when known, changes the result. `taken` heroes are never suggested. */
-  function recommend(team: string[], mode: Mode, map: string | null = null, taken: string[] = []): Recommendation {
+  /** The same rules in every mode: only the map and the enemy picks, when known, change the result. `taken` heroes are never suggested. */
+  function recommend(
+    team: string[],
+    mode: Mode,
+    map: string | null = null,
+    taken: string[] = [],
+    enemy: string[] = [],
+  ): Recommendation {
     validate(team)
     if (!team.length) throw new Error('team must have at least 1 hero')
 
@@ -210,6 +241,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
     const mapTotal = team.reduce((sum, s) => sum + mapPoints(s, map), 0)
     const waveclear = wavePoints(team)
     const double_healer = doubleHealerPoints(team, mode, map)
+    const matchup = team.reduce((sum, s) => sum + matchupPoints(s, enemy), 0)
     const covered = cover(team, mode)
     const missing_roles = REQUIRED_ROLES.filter((_, i) => !(covered & (1 << i))).map(([label]) => label)
 
@@ -218,7 +250,7 @@ export function createEngine({ heroes, synergies }: HotsData) {
       replace,
       // A swap must improve the team and fit the template.
       candidates: pick(
-        candidates(team, replace, mode, map, taken).filter(
+        candidates(team, replace, mode, map, enemy, taken).filter(
           (c) => c.gain > 0 && fitsTemplate([...team.filter((s) => s !== replace), c.slug], mode),
         ),
         mode,
@@ -226,13 +258,14 @@ export function createEngine({ heroes, synergies }: HotsData) {
     }))
 
     return {
-      score: synergy + tier + role + mapTotal + waveclear + double_healer,
+      score: synergy + tier + role + mapTotal + waveclear + double_healer + matchup,
       synergy,
       tier,
       role,
       map: mapTotal,
       waveclear,
       double_healer,
+      matchup,
       missing_roles,
       links,
       swaps,

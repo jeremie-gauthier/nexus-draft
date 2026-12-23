@@ -13,6 +13,7 @@ import { mapVerdict, verdictLabel } from '@/features/maps'
 import { signed } from '@/shared/utils/format'
 import { engine } from '../api/recommendations'
 import { TEAM_SIZE, type Candidate } from '../types/model'
+import { matchupLabel } from '../utils/matchupLabel'
 import type { Tone } from '../utils/draftOrder'
 import './HeroPicker.css'
 
@@ -20,6 +21,8 @@ type Props = {
   /** The ranked draft's turn, in place of the slot's title. */
   turn?: { label: string; tone: Tone }
   team: string[]
+  /** The enemy's picks so far: heroes are also scored against them. */
+  enemy: string[]
   /** Heroes of the team still open to a pick or a ban: listed first on your own pick. */
   intents: string[]
   /** Hero whose slot is being changed; null for an empty slot. */
@@ -40,6 +43,7 @@ const TIERS = 'SABCD'
 export default function HeroPicker({
   turn,
   team,
+  enemy,
   intents,
   replacing,
   mode,
@@ -56,7 +60,7 @@ export default function HeroPicker({
   // Not memoized: scoring 91 heroes takes well under a millisecond.
   // The enemy may still pick once your team is full: no slot is left to score for.
   const options =
-    replacing || picked.length < TEAM_SIZE ? engine.options(picked, replacing?.slug ?? null, mode, map) : []
+    replacing || picked.length < TEAM_SIZE ? engine.options(picked, replacing?.slug ?? null, mode, map, enemy) : []
   const bySlug = Object.fromEntries(options.map((c) => [c.slug, c]))
   const panel = useRef<HTMLElement>(null)
   const search = useRef<HTMLInputElement>(null)
@@ -106,7 +110,7 @@ export default function HeroPicker({
       <button
         key={h.slug}
         className={`chip${recoSlugs.has(h.slug) ? ' reco' : ''}`}
-        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}`}
+        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}${c ? matchupLabel(c) : ''}`}
         onMouseEnter={() => c && onPreview(c)}
         onFocus={() => c && onPreview(c)}
         onClick={() => {

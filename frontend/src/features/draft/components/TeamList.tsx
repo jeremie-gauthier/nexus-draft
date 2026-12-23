@@ -4,6 +4,7 @@ import { CinematicBand, hasImmersiveText, hasVoiceAudio, useHeroSpeaker, VoiceIc
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import { signed } from '@/shared/utils/format'
 import type { Candidate, Link } from '../types/model'
+import { matchupLabel } from '../utils/matchupLabel'
 import './TeamList.css'
 
 // The graph's slot geometry, scaled down to the disc by each slot's SVG viewBox.
@@ -163,7 +164,7 @@ export default function TeamList({
                       <button
                         key={c.slug}
                         className="bubble"
-                        aria-label={`${action}, gain ${signed(c.gain)}${verdictLabel(cVerdict)}${waveclearLabel(heroBySlug[c.slug])}`}
+                        aria-label={`${action}, gain ${signed(c.gain)}${verdictLabel(cVerdict)}${waveclearLabel(heroBySlug[c.slug])}${matchupLabel(c)}`}
                         onClick={() => {
                           dismiss()
                           onApply(i, c.slug)

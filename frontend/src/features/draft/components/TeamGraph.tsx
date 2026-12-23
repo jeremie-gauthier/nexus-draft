@@ -13,6 +13,7 @@ import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
 import { signed } from '@/shared/utils/format'
 import type { Candidate, Link, Preview } from '../types/model'
+import { matchupLabel } from '../utils/matchupLabel'
 import './TeamGraph.css'
 
 type Props = {
@@ -300,7 +301,7 @@ export default function TeamGraph({
                   <g key={c.slug}>
                     <Segment from={at} r1={R} to={bp} r2={BR} className="tether" />
                     <Pressable
-                      label={`${action}, gain ${signed(c.gain)}${verdictLabel(verdict)}${waveclearLabel(heroBySlug[c.slug])}`}
+                      label={`${action}, gain ${signed(c.gain)}${verdictLabel(verdict)}${waveclearLabel(heroBySlug[c.slug])}${matchupLabel(c)}`}
                       className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
                       onPress={() => {
                         dismiss()
