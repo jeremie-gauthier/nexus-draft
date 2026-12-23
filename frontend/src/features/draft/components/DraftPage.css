@@ -1,6 +1,6 @@
 /* The ranked draft's map, all over the page behind the stars; darker once there is a team to read. */
 .app {
-  /* The two sides of the initiative are as wide as the window, scrollbar included. */
+  /* The two sides of the initiative are sized on the window, scrollbar included. */
   overflow-x: clip;
 }
 .scene {
