@@ -31,6 +31,9 @@ export type Recommendation = {
   swaps: Swap[]
 }
 
+/** The ranked steps, in order. Quick Match has only the last. */
+export type Stage = 'map' | 'initiative' | 'draft'
+
 export const TEAM_SIZE = 5
 
 /** A hero shown in a slot before being picked: from a bubble or from the picker. */

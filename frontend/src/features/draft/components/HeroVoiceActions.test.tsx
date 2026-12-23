@@ -40,6 +40,7 @@ const renderGraph = (currentHero: Hero = hero) =>
   renderToStaticMarkup(
     <TeamGraph
       slots={[currentHero, null, null, null, null]}
+      intents={[]}
       mode="quick_match"
       map={null}
       score={null}
@@ -58,6 +59,9 @@ const renderList = (currentHero: Hero = hero) =>
   renderToStaticMarkup(
     <TeamList
       slots={[currentHero, null, null, null, null]}
+      intents={[]}
+      confirming={false}
+      onConfirm={() => {}}
       mode="quick_match"
       map={null}
       links={[]}

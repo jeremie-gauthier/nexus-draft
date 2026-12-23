@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ROLES,
   portrait,
@@ -12,11 +12,16 @@ import {
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { signed } from '@/shared/utils/format'
 import { engine } from '../api/recommendations'
-import type { Candidate } from '../types/model'
+import { TEAM_SIZE, type Candidate } from '../types/model'
+import type { Tone } from '../utils/draftOrder'
 import './HeroPicker.css'
 
 type Props = {
+  /** The ranked draft's turn, in place of the slot's title. */
+  turn?: { label: string; tone: Tone }
   team: string[]
+  /** Heroes of the team still open to a pick or a ban: listed first on your own pick. */
+  intents: string[]
   /** Hero whose slot is being changed; null for an empty slot. */
   replacing: Hero | null
   mode: Mode
@@ -33,7 +38,9 @@ type Props = {
 const TIERS = 'SABCD'
 
 export default function HeroPicker({
+  turn,
   team,
+  intents,
   replacing,
   mode,
   map,
@@ -47,7 +54,16 @@ export default function HeroPicker({
   const [wavesOnly, setWavesOnly] = useState(false)
   const picked = team.filter(Boolean)
   // Not memoized: scoring 91 heroes takes well under a millisecond.
-  const bySlug = Object.fromEntries(engine.options(picked, replacing?.slug ?? null, mode, map).map((c) => [c.slug, c]))
+  // The enemy may still pick once your team is full: no slot is left to score for.
+  const options =
+    replacing || picked.length < TEAM_SIZE ? engine.options(picked, replacing?.slug ?? null, mode, map) : []
+  const bySlug = Object.fromEntries(options.map((c) => [c.slug, c]))
+  const panel = useRef<HTMLElement>(null)
+  const search = useRef<HTMLInputElement>(null)
+  /** Ready to type; on a touch screen the keyboard would hide half the heroes, so it waits for a tap. */
+  const focusSearch = () => (matchMedia('(hover: hover)').matches ? search : panel).current?.focus()
+
+  useEffect(focusSearch, [])
 
   useEffect(() => {
     // Capture Escape before the speech hook: the picker closes first, the band on the next press.
@@ -63,7 +79,12 @@ export default function HeroPicker({
 
   const q = query.trim().toLowerCase()
   const shown = heroes
-    .filter((h) => !picked.includes(h.slug) && h.name.toLowerCase().includes(q) && (!wavesOnly || h.waveclear))
+    .filter(
+      (h) =>
+        (!picked.includes(h.slug) || intents.includes(h.slug)) &&
+        h.name.toLowerCase().includes(q) &&
+        (!wavesOnly || h.waveclear),
+    )
     .toSorted(
       (a, b) =>
         TIERS.indexOf(a.ranks[mode]?.tier ?? 'Z') - TIERS.indexOf(b.ranks[mode]?.tier ?? 'Z') ||
@@ -71,6 +92,7 @@ export default function HeroPicker({
     )
   const recoSlugs = new Set(recommended.map((c) => c.slug))
   const groups: { title: string; icon?: string; reco?: boolean; list: Hero[] }[] = [
+    { title: 'Vos intentions', list: turn?.tone === 'ours' ? shown.filter((h) => intents.includes(h.slug)) : [] },
     { title: 'Recommandés', reco: true, list: shown.filter((h) => recoSlugs.has(h.slug)) },
     ...ROLES.map((r) => ({ title: r, icon: roleIcon(r), list: shown.filter((h) => h.ranks[mode]?.roles.includes(r)) })),
     { title: 'Non classés dans ce mode', list: shown.filter((h) => !h.ranks[mode]) },
@@ -87,7 +109,12 @@ export default function HeroPicker({
         title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}`}
         onMouseEnter={() => c && onPreview(c)}
         onFocus={() => c && onPreview(c)}
-        onClick={() => onPick(h.slug)}
+        onClick={() => {
+          onPick(h.slug)
+          // In a ranked draft the picker stays open: ready to search the next turn's hero.
+          setQuery('')
+          focusSearch()
+        }}
       >
         <img src={portrait(h.slug)} alt="" />
         {h.waveclear && <WaveclearBadge />}
@@ -103,18 +130,20 @@ export default function HeroPicker({
   }
 
   return (
-    <aside className="hero-picker" aria-labelledby="picker-title">
+    <aside ref={panel} tabIndex={-1} className="hero-picker" aria-labelledby="picker-title">
       <div className="head">
         <div className="row">
-          <h2 id="picker-title">{replacing ? `Remplacer ${replacing.name}` : 'Choisir un héros'}</h2>
+          <h2 id="picker-title" className={turn?.tone}>
+            {turn?.label ?? (replacing ? `Remplacer ${replacing.name}` : 'Choisir un héros')}
+          </h2>
           <button className="close" onClick={onClose} aria-label="Fermer">
             ×
           </button>
         </div>
         <div className="search">
           <input
+            ref={search}
             type="search"
-            autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher un héros"

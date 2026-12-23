@@ -1,0 +1,236 @@
+/* A ribbon of three arrows over the map's art. Sized by its own width: an open picker narrows it too. */
+.wizard-trail {
+  container-type: inline-size;
+  margin: 18px -24px 0;
+}
+.wizard-trail ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  height: 68px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wizard-trail li {
+  /* The arrow's point. */
+  --tip: 20px;
+  min-width: 0;
+  color: var(--text);
+  background: #0b0d29b3;
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
+}
+.wizard-trail li:first-child {
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+}
+.wizard-trail li:last-child {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--tip) 50%);
+}
+.wizard-trail li > * {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 0 34px 0 42px;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+.wizard-trail li:first-child > * {
+  padding-left: 28px;
+}
+/* The arrow's shape would clip an outline drawn outside. */
+.wizard-trail button:focus-visible {
+  outline-offset: -6px;
+}
+.wizard-trail .words {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+.wizard-trail small {
+  font-size: 14px;
+}
+.wizard-trail strong {
+  font:
+    400 19px/1.2 'Marcellus',
+    serif;
+}
+
+/* To come. */
+.wizard-trail li:not(.done, [aria-current]) {
+  color: var(--muted);
+}
+.wizard-trail .seal {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  rotate: 45deg;
+  border: 2px solid #8a86bd;
+  border-radius: 5px;
+  background: #0d0f2ecc;
+}
+.wizard-trail .seal svg {
+  width: 16px;
+  rotate: -45deg;
+  opacity: 0;
+  fill: none;
+  stroke: var(--abyss);
+  stroke-width: 3;
+}
+
+/* Now. */
+.wizard-trail [aria-current] {
+  background: linear-gradient(90deg, #2f3599, #1d2266);
+  box-shadow: inset 0 -3px 0 var(--nexus);
+}
+.wizard-trail [aria-current] .seal {
+  border-color: var(--nexus);
+  background: radial-gradient(circle, var(--nexus), #1e2470 75%);
+  box-shadow: 0 0 14px var(--nexus);
+}
+
+/* Done: a picture of the answer, stamped with a gold tick. */
+.wizard-trail .at-map.done {
+  background:
+    linear-gradient(90deg, #0d0f2ee0 20%, #0d0f2e40),
+    var(--art) center / cover;
+}
+.wizard-trail .at-initiative.done {
+  background:
+    linear-gradient(90deg, #0d0f2ee0 20%, #a07a2e99),
+    var(--art) left / cover;
+}
+.wizard-trail .at-initiative.done strong {
+  color: var(--gold);
+}
+.wizard-trail .at-initiative.done.them {
+  background:
+    linear-gradient(90deg, #0d0f2ee0 20%, #a3244aaa),
+    var(--art) right / cover;
+}
+.wizard-trail .at-initiative.done.them strong {
+  color: var(--danger);
+}
+.wizard-trail .done .seal {
+  border-color: var(--gold);
+  background: var(--gold);
+  animation: stamp 0.45s 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+.wizard-trail .done .seal svg {
+  opacity: 1;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+.wizard-trail .edit {
+  margin-left: auto;
+  font-size: 14px;
+  text-shadow: 0 1px 3px #000;
+}
+.wizard-trail button:hover .edit {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@container (max-width: 900px) {
+  .wizard-trail .edit {
+    display: none;
+  }
+}
+@container (max-width: 640px) {
+  .wizard-trail li {
+    --tip: 10px;
+  }
+  .wizard-trail li > * {
+    gap: 7px;
+    padding: 0 8px 0 18px;
+  }
+  .wizard-trail li:first-child > * {
+    padding-left: 12px;
+  }
+  .wizard-trail strong {
+    font-size: 14px;
+  }
+  .wizard-trail .seal {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+  }
+  .wizard-trail .seal svg {
+    width: 11px;
+  }
+}
+@media (max-width: 640px) {
+  .wizard-trail {
+    margin: 14px -16px 0;
+  }
+  .wizard-trail ol {
+    height: 58px;
+  }
+}
+/* Once the draft starts, only the answers stay, on a thin line. */
+.wizard-trail.slim {
+  margin-top: 12px;
+}
+.wizard-trail.slim ol {
+  height: 38px;
+}
+.wizard-trail.slim li {
+  --tip: 11px;
+}
+.wizard-trail.slim strong {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.wizard-trail.slim .seal {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+.wizard-trail.slim .seal svg {
+  width: 11px;
+}
+@container (max-width: 640px) {
+  .wizard-trail .long {
+    display: none;
+  }
+  /* The map's name is the longest answer: it takes the room the others leave. */
+  .wizard-trail.slim ol {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    height: 40px;
+  }
+  .wizard-trail.slim li > * {
+    gap: 6px;
+    padding: 0 14px 0 18px;
+  }
+  .wizard-trail.slim strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+  }
+}
+@container (max-width: 350px) {
+  .wizard-trail.slim li > * {
+    gap: 5px;
+    padding: 0 8px 0 14px;
+  }
+  .wizard-trail.slim li:first-child > * {
+    padding-left: 10px;
+  }
+  .wizard-trail.slim strong {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wizard-trail .done .seal {
+    animation: none;
+  }
+}

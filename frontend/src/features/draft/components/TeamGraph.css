@@ -88,6 +88,33 @@
     stroke-dashoffset: -60;
   }
 }
+.team-graph .edge.tentative {
+  opacity: 0.4;
+}
+/* An intent: the hero is sketched in, faded in a still dashed ring, until its turn confirms it. */
+.team-graph .hero.intent image.portrait {
+  opacity: 0.55;
+  filter: saturate(0.35);
+}
+.team-graph .hero.intent .frame {
+  stroke: #b9b5e0;
+  stroke-width: 2.5;
+  stroke-dasharray: 9 7;
+  filter: none;
+}
+.team-graph .hero.intent .name-pill {
+  fill: var(--abyss);
+  stroke: #b9b5e0;
+  stroke-dasharray: 5 4;
+}
+.team-graph .intent-label {
+  font:
+    500 15px 'Barlow Semi Condensed',
+    sans-serif;
+  fill: #b9b5e0;
+  text-anchor: middle;
+}
+.team-graph .hero.intent .ornaments,
 .team-graph .hero.ghost .ornaments {
   display: none;
 }
