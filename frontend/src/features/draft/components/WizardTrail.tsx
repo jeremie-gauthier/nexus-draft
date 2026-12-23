@@ -1,5 +1,7 @@
 import { MAPS } from '@/features/maps'
 import type { Stage } from '../types/model'
+import type { Step } from '../utils/draftOrder'
+import TrailTurn from './TrailTurn'
 import './WizardTrail.css'
 
 type Props = {
@@ -9,7 +11,7 @@ type Props = {
   first: boolean | null
   /** The draft's current turn; -1 once it is over. */
   now: number
-  turns: number
+  turns: Step[]
   onEditMap: () => void
   onEditInitiative: () => void
 }
@@ -28,15 +30,7 @@ export default function WizardTrail({ stage, map, first, now, turns, onEditMap, 
     {
       key: 'draft',
       title: 'Draft',
-      answer:
-        first === null ? undefined : now < 0 ? (
-          'Terminé'
-        ) : (
-          <>
-            <span className="long">Étape </span>
-            {`${now + 1} sur ${turns}`}
-          </>
-        ),
+      answer: first === null ? undefined : now < 0 ? 'Terminé' : `${now + 1} sur ${turns.length}`,
     },
   ]
 
@@ -46,7 +40,9 @@ export default function WizardTrail({ stage, map, first, now, turns, onEditMap, 
         {steps.map(({ key, title, answer, onEdit }) => {
           const current = key === stage
           const done = !current && key !== 'draft' && answer !== undefined
-          const side = key === 'initiative' && first === false ? ' them' : ''
+          const playing = key === 'draft' && current
+          const ours = playing ? turns[now]?.ours : key === 'initiative' ? first : undefined
+          const side = ours === true ? ' us' : ours === false ? ' them' : ''
           const body = (
             <>
               <span className="seal">
@@ -77,7 +73,7 @@ export default function WizardTrail({ stage, map, first, now, turns, onEditMap, 
                   <span className="edit">Modifier</span>
                 </button>
               ) : (
-                <div>{body}</div>
+                <div>{playing ? <TrailTurn steps={turns} now={now} /> : body}</div>
               )}
             </li>
           )

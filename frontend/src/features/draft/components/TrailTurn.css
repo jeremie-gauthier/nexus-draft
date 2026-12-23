@@ -1,0 +1,75 @@
+/* The segment wears the colour of the team to play; WizardTrail.css gives its shape and place. */
+.wizard-trail.slim .at-draft {
+  transition: background 0.3s;
+}
+.wizard-trail.slim .at-draft.us {
+  --side: var(--gold);
+}
+.wizard-trail.slim .at-draft.them {
+  --side: var(--danger);
+}
+.wizard-trail.slim .at-draft:is(.us, .them) {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--side) 52%, var(--abyss)), #14173f);
+  box-shadow: inset 0 -3px 0 var(--side);
+}
+.wizard-trail.slim .at-draft > div {
+  gap: 12px;
+  padding-right: 16px;
+}
+.at-draft .mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.at-draft .mark.ban {
+  border-radius: 4px;
+  background: linear-gradient(-45deg, transparent 42%, #fff 42% 58%, transparent 58%);
+}
+.at-draft .brief {
+  display: none;
+}
+.at-draft .count {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (max-width: 640px) {
+  .wizard-trail.slim .at-draft {
+    /* The same for every turn, so that the ribbon keeps still. */
+    min-width: 142px;
+  }
+  .wizard-trail.slim .at-draft > div {
+    gap: 6px;
+    padding-right: 8px;
+  }
+  .at-draft .full {
+    display: none;
+  }
+  .at-draft .brief {
+    display: inline;
+  }
+  .at-draft .mark {
+    width: 13px;
+    height: 13px;
+  }
+  .at-draft .count {
+    font-size: 13px;
+  }
+}
+/* Most phones: the room goes to the map's name, the dock's cells already count the turns. */
+@container (max-width: 440px) {
+  .wizard-trail.slim .at-draft {
+    min-width: 96px;
+  }
+  .at-draft .count {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wizard-trail.slim .at-draft {
+    transition: none;
+  }
+}
