@@ -1,11 +1,12 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
 import { heroes } from '@/features/heroes'
+import type { BanAdvice } from '../types/model'
 import type { Tone } from '../utils/draftOrder'
 import HeroPicker from './HeroPicker'
 
 const team = ['jaina', 'uther', 'raynor', 'muradin', 'thrall']
-const picker = (tone: Tone, intents: string[]) =>
+const picker = (tone: Tone, intents: string[], bans: BanAdvice | null = null) =>
   renderToStaticMarkup(
     <HeroPicker
       turn={{ label: 'Le tour', tone }}
@@ -15,8 +16,9 @@ const picker = (tone: Tone, intents: string[]) =>
       replacing={null}
       mode="general"
       map="cursed-hollow"
-      heroes={heroes}
+      heroes={heroes.filter((h) => h.slug !== 'blaze')}
       recommended={[]}
+      bans={bans}
       onPreview={() => {}}
       onPick={() => {}}
       onClose={() => {}}
@@ -34,4 +36,20 @@ it('offers intents to every turn, and first on your own pick', () => {
   expect(picker('enemy', ['jaina'])).not.toContain('Vos intentions')
   expect(picker('ours', ['jaina'])).toContain('Vos intentions')
   expect(picker('ours', ['jaina'])).not.toContain('Uther')
+})
+
+it('suggests bans with their reasons, scored as threats', () => {
+  const ban = {
+    slug: 'varian',
+    tier: 'B',
+    score: 7,
+    map: 1,
+    counters: ['jaina', 'uther'],
+    partners: ['blaze'],
+  }
+  const html = picker('ban', [], { all: [ban], top: [ban] })
+  expect(html).toContain('Bans recommandés')
+  expect(html).toContain('Contre Jaina et Uther, avec Blaze, fort sur la carte')
+  expect(html).toContain('+7')
+  expect(picker('ban', [])).not.toContain('Bans recommandés')
 })

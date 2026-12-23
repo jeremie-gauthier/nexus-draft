@@ -14,6 +14,7 @@ Live: https://nexus-draft.jergauth.fr/ (deployed by `.github/workflows/pages.yml
 - Map: +2 for a hero its guide rates stronger on the chosen map, -2 weaker, 0 otherwise or when the map is unknown (Quick Match).
 - Swap gain: team score with the candidate minus with the replaced hero; shown only if > 0, top 3 per slot. In Ranked, heroes banned or picked by the enemy are never suggested. A hero placed before its turn is an intent: it counts in the score, and leaves the team if it gets banned or picked.
 - Matchup (Ranked): +2 per enemy pick a hero counters, -2 per enemy pick that counters it, from the guides' counter lists. Bans don't count, only picks.
+- Ban score (your own ban turns): tier + map points, +2 per confirmed hero of yours it counters, +1 per intent, +1 per direction of synergy with an enemy pick. Top 3 shown with their reason, leaving out your intents and heroes that no longer fit the enemy team. Ties: how many guides list it as a counter.
 - Suggestion order: heroes filling a missing role first, aiming for 3 different roles; then strong on the map with a synergy, strong on the map, a synergy on a neutral map, the rest; then by gain.
 - Ties: `map_score` (stronger maps − weaker maps), a map-agnostic hint.
 - Roles: Icy Veins' well-rounded team = 1 Tank, 1 Offlaner/Bruiser, 1 Ranged Assassin, 1 Healer + 1 flex. Each required role covered (a multi-role hero fills one) is worth 1 point.

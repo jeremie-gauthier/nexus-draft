@@ -12,7 +12,8 @@ import {
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { signed } from '@/shared/utils/format'
 import { engine } from '../api/recommendations'
-import { TEAM_SIZE, type Candidate } from '../types/model'
+import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
+import { banReasons } from '../utils/banReasons'
 import { matchupLabel } from '../utils/matchupLabel'
 import type { Tone } from '../utils/draftOrder'
 import './HeroPicker.css'
@@ -33,6 +34,8 @@ type Props = {
   heroes: Hero[]
   /** The slot's suggestion bubbles, shown first. */
   recommended: Candidate[]
+  /** On your own ban: the scores shown are then the heroes' threat, not their gain for your team. */
+  bans: BanAdvice | null
   onPreview: (c: Candidate | null) => void
   onPick: (slug: string) => void
   onClose: () => void
@@ -50,6 +53,7 @@ export default function HeroPicker({
   map,
   heroes,
   recommended,
+  bans,
   onPreview,
   onPick,
   onClose,
@@ -62,6 +66,7 @@ export default function HeroPicker({
   const options =
     replacing || picked.length < TEAM_SIZE ? engine.options(picked, replacing?.slug ?? null, mode, map, enemy) : []
   const bySlug = Object.fromEntries(options.map((c) => [c.slug, c]))
+  const threat = bans && Object.fromEntries(bans.all.map((b) => [b.slug, b.score]))
   const panel = useRef<HTMLElement>(null)
   const search = useRef<HTMLInputElement>(null)
   /** Ready to type; on a touch screen the keyboard would hide half the heroes, so it waits for a tap. */
@@ -94,23 +99,26 @@ export default function HeroPicker({
         TIERS.indexOf(a.ranks[mode]?.tier ?? 'Z') - TIERS.indexOf(b.ranks[mode]?.tier ?? 'Z') ||
         a.name.localeCompare(b.name),
     )
-  const recoSlugs = new Set(recommended.map((c) => c.slug))
+  const recoSlugs = new Set((bans?.top ?? recommended).map((c) => c.slug))
+  const topBans =
+    bans?.top.flatMap((ban) => shown.filter((h) => h.slug === ban.slug).map((hero) => ({ ban, hero }))) ?? []
   const groups: { title: string; icon?: string; reco?: boolean; list: Hero[] }[] = [
     { title: 'Vos intentions', list: turn?.tone === 'ours' ? shown.filter((h) => intents.includes(h.slug)) : [] },
-    { title: 'Recommandés', reco: true, list: shown.filter((h) => recoSlugs.has(h.slug)) },
+    { title: 'Recommandés', reco: true, list: bans ? [] : shown.filter((h) => recoSlugs.has(h.slug)) },
     ...ROLES.map((r) => ({ title: r, icon: roleIcon(r), list: shown.filter((h) => h.ranks[mode]?.roles.includes(r)) })),
     { title: 'Non classés dans ce mode', list: shown.filter((h) => !h.ranks[mode]) },
   ].filter((g) => g.list.length)
 
-  const chip = (h: Hero) => {
+  const chip = (h: Hero, reason?: string) => {
     const c = bySlug[h.slug]
+    const points = threat ? threat[h.slug] : c?.gain
     const tier = h.ranks[mode]?.tier
     const verdict = mapVerdict(h, map)
     return (
       <button
         key={h.slug}
-        className={`chip${recoSlugs.has(h.slug) ? ' reco' : ''}`}
-        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}${c ? matchupLabel(c) : ''}`}
+        className={`chip${recoSlugs.has(h.slug) ? (bans ? ' reco to-ban' : ' reco') : ''}`}
+        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}${c && !bans ? matchupLabel(c) : ''}`}
         onMouseEnter={() => c && onPreview(c)}
         onFocus={() => c && onPreview(c)}
         onClick={() => {
@@ -127,8 +135,9 @@ export default function HeroPicker({
             <span>{tier}</span>
           </span>
         )}
-        {c && <span className={`g${c.gain > 0 ? '' : ' flat'}`}>{signed(c.gain)}</span>}
+        {points !== undefined && <span className={`g${points > 0 ? '' : ' flat'}`}>{signed(points)}</span>}
         <span className="n">{h.name}</span>
+        {reason && <span className="why">{reason}</span>}
       </button>
     )
   }
@@ -165,13 +174,19 @@ export default function HeroPicker({
             {wavesOnly ? 'Aucun héros avec un bon waveclear' : 'Aucun héros'} ne correspond à « {query} ».
           </p>
         )}
+        {topBans.length > 0 && (
+          <section className="reco bans">
+            <h3>Bans recommandés</h3>
+            <div className="chips">{topBans.map(({ ban, hero }) => chip(hero, banReasons(ban)))}</div>
+          </section>
+        )}
         {groups.map((g) => (
           <section key={g.title} className={g.reco ? 'reco' : undefined}>
             <h3>
               {g.icon && <img src={g.icon} alt="" />}
               {g.title} <small>{g.list.length}</small>
             </h3>
-            <div className="chips">{g.list.map(chip)}</div>
+            <div className="chips">{g.list.map((h) => chip(h))}</div>
           </section>
         ))}
       </div>

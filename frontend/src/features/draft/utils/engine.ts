@@ -1,11 +1,21 @@
-// Team scoring and swap recommendations.
+// Team scoring, swap and ban recommendations.
 // Team score = synergy + tier + role + map + waveclear + double Healer + matchup points,
 // for a given game mode and, when known, map and enemy picks.
 import type { Hero, HotsData, Mode } from '@/features/heroes'
 import { MAPS, mapVerdict } from '@/features/maps'
-import { TEAM_SIZE, type Candidate, type Link, type Recommendation, type Swap } from '../types/model'
+import {
+  TEAM_SIZE,
+  type BanAdvice,
+  type BanCandidate,
+  type Candidate,
+  type Link,
+  type Recommendation,
+  type Swap,
+} from '../types/model'
+import { twinOf } from './twins'
 
 const CANDIDATES_PER_SLOT = 3
+const BANS_SUGGESTED = 3
 
 /**
  * Icy Veins' well-rounded team: 1 Tank, 1 Offlaner, 1 Ranged Assassin, 1 Healer + 1 flex (any role).
@@ -45,8 +55,21 @@ export const WAVECLEAR_NEEDED = 2
  */
 const DOUBLE_HEALER_POINTS = -3
 
-/** A counter between two picks is certain: it weighs a full S tier. */
-const COUNTER_POINTS = 2
+/**
+ * A counter between two picks, for a team score as for a ban: certain, so it weighs a full S tier.
+ * Against an intent, which may still change, it weighs like a synergy.
+ */
+const COUNTER_POINTS = { confirmed: 2, intent: 1 }
+
+/** The ranked draft as seen when banning. `taken`: heroes already banned or picked by the enemy. */
+type BanContext = {
+  confirmed: string[]
+  intents: string[]
+  enemy: string[]
+  taken: string[]
+  mode: Mode
+  map: string | null
+}
 
 const tierOf = (h: Hero | undefined, mode: Mode) => h?.ranks[mode]?.tier ?? null
 
@@ -73,13 +96,18 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
   const pairs = new Set(synergies.map(([a, b]) => `${a}>${b}`))
 
   const counterPairs = new Set(counters.map(([hero, counter]) => `${hero}>${counter}`))
+  /** How many guides fear each hero: a team-agnostic nuisance, to break ties between bans. */
+  const fearedBy = new Map<string, number>()
+  for (const [, counter] of counters) fearedBy.set(counter, (fearedBy.get(counter) ?? 0) + 1)
+  const feared = (slug: string) => fearedBy.get(slug) ?? 0
+
   /** Whether `hero`'s guide lists `other` as a counter. */
   const losesTo = (hero: string, other: string) => counterPairs.has(`${hero}>${other}`)
   /** The enemies a hero counters, and those that counter it. */
   const beats = (slug: string, enemy: string[]) => enemy.filter((e) => losesTo(e, slug))
   const fears = (slug: string, enemy: string[]) => enemy.filter((e) => losesTo(slug, e))
   const matchupPoints = (slug: string, enemy: string[]) =>
-    (beats(slug, enemy).length - fears(slug, enemy).length) * COUNTER_POINTS
+    (beats(slug, enemy).length - fears(slug, enemy).length) * COUNTER_POINTS.confirmed
 
   const edge = (a: string, b: string) => (pairs.has(`${a}>${b}`) ? 1 : 0)
   /** Synergy points between `hero` and the others: 1 per direction listed in the guides. */
@@ -272,7 +300,49 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
     }
   }
 
-  return { options, recommend }
+  /** What each free hero would bring the enemy: its strength, its threat to your team, its synergies with their picks. */
+  function bans({ confirmed, intents, enemy, taken, mode, map }: BanContext): BanAdvice {
+    const out = new Set([...confirmed, ...intents, ...enemy, ...taken])
+    const all = heroes
+      .filter((h) => !out.has(h.slug))
+      .map((h) => {
+        const [picks, plans] = [beats(h.slug, confirmed), beats(h.slug, intents)]
+        const mapScore = mapPoints(h.slug, map)
+        const ban: BanCandidate = {
+          slug: h.slug,
+          tier: tierOf(h, mode),
+          score:
+            tierPoints(h.slug, mode) +
+            mapScore +
+            picks.length * COUNTER_POINTS.confirmed +
+            plans.length * COUNTER_POINTS.intent +
+            bond(h.slug, enemy),
+          map: mapScore,
+          counters: [...picks, ...plans],
+          partners: enemy.filter((e) => bond(h.slug, [e]) > 0),
+        }
+        return { ban, hero: h }
+      })
+      .toSorted(
+        (x, y) =>
+          y.ban.score - x.ban.score ||
+          feared(y.hero.slug) - feared(x.hero.slug) ||
+          y.hero.map_score - x.hero.map_score ||
+          (x.hero.name < y.hero.name ? -1 : 1),
+      )
+      .map(({ ban }) => ban)
+
+    const top: BanCandidate[] = []
+    for (const ban of all) {
+      if (top.length === BANS_SUGGESTED) break
+      // The enemy hardly wants a second Tank; and one ban takes both halves of Cho'gall.
+      if (!fitsTemplate([...enemy, ban.slug], mode) || top.some((t) => t.slug === twinOf(ban.slug))) continue
+      top.push(ban)
+    }
+    return { all, top }
+  }
+
+  return { options, recommend, bans }
 }
 
 export type Engine = ReturnType<typeof createEngine>
