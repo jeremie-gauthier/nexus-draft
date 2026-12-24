@@ -8,3 +8,6 @@ export const dropTaken = (team: string[], taken: string[]) => team.map((s) => (t
 /** The confirmed heroes still in the team, in pick order; twins are confirmed together. */
 export const keepConfirmed = (confirmed: string[], team: string[]) =>
   [...new Set(confirmed.flatMap((s) => [s, twinOf(s) ?? s]))].filter((s) => s && team.includes(s))
+
+/** Heroes placed ahead of their turn, still to be confirmed. */
+export const intentsOf = (team: string[], confirmed: string[]) => team.filter((s) => s && !confirmed.includes(s))
