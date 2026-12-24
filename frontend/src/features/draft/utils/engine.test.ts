@@ -17,14 +17,12 @@ const ranked = (
   map_score,
   maps,
   waveclear,
-  ranks: tier
-    ? Object.fromEntries((['quick_match', 'general'] as Mode[]).map((m) => [m, { tier, roles: [role] }]))
-    : {},
+  ranks: tier ? Object.fromEntries((['quick_match', 'ranked'] as Mode[]).map((m) => [m, { tier, roles: [role] }])) : {},
 })
 
 const multi = (slug: string, roles: Role[]): Hero => ({
   ...ranked(slug, 'B', 0),
-  ranks: { general: { tier: 'B', roles } },
+  ranks: { ranked: { tier: 'B', roles } },
 })
 
 const engine = createEngine({
@@ -117,7 +115,7 @@ describe('recommend', () => {
 
   it('weighs roles by mode: halved in Quick Match, the Healer above the others', () => {
     expect(qm(['a', 'h']).role).toBe(1 + 2)
-    expect(engine.recommend(['a', 'h'], 'general').role).toBe(2 + 3)
+    expect(engine.recommend(['a', 'h'], 'ranked').role).toBe(2 + 3)
   })
 })
 
@@ -128,7 +126,7 @@ describe('recommend: multi-role heroes', () => {
     counters: [],
   })
   const roles = (team: string[]) => {
-    const r = flexible.recommend(team, 'general')
+    const r = flexible.recommend(team, 'ranked')
     return [r.role, r.missing_roles]
   }
 
@@ -206,7 +204,7 @@ describe('recommend: map', () => {
     ],
     counters: [],
   })
-  const order = (map: string | null) => onMap.options(['a'], null, 'general', map).map((c) => c.slug)
+  const order = (map: string | null) => onMap.options(['a'], null, 'ranked', map).map((c) => c.slug)
 
   it('ranks by gain, the map counting as much as a one-way synergy', () => {
     // Every Tank fills the role (+2). p (+1 map, +1 synergy), w (+2 tier, +1 synergy, -1 map) and n (+2 tier)
@@ -219,10 +217,10 @@ describe('recommend: map', () => {
   })
 
   it('counts the map in the team score', () => {
-    const r = onMap.recommend(['a', 'p'], 'general', 'dragon-shire')
+    const r = onMap.recommend(['a', 'p'], 'ranked', 'dragon-shire')
     // 1 synergy + 2 roles (Ranged Assassin and Tank, 2 each) + 1 map.
     expect([r.map, r.score]).toEqual([1, 1 + 4 + 1])
-    expect(onMap.recommend(['a', 'p'], 'general').map).toBe(0)
+    expect(onMap.recommend(['a', 'p'], 'ranked').map).toBe(0)
   })
 })
 
@@ -252,17 +250,17 @@ describe('recommend: double Healer', () => {
     synergies: [],
     counters: [],
   })
-  const penalty = (map: string | null) => healers.recommend(['a', 'h', 'k'], 'general', map).double_healer
+  const penalty = (map: string | null) => healers.recommend(['a', 'h', 'k'], 'ranked', map).double_healer
 
   it('penalizes two Healers on a 3-lane map only', () => {
     expect(penalty('dragon-shire')).toBe(-3)
     expect(penalty('haunted-mines')).toBe(0)
     expect(penalty(null)).toBe(0)
-    expect(healers.recommend(['a', 'h'], 'general', 'dragon-shire').double_healer).toBe(0)
+    expect(healers.recommend(['a', 'h'], 'ranked', 'dragon-shire').double_healer).toBe(0)
   })
 
   it('counts it in the gain of a second Healer', () => {
-    const k = healers.options(['a', 'h'], null, 'general', 'dragon-shire').find((c) => c.slug === 'k')!
+    const k = healers.options(['a', 'h'], null, 'ranked', 'dragon-shire').find((c) => c.slug === 'k')!
     expect([k.double_healer_gain, k.gain]).toEqual([-3, -3])
   })
 })
@@ -348,7 +346,7 @@ describe('bans', () => {
       ['plan', 'mine'],
     ],
   })
-  const draft = { confirmed: ['mine'], intents: ['plan'], enemy: ['foe'], taken: ['foe'], mode: 'general' as Mode }
+  const draft = { confirmed: ['mine'], intents: ['plan'], enemy: ['foe'], taken: ['foe'], mode: 'ranked' as Mode }
   const advice = threats.bans({ ...draft, map: 'cursed-hollow' })
   const score = Object.fromEntries(advice.all.map((b) => [b.slug, b.score]))
 
@@ -372,7 +370,7 @@ describe('bans', () => {
       intents: [],
       enemy,
       taken: [...enemy, 'yrel'],
-      mode: 'general',
+      mode: 'ranked',
       map: 'cursed-hollow',
     })
     expect(top[0]).toMatchObject({ slug: 'varian', score: 7, counters: confirmed })
@@ -401,10 +399,10 @@ describe('recommend: enemy picks', () => {
   const gains = (enemy: string[], replace: string | null = null) =>
     Object.fromEntries(
       duel
-        .options(replace ? ['a', replace] : ['a'], replace, 'general', null, enemy)
+        .options(replace ? ['a', replace] : ['a'], replace, 'ranked', null, enemy)
         .map((c) => [c.slug, c.matchup_gain]),
     )
-  const against = (enemy: string[]) => duel.recommend(['a', 'prey'], 'general', null, enemy, enemy)
+  const against = (enemy: string[]) => duel.recommend(['a', 'prey'], 'ranked', null, enemy, enemy)
 
   it('rewards the counters of an enemy pick and penalizes its preys', () => {
     expect(gains(['foe'])).toMatchObject({ killer: 2, prey: -2, even: 0, other: 0 })

@@ -15,7 +15,7 @@ export function useDraft() {
   const [mode, setMode] = useState<Mode>(saved.mode)
   // In ranked (Icy Veins' general tier list) the map is known before the draft: it is picked first.
   const [map, setMap] = useState(saved.map)
-  const ranked = mode === 'general'
+  const ranked = mode === 'ranked'
   /** Back on the map step with the draft kept, until a map is picked again. */
   const [editingMap, setEditingMap] = useState(false)
   /** The map heroes are rated on: only in ranked. */

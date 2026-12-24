@@ -14,7 +14,7 @@ const picker = (tone: Tone, intents: string[], bans: BanAdvice | null = null) =>
       enemy={[]}
       intents={intents}
       replacing={null}
-      mode="general"
+      mode="ranked"
       map="cursed-hollow"
       heroes={heroes.filter((h) => h.slug !== 'blaze')}
       recommended={[]}

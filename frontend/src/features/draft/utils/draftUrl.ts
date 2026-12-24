@@ -42,7 +42,7 @@ export function readDraft(search: string): SavedDraft {
   const steps = draftSteps(first ?? true, [], turns)
   const picks = turns.filter((s, i) => s && isOwnPick(steps[i]))
   return {
-    mode: params.get('mode') === 'ranked' ? 'general' : 'quick_match',
+    mode: params.get('mode') === 'ranked' ? 'ranked' : 'quick_match',
     map: MAPS.some((m) => m.slug === map) ? map : null,
     first,
     drafted: turns.map((s, i) => (isOwnPick(steps[i]) ? '' : s)),
@@ -57,7 +57,7 @@ export function writeDraft(search: string, { mode, map, first, drafted, picks, s
   const turns = first === null ? [] : draftSteps(first, picks, drafted).map((s) => s.slug)
   const team = writeHeroes(slots)
   const values = {
-    mode: mode === 'general' ? 'ranked' : '',
+    mode: mode === 'ranked' ? 'ranked' : '',
     map,
     first: first === null ? '' : first ? 'us' : 'them',
     draft: writeHeroes(turns),

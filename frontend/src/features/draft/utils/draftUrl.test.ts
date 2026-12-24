@@ -4,7 +4,7 @@ import { readDraft, writeDraft, type SavedDraft } from './draftUrl'
 
 const pad = (list: string[], size: number) => Array.from({ length: size }, (_, i) => list[i] ?? '')
 const draft: SavedDraft = {
-  mode: 'general',
+  mode: 'ranked',
   map: 'cursed-hollow',
   first: true,
   // Our bans at turns 1 and 3; our picks at 5, 8 and 9.
