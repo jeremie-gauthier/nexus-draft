@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ROLES, roleIcon, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { ROLES, roleIcon, TIERS, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { engine } from '../api/recommendations'
 import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
@@ -33,8 +33,6 @@ type Props = {
   onPick: (slug: string) => void
   onClose: () => void
 }
-
-const TIERS = 'SABCD'
 
 export default function HeroPicker({
   turn,
@@ -78,14 +76,12 @@ export default function HeroPicker({
     return () => document.removeEventListener('keydown', onKey, true)
   }, [onClose])
 
+  /** -1 for a hero unranked in this mode. */
+  const tierIndex = (h: Hero) => TIERS.findIndex((t) => t === h.ranks[mode]?.tier)
   const found = searchHeroes(query)
   const shown = heroes
     .filter((h) => (!picked.includes(h.slug) || intents.includes(h.slug)) && found.has(h.slug))
-    .toSorted(
-      (a, b) =>
-        TIERS.indexOf(a.ranks[mode]?.tier ?? 'Z') - TIERS.indexOf(b.ranks[mode]?.tier ?? 'Z') ||
-        a.name.localeCompare(b.name),
-    )
+    .toSorted((a, b) => tierIndex(a) - tierIndex(b) || a.name.localeCompare(b.name))
   const recoSlugs = new Set((bans?.top ?? recommended).map((c) => c.slug))
   const topBans =
     bans?.top.flatMap((ban) => shown.filter((h) => h.slug === ban.slug).map((hero) => ({ ban, hero }))) ?? []

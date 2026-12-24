@@ -1,9 +1,11 @@
+import type { Role, Tier } from '@/features/heroes'
+
 export type Link = { a: string; b: string; mutual: boolean }
 
 export type Candidate = {
   slug: string
   name: string
-  tier: string | null
+  tier: Tier | null
   gain: number
   synergy_gain: number
   tier_gain: number
@@ -14,7 +16,7 @@ export type Candidate = {
   matchup_gain: number
   map_score: number
   /** Which of its roles the team was missing; or, when the swap costs a role, the one the replaced hero filled. */
-  role: string | null
+  role: Role | null
   partners: string[]
   /** Enemy picks it counters, and those that counter it. */
   beats: string[]
@@ -42,7 +44,7 @@ export type Recommendation = {
 /** A hero to deny the enemy, with what makes it a threat. */
 export type BanCandidate = {
   slug: string
-  tier: string | null
+  tier: Tier | null
   score: number
   map: number
   tier_gain: number

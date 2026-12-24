@@ -56,11 +56,10 @@
                   "**/features/*/api/**",
                   "**/features/*/components/**",
                   "**/features/*/hooks/**",
-                  "**/features/*/types/**",
                   "**/features/*/utils/**"
                 ],
                 "allowTypeImports": true,
-                "message": "The Node data generator can import feature types only; runtime code must use public APIs."
+                "message": "The Node data generator can import runtime values from a feature's types/ only: the rest may load React or CSS."
               },
               {
                 "group": ["**/app", "**/app/**"],

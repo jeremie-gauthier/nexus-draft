@@ -1,8 +1,8 @@
 // Builds src/features/heroes/api/hots.json from the scraped Icy Veins files in ../data.
 // Usage: npm run build-data
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-// Type-only import: the Node generator must not load the React/CSS public barrel.
-import type { Hero, HotsData, Mode } from '../src/features/heroes/types/model.ts'
+// Not the public barrel: Node cannot load its React/CSS. A feature's types/ files import neither.
+import { MODES, ROLES, TIERS, type Hero, type HotsData, type Mode } from '../src/features/heroes/types/model.ts'
 
 type Guide = {
   slug: string
@@ -45,14 +45,23 @@ const heroes: Hero[] = guides
   .toSorted((a, b) => compare(a.name, b.name))
 const bySlug = new Map(heroes.map((h) => [h.slug, h]))
 
-// Best tier first, so a hero's rank in a mode takes its best tier; roles keep that order.
-const TIERS = 'SABCD'
-const rows = read<TierRow[]>('tier-lists.json').toSorted(
-  (a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || a.position - b.position,
-)
-for (const { slug, tier, role, ...row } of rows) {
-  const mode = row.mode.replace('-', '_') as Mode
-  if (row.mode === 'aram' || row.mode === 'master') continue // scraped, but not modes the app offers
+const isOneOf = <T extends string>(known: readonly T[], value: string): value is T =>
+  (known as readonly string[]).includes(value)
+
+const rows = read<TierRow[]>('tier-lists.json')
+  .filter((row) => row.mode !== 'aram' && row.mode !== 'master') // scraped, but not modes the app offers
+  .map(({ slug, tier, role, position, ...row }) => {
+    const mode = row.mode.replace('-', '_')
+    // A name the app does not know would silently score 0.
+    if (!isOneOf(Object.keys(MODES) as Mode[], mode))
+      throw new Error(`tier-lists.json: ${slug}: unknown mode ${row.mode}`)
+    if (!isOneOf(TIERS, tier)) throw new Error(`tier-lists.json: ${slug}: unknown tier ${tier}`)
+    if (!isOneOf(ROLES, role)) throw new Error(`tier-lists.json: ${slug}: unknown role ${role}`)
+    return { slug, mode, tier, role, position }
+  })
+  // Best tier first, so a hero's rank in a mode takes its best tier; roles keep that order.
+  .toSorted((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || a.position - b.position)
+for (const { slug, mode, tier, role } of rows) {
   const hero = bySlug.get(slug)
   if (!hero) throw new Error(`tier-lists.json: unknown hero ${slug}`)
   const rank = (hero.ranks[mode] ??= { tier, roles: [] })

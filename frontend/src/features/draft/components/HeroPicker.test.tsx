@@ -41,7 +41,7 @@ it('offers intents to every turn, and first on your own pick', () => {
 it('suggests bans with their reasons, scored as threats', () => {
   const ban = {
     slug: 'varian',
-    tier: 'B',
+    tier: 'B' as const,
     score: 7,
     map: 1,
     tier_gain: 0,

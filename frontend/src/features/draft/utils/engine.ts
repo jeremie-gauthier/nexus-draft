@@ -1,7 +1,7 @@
 // Team scoring, swap and ban recommendations.
 // Team score = synergy + tier + role + map + waveclear + double Healer + matchup points,
 // for a given game mode and, when known, map and enemy picks.
-import type { Hero, HotsData, Mode } from '@/features/heroes'
+import { gameRole, type Hero, type HotsData, type Mode, type Role, type Tier } from '@/features/heroes'
 import { MAPS, mapVerdict } from '@/features/maps'
 import {
   TEAM_SIZE,
@@ -19,22 +19,22 @@ const BANS_SUGGESTED = 3
 
 /**
  * Icy Veins' well-rounded team: 1 Tank, 1 Offlaner, 1 Ranged Assassin, 1 Healer + 1 flex (any role).
- * The Quick Match tier list calls the Offlaner role "Bruiser".
+ * Each is named by its game role: compare with `gameRole`.
  */
-const REQUIRED_ROLES: [label: string, roles: string[]][] = [
-  ['Tank', ['Tank']],
-  ['Offlaner/Bruiser', ['Offlaner', 'Bruiser']],
-  ['Ranged Assassin', ['Ranged Assassin']],
-  ['Healer', ['Healer']],
+export const REQUIRED_ROLES: [label: string, role: Role][] = [
+  ['Tank', 'Tank'],
+  ['Offlaner/Bruiser', 'Bruiser'],
+  ['Ranged Assassin', 'Ranged Assassin'],
+  ['Healer', 'Healer'],
 ]
 
 /** At most this many heroes per role (2 otherwise): the flex slot never takes a second Tank, Melee Assassin or Support. */
-const ROLE_CAP: Record<string, number> = { Tank: 1, 'Melee Assassin': 1, Support: 1 }
+const ROLE_CAP: Partial<Record<Role, number>> = { Tank: 1, 'Melee Assassin': 1, Support: 1 }
 
 export const REQUIRED_ROLE_LABELS = REQUIRED_ROLES.map(([label]) => label)
 
 /** S=+2 … B=0 … D=-2: one tier step weighs as much as one synergy direction. */
-const TIER_POINTS: Record<string, number> = { S: 2, A: 1, C: -1, D: -2 }
+const TIER_POINTS: Record<Tier, number> = { S: 2, A: 1, B: 0, C: -1, D: -2 }
 
 /**
  * Points per required role covered, in REQUIRED_ROLES order: roles predict wins better than synergies or maps,
@@ -81,14 +81,15 @@ const coverPoints = (mask: number, points: number[]) => points.reduce((sum, p, i
  * (multi-role heroes pick the best fit, their main role when points tie). `points` weighs each required role,
  * 1 each by default.
  */
-export function bestCover(heroes: string[][], points = REQUIRED_ROLES.map(() => 1), slot = 0, used = 0): number {
+export function bestCover(heroes: Role[][], points = REQUIRED_ROLES.map(() => 1), slot = 0, used = 0): number {
   if (slot === REQUIRED_ROLES.length) return 0
+  const fits = (role: Role) => gameRole(role) === REQUIRED_ROLES[slot][1]
   let best = bestCover(heroes, points, slot + 1, used)
   heroes.forEach((roles, i) => {
-    if (used & (1 << i) || !roles.some((r) => REQUIRED_ROLES[slot][1].includes(r))) return
+    if (used & (1 << i) || !roles.some(fits)) return
     const mask = (1 << slot) | bestCover(heroes, points, slot + 1, used | (1 << i))
     const gain = coverPoints(mask, points) - coverPoints(best, points)
-    if (gain > 0 || (gain === 0 && REQUIRED_ROLES[slot][1].includes(roles[0]))) best = mask
+    if (gain > 0 || (gain === 0 && fits(roles[0]))) best = mask
   })
   return best
 }
@@ -115,7 +116,8 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
   /** Synergy points between `hero` and the others: 1 per direction listed in the guides. */
   const bond = (hero: string, others: string[]) =>
     others.reduce((sum, o) => sum + (o === hero ? 0 : edge(hero, o) + edge(o, hero)), 0)
-  const tierPoints = (slug: string, mode: Mode) => TIER_POINTS[tierOf(bySlug.get(slug), mode) ?? ''] ?? 0
+  /** An unranked hero scores as a B tier. */
+  const tierPoints = (slug: string, mode: Mode) => TIER_POINTS[tierOf(bySlug.get(slug), mode) ?? 'B']
   /** map: a map slug, or null when unknown (Quick Match): every hero is then neutral. */
   const mapPoints = (slug: string, map: string | null) => MAP_POINTS[mapVerdict(bySlug.get(slug), map) ?? ''] ?? 0
   const cover = (team: string[], mode: Mode) =>
@@ -127,12 +129,12 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
   /** The role a hero plays next to `others` for the team to cover the most: a multi-role hero leaves its main one if taken. */
   const fills = (slug: string, others: string[], mode: Mode) => {
     const roles = (s: string) => bySlug.get(s)?.ranks[mode]?.roles ?? []
-    const points = (own: string[]) =>
+    const points = (own: Role[]) =>
       coverPoints(bestCover([...others.map(roles), own], ROLE_POINTS[mode]), ROLE_POINTS[mode])
     return roles(slug).find((r) => points([r]) === points(roles(slug))) ?? null
   }
   const wavePoints = (team: string[]) => Math.min(team.filter((s) => bySlug.get(s)?.waveclear).length, WAVECLEAR_NEEDED)
-  const mainRole = (slug: string, mode: Mode) => bySlug.get(slug)?.ranks[mode]?.roles[0] ?? ''
+  const mainRole = (slug: string, mode: Mode) => bySlug.get(slug)?.ranks[mode]?.roles[0]
   /** map: a map slug, or null when unknown (Quick Match): no lane count, no penalty. */
   const doubleHealerPoints = (team: string[], mode: Mode, map: string | null) =>
     MAPS.find((m) => m.slug === map)?.lanes === 3 && team.filter((s) => mainRole(s, mode) === 'Healer').length >= 2
@@ -141,10 +143,12 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
 
   /** Whether a team still fits the well-rounded template: role caps, and a single flex role doubled. */
   function fitsTemplate(team: string[], mode: Mode) {
-    const counts = new Map<string, number>()
+    const counts = new Map<Role, number>()
     for (const s of team) {
-      const role = mainRole(s, mode).replace('Offlaner', 'Bruiser')
-      if (role) counts.set(role, (counts.get(role) ?? 0) + 1)
+      const main = mainRole(s, mode)
+      if (!main) continue
+      const role = gameRole(main)
+      counts.set(role, (counts.get(role) ?? 0) + 1)
     }
     const counted = [...counts]
     return counted.every(([role, n]) => n <= (ROLE_CAP[role] ?? 2)) && counted.filter(([, n]) => n > 1).length <= 1
@@ -156,7 +160,7 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
    */
   function pick(eligible: Candidate[], mode: Mode): Candidate[] {
     const chosen: Candidate[] = []
-    const roles = new Set<string>()
+    const roles = new Set<Role | undefined>()
     const take = (ok: (c: Candidate) => boolean) => {
       for (const c of eligible) {
         if (chosen.length === CANDIDATES_PER_SLOT) return

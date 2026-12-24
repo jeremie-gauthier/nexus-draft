@@ -5,7 +5,15 @@ export const MODES = {
 } as const
 export type Mode = keyof typeof MODES
 
-export type Rank = { tier: string; roles: string[] }
+/** Every role of the tier lists, in display order; a mode uses either Offlaner or Bruiser. */
+export const ROLES = ['Tank', 'Bruiser', 'Offlaner', 'Healer', 'Support', 'Ranged Assassin', 'Melee Assassin'] as const
+export type Role = (typeof ROLES)[number]
+
+/** Best first. */
+export const TIERS = ['S', 'A', 'B', 'C', 'D'] as const
+export type Tier = (typeof TIERS)[number]
+
+export type Rank = { tier: Tier; roles: Role[] }
 
 export type Hero = {
   slug: string

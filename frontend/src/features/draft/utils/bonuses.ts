@@ -1,12 +1,12 @@
+import type { Role, Tier } from '@/features/heroes'
 import type { BanCandidate, Candidate } from '../types/model'
 
 /** One part of a hero's score. `label`: the tier or the role; `who`: the heroes behind a synergy or a counter. */
-export type Bonus = {
-  kind: 'role' | 'waveclear' | 'map' | 'tier' | 'synergy' | 'counter'
-  points: number
-  label?: string | null
-  who?: string[]
-}
+export type Bonus = { points: number; who?: string[] } & (
+  | { kind: 'role'; label: Role }
+  | { kind: 'tier'; label: Tier | null }
+  | { kind: 'waveclear' | 'map' | 'synergy' | 'counter'; label?: undefined }
+)
 
 const scoring = (bonuses: Bonus[]) => bonuses.filter((b) => b.points)
 

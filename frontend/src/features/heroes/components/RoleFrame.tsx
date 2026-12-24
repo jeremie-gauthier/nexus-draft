@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cssVars } from '@/shared/utils/cssVars'
+import type { Role } from '../types/model'
 import { roleKey } from '../utils/assets'
 import './RoleFrame.css'
 
@@ -138,7 +139,7 @@ function Ornaments({ role, at, r }: { role: string; at: Point; r: number }) {
 }
 
 /** Ring around a picked hero, coloured and ornamented by its role. */
-export default function RoleFrame({ role, at, r }: { role?: string; at: Point; r: number }) {
+export default function RoleFrame({ role, at, r }: { role?: Role; at: Point; r: number }) {
   const key = role ? roleKey(role) : ''
   return (
     <g className={`role-frame ${key}`}>

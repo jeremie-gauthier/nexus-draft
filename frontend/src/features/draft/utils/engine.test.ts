@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { bestCover, createEngine } from './engine'
-import type { Hero, Mode } from '@/features/heroes'
+import type { Hero, Mode, Role, Tier } from '@/features/heroes'
 import { hotsData } from '@/features/heroes'
 import type { Recommendation } from '../types/model'
 
 const ranked = (
   slug: string,
-  tier: string | null,
+  tier: Tier | null,
   map_score: number,
-  role = 'Ranged Assassin',
+  role: Role = 'Ranged Assassin',
   maps: Hero['maps'] = undefined,
   waveclear = false,
 ): Hero => ({
@@ -22,7 +22,7 @@ const ranked = (
     : {},
 })
 
-const multi = (slug: string, roles: string[]): Hero => ({
+const multi = (slug: string, roles: Role[]): Hero => ({
   ...ranked(slug, 'B', 0),
   ranks: { general: { tier: 'B', roles } },
 })
@@ -53,7 +53,7 @@ const engine = createEngine({
 })
 
 // Ranked points: Tank and Offlaner tie at 2.
-const cover = (...heroes: string[][]) => bestCover(heroes, [2, 2, 2, 3])
+const cover = (...heroes: Role[][]) => bestCover(heroes, [2, 2, 2, 3])
 const bits = (n: number) => n.toString(2).replaceAll('0', '').length
 const qm = (team: string[]) => engine.recommend(team, 'quick_match')
 const swap = (r: Recommendation, slug: string) => r.swaps.find((s) => s.replace === slug)!
@@ -278,9 +278,9 @@ describe('bestCover', () => {
     expect(bestCover([['Tank', 'Healer']], [1, 1, 1, 2])).toBe(0b1000)
   })
 
-  const tank = ['Tank', 'Offlaner']
-  const offlaner = ['Offlaner', 'Tank']
-  const varian = ['Tank', 'Melee Assassin', 'Offlaner']
+  const tank: Role[] = ['Tank', 'Offlaner']
+  const offlaner: Role[] = ['Offlaner', 'Tank']
+  const varian: Role[] = ['Tank', 'Melee Assassin', 'Offlaner']
 
   it('gives a hero its main role when points tie', () => {
     expect(cover(tank)).toBe(0b0001)
@@ -296,7 +296,7 @@ describe('bestCover', () => {
       [varian, tank],
       [tank, ['Tank']],
       [offlaner, ['Offlaner']],
-    ]) {
+    ] satisfies Role[][][]) {
       expect(cover(...team)).toBe(0b0011)
       expect(cover(...team.toReversed())).toBe(0b0011)
     }

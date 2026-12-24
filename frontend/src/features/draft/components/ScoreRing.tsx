@@ -49,7 +49,7 @@ function Badge({ bonus: { kind, points, label, who }, at, r }: { bonus: Bonus; a
       ) : (
         <>
           <circle className="plate" cx={x} cy={y} r={r} strokeWidth={r * 0.17} />
-          {kind === 'role' && label && picture(roleIcon(label), r * 0.85, 'role')}
+          {kind === 'role' && picture(roleIcon(label), r * 0.85, 'role')}
           {who?.length
             ? picture(portrait(who[0]), r * 0.92, 'who')
             : GLYPHS[kind] && (
