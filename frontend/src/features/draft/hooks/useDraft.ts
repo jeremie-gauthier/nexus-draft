@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { heroBySlug, type Mode } from '@/features/heroes'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { engine } from '../api/recommendations'
@@ -38,13 +38,15 @@ export function useDraft() {
   const [drafting, setDrafting] = useState(false)
   const turn = currentTurn(draft)
   const step = drafting ? turn : undefined
-  const [preview, setPreview] = useState<Preview | null>(null)
+  /** The preview lives in TeamGraph: held here, each hover would re-render the open picker's chips. */
+  const previewRef = useRef<(p: Preview | null) => void>(null)
+  const setPreview = (p: Preview | null) => previewRef.current?.(p)
   const narrow = useMediaQuery('(max-width: 640px)')
 
   const teamKey = team.filter(Boolean).join(',')
   const takenKey = taken.join(',')
   const enemyKey = enemy.join(',')
-  // Memoized: hovering re-renders often, the team rarely changes.
+  // Memoized: opening a slot or changing step re-renders too, with the same team.
   const current = useMemo(
     () =>
       teamKey ? engine.recommend(teamKey.split(','), mode, activeMap, takenKey.split(','), enemyKey.split(',')) : null,
@@ -131,7 +133,7 @@ export function useDraft() {
     intents,
     bans,
     openSlot,
-    preview,
+    previewRef,
     setPreview,
     narrow,
     current,

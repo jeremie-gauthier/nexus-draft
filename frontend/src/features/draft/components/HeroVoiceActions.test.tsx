@@ -46,8 +46,6 @@ const renderGraph = (currentHero: Hero = hero) =>
       score={null}
       links={[]}
       suggestions={suggestions}
-      preview={null}
-      onPreview={noop}
       onApply={noop}
       onOpen={noop}
       onRemove={noop}

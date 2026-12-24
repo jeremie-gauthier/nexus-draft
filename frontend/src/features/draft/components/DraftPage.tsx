@@ -39,7 +39,7 @@ export default function DraftPage() {
     intents,
     bans,
     openSlot,
-    preview,
+    previewRef,
     setPreview,
     narrow,
     current,
@@ -139,6 +139,7 @@ export default function DraftPage() {
                   />
                 ) : (
                   <TeamGraph
+                    ref={previewRef}
                     slots={slots}
                     intents={intents}
                     mode={mode}
@@ -146,8 +147,6 @@ export default function DraftPage() {
                     score={current?.score ?? null}
                     links={current?.links ?? []}
                     suggestions={bubbles}
-                    preview={preview}
-                    onPreview={setPreview}
                     onApply={apply}
                     onOpen={openSlot}
                     onRemove={(slot) => put(slot, '')}

@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode } from 'react'
+import { useImperativeHandle, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import { heroBySlug, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, isSpeaking, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
@@ -11,6 +11,8 @@ import { HeroPortrait } from './HeroPortrait'
 import './TeamGraph.css'
 
 type Props = {
+  /** Receives the setter of the preview, for the picker to show the hero it hovers. */
+  ref?: Ref<(p: Preview | null) => void>
   slots: (Hero | null)[]
   /** Heroes placed ahead of their ranked turn: shown as drafts of a pick. */
   intents: string[]
@@ -21,8 +23,6 @@ type Props = {
   links: Link[]
   /** Suggested replacements per slot (bubbles). */
   suggestions: Candidate[][]
-  preview: Preview | null
-  onPreview: (p: Preview | null) => void
   onApply: (slot: number, slug: string) => void
   onOpen: (slot: number) => void
   onRemove: (slot: number) => void
@@ -171,6 +171,7 @@ function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mod
 }
 
 export default function TeamGraph({
+  ref,
   slots,
   intents,
   mode,
@@ -178,12 +179,12 @@ export default function TeamGraph({
   score,
   links,
   suggestions,
-  preview,
-  onPreview,
   onApply,
   onOpen,
   onRemove,
 }: Props) {
+  const [preview, setPreview] = useState<Preview | null>(null)
+  useImperativeHandle(ref, () => setPreview, [])
   const slotOf = (slug: string) => slots.findIndex((h) => h?.slug === slug)
   const rank = (slug: string) => heroBySlug[slug]?.ranks[mode]
   const leaving = preview && slots[preview.slot]?.slug
@@ -245,7 +246,7 @@ export default function TeamGraph({
                         dismiss()
                         onApply(i, c.slug)
                       }}
-                      onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
+                      onHover={(on) => setPreview(on ? { slot: i, candidate: c } : null)}
                     >
                       <HeroPortrait
                         hero={heroBySlug[c.slug]}
