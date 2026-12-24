@@ -1,20 +1,12 @@
 import { type KeyboardEvent, type ReactNode } from 'react'
 import { heroBySlug, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
-import {
-  CinematicBand,
-  hasImmersiveText,
-  hasVoiceAudio,
-  isSpeaking,
-  useHeroSpeaker,
-  VoiceIcon,
-} from '@/features/hero-voice'
+import { CinematicBand, hasImmersiveText, isSpeaking, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
-import { signed } from '@/shared/utils/format'
 import type { Candidate, Link, Preview } from '../types/model'
-import { matchupLabel } from '../utils/matchupLabel'
 import { pickBonuses } from '../utils/bonuses'
+import { removeLabel, suggestionLabel, voiceHint, voiceLabel } from '../utils/slotLabels'
 import { HeroPortrait } from './HeroPortrait'
 import './TeamGraph.css'
 
@@ -194,7 +186,6 @@ export default function TeamGraph({
 }: Props) {
   const slotOf = (slug: string) => slots.findIndex((h) => h?.slug === slug)
   const rank = (slug: string) => heroBySlug[slug]?.ranks[mode]
-  const verdictOf = (slug: string) => mapVerdict(heroBySlug[slug], map)
   const leaving = preview && slots[preview.slot]?.slug
   const { hero: speaking, line, playing: voiced, audio, toggle, dismiss } = useHeroSpeaker(slots)
 
@@ -244,13 +235,11 @@ export default function TeamGraph({
             <g key={i} className="slot">
               {suggestions[i].map((c, k) => {
                 const bp = bubblePos(i, k)
-                const verdict = verdictOf(c.slug)
-                const action = hero ? `Remplacer ${hero.name} par ${c.name}` : `Ajouter ${c.name}`
                 return (
                   <g key={c.slug}>
                     <Segment from={at} r1={R} to={bp} r2={BR} className="tether" />
                     <Pressable
-                      label={`${action}, gain ${signed(c.gain)}${verdictLabel(verdict)}${waveclearLabel(heroBySlug[c.slug])}${matchupLabel(c)}`}
+                      label={suggestionLabel(c, hero, map)}
                       className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
                       onPress={() => {
                         dismiss()
@@ -273,14 +262,10 @@ export default function TeamGraph({
               <Pressable
                 label={
                   hero
-                    ? `Changer ${hero.name}${intent ? ', intention à confirmer' : ''}${verdictLabel(verdictOf(hero.slug))}${waveclearLabel(hero)}`
+                    ? `Changer ${hero.name}${intent ? ', intention à confirmer' : ''}${verdictLabel(mapVerdict(hero, map))}${waveclearLabel(hero)}`
                     : 'Choisir un héros pour cette place'
                 }
-                description={
-                  hero && hasImmersiveText(hero)
-                    ? `Appuyer sur E pour ${hasVoiceAudio(hero) ? 'écouter' : 'lire'}`
-                    : undefined
-                }
+                description={voiceHint(hero)}
                 className={`hero${hero ? '' : ' empty'}${intent && !ghost ? ' intent' : ''}${ghost ? ' ghost' : ''}${talking ? ' speaking' : ''}`}
                 onPress={() => onOpen(i)}
                 onKeyDown={(e) => {
@@ -319,9 +304,7 @@ export default function TeamGraph({
 
               {hero && hasImmersiveText(hero) && !ghost && (
                 <Pressable
-                  label={
-                    listening ? `Arrêter ${hero.name}` : `${hasVoiceAudio(hero) ? 'Écouter' : 'Lire'} ${hero.name}`
-                  }
+                  label={voiceLabel(hero, listening)}
                   pressed={listening}
                   className={`voice${listening ? ' playing' : ''}`}
                   onPress={() => toggle(i)}
@@ -341,7 +324,7 @@ export default function TeamGraph({
               {/* Voice and remove are siblings of the portrait, shown while it is hovered or focused. */}
               {hero && !ghost && (
                 <Pressable
-                  label={`Retirer ${hero.name}`}
+                  label={removeLabel(hero)}
                   className="remove"
                   onPress={() => {
                     dismiss()

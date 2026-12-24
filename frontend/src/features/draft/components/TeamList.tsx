@@ -1,11 +1,10 @@
 import { heroBySlug, portrait, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
-import { CinematicBand, hasImmersiveText, hasVoiceAudio, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
+import { CinematicBand, hasImmersiveText, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
-import { signed } from '@/shared/utils/format'
 import type { Candidate, Link } from '../types/model'
-import { matchupLabel } from '../utils/matchupLabel'
 import { pickBonuses } from '../utils/bonuses'
+import { removeLabel, suggestionLabel, voiceHint, voiceLabel } from '../utils/slotLabels'
 import { HeroPortrait, HeroPortraitBox } from './HeroPortrait'
 import './TeamList.css'
 
@@ -69,11 +68,7 @@ export default function TeamList({
             <li key={i} className="slot">
               <button
                 className={`hero${hero ? '' : ' empty'}${intent ? ' intent' : ''}${intent && confirming ? ' ready' : ''}`}
-                aria-description={
-                  hero && hasImmersiveText(hero)
-                    ? `Appuyer sur E pour ${hasVoiceAudio(hero) ? 'écouter' : 'lire'}`
-                    : undefined
-                }
+                aria-description={voiceHint(hero)}
                 onClick={() => (intent && confirming ? onConfirm(hero.slug) : onOpen(i))}
                 onKeyDown={(e) => {
                   if (e.key.toLowerCase() === 'e' && hero && hasImmersiveText(hero)) {
@@ -136,9 +131,7 @@ export default function TeamList({
                   {hasImmersiveText(hero) && (
                     <button
                       className={`voice${listening ? ' playing' : ''}`}
-                      aria-label={
-                        listening ? `Arrêter ${hero.name}` : `${hasVoiceAudio(hero) ? 'Écouter' : 'Lire'} ${hero.name}`
-                      }
+                      aria-label={voiceLabel(hero, listening)}
                       aria-pressed={listening}
                       onClick={() => toggle(i)}
                     >
@@ -148,7 +141,7 @@ export default function TeamList({
 
                   <button
                     className="remove"
-                    aria-label={`Retirer ${hero.name}`}
+                    aria-label={removeLabel(hero)}
                     onClick={() => {
                       dismiss()
                       onRemove(i)
@@ -162,13 +155,11 @@ export default function TeamList({
               {suggestions[i].length > 0 && (
                 <div className="suggestions">
                   {suggestions[i].map((c) => {
-                    const action = hero ? `Remplacer ${hero.name} par ${c.name}` : `Ajouter ${c.name}`
-                    const cVerdict = mapVerdict(heroBySlug[c.slug], map)
                     return (
                       <button
                         key={c.slug}
                         className="bubble"
-                        aria-label={`${action}, gain ${signed(c.gain)}${verdictLabel(cVerdict)}${waveclearLabel(heroBySlug[c.slug])}${matchupLabel(c)}`}
+                        aria-label={suggestionLabel(c, hero, map)}
                         onClick={() => {
                           dismiss()
                           onApply(i, c.slug)
