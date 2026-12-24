@@ -35,6 +35,9 @@ type Props = {
 
 const TIERS = 'SABCD'
 
+/** For searching: « balafre » finds Balafré. */
+const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
 export default function HeroPicker({
   turn,
   team,
@@ -77,9 +80,9 @@ export default function HeroPicker({
     return () => document.removeEventListener('keydown', onKey, true)
   }, [onClose])
 
-  const q = query.trim().toLowerCase()
+  const q = plain(query.trim())
   const shown = heroes
-    .filter((h) => (!picked.includes(h.slug) || intents.includes(h.slug)) && h.name.toLowerCase().includes(q))
+    .filter((h) => (!picked.includes(h.slug) || intents.includes(h.slug)) && plain(h.name).includes(q))
     .toSorted(
       (a, b) =>
         TIERS.indexOf(a.ranks[mode]?.tier ?? 'Z') - TIERS.indexOf(b.ranks[mode]?.tier ?? 'Z') ||
