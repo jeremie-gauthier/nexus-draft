@@ -21,14 +21,16 @@
 .wave-seal.full .glow {
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--tide) 70%, transparent));
 }
-/* A clipped diamond rather than a turned square, so the water level stays horizontal. */
+/* A cut-out diamond rather than a turned square, so the water level stays horizontal.
+   A mask: Chromium drops this clip-path during the view transitions (stepTransition.css). */
 .wave-seal .gem {
+  --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath d='M1 0l1 1-1 1-1-1z'/%3E%3C/svg%3E");
   position: relative;
   display: block;
   width: 45px;
   height: 45px;
   margin: -6.5px 0;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  mask: var(--diamond);
   background: #d9ccff44;
   transition: background 0.3s;
 }
@@ -38,7 +40,7 @@
 .wave-seal .inner {
   position: absolute;
   inset: 3px;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  mask: var(--diamond);
   background: var(--abyss);
   overflow: hidden;
 }
