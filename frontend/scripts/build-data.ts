@@ -21,6 +21,9 @@ type TierRow = { mode: string; tier: string; role: string; slug: string; positio
 const root = new URL('../../data/', import.meta.url)
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(path, root), 'utf8'))
 
+// Pinned: the default collation follows the machine's locale, and CI compares the output byte for byte.
+const compare = new Intl.Collator('en').compare
+
 const guides = readdirSync(new URL('heroes/', root))
   .filter((f) => f.endsWith('.json'))
   .map((f) => read<Guide>(`heroes/${f}`))
@@ -39,7 +42,7 @@ const heroes: Hero[] = guides
     voice: g.synergies_and_counters.synergies.immersive_text,
     audio: existsSync(new URL(`../public/voices/${g.slug}.mp3`, import.meta.url)) || undefined,
   }))
-  .toSorted((a, b) => a.name.localeCompare(b.name))
+  .toSorted((a, b) => compare(a.name, b.name))
 const bySlug = new Map(heroes.map((h) => [h.slug, h]))
 
 // Best tier first, so a hero's rank in a mode takes its best tier; roles keep that order.
@@ -67,7 +70,7 @@ const pairs = (relation: Relation) =>
         return [g.slug, other]
       }),
     )
-    .toSorted(([a1, b1], [a2, b2]) => a1.localeCompare(a2) || b1.localeCompare(b2))
+    .toSorted(([a1, b1], [a2, b2]) => compare(a1, a2) || compare(b1, b2))
 const synergies = pairs('synergies')
 const counters = pairs('counters')
 
