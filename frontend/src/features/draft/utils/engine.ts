@@ -78,7 +78,8 @@ const coverPoints = (mask: number, points: number[]) => points.reduce((sum, p, i
 
 /**
  * Bitmask of REQUIRED_ROLES covered for the most points, each hero filling at most one
- * (multi-role heroes pick the best fit). `points` weighs each required role, 1 each by default.
+ * (multi-role heroes pick the best fit, their main role when points tie). `points` weighs each required role,
+ * 1 each by default.
  */
 export function bestCover(heroes: string[][], points = REQUIRED_ROLES.map(() => 1), slot = 0, used = 0): number {
   if (slot === REQUIRED_ROLES.length) return 0
@@ -86,7 +87,8 @@ export function bestCover(heroes: string[][], points = REQUIRED_ROLES.map(() => 
   heroes.forEach((roles, i) => {
     if (used & (1 << i) || !roles.some((r) => REQUIRED_ROLES[slot][1].includes(r))) return
     const mask = (1 << slot) | bestCover(heroes, points, slot + 1, used | (1 << i))
-    if (coverPoints(mask, points) > coverPoints(best, points)) best = mask
+    const gain = coverPoints(mask, points) - coverPoints(best, points)
+    if (gain > 0 || (gain === 0 && REQUIRED_ROLES[slot][1].includes(roles[0]))) best = mask
   })
   return best
 }
