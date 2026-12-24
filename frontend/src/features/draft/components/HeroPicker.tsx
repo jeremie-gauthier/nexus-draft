@@ -4,6 +4,7 @@ import { mapVerdict, verdictLabel } from '@/features/maps'
 import { engine } from '../api/recommendations'
 import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
 import { banReasons } from '../utils/banReasons'
+import { searchHeroes } from '../utils/heroSearch'
 import { matchupLabel } from '../utils/matchupLabel'
 import type { Tone } from '../utils/draftOrder'
 import { banBonuses, pickBonuses } from '../utils/bonuses'
@@ -34,9 +35,6 @@ type Props = {
 }
 
 const TIERS = 'SABCD'
-
-/** For searching: « balafre » finds Balafré. */
-const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
 export default function HeroPicker({
   turn,
@@ -80,9 +78,9 @@ export default function HeroPicker({
     return () => document.removeEventListener('keydown', onKey, true)
   }, [onClose])
 
-  const q = plain(query.trim())
+  const found = searchHeroes(query)
   const shown = heroes
-    .filter((h) => (!picked.includes(h.slug) || intents.includes(h.slug)) && plain(h.name).includes(q))
+    .filter((h) => (!picked.includes(h.slug) || intents.includes(h.slug)) && found.has(h.slug))
     .toSorted(
       (a, b) =>
         TIERS.indexOf(a.ranks[mode]?.tier ?? 'Z') - TIERS.indexOf(b.ranks[mode]?.tier ?? 'Z') ||
