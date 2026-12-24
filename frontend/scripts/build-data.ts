@@ -15,7 +15,7 @@ type Guide = {
   }
   maps: { stronger: string[]; weaker: string[] }
 }
-// The scrape names Quick Match "quick-match"; the app uses Mode keys.
+// The scrape names Quick Match "quick-match" and ranked "general"; the app uses Mode keys.
 type TierRow = { mode: string; tier: string; role: string; slug: string; position: number }
 
 const root = new URL('../../data/', import.meta.url)
@@ -51,7 +51,7 @@ const isOneOf = <T extends string>(known: readonly T[], value: string): value is
 const rows = read<TierRow[]>('tier-lists.json')
   .filter((row) => row.mode !== 'aram' && row.mode !== 'master') // scraped, but not modes the app offers
   .map(({ slug, tier, role, position, ...row }) => {
-    const mode = row.mode.replace('-', '_')
+    const mode = row.mode === 'general' ? 'ranked' : row.mode.replace('-', '_')
     // A name the app does not know would silently score 0.
     if (!isOneOf(Object.keys(MODES) as Mode[], mode))
       throw new Error(`tier-lists.json: ${slug}: unknown mode ${row.mode}`)

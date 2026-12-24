@@ -11,7 +11,7 @@
             "Support"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Support"
@@ -49,7 +49,7 @@
             "Melee Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Melee Assassin"
@@ -78,7 +78,7 @@
       "name": "Alexstrasza",
       "map_score": -4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Healer"
@@ -114,7 +114,7 @@
       "name": "Ana",
       "map_score": -2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Healer"
@@ -151,7 +151,7 @@
       "name": "Anduin",
       "map_score": 3,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Healer"
@@ -186,7 +186,7 @@
       "name": "Anub'arak",
       "map_score": 1,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Tank"
@@ -221,7 +221,7 @@
       "name": "Artanis",
       "map_score": 0,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Offlaner"
@@ -258,7 +258,7 @@
       "name": "Arthas",
       "map_score": -2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Tank",
@@ -294,7 +294,7 @@
       "name_en": "Azmodan",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -327,7 +327,7 @@
       "name": "Auriel",
       "map_score": 1,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Healer"
@@ -367,7 +367,7 @@
       "name_en": "Stitches",
       "map_score": 0,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Tank"
@@ -409,7 +409,7 @@
       "name_en": "Whitemane",
       "map_score": -4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "S",
           "roles": [
             "Healer"
@@ -446,7 +446,7 @@
       "name": "Blaze",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "S",
           "roles": [
             "Offlaner",
@@ -483,7 +483,7 @@
       "name_en": "Murky",
       "map_score": -1,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "D",
           "roles": [
             "Offlaner"
@@ -523,7 +523,7 @@
       "name": "Cassia",
       "map_score": 0,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -557,7 +557,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -590,7 +590,7 @@
       "name": "Chen",
       "map_score": -1,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Offlaner"
@@ -627,7 +627,7 @@
       "name": "Cho",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Tank"
@@ -662,7 +662,7 @@
       "name": "Chromie",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -697,7 +697,7 @@
             "Bruiser"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Offlaner"
@@ -730,7 +730,7 @@
       "name": "Deathwing",
       "map_score": 0,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Melee Assassin"
@@ -770,7 +770,7 @@
             "Healer"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Healer"
@@ -803,7 +803,7 @@
       "name": "Dehaka",
       "map_score": 6,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Offlaner"
@@ -845,7 +845,7 @@
       "name": "Diablo",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Tank"
@@ -881,7 +881,7 @@
       "name": "E.T.C.",
       "map_score": -3,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Tank",
@@ -918,7 +918,7 @@
       "name_en": "Probius",
       "map_score": 3,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "D",
           "roles": [
             "Ranged Assassin"
@@ -956,7 +956,7 @@
       "name": "Falstad",
       "map_score": 4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "S",
           "roles": [
             "Ranged Assassin"
@@ -993,7 +993,7 @@
       "name": "Fenix",
       "map_score": 3,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -1024,7 +1024,7 @@
       "name": "Gall",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -1059,7 +1059,7 @@
       "name": "Garrosh",
       "map_score": 0,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Tank"
@@ -1098,7 +1098,7 @@
       "name_en": "Gazlowe",
       "map_score": 3,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Offlaner"
@@ -1135,7 +1135,7 @@
       "name": "Genji",
       "map_score": 4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -1170,7 +1170,7 @@
       "name_en": "Greymane",
       "map_score": 5,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -1203,7 +1203,7 @@
       "name": "Gul'dan",
       "map_score": 7,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -1239,7 +1239,7 @@
       "name": "Hanzo",
       "map_score": 4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -1283,7 +1283,7 @@
             "Melee Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Offlaner"
@@ -1315,7 +1315,7 @@
       "name": "Imperius",
       "map_score": -1,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Melee Assassin",
@@ -1358,7 +1358,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -1387,7 +1387,7 @@
       "name": "Johanna",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "S",
           "roles": [
             "Tank",
@@ -1430,7 +1430,7 @@
       "name": "Kael'thas",
       "map_score": 5,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -1468,7 +1468,7 @@
       "name": "Kel'Thuzad",
       "map_score": 1,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Ranged Assassin"
@@ -1507,7 +1507,7 @@
             "Melee Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Melee Assassin"
@@ -1543,7 +1543,7 @@
             "Healer"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Healer"
@@ -1579,7 +1579,7 @@
             "Bruiser"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "S",
           "roles": [
             "Offlaner"
@@ -1619,7 +1619,7 @@
             "Bruiser"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Offlaner"
@@ -1651,7 +1651,7 @@
       "name_en": "The Lost Vikings",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Offlaner"
@@ -1698,7 +1698,7 @@
             "Healer"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Healer"
@@ -1735,7 +1735,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -1769,7 +1769,7 @@
             "Healer"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Healer"
@@ -1803,7 +1803,7 @@
             "Healer"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Healer"
@@ -1830,7 +1830,7 @@
       "name_en": "Brightwing",
       "map_score": 3,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Healer"
@@ -1865,7 +1865,7 @@
       "name": "Lunara",
       "map_score": 0,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Ranged Assassin"
@@ -1901,7 +1901,7 @@
             "Melee Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Melee Assassin"
@@ -1933,7 +1933,7 @@
       "name": "Mal'Ganis",
       "map_score": 3,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Tank"
@@ -1973,7 +1973,7 @@
       "name": "Malfurion",
       "map_score": 0,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Healer"
@@ -2008,7 +2008,7 @@
       "name": "Malthael",
       "map_score": 5,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Offlaner"
@@ -2049,7 +2049,7 @@
       "name": "Medivh",
       "map_score": 0,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "D",
           "roles": [
             "Support"
@@ -2081,7 +2081,7 @@
       "name": "Mei",
       "map_score": -3,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Tank"
@@ -2121,7 +2121,7 @@
       "name": "Mephisto",
       "map_score": 4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -2156,7 +2156,7 @@
       "name": "Muradin",
       "map_score": 0,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Tank"
@@ -2198,7 +2198,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -2228,7 +2228,7 @@
       "name": "Nova",
       "map_score": -2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "D",
           "roles": [
             "Ranged Assassin"
@@ -2271,7 +2271,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -2308,7 +2308,7 @@
             "Melee Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Melee Assassin"
@@ -2338,7 +2338,7 @@
             "Bruiser"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Offlaner"
@@ -2375,7 +2375,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -2401,7 +2401,7 @@
       "name": "Rehgar",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "S",
           "roles": [
             "Healer"
@@ -2440,7 +2440,7 @@
       "name": "Rexxar",
       "map_score": -10,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Offlaner"
@@ -2489,7 +2489,7 @@
             "Melee Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Offlaner"
@@ -2527,7 +2527,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Ranged Assassin"
@@ -2559,7 +2559,7 @@
       "name": "Sonya",
       "map_score": 1,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Offlaner"
@@ -2600,7 +2600,7 @@
             "Healer"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Healer"
@@ -2626,7 +2626,7 @@
       "name": "Sylvanas",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "S",
           "roles": [
             "Ranged Assassin"
@@ -2669,7 +2669,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -2706,7 +2706,7 @@
             "Melee Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Melee Assassin"
@@ -2738,7 +2738,7 @@
       "name": "Thrall",
       "map_score": 1,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Melee Assassin"
@@ -2775,7 +2775,7 @@
       "name": "Tracer",
       "map_score": 4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -2817,7 +2817,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -2847,7 +2847,7 @@
       "name": "Tyrael",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Tank"
@@ -2886,7 +2886,7 @@
       "name": "Tyrande",
       "map_score": 4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Healer"
@@ -2923,7 +2923,7 @@
             "Healer"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Healer"
@@ -2949,7 +2949,7 @@
       "name": "Valeera",
       "map_score": 4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Melee Assassin"
@@ -2983,7 +2983,7 @@
       "name": "Valla",
       "map_score": 4,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -3015,7 +3015,7 @@
       "name": "Varian",
       "map_score": 5,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Tank",
@@ -3061,7 +3061,7 @@
       "name": "Xal'atath",
       "map_score": 2,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "A",
           "roles": [
             "Ranged Assassin"
@@ -3100,7 +3100,7 @@
             "Bruiser"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Offlaner"
@@ -3139,7 +3139,7 @@
             "Bruiser"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "S",
           "roles": [
             "Offlaner"
@@ -3177,7 +3177,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"
@@ -3209,7 +3209,7 @@
       "name": "Zarya",
       "map_score": 1,
       "ranks": {
-        "general": {
+        "ranked": {
           "tier": "C",
           "roles": [
             "Support"
@@ -3252,7 +3252,7 @@
             "Melee Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Melee Assassin"
@@ -3286,7 +3286,7 @@
             "Ranged Assassin"
           ]
         },
-        "general": {
+        "ranked": {
           "tier": "B",
           "roles": [
             "Ranged Assassin"

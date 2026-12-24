@@ -41,7 +41,7 @@ const TIER_POINTS: Record<Tier, number> = { S: 2, A: 1, B: 0, C: -1, D: -2 }
  * and a team without a Healer facing one falls to ~42% (Blizzard stats). Quick Match halves them: its matchmaker
  * already looks for a Tank and a Healer.
  */
-const ROLE_POINTS: Record<Mode, number[]> = { general: [2, 2, 2, 3], quick_match: [1, 1, 1, 2] }
+const ROLE_POINTS: Record<Mode, number[]> = { ranked: [2, 2, 2, 3], quick_match: [1, 1, 1, 2] }
 
 /** A hero its guide rates strong on the map weighs as much as a one-way synergy; weak, the opposite. */
 const MAP_POINTS: Record<string, number> = { strong: 1, weak: -1 }
