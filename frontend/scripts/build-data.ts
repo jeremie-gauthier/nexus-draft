@@ -1,8 +1,9 @@
 // Builds src/features/heroes/api/hots.json from the scraped Icy Veins files in ../data.
 // Usage: npm run build-data
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-// Not the public barrel: Node cannot load its React/CSS. A feature's types/ files import neither.
+// Not the public barrels: Node cannot load their React/CSS. These files import neither.
 import { MODES, ROLES, TIERS, type Hero, type HotsData, type Mode } from '../src/features/heroes/types/model.ts'
+import { MAPS } from '../src/features/maps/api/maps.ts'
 
 type Guide = {
   slug: string
@@ -29,6 +30,15 @@ const guides = readdirSync(new URL('heroes/', root))
   .map((f) => read<Guide>(`heroes/${f}`))
 const slugByName = new Map(guides.map((g) => [g.name, g.slug]))
 
+const mapSlugs = new Set(MAPS.map((m) => m.slug))
+/** A slug is the map's English name, as scraped: matching on it leaves GameMap.name free to be translated. */
+const toMapSlugs = (hero: string, names: string[]) =>
+  names.map((name) => {
+    const slug = name.toLowerCase().replace(/['’]/g, '').replaceAll(' ', '-')
+    if (!mapSlugs.has(slug)) throw new Error(`${hero}: unknown map ${name}`)
+    return slug
+  })
+
 const heroes: Hero[] = guides
   .map((g) => ({
     slug: g.slug,
@@ -38,7 +48,7 @@ const heroes: Hero[] = guides
     map_score: g.maps.stronger.length - g.maps.weaker.length,
     ranks: {},
     waveclear: g.waveclear || undefined,
-    maps: { stronger: g.maps.stronger, weaker: g.maps.weaker },
+    maps: { stronger: toMapSlugs(g.slug, g.maps.stronger), weaker: toMapSlugs(g.slug, g.maps.weaker) },
     voice: g.synergies_and_counters.synergies.immersive_text,
     audio: existsSync(new URL(`../public/voices/${g.slug}.mp3`, import.meta.url)) || undefined,
   }))

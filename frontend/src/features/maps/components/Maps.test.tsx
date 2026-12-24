@@ -32,7 +32,7 @@ describe('map verdicts', () => {
     name: 'X',
     map_score: 0,
     ranks: {},
-    maps: { stronger: ['Dragon Shire'], weaker: ['Sky Temple'] },
+    maps: { stronger: ['dragon-shire'], weaker: ['sky-temple'] },
   }
 
   it('rates a hero strong, weak or neutral on the chosen map', () => {
@@ -43,9 +43,20 @@ describe('map verdicts', () => {
     expect(mapVerdict({ ...hero, maps: undefined } as Hero, 'dragon-shire')).toBeNull()
   })
 
+  it('does not depend on the display name of the map', () => {
+    const map = MAPS.find((m) => m.slug === 'dragon-shire')!
+    const { name } = map
+    map.name = 'Comté du dragon'
+    try {
+      expect(mapVerdict(hero, 'dragon-shire')).toBe('strong')
+    } finally {
+      map.name = name
+    }
+  })
+
   it('knows every map the hero guides name', () => {
-    const names = new Set(MAPS.map((m) => m.name))
+    const slugs = new Set(MAPS.map((m) => m.slug))
     const named = hotsData.heroes.flatMap((h) => (h.maps?.stronger ?? []).concat(h.maps?.weaker ?? []))
-    expect(named.filter((n) => !names.has(n))).toEqual([])
+    expect(named.filter((slug) => !slugs.has(slug))).toEqual([])
   })
 })
