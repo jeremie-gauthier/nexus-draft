@@ -32,13 +32,8 @@
   flex: none;
   width: 68px;
   height: 68px;
-  border-radius: 50%;
-  background: var(--panel);
 }
-.team-list .hero.empty .disc {
-  background: none;
-}
-/* Role frame, vortex and summon: the graph's SVG art, drawn over the portrait and spilling around it. */
+/* The graph's SVG art: portrait, vortex and summon, spilling around the box. */
 .team-list .art {
   position: absolute;
   inset: 0;
@@ -53,37 +48,6 @@
   width: 0;
   height: 0;
 }
-.team-list .portrait {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-}
-.team-list .role {
-  position: absolute;
-  top: -9px;
-  left: -9px;
-  width: 28px;
-  height: 28px;
-}
-/* Tier seal (DraftPage.css), pinned to the portrait's corner. */
-.team-list .tier-seal {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-}
-/* Waveclear badge: bottom left, clear of the role icon (top left) and the tier seal (top right). */
-.team-list .waveclear-badge {
-  bottom: -3px;
-  left: -5px;
-}
-.team-list .bubble .waveclear-badge {
-  bottom: -2px;
-  left: -9px;
-  width: 18px;
-  height: 18px;
-}
-
 .team-list .name {
   display: block;
   font:
@@ -92,20 +56,6 @@
 }
 .team-list .hero.empty .name {
   color: var(--nexus);
-}
-/* An intent: faded in a still dashed ring, until its turn confirms it (as in TeamGraph.css). */
-.team-list .hero.intent .portrait {
-  opacity: 0.55;
-  filter: saturate(0.35);
-}
-.team-list .hero.intent .frame {
-  stroke: #b9b5e0;
-  stroke-width: 2.5;
-  stroke-dasharray: 9 7;
-  filter: none;
-}
-.team-list .hero.intent .ornaments {
-  display: none;
 }
 .team-list .intent-label {
   color: #b9b5e0;
@@ -214,26 +164,6 @@
   background: none;
   border: 0;
 }
-.team-list .bubble .portrait {
-  border: 0;
-}
-.team-list .bubble .score-ring-overlay {
-  inset: 0;
-}
-.team-list .bubble .gain {
-  position: absolute;
-  bottom: -8px;
-  left: 50%;
-  translate: -50% 0;
-  padding: 0 7px;
-  border-radius: 9px;
-  font:
-    700 13px/17px 'Barlow Semi Condensed',
-    sans-serif;
-  color: var(--abyss);
-  background: var(--ember);
-}
-
 .team-list .speech {
   position: absolute;
   top: calc(100% - 10px);

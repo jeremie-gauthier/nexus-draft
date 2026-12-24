@@ -1,4 +1,4 @@
-import { portrait, roleIcon, RoleFrame, WaveclearBadge, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { portrait, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, hasVoiceAudio, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
@@ -6,7 +6,7 @@ import { signed } from '@/shared/utils/format'
 import type { Candidate, Link } from '../types/model'
 import { matchupLabel } from '../utils/matchupLabel'
 import { pickBonuses } from '../utils/bonuses'
-import { ScoreRingOverlay } from './ScoreRing'
+import { HeroPortrait, HeroPortraitBox } from './HeroPortrait'
 import './TeamList.css'
 
 // The graph's slot geometry, scaled down to the disc by each slot's SVG viewBox.
@@ -85,24 +85,29 @@ export default function TeamList({
                 }}
               >
                 <span className="disc">
-                  {/* Keyed by hero so the arrival plays when the hero changes. */}
-                  {hero && <img key={hero.slug} className="portrait arrive" src={portrait(hero.slug)} alt="" />}
                   <svg className="art" viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} aria-hidden="true">
                     {hero ? (
                       <>
-                        <RoleFrame role={rank?.roles[0]} at={[0, 0]} r={R} />
+                        {/* Keyed by hero so the arrival plays when the hero changes. */}
+                        <g key={hero.slug} className="arrive">
+                          <HeroPortrait
+                            hero={hero}
+                            mode={mode}
+                            tone={intent ? 'intent' : undefined}
+                            at={[0, 0]}
+                            r={R}
+                          />
+                        </g>
                         {/* An intent is only summoned once confirmed. */}
-                        {!intent && <Summon key={hero.slug} at={[0, 0]} r={R} />}
+                        {!intent && <Summon key={`summon-${hero.slug}`} at={[0, 0]} r={R} />}
                       </>
                     ) : (
                       <Vortex at={[0, 0]} r={R} />
                     )}
                   </svg>
-                  {rank && <img className="role" src={roleIcon(rank.roles[0])} alt={rank.roles[0]} />}
-                  {hero?.waveclear && <WaveclearBadge />}
                   {rank && (
-                    <span className={`tier-seal t-${rank.tier}`}>
-                      <span>{rank.tier}</span>
+                    <span className="sr-only">
+                      {rank.roles[0]}, tier {rank.tier}
                     </span>
                   )}
                 </span>
@@ -171,9 +176,11 @@ export default function TeamList({
                           onApply(i, c.slug)
                         }}
                       >
-                        <img className="portrait" src={portrait(c.slug)} alt="" />
-                        <ScoreRingOverlay bonuses={pickBonuses(c)} />
-                        <span className="gain">{signed(c.gain)}</span>
+                        <HeroPortraitBox
+                          hero={heroBySlug[c.slug]}
+                          mode={mode}
+                          score={{ points: c.gain, bonuses: pickBonuses(c) }}
+                        />
                       </button>
                     )
                   })}

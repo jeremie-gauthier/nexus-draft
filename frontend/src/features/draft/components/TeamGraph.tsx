@@ -1,5 +1,5 @@
 import { type KeyboardEvent, type ReactNode } from 'react'
-import { portrait, roleIcon, RoleFrame, waveclearLabel, WaveclearMark, type Hero, type Mode } from '@/features/heroes'
+import { waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import {
   CinematicBand,
@@ -15,7 +15,7 @@ import { signed } from '@/shared/utils/format'
 import type { Candidate, Link, Preview } from '../types/model'
 import { matchupLabel } from '../utils/matchupLabel'
 import { pickBonuses } from '../utils/bonuses'
-import { ScoreRing } from './ScoreRing'
+import { HeroPortrait } from './HeroPortrait'
 import './TeamGraph.css'
 
 type Props = {
@@ -56,9 +56,6 @@ const bubblePos = (i: number, k: number): Point => {
   const a = angle(i) + (k - 1) * FAN
   return [x + ORBIT * Math.cos(a), y + ORBIT * Math.sin(a)]
 }
-
-/** The waveclear badge's place: on the portrait's rim, left and a little below, clear of the role icon and name. */
-const rim = ([x, y]: Point, r: number): Point => [x - r * 0.94, y + r * 0.34]
 
 /** Ends of the line between two circles, stopping at their edges. */
 function ends([x1, y1]: Point, r1: number, [x2, y2]: Point, r2: number): [Point, Point] {
@@ -167,59 +164,17 @@ function Pressable({ label, description, pressed, className, onPress, onHover, o
   )
 }
 
-const RoundImage = ({ href, at: [x, y], r }: { href: string; at: Point; r: number }) => (
-  <image className="portrait" href={href} x={x - r} y={y - r} width={2 * r} height={2 * r} clipPath="url(#round)" />
-)
-
-/** A picked (or previewed) hero: portrait, role icon, tier gem, name pill. */
-function HeroDisc({
-  at,
-  slug,
-  name,
-  tier,
-  role,
-  waveclear,
-}: {
-  at: Point
-  slug: string
-  name: string
-  tier?: string
-  role?: string
-  waveclear?: boolean
-}) {
+/** A picked (or previewed) hero: its portrait over a name pill. */
+function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mode; intent?: boolean }) {
   const [x, y] = at
-  const pill = Math.max(72, name.length * 9 + 26)
+  const pill = Math.max(72, hero.name.length * 9 + 26)
   return (
     <>
-      <circle className="disc" cx={x} cy={y} r={R} />
-      <RoundImage href={portrait(slug)} at={at} r={R} />
-      <RoleFrame role={role} at={at} r={R} />
-      {waveclear && <WaveclearMark at={rim(at, R)} r={13} />}
+      <HeroPortrait hero={hero} mode={mode} tone={intent ? 'intent' : undefined} at={at} r={R} />
       <rect className="name-pill" x={x - pill / 2} y={y + R - 14} width={pill} height={26} rx={13} />
       <text className="name" x={x} y={y + R + 5}>
-        {name}
+        {hero.name}
       </text>
-      {role && (
-        <image href={roleIcon(role)} x={x - R - 10} y={y - R - 10} width={40} height={40}>
-          <title>{role}</title>
-        </image>
-      )}
-      {tier && (
-        <g className={`tier t-${tier}`}>
-          <rect
-            className="gem"
-            x={x + 30}
-            y={y - 56}
-            width={24}
-            height={24}
-            rx={3}
-            transform={`rotate(45 ${x + 42} ${y - 44})`}
-          />
-          <text className="gem-text" x={x + 42} y={y - 39}>
-            {tier}
-          </text>
-        </g>
-      )}
     </>
   )
 }
@@ -252,11 +207,6 @@ export default function TeamGraph({
         viewBox={`0 0 ${W} ${H}`}
         aria-label={`Équipe, synergies et suggestions${score === null ? '' : `, score de l'équipe : ${score}`}`}
       >
-        <defs>
-          <clipPath id="round" clipPathUnits="objectBoundingBox">
-            <circle cx=".5" cy=".5" r=".5" />
-          </clipPath>
-        </defs>
         <NexusDefs />
 
         {score !== null && (
@@ -310,12 +260,13 @@ export default function TeamGraph({
                       }}
                       onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
                     >
-                      <RoundImage href={portrait(c.slug)} at={bp} r={BR} />
-                      <ScoreRing bonuses={pickBonuses(c)} at={bp} r={BR} />
-                      <rect className="pill" x={bp[0] - 16} y={bp[1] + BR - 10} width={32} height={18} rx={9} />
-                      <text className="bgain" x={bp[0]} y={bp[1] + BR + 4}>
-                        {signed(c.gain)}
-                      </text>
+                      <HeroPortrait
+                        hero={heroBySlug[c.slug]}
+                        mode={mode}
+                        score={{ points: c.gain, bonuses: pickBonuses(c) }}
+                        at={bp}
+                        r={BR}
+                      />
                     </Pressable>
                   </g>
                 )
@@ -344,14 +295,7 @@ export default function TeamGraph({
                 {/* Keyed and only hidden under a preview, so the arrival plays once per hero, not after each hover. */}
                 {hero && (
                   <g key={hero.slug} className={`arrive${ghost ? ' hidden' : ''}`}>
-                    <HeroDisc
-                      at={at}
-                      slug={hero.slug}
-                      name={hero.name}
-                      tier={rank(hero.slug)?.tier}
-                      role={rank(hero.slug)?.roles[0]}
-                      waveclear={hero.waveclear}
-                    />
+                    <HeroDisc at={at} hero={hero} mode={mode} intent={intent && !ghost} />
                     {intent && (
                       <text className="intent-label" x={at[0]} y={at[1] - R - 16}>
                         Intention
@@ -360,14 +304,7 @@ export default function TeamGraph({
                   </g>
                 )}
                 {ghost ? (
-                  <HeroDisc
-                    at={at}
-                    slug={ghost.slug}
-                    name={ghost.name}
-                    tier={ghost.tier ?? undefined}
-                    role={rank(ghost.slug)?.roles[0]}
-                    waveclear={heroBySlug[ghost.slug]?.waveclear}
-                  />
+                  <HeroDisc at={at} hero={heroBySlug[ghost.slug]} mode={mode} />
                 ) : hero ? null : (
                   <>
                     <Vortex at={at} r={R} />
@@ -392,10 +329,10 @@ export default function TeamGraph({
                   onPress={() => toggle(i)}
                 >
                   <rect
-                    x={at[0] - 58}
-                    y={at[1] + 9}
-                    width={22}
-                    height={22}
+                    x={at[0] - 60}
+                    y={at[1] + 7}
+                    width={26}
+                    height={26}
                     rx={3}
                     transform={`rotate(45 ${at[0] - 47} ${at[1] + 20})`}
                   />
@@ -415,10 +352,10 @@ export default function TeamGraph({
                 >
                   {/* Same diamond as the tier gem, mirrored at the bottom-right. */}
                   <rect
-                    x={at[0] + 36}
-                    y={at[1] + 9}
-                    width={22}
-                    height={22}
+                    x={at[0] + 34}
+                    y={at[1] + 7}
+                    width={26}
+                    height={26}
                     rx={3}
                     transform={`rotate(45 ${at[0] + 47} ${at[1] + 20})`}
                   />

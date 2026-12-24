@@ -1,23 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  ROLES,
-  portrait,
-  roleIcon,
-  WaveclearBadge,
-  WaveclearIcon,
-  waveclearLabel,
-  type Hero,
-  type Mode,
-} from '@/features/heroes'
+import { ROLES, roleIcon, WaveclearIcon, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
-import { signed } from '@/shared/utils/format'
 import { engine } from '../api/recommendations'
 import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
 import { banReasons } from '../utils/banReasons'
 import { matchupLabel } from '../utils/matchupLabel'
 import type { Tone } from '../utils/draftOrder'
 import { banBonuses, pickBonuses } from '../utils/bonuses'
-import { ScoreRingOverlay } from './ScoreRing'
+import { HeroPortraitBox } from './HeroPortrait'
 import './HeroPicker.css'
 
 type Props = {
@@ -115,14 +105,12 @@ export default function HeroPicker({
     const c = bySlug[h.slug]
     const threat = threats?.[h.slug]
     const points = threats ? threat?.score : c?.gain
-    /** A scored hero wears its score's ring in place of its tier and waveclear badges. */
     const bonuses = threats ? threat && banBonuses(threat) : c && pickBonuses(c)
-    const tier = h.ranks[mode]?.tier
     const verdict = mapVerdict(h, map)
     return (
       <button
         key={h.slug}
-        className={`chip${bonuses ? ' ringed' : ''}${recoSlugs.has(h.slug) ? (bans ? ' reco to-ban' : ' reco') : ''}`}
+        className={`chip${recoSlugs.has(h.slug) ? (bans ? ' reco to-ban' : ' reco') : ''}`}
         title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}${c && !bans ? matchupLabel(c) : ''}`}
         onMouseEnter={() => c && onPreview(c)}
         onFocus={() => c && onPreview(c)}
@@ -133,15 +121,12 @@ export default function HeroPicker({
           focusSearch()
         }}
       >
-        <img src={portrait(h.slug)} alt="" />
-        {bonuses && <ScoreRingOverlay bonuses={bonuses} />}
-        {!bonuses && h.waveclear && <WaveclearBadge />}
-        {!bonuses && tier && (
-          <span className={`tier-seal t-${tier}`}>
-            <span>{tier}</span>
-          </span>
-        )}
-        {points !== undefined && <span className={`g${points > 0 ? '' : ' flat'}`}>{signed(points)}</span>}
+        <HeroPortraitBox
+          hero={h}
+          mode={mode}
+          score={bonuses && points !== undefined ? { points, bonuses } : null}
+          tone={recoSlugs.has(h.slug) && bans ? 'ban' : intents.includes(h.slug) ? 'intent' : undefined}
+        />
         <span className="n">{h.name}</span>
         {reason && <span className="why">{reason}</span>}
       </button>

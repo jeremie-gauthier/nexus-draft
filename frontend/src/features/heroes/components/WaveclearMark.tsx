@@ -14,16 +14,7 @@ export function WaveclearIcon({ size = 18 }: { size?: number }) {
   )
 }
 
-/** The round waveclear badge over an HTML portrait; its place is set by the view's CSS. */
-export function WaveclearBadge() {
-  return (
-    <span className="waveclear-badge" aria-hidden="true">
-      <WaveclearIcon size={14} />
-    </span>
-  )
-}
-
-/** The same badge inside an SVG, centred on `at`. */
+/** The round waveclear badge, inside an SVG, centred on `at`. */
 export function WaveclearMark({ at: [x, y], r }: { at: Point; r: number }) {
   const s = (r * 1.4) / 24
   return (

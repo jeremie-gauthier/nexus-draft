@@ -1,0 +1,23 @@
+.tier-gem {
+  color: #bdb8e8;
+}
+.tier-gem.t-S {
+  color: var(--gold);
+}
+.tier-gem.t-A {
+  color: var(--nexus);
+}
+.tier-gem.t-C,
+.tier-gem.t-D {
+  color: #a98bbd;
+}
+.tier-gem rect {
+  fill: var(--abyss);
+  stroke: currentColor;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 60%, transparent));
+}
+.tier-gem text {
+  font-family: 'Marcellus', serif;
+  fill: currentColor;
+  text-anchor: middle;
+}

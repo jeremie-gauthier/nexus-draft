@@ -52,11 +52,6 @@
 }
 
 /* Team slots */
-.team-graph .hero .disc {
-  fill: var(--panel);
-  stroke: var(--arcane);
-  stroke-width: 2.5;
-}
 /* While the recorded voice plays, only the portrait breathes, as in mockup G. */
 .team-graph .hero .portrait {
   transform-box: fill-box;
@@ -91,17 +86,6 @@
 .team-graph .edge.tentative {
   opacity: 0.4;
 }
-/* An intent: the hero is sketched in, faded in a still dashed ring, until its turn confirms it. */
-.team-graph .hero.intent image.portrait {
-  opacity: 0.55;
-  filter: saturate(0.35);
-}
-.team-graph .hero.intent .frame {
-  stroke: #b9b5e0;
-  stroke-width: 2.5;
-  stroke-dasharray: 9 7;
-  filter: none;
-}
 .team-graph .hero.intent .name-pill {
   fill: var(--abyss);
   stroke: #b9b5e0;
@@ -114,7 +98,6 @@
   fill: #b9b5e0;
   text-anchor: middle;
 }
-.team-graph .hero.intent .ornaments,
 .team-graph .hero.ghost .ornaments {
   display: none;
 }
@@ -149,34 +132,6 @@
 .team-graph .hero.empty:focus-visible .name {
   fill: var(--text);
 }
-.team-graph .tier {
-  color: #bdb8e8;
-}
-.team-graph .tier.t-S {
-  color: var(--gold);
-}
-.team-graph .tier.t-A {
-  color: var(--nexus);
-}
-.team-graph .tier.t-C,
-.team-graph .tier.t-D {
-  color: #a98bbd;
-}
-/* A dark seal rimmed with the tier's light, like the role seals. */
-.team-graph .gem {
-  fill: var(--abyss);
-  stroke: currentColor;
-  stroke-width: 2;
-  filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 60%, transparent));
-}
-.team-graph .gem-text {
-  font:
-    400 15px 'Marcellus',
-    serif;
-  fill: currentColor;
-  text-anchor: middle;
-}
-
 /* Explicit voice and remove actions, revealed by the portrait rather than by a long press. */
 .team-graph .voice,
 .team-graph .remove {
@@ -239,26 +194,6 @@
 .team-graph .remove:hover > rect,
 .team-graph .remove:focus-visible > rect {
   stroke-width: 2.5;
-}
-
-/* Suggestion bubbles */
-.team-graph .bubble .share {
-  transition: stroke-width 0.15s;
-}
-.team-graph .bubble:hover .share,
-.team-graph .bubble:focus-visible .share,
-.team-graph .bubble.active .share {
-  stroke-width: 6;
-}
-.team-graph .bubble .pill {
-  fill: var(--ember);
-}
-.team-graph .bubble .bgain {
-  font:
-    700 13px 'Barlow Semi Condensed',
-    sans-serif;
-  fill: var(--abyss);
-  text-anchor: middle;
 }
 
 /* Bond effects: they play once on mount and end invisible, so their resting state is hidden. */

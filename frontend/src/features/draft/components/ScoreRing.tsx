@@ -1,5 +1,6 @@
 import { portrait, roleIcon, WaveclearMark } from '@/features/heroes'
 import type { Bonus } from '../utils/bonuses'
+import TierGem from './TierGem'
 import './ScoreRing.css'
 
 type Point = [number, number]
@@ -9,6 +10,10 @@ const START = 130
 const SWEEP = 280
 /** Half the gap between two bonuses. */
 const GAP = 3
+
+/** A badge's radius, as a part of the portrait's. */
+// oxlint-disable-next-line react/only-export-components
+export const BADGE = 0.3
 
 /** Drawn in a 24×24 box. The last two stand in when no hero is to be named: a replaced one took its bonus away. */
 const GLYPHS: Partial<Record<Bonus['kind'], string>> = {
@@ -40,21 +45,7 @@ function Badge({ bonus: { kind, points, label, who }, at, r }: { bonus: Bonus; a
       {kind === 'waveclear' ? (
         <WaveclearMark at={at} r={r} />
       ) : kind === 'tier' ? (
-        <g className={`tier t-${label}`}>
-          <rect
-            className="plate"
-            x={x - r * 0.84}
-            y={y - r * 0.84}
-            width={r * 1.68}
-            height={r * 1.68}
-            rx={r * 0.25}
-            strokeWidth={r * 0.17}
-            transform={`rotate(45 ${x} ${y})`}
-          />
-          <text x={x} y={y + r * 0.42} fontSize={r * 1.25}>
-            {label ?? '?'}
-          </text>
-        </g>
+        <TierGem tier={label ?? '?'} at={at} r={r} />
       ) : (
         <>
           <circle className="plate" cx={x} cy={y} r={r} strokeWidth={r * 0.17} />
@@ -105,25 +96,13 @@ export function ScoreRing({ bonuses, at, r }: { bonuses: Bonus[]; at: Point; r: 
     <g className="score-ring" aria-hidden="true">
       <circle className="track" cx={at[0]} cy={at[1]} r={r * 0.96} strokeWidth={r * 0.1} />
       {parts.map(({ bonus, key, from, to }) => (
-        <path
-          key={key}
-          className={`share ${tone(bonus)}`}
-          d={arc(at, r * 0.96, from + GAP, to - GAP)}
-          strokeWidth={r * 0.1}
-        />
+        <path key={key} className={`share ${tone(bonus)}`} d={arc(at, r * 0.96, from + GAP, to - GAP)} />
       ))}
       {parts.map(({ bonus, key, from, to }) => (
         <g key={key} className={tone(bonus)}>
-          <Badge bonus={bonus} at={polar(at, r * 1.04, (from + to) / 2)} r={r * 0.3} />
+          <Badge bonus={bonus} at={polar(at, r * 1.04, (from + to) / 2)} r={r * BADGE} />
         </g>
       ))}
     </g>
   )
 }
-
-/** The same ring laid over an HTML portrait, whose box it fills. */
-export const ScoreRingOverlay = ({ bonuses }: { bonuses: Bonus[] }) => (
-  <svg className="score-ring-overlay" viewBox="-50 -50 100 100" aria-hidden="true">
-    <ScoreRing bonuses={bonuses} at={[0, 0]} r={50} />
-  </svg>
-)

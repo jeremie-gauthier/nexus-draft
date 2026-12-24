@@ -1,0 +1,63 @@
+.hero-portrait-box {
+  display: block;
+  overflow: visible;
+}
+.hero-portrait .back {
+  fill: var(--panel);
+}
+.hero-portrait .portrait {
+  clip-path: circle(50%);
+}
+
+/* The score hangs below the portrait. */
+.hero-portrait .points rect {
+  fill: var(--ember);
+}
+.hero-portrait.ban .points rect {
+  fill: var(--danger);
+}
+.hero-portrait .points.flat rect {
+  fill: #3a3f7a;
+}
+.hero-portrait .points text {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 700;
+  fill: var(--abyss);
+  text-anchor: middle;
+}
+.hero-portrait .points.flat text {
+  fill: var(--muted);
+}
+
+/* On offer, the outline thickens under the pointer. */
+.hero-portrait .share {
+  stroke-width: calc(var(--r) * 0.1px);
+  transition: stroke-width 0.15s;
+}
+:is(.bubble, .chip):is(:hover, :focus-visible, .active) .hero-portrait .share {
+  stroke-width: calc(var(--r) * 0.18px);
+}
+.chip:is(:hover, :focus-visible) .hero-portrait .frame {
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+/* An intent: the hero is sketched in, faded in a still dashed ring, until its turn confirms it. */
+.hero-portrait.intent .portrait {
+  opacity: 0.55;
+  filter: saturate(0.35);
+}
+.hero-portrait.intent .frame {
+  stroke: #b9b5e0;
+  stroke-width: 2.5;
+  stroke-dasharray: 9 7;
+  filter: none;
+}
+.hero-portrait.intent .ornaments {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait .share {
+    transition: none;
+  }
+}
