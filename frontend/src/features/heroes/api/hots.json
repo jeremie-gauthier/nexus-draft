@@ -289,6 +289,39 @@
       ]
     },
     {
+      "slug": "azmodan",
+      "name": "Asmodan",
+      "map_score": 2,
+      "ranks": {
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      },
+      "waveclear": true,
+      "maps": {
+        "stronger": [
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Braxis Holdout"
+        ]
+      },
+      "voice": [
+        "Mmm... my might grows with every stack of Annihilation, so I favour minions who \"cook up\" Minion waves for me to last-hit. Otherwise, give me anyone with reliable crowd control, ideally over an area of effect, to hold the wretches in place. My early-game presence is limited, a minor delay in my plan, so do not saddle me with other lacklustre early-game Heroes such as Abathur or Murky."
+      ]
+    },
+    {
       "slug": "auriel",
       "name": "Auriel",
       "map_score": 1,
@@ -328,36 +361,81 @@
       ]
     },
     {
-      "slug": "azmodan",
-      "name": "Azmodan",
-      "map_score": 2,
+      "slug": "stitches",
+      "name": "Balafré",
+      "map_score": 0,
       "ranks": {
         "general": {
-          "tier": "B",
+          "tier": "C",
           "roles": [
-            "Ranged Assassin"
+            "Tank"
           ]
         },
         "quick_match": {
-          "tier": "B",
+          "tier": "C",
           "roles": [
-            "Ranged Assassin"
+            "Tank"
           ]
         }
       },
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Infernal Shrines",
+          "Alterac Pass",
+          "Cursed Hollow",
           "Tomb of the Spider Queen",
-          "Warhead Junction"
+          "Towers of Doom",
+          "Volskaya Foundry"
         ],
         "weaker": [
-          "Braxis Holdout"
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Sky Temple",
+          "Warhead Junction"
         ]
       },
       "voice": [
-        "Mmm... my might grows with every stack of Annihilation, so I favour minions who \"cook up\" Minion waves for me to last-hit. Otherwise, give me anyone with reliable crowd control, ideally over an area of effect, to hold the wretches in place. My early-game presence is limited, a minor delay in my plan, so do not saddle me with other lacklustre early-game Heroes such as Abathur or Murky."
+        "Stitches throw Hook, catch playmate! Then friends must hold it quick! Friend with crowd control, like Malfurion with Entangling Roots, lock it in place. Friend with burst damage, like Jaina, smash it fast, before other weaklings help. Good kill! Mmmm!",
+        "Stitches no good at peeling. Stitches need friends with crowd control! Best friend: Offlaner who play secondary Tank in team fights, like Blaze. Two big friends, more smash! (laughs)",
+        "Friend have disengage tool, like Mighty Gust? Good! Friend push Stitches out of danger. Or after Stitches Hook someone, friend knock other weaklings away. Then playmate alone with Stitches. Get in my belly!"
+      ]
+    },
+    {
+      "slug": "whitemane",
+      "name": "Blanchetête",
+      "map_score": -4,
+      "ranks": {
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        }
+      },
+      "maps": {
+        "stronger": [
+          "Infernal Shrines",
+          "Towers of Doom"
+        ],
+        "weaker": [
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Dragon Shire",
+          "Hanamura Temple",
+          "Haunted Mines",
+          "Sky Temple"
+        ]
+      },
+      "voice": [
+        "Champions who carve out space for me, like Johanna, or who revel in long, drawn-out team fights, like Sonya, serve my crusade well. I can keep pouring the Light into them for as long as the slaughter lasts. Be grateful.",
+        "My Light flows in great, raw torrents of healing, acolyte, and it pairs best with sturdy hides. Give me Heroes with baseline Armor, like Garrosh, or with Armor at high uptime, notably Cassia, and every drop mends far more. (laughs) Efficient, isn't it?"
       ]
     },
     {
@@ -397,38 +475,43 @@
       ]
     },
     {
-      "slug": "brightwing",
-      "name": "Brightwing",
-      "map_score": 3,
+      "slug": "murky",
+      "name": "Bourbie",
+      "map_score": -1,
       "ranks": {
         "general": {
-          "tier": "A",
+          "tier": "D",
           "roles": [
-            "Healer"
+            "Offlaner"
           ]
         },
         "quick_match": {
-          "tier": "A",
+          "tier": "D",
           "roles": [
-            "Healer"
+            "Melee Assassin"
           ]
         }
       },
+      "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Sky Temple",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Infernal Shrines",
           "Towers of Doom",
-          "Warhead Junction"
+          "Volskaya Foundry"
         ],
         "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Braxis Holdout",
+          "Hanamura Temple",
           "Haunted Mines",
           "Tomb of the Spider Queen"
         ]
       },
       "voice": [
-        "Brightwing's Phase Shift heals based on friend's maximum Health, so big chunky friends like Diablo, Stitches, or Cho get lots and lots of heal! Yay! And Brightwing flutter, flutter anywhere on map with global mobility, so I help friends who dive, like Genji or Tracer. Quick, quick! Dive on bad guy together! (giggles)"
+        "Mrrgl mrgle! (Murky tiny, not much Health! Murky love any friend that stop the hurting: Blinds make dry-skins miss, Armor make Murky tough like shell, Shields wrap Murky like bubble. Then Murky smash forever! mrgl-hee!)"
       ]
     },
     {
@@ -456,6 +539,45 @@
       },
       "voice": [
         "Allies who can Blind my enemies serve me well, warrior: a Blinded foe takes increased damage from my javelins. And if those same allies can Slow the enemy, Martial Law grants me even more. Those who prepare, endure."
+      ]
+    },
+    {
+      "slug": "junkrat",
+      "name": "Chacal",
+      "map_score": 11,
+      "ranks": {
+        "quick_match": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      },
+      "waveclear": true,
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Braxis Holdout",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Infernal Shrines",
+          "Sky Temple",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Volskaya Foundry",
+          "Warhead Junction"
+        ],
+        "weaker": []
+      },
+      "voice": [
+        "Hooley dooley, I'm a squishy little bloke with a low Health pool, mate! So I hide behind a big, strong frontline that keeps the enemy Heroes busy while I lob the fireworks. Tanks and bruisers with reliable crowd-control are my best mates: they lock 'em down so I can set up the takedowns, or they peel the drongos off me when the enemy team comes lookin' for ol' Junkrat. And a support's not optional, too right it's mandatory! I need healin', or damage mitigation like a shield or buffs, 'cause there's no self-sustain anywhere in my whole kit. Just bombs! (laughs)"
       ]
     },
     {
@@ -786,6 +908,44 @@
       ]
     },
     {
+      "slug": "probius",
+      "name": "EDN-OS",
+      "map_score": 3,
+      "ranks": {
+        "general": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        },
+        "quick_match": {
+          "tier": "D",
+          "roles": [
+            "Ranged Assassin"
+          ]
+        }
+      },
+      "waveclear": true,
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Braxis Holdout",
+          "Infernal Shrines",
+          "Tomb of the Spider Queen",
+          "Towers of Doom",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Blackheart's Bay",
+          "Haunted Mines"
+        ]
+      },
+      "voice": [
+        "Chp Chp Chowuhowha? *I am a small worker: put me behind a strong frontline so I can build safely, and keep supports close who can peel away anyone diving me. Bring allies with reliable hard crowd-control too, because I have none of my own until Level 10 with Null Gate.* Shoo-wee!"
+      ]
+    },
+    {
       "slug": "falstad",
       "name": "Falstad",
       "map_score": 4,
@@ -928,7 +1088,7 @@
     },
     {
       "slug": "gazlowe",
-      "name": "Gazlowe",
+      "name": "Gazleu",
       "map_score": 3,
       "ranks": {
         "general": {
@@ -999,7 +1159,7 @@
     },
     {
       "slug": "greymane",
-      "name": "Greymane",
+      "name": "Grisetête",
       "map_score": 5,
       "ranks": {
         "general": {
@@ -1102,46 +1262,6 @@
       "voice": [
         "Both my Heroics are follow-ups, and they are devastating when the enemy is already caught. Zeratul's Void Prison, E.T.C.'s Mosh Pit: they hold the prey still, and my arrows do the rest. Hmph. Yet Dragon's Arrow need not wait. I can loose it to begin the engage, and the dragon hunts well beside Diablo's Apocalypse or Blaze's Jet Propulsion.",
         "Like every marksman, I need space to draw my bow. Johanna, Mal'Ganis, Blaze: they create it with ease, and I strike from behind them. A wall of steel, and my aim is true."
-      ]
-    },
-    {
-      "slug": "hogger",
-      "name": "Hogger",
-      "map_score": 7,
-      "ranks": {
-        "quick_match": {
-          "tier": "S",
-          "roles": [
-            "Bruiser"
-          ]
-        },
-        "general": {
-          "tier": "S",
-          "roles": [
-            "Offlaner"
-          ]
-        }
-      },
-      "waveclear": true,
-      "maps": {
-        "stronger": [
-          "Alterac Pass",
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Haunted Mines",
-          "Infernal Shrines",
-          "Sky Temple"
-        ],
-        "weaker": [
-          "Hanamura Temple"
-        ]
-      },
-      "voice": [
-        "*yips* Packmates who love impassable terrain get good value from Hogger's Loot Hoard! With terrain outlines, like Hanzo with Scatter Arrow, or without them, like Auriel with Detainment Strike. Hogger pile junk, pack bounce prey off it. Muahaha!",
-        "Prey stuck between Hogger and impassable terrain? Can't run! Now pack follow up with Abilities that need prey to stand still for a moment, like Chromie, or stay inside one area for a few seconds, like Stukov. Easy prey, easy kill! *licking lips*",
-        "Hogger hit HARD, lots of damage! So pair Hogger with another Bruiser like him, make frontline more solid than usual. One of them play Offlaner, other stay in the 4-man. Usually not Hogger in offlane, because Hogger busy eating Mercenary Camps! Mmm mmm MMM!"
       ]
     },
     {
@@ -1298,45 +1418,6 @@
       ]
     },
     {
-      "slug": "junkrat",
-      "name": "Junkrat",
-      "map_score": 11,
-      "ranks": {
-        "quick_match": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "general": {
-          "tier": "B",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        }
-      },
-      "waveclear": true,
-      "maps": {
-        "stronger": [
-          "Alterac Pass",
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Volskaya Foundry",
-          "Warhead Junction"
-        ],
-        "weaker": []
-      },
-      "voice": [
-        "Hooley dooley, I'm a squishy little bloke with a low Health pool, mate! So I hide behind a big, strong frontline that keeps the enemy Heroes busy while I lob the fireworks. Tanks and bruisers with reliable crowd-control are my best mates: they lock 'em down so I can set up the takedowns, or they peel the drongos off me when the enemy team comes lookin' for ol' Junkrat. And a support's not optional, too right it's mandatory! I need healin', or damage mitigation like a shield or buffs, 'cause there's no self-sustain anywhere in my whole kit. Just bombs! (laughs)"
-      ]
-    },
-    {
       "slug": "kaelthas",
       "name": "Kael'thas",
       "map_score": 5,
@@ -1479,6 +1560,46 @@
       ]
     },
     {
+      "slug": "hogger",
+      "name": "Lardeur",
+      "map_score": 7,
+      "ranks": {
+        "quick_match": {
+          "tier": "S",
+          "roles": [
+            "Bruiser"
+          ]
+        },
+        "general": {
+          "tier": "S",
+          "roles": [
+            "Offlaner"
+          ]
+        }
+      },
+      "waveclear": true,
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Blackheart's Bay",
+          "Cursed Hollow",
+          "Dragon Shire",
+          "Garden of Terror",
+          "Haunted Mines",
+          "Infernal Shrines",
+          "Sky Temple"
+        ],
+        "weaker": [
+          "Hanamura Temple"
+        ]
+      },
+      "voice": [
+        "*yips* Packmates who love impassable terrain get good value from Hogger's Loot Hoard! With terrain outlines, like Hanzo with Scatter Arrow, or without them, like Auriel with Detainment Strike. Hogger pile junk, pack bounce prey off it. Muahaha!",
+        "Prey stuck between Hogger and impassable terrain? Can't run! Now pack follow up with Abilities that need prey to stand still for a moment, like Chromie, or stay inside one area for a few seconds, like Stukov. Easy prey, easy kill! *licking lips*",
+        "Hogger hit HARD, lots of damage! So pair Hogger with another Bruiser like him, make frontline more solid than usual. One of them play Offlaner, other stay in the 4-man. Usually not Hogger in offlane, because Hogger busy eating Mercenary Camps! Mmm mmm MMM!"
+      ]
+    },
+    {
       "slug": "leoric",
       "name": "Leoric",
       "map_score": 2,
@@ -1513,6 +1634,47 @@
       },
       "voice": [
         "Kneel and serve me well, and you shall share in my justice. Once my Entomb has walled a traitor in, I need loyal subjects who can follow up with a huge amount of burst damage, as Orphea does when she unleashes Eternal Feast and all her Basic Abilities, or who add complementary crowd control, as Stukov does with his Lurking Arm. Together we make the tomb their grave."
+      ]
+    },
+    {
+      "slug": "the-lost-vikings",
+      "name": "Les vikings perdus",
+      "map_score": 2,
+      "ranks": {
+        "general": {
+          "tier": "B",
+          "roles": [
+            "Offlaner"
+          ]
+        },
+        "quick_match": {
+          "tier": "C",
+          "roles": [
+            "Support"
+          ]
+        }
+      },
+      "waveclear": true,
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Cursed Hollow",
+          "Garden of Terror",
+          "Sky Temple",
+          "Towers of Doom",
+          "Warhead Junction",
+          "Volskaya Foundry"
+        ],
+        "weaker": [
+          "Battlefield of Eternity",
+          "Braxis Holdout",
+          "Tomb of the Spider Queen",
+          "Haunted Mines",
+          "Hanamura Temple"
+        ]
+      },
+      "voice": [
+        "Erik: We don't need allies to do our job, pal: grabbing all the experience and every Mercenary camp is OUR level! Baleog: So draft Heroes with great pushing potential, or excellent lane presence, who can easily push as 4. Olaf: And we Vikings handle all the soak... then snack time!"
       ]
     },
     {
@@ -1650,6 +1812,41 @@
       },
       "voice": [
         "Oh yeah, I'm at my best jammin' with the low-mobility Heroes! I crank up the tempo with my Movement Speed so they can stick to their targets way easier, no more gettin' left behind on the beat. Add that I've got 2 powerful Heroic Abilities to drop, and that makes me one of the best dive Healers in the game. Let's dive in together!"
+      ]
+    },
+    {
+      "slug": "brightwing",
+      "name": "Luisaile",
+      "map_score": 3,
+      "ranks": {
+        "general": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        },
+        "quick_match": {
+          "tier": "A",
+          "roles": [
+            "Healer"
+          ]
+        }
+      },
+      "maps": {
+        "stronger": [
+          "Alterac Pass",
+          "Cursed Hollow",
+          "Sky Temple",
+          "Towers of Doom",
+          "Warhead Junction"
+        ],
+        "weaker": [
+          "Haunted Mines",
+          "Tomb of the Spider Queen"
+        ]
+      },
+      "voice": [
+        "Brightwing's Phase Shift heals based on friend's maximum Health, so big chunky friends like Diablo, Stitches, or Cho get lots and lots of heal! Yay! And Brightwing flutter, flutter anywhere on map with global mobility, so I help friends who dive, like Genji or Tracer. Quick, quick! Dive on bad guy together! (giggles)"
       ]
     },
     {
@@ -1979,48 +2176,8 @@
       ]
     },
     {
-      "slug": "murky",
-      "name": "Murky",
-      "map_score": -1,
-      "ranks": {
-        "general": {
-          "tier": "D",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "quick_match": {
-          "tier": "D",
-          "roles": [
-            "Melee Assassin"
-          ]
-        }
-      },
-      "waveclear": true,
-      "maps": {
-        "stronger": [
-          "Dragon Shire",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Towers of Doom",
-          "Volskaya Foundry"
-        ],
-        "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Hanamura Temple",
-          "Haunted Mines",
-          "Tomb of the Spider Queen"
-        ]
-      },
-      "voice": [
-        "Mrrgl mrgle! (Murky tiny, not much Health! Murky love any friend that stop the hurting: Blinds make dry-skins miss, Armor make Murky tough like shell, Shields wrap Murky like bubble. Then Murky smash forever! mrgl-hee!)"
-      ]
-    },
-    {
       "slug": "nazeebo",
-      "name": "Nazeebo",
+      "name": "Nasibo",
       "map_score": -1,
       "ranks": {
         "quick_match": {
@@ -2126,44 +2283,6 @@
       },
       "voice": [
         "Ugh, fine, I'll admit it: my damage lives and dies on skillshots, so I work well with any Hero that brings reliable crowd control to hold my targets still. I'm also a bit... frail, so I depend on other Heroes to peel for me, especially against melee Assassins. Tanks tend to handle both jobs, though other Hero types can too. Help me out, would you, champion?"
-      ]
-    },
-    {
-      "slug": "probius",
-      "name": "Probius",
-      "map_score": 3,
-      "ranks": {
-        "general": {
-          "tier": "D",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        },
-        "quick_match": {
-          "tier": "D",
-          "roles": [
-            "Ranged Assassin"
-          ]
-        }
-      },
-      "waveclear": true,
-      "maps": {
-        "stronger": [
-          "Alterac Pass",
-          "Braxis Holdout",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Volskaya Foundry"
-        ],
-        "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Haunted Mines"
-        ]
-      },
-      "voice": [
-        "Chp Chp Chowuhowha? *I am a small worker: put me behind a strong frontline so I can build safely, and keep supports close who can peel away anyone diving me. Bring allies with reliable hard crowd-control too, because I have none of my own until Level 10 with Null Gate.* Shoo-wee!"
       ]
     },
     {
@@ -2386,7 +2505,7 @@
     },
     {
       "slug": "sgt-hammer",
-      "name": "Sgt. Hammer",
+      "name": "Sgt. Marteau",
       "map_score": -3,
       "ranks": {
         "quick_match": {
@@ -2455,47 +2574,6 @@
       "voice": [
         "When I take Leap as my Heroic Ability, I need a powerful follow-up. Crash down alone and I am just one Barbarian in a crowd of dogs. Give me Heroes who dive in with me and/or pour a lot of burst damage into the same target, and together we break them!",
         "When I take Wrath of the Berserker as my Heroic Ability, survival means damage and damage means survival. The longer I stand, the harder I hit. So bring me any Hero who keeps me alive longer with healing, damage mitigation effects or added mobility, or who can reliably crowd control enemy Heroes. Keep me swinging, friend, and Bul-Kathos will do the rest."
-      ]
-    },
-    {
-      "slug": "stitches",
-      "name": "Stitches",
-      "map_score": 0,
-      "ranks": {
-        "general": {
-          "tier": "C",
-          "roles": [
-            "Tank"
-          ]
-        },
-        "quick_match": {
-          "tier": "C",
-          "roles": [
-            "Tank"
-          ]
-        }
-      },
-      "waveclear": true,
-      "maps": {
-        "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Volskaya Foundry"
-        ],
-        "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Sky Temple",
-          "Warhead Junction"
-        ]
-      },
-      "voice": [
-        "Stitches throw Hook, catch playmate! Then friends must hold it quick! Friend with crowd control, like Malfurion with Entangling Roots, lock it in place. Friend with burst damage, like Jaina, smash it fast, before other weaklings help. Good kill! Mmmm!",
-        "Stitches no good at peeling. Stitches need friends with crowd control! Best friend: Offlaner who play secondary Tank in team fights, like Blaze. Two big friends, more smash! (laughs)",
-        "Friend have disengage tool, like Mighty Gust? Good! Friend push Stitches out of danger. Or after Stitches Hook someone, friend knock other weaklings away. Then playmate alone with Stitches. Get in my belly!"
       ]
     },
     {
@@ -2640,47 +2718,6 @@
       },
       "voice": [
         "(growl) Ruthless Onslaught. I charge. Into the meat. (snarl) Then all meat hits me. Focus. Me. (roar) So allies keep me alive. Shields. Heals. More life. (dark laugh) And allies with hard crowd-control. Follow my charge. Stun the meat. Pin it. Slaughter!"
-      ]
-    },
-    {
-      "slug": "the-lost-vikings",
-      "name": "The Lost Vikings",
-      "map_score": 2,
-      "ranks": {
-        "general": {
-          "tier": "B",
-          "roles": [
-            "Offlaner"
-          ]
-        },
-        "quick_match": {
-          "tier": "C",
-          "roles": [
-            "Support"
-          ]
-        }
-      },
-      "waveclear": true,
-      "maps": {
-        "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Sky Temple",
-          "Towers of Doom",
-          "Warhead Junction",
-          "Volskaya Foundry"
-        ],
-        "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Tomb of the Spider Queen",
-          "Haunted Mines",
-          "Hanamura Temple"
-        ]
-      },
-      "voice": [
-        "Erik: We don't need allies to do our job, pal: grabbing all the experience and every Mercenary camp is OUR level! Baleog: So draft Heroes with great pushing potential, or excellent lane presence, who can easily push as 4. Olaf: And we Vikings handle all the soak... then snack time!"
       ]
     },
     {
@@ -3005,43 +3042,6 @@
         "With the Twin Blades Build, I need help to stick on my target, usually from the Tank. Johanna serves well: she can Slow and Stun enemy Heroes nearby, and they will not slip away from me. Press forward."
       ],
       "audio": true
-    },
-    {
-      "slug": "whitemane",
-      "name": "Whitemane",
-      "map_score": -4,
-      "ranks": {
-        "general": {
-          "tier": "S",
-          "roles": [
-            "Healer"
-          ]
-        },
-        "quick_match": {
-          "tier": "A",
-          "roles": [
-            "Healer"
-          ]
-        }
-      },
-      "maps": {
-        "stronger": [
-          "Infernal Shrines",
-          "Towers of Doom"
-        ],
-        "weaker": [
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Hanamura Temple",
-          "Haunted Mines",
-          "Sky Temple"
-        ]
-      },
-      "voice": [
-        "Champions who carve out space for me, like Johanna, or who revel in long, drawn-out team fights, like Sonya, serve my crusade well. I can keep pouring the Light into them for as long as the slaughter lasts. Be grateful.",
-        "My Light flows in great, raw torrents of healing, acolyte, and it pairs best with sturdy hides. Give me Heroes with baseline Armor, like Garrosh, or with Armor at high uptime, notably Cassia, and every drop mends far more. (laughs) Efficient, isn't it?"
-      ]
     },
     {
       "slug": "xalatath",
