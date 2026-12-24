@@ -1,24 +1,31 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { heroes, type Mode } from '@/features/heroes'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { engine } from '../api/recommendations'
-import { TEAM_SIZE, type Preview, type Stage } from '../types/model'
+import type { Preview, Stage } from '../types/model'
+import { readDraft, writeDraft } from '../utils/draftUrl'
 import { isOwnPick } from '../utils/draftOrder'
 import { keepConfirmed } from '../utils/intents'
 import { place } from '../utils/twins'
 import { useDraftOrder } from './useDraftOrder'
 
 export function useDraft() {
-  const [mode, setMode] = useState<Mode>('quick_match')
+  /** The draft found in the page's address, where it is then kept up to date. */
+  const [saved] = useState(() => readDraft(location.search))
+  const [mode, setMode] = useState<Mode>(saved.mode)
   // In ranked (Icy Veins' general tier list) the map is known before the draft: it is picked first.
-  const [map, setMap] = useState<string | null>(null)
+  const [map, setMap] = useState(saved.map)
   const ranked = mode === 'general'
   /** Back on the map step with the draft kept, until a map is picked again. */
   const [editingMap, setEditingMap] = useState(false)
   /** The map heroes are rated on: only in ranked. */
   const activeMap = ranked ? map : null
-  const [allSlots, setTeam] = useState<string[]>(Array(TEAM_SIZE).fill(''))
-  const order = useDraftOrder(allSlots)
+  const [allSlots, setTeam] = useState(saved.slots)
+  const order = useDraftOrder(allSlots, saved)
+  const { first, drafted, confirmed } = order
+  const search = writeDraft(location.search, { mode, map, first, drafted, picks: confirmed, slots: allSlots })
+  // Replaced rather than pushed: the back button leaves the page instead of undoing turns.
+  useEffect(() => history.replaceState(null, '', `${location.pathname}${search}${location.hash}`), [search])
   const team = ranked ? order.team : allSlots
   const stage: Stage = !ranked ? 'draft' : !map || editingMap ? 'map' : order.first === null ? 'initiative' : 'draft'
   /** Banned or picked by the enemy: out of the picker and the suggestions. Quick Match has neither. */

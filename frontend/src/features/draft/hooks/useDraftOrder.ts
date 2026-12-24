@@ -1,15 +1,16 @@
 import { useState } from 'react'
-import { draftSteps, STEP_COUNT } from '../utils/draftOrder'
+import { draftSteps } from '../utils/draftOrder'
+import type { SavedDraft } from '../utils/draftUrl'
 import { dropTaken, keepConfirmed } from '../utils/intents'
 import { twinOf } from '../utils/twins'
 
 /** The ranked draft's turns: who has the initiative, the bans, the enemy picks and your confirmed picks. */
-export function useDraftOrder(slots: string[]) {
+export function useDraftOrder(slots: string[], saved: SavedDraft) {
   /** Whether your team has the initiative; null until it is known. */
-  const [first, setFirst] = useState<boolean | null>(null)
-  const [drafted, setDrafted] = useState<string[]>(Array(STEP_COUNT).fill(''))
+  const [first, setFirst] = useState(saved.first)
+  const [drafted, setDrafted] = useState(saved.drafted)
   /** Your picks, in the order they were made; the team's other heroes are intents. */
-  const [picks, setPicks] = useState<string[]>([])
+  const [picks, setPicks] = useState(saved.picks)
 
   // Out of reach for your team; a twin is never played without the other.
   const taken = drafted.filter(Boolean).flatMap((s) => [s, twinOf(s) ?? s])
@@ -35,5 +36,5 @@ export function useDraftOrder(slots: string[]) {
     setDrafted(drafted.map((s, i) => (i === step || (s && s === twinOf(slug)) ? '' : s)))
   }
 
-  return { first, setFirst, steps, now, taken, enemy, team, confirmed, setPicks, record, erase }
+  return { first, setFirst, drafted, steps, now, taken, enemy, team, confirmed, setPicks, record, erase }
 }

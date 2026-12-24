@@ -6,6 +6,20 @@ Team helper: pick a game mode and up to 5 heroes, get swaps that raise the team'
 
 Live: https://nexus-draft.jergauth.fr/ (deployed by `.github/workflows/pages.yml` on every push to `master`).
 
+## Link to a draft
+
+The address follows the draft, so reloading, bookmarking or sharing it brings it back:
+
+`/?mode=ranked&map=cursed-hollow&first=us&draft=yrel.mei.hogger.chen.johanna.illidan`
+
+- `mode=ranked`: Ranked; Quick Match otherwise.
+- `map`: map slug (`frontend/src/features/maps/api/maps.ts`).
+- `first`: who has the initiative, `us` or `them`. Needed by `draft`.
+- `draft`: the bans and picks of both teams, in the order of the 16 turns; nothing between two dots for a skipped turn.
+- `team`: your 5 slots, intents included; only needed when the picks don't tell it.
+
+Heroes are slugs (file names of `data/heroes/`). Unknown or repeated values are ignored.
+
 ## Scoring
 
 - Team score = synergy points + tier points + role points + map points + matchup points, for the chosen mode (Quick Match by default). Every mode runs the same rules; only the map, picked first in Ranked, and the enemy picks change the result.
