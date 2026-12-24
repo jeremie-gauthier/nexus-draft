@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { portrait, roleKey, type Hero } from '@/features/heroes'
+import { portrait, roleKey, type Hero, type Role } from '@/features/heroes'
 import type { VoiceAudio } from '../hooks/useVoice'
 import { spokenWordCount, voiceWords } from '../utils/voice'
 import './CinematicBand.css'
 
 type Props = {
   hero: Hero
-  role?: string
+  role?: Role
   text: string
   audio: VoiceAudio | null
   playing: boolean
