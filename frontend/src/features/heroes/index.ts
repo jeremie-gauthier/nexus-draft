@@ -1,4 +1,4 @@
-export { heroes, hotsData } from './api/hots'
+export { heroBySlug, heroes, hotsData } from './api/hots'
 export { default as RoleFrame } from './components/RoleFrame'
 export { WaveclearIcon, WaveclearMark } from './components/WaveclearMark'
 export { MODES, ROLES, TIERS } from './types/model'

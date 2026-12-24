@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { heroes, type Mode } from '@/features/heroes'
+import { heroBySlug, type Mode } from '@/features/heroes'
 import { useMediaQuery } from '@/shared/hooks/useMediaQuery'
 import { engine } from '../api/recommendations'
 import type { Preview, Stage } from '../types/model'
@@ -49,7 +49,6 @@ export function useDraft() {
       teamKey ? engine.recommend(teamKey.split(','), mode, activeMap, takenKey.split(','), enemyKey.split(',')) : null,
     [teamKey, mode, activeMap, takenKey, enemyKey],
   )
-  const heroBySlug = Object.fromEntries(heroes.map((h) => [h.slug, h]))
   const slots = team.map((slug) => heroBySlug[slug] ?? null)
   // Bubbles: the engine suggests one empty slot (the first one) plus each picked hero.
   const firstEmpty = team.indexOf('')
@@ -161,7 +160,6 @@ export function useDraft() {
     setPreview,
     narrow,
     current,
-    heroBySlug,
     slots,
     suggestions,
     put,

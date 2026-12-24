@@ -1,17 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { heroes } from '@/features/heroes'
+import { heroBySlug } from '@/features/heroes'
 import { draftSteps, STEP_COUNT } from '../utils/draftOrder'
 import DraftDock from './DraftDock'
 
-const heroBySlug = Object.fromEntries(heroes.map((h) => [h.slug, h]))
 const dock = (now: number, intent: string | null = null, compact = false) => {
   const drafted = Array.from({ length: STEP_COUNT }, (_, i) => (now < 0 || i < now ? 'jaina' : ''))
   return renderToStaticMarkup(
     <DraftDock
       steps={draftSteps(true, Array(now < 0 ? 5 : now > 4 ? 1 : 0).fill('jaina'), drafted)}
       now={now}
-      heroBySlug={heroBySlug}
       intent={intent ? heroBySlug[intent] : null}
       onPlay={() => {}}
       onConfirm={() => {}}

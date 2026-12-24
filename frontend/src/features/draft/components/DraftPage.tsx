@@ -1,4 +1,4 @@
-import { heroes, MODES, type Mode } from '@/features/heroes'
+import { heroBySlug, heroes, MODES, type Mode } from '@/features/heroes'
 import { mapArt, MapPicker } from '@/features/maps'
 import { Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
@@ -43,7 +43,6 @@ export default function DraftPage() {
     setPreview,
     narrow,
     current,
-    heroBySlug,
     slots,
     suggestions,
     put,
@@ -134,7 +133,6 @@ export default function DraftPage() {
                     map={activeMap}
                     links={current?.links ?? []}
                     suggestions={bubbles}
-                    heroBySlug={heroBySlug}
                     onApply={apply}
                     onOpen={openSlot}
                     onRemove={(slot) => put(slot, '')}
@@ -149,7 +147,6 @@ export default function DraftPage() {
                     links={current?.links ?? []}
                     suggestions={bubbles}
                     preview={preview}
-                    heroBySlug={heroBySlug}
                     onPreview={setPreview}
                     onApply={apply}
                     onOpen={openSlot}
@@ -161,7 +158,6 @@ export default function DraftPage() {
                 <DraftDock
                   steps={order.steps}
                   now={order.now}
-                  heroBySlug={heroBySlug}
                   intent={heroBySlug[intents[0]] ?? null}
                   onPlay={startDrafting}
                   onConfirm={play}

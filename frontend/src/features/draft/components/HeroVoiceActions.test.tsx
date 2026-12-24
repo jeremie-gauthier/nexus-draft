@@ -47,7 +47,6 @@ const renderGraph = (currentHero: Hero = hero) =>
       links={[]}
       suggestions={suggestions}
       preview={null}
-      heroBySlug={{ [currentHero.slug]: currentHero }}
       onPreview={noop}
       onApply={noop}
       onOpen={noop}
@@ -66,7 +65,6 @@ const renderList = (currentHero: Hero = hero) =>
       map={null}
       links={[]}
       suggestions={suggestions}
-      heroBySlug={{ [currentHero.slug]: currentHero }}
       onApply={noop}
       onOpen={noop}
       onRemove={noop}

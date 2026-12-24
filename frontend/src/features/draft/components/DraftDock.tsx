@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type { Hero } from '@/features/heroes'
+import { heroBySlug, type Hero } from '@/features/heroes'
 import { isOwnPick, PHASES, stepLabel, stepTone, type Step } from '../utils/draftOrder'
 import DraftedDisc from './DraftedDisc'
 import './DraftDock.css'
@@ -8,7 +8,6 @@ type Props = {
   steps: Step[]
   /** The turn being played; -1 once the draft is over. */
   now: number
-  heroBySlug: Record<string, Hero>
   /** Your first intent, ready to be confirmed on your turn. */
   intent: Hero | null
   /** Opens the picker on the current turn. */
@@ -28,7 +27,7 @@ const callToAction = ({ ours, ban }: Step) => {
 const cellLabel = ({ ours, ban }: Step) => (ours ? (ban ? 'Bannir' : 'Choisir') : ban ? 'Ban adverse' : 'Choix adverse')
 
 /** The ranked draft in a bar at the bottom: its 16 turns in order, and the one thing to do now. */
-export default function DraftDock({ steps, now, heroBySlug, intent, onPlay, onConfirm, onUndo, compact }: Props) {
+export default function DraftDock({ steps, now, intent, onPlay, onConfirm, onUndo, compact }: Props) {
   const reel = useRef<HTMLDivElement>(null)
   // When the turns do not fit, they scroll sideways: keep the current one at the centre.
   useEffect(() => {
