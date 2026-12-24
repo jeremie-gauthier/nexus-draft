@@ -58,7 +58,6 @@
 }
 .hero-picker .search {
   display: flex;
-  gap: 8px;
   margin-top: 12px;
 }
 .hero-picker input {
@@ -144,24 +143,6 @@
   .hero-picker {
     animation: none;
   }
-}
-/* Shows only the heroes with good waveclear; filled while on. */
-.hero-picker .waves-filter {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px 6px 10px;
-  border-radius: 999px;
-  border: 1px solid #ffffff2a;
-  background: var(--abyss);
-  color: var(--muted);
-  white-space: nowrap;
-}
-.hero-picker .waves-filter[aria-pressed='true'] {
-  color: var(--abyss);
-  background: var(--tide);
-  border-color: var(--tide);
-  font-weight: 700;
 }
 /* Bans come with their reason: one hero a line. */
 .hero-picker .bans h3 {
