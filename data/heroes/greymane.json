@@ -1,6 +1,6 @@
 {
   "slug": "greymane",
-  "name": "Greymane",
+  "name": "Grisetête",
   "url": "https://www.icy-veins.com/heroes/greymane-build-guide",
   "overview": [
     "Greymane is a Ranged Assassin that thrives on aggression. With an unusual ability to transform into a melee Hero to temporarily reveal a different set of Abilities, Greymane offers unparalleled versatility in terms of damage-dealing. His lack of defensive Abilities and Talents and limited utility, however, may spell his downfall... in the hands of an unprepared player."
@@ -41,7 +41,7 @@
     "counters": {
       "heroes": [
         "Arthas",
-        "Brightwing",
+        "Luisaile",
         "Johanna",
         "Muradin",
         "The Butcher",
