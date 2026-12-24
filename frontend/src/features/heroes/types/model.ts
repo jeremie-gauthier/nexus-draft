@@ -10,6 +10,8 @@ export type Rank = { tier: string; roles: string[] }
 export type Hero = {
   slug: string
   name: string
+  /** Its English name, when the French one differs: still searchable, and the name of its cloned voice. */
+  name_en?: string
   map_score: number
   ranks: Partial<Record<Mode, Rank>>
   /** The hero's guide rates its waveclear good. */

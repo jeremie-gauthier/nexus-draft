@@ -291,6 +291,7 @@
     {
       "slug": "azmodan",
       "name": "Asmodan",
+      "name_en": "Azmodan",
       "map_score": 2,
       "ranks": {
         "general": {
@@ -363,6 +364,7 @@
     {
       "slug": "stitches",
       "name": "Balafré",
+      "name_en": "Stitches",
       "map_score": 0,
       "ranks": {
         "general": {
@@ -404,6 +406,7 @@
     {
       "slug": "whitemane",
       "name": "Blanchetête",
+      "name_en": "Whitemane",
       "map_score": -4,
       "ranks": {
         "general": {
@@ -477,6 +480,7 @@
     {
       "slug": "murky",
       "name": "Bourbie",
+      "name_en": "Murky",
       "map_score": -1,
       "ranks": {
         "general": {
@@ -544,6 +548,7 @@
     {
       "slug": "junkrat",
       "name": "Chacal",
+      "name_en": "Junkrat",
       "map_score": 11,
       "ranks": {
         "quick_match": {
@@ -910,6 +915,7 @@
     {
       "slug": "probius",
       "name": "EDN-OS",
+      "name_en": "Probius",
       "map_score": 3,
       "ranks": {
         "general": {
@@ -1089,6 +1095,7 @@
     {
       "slug": "gazlowe",
       "name": "Gazleu",
+      "name_en": "Gazlowe",
       "map_score": 3,
       "ranks": {
         "general": {
@@ -1160,6 +1167,7 @@
     {
       "slug": "greymane",
       "name": "Grisetête",
+      "name_en": "Greymane",
       "map_score": 5,
       "ranks": {
         "general": {
@@ -1562,6 +1570,7 @@
     {
       "slug": "hogger",
       "name": "Lardeur",
+      "name_en": "Hogger",
       "map_score": 7,
       "ranks": {
         "quick_match": {
@@ -1639,6 +1648,7 @@
     {
       "slug": "the-lost-vikings",
       "name": "Les vikings perdus",
+      "name_en": "The Lost Vikings",
       "map_score": 2,
       "ranks": {
         "general": {
@@ -1817,6 +1827,7 @@
     {
       "slug": "brightwing",
       "name": "Luisaile",
+      "name_en": "Brightwing",
       "map_score": 3,
       "ranks": {
         "general": {
@@ -2178,6 +2189,7 @@
     {
       "slug": "nazeebo",
       "name": "Nasibo",
+      "name_en": "Nazeebo",
       "map_score": -1,
       "ranks": {
         "quick_match": {
@@ -2506,6 +2518,7 @@
     {
       "slug": "sgt-hammer",
       "name": "Sgt. Marteau",
+      "name_en": "Sgt. Hammer",
       "map_score": -3,
       "ranks": {
         "quick_match": {
