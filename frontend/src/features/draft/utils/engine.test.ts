@@ -22,6 +22,11 @@ const ranked = (
     : {},
 })
 
+const multi = (slug: string, roles: string[]): Hero => ({
+  ...ranked(slug, 'B', 0),
+  ranks: { general: { tier: 'B', roles } },
+})
+
 const engine = createEngine({
   heroes: [
     ranked('a', 'B', 0),
@@ -47,6 +52,8 @@ const engine = createEngine({
   counters: [],
 })
 
+// Ranked points: Tank and Offlaner tie at 2.
+const cover = (...heroes: string[][]) => bestCover(heroes, [2, 2, 2, 3])
 const bits = (n: number) => n.toString(2).replaceAll('0', '').length
 const qm = (team: string[]) => engine.recommend(team, 'quick_match')
 const swap = (r: Recommendation, slug: string) => r.swaps.find((s) => s.replace === slug)!
@@ -111,6 +118,24 @@ describe('recommend', () => {
   it('weighs roles by mode: halved in Quick Match, the Healer above the others', () => {
     expect(qm(['a', 'h']).role).toBe(1 + 2)
     expect(engine.recommend(['a', 'h'], 'general').role).toBe(2 + 3)
+  })
+})
+
+describe('recommend: multi-role heroes', () => {
+  const flexible = createEngine({
+    heroes: [multi('t', ['Tank', 'Offlaner']), multi('o', ['Offlaner', 'Tank'])],
+    synergies: [],
+    counters: [],
+  })
+  const roles = (team: string[]) => {
+    const r = flexible.recommend(team, 'general')
+    return [r.role, r.missing_roles]
+  }
+
+  it('reports the main role as covered', () => {
+    expect(roles(['t'])).toEqual([2, ['Offlaner/Bruiser', 'Ranged Assassin', 'Healer']])
+    expect(roles(['o'])).toEqual([2, ['Tank', 'Ranged Assassin', 'Healer']])
+    expect(roles(['t', 'o'])).toEqual([4, ['Ranged Assassin', 'Healer']])
   })
 })
 
@@ -251,6 +276,32 @@ describe('bestCover', () => {
   it('prefers the role worth the most points', () => {
     // Required roles: Tank, Offlaner/Bruiser, Ranged Assassin, Healer.
     expect(bestCover([['Tank', 'Healer']], [1, 1, 1, 2])).toBe(0b1000)
+  })
+
+  const tank = ['Tank', 'Offlaner']
+  const offlaner = ['Offlaner', 'Tank']
+  const varian = ['Tank', 'Melee Assassin', 'Offlaner']
+
+  it('gives a hero its main role when points tie', () => {
+    expect(cover(tank)).toBe(0b0001)
+    expect(cover(varian)).toBe(0b0001)
+    expect(cover(offlaner)).toBe(0b0010)
+  })
+
+  it('leaves the main role when that covers more points', () => {
+    for (const team of [
+      [tank, offlaner],
+      [tank, tank],
+      [offlaner, offlaner],
+      [varian, tank],
+      [tank, ['Tank']],
+      [offlaner, ['Offlaner']],
+    ]) {
+      expect(cover(...team)).toBe(0b0011)
+      expect(cover(...team.toReversed())).toBe(0b0011)
+    }
+    // The Healer is worth 3: a main Tank who can heal does so.
+    expect(cover(['Tank', 'Healer'])).toBe(0b1000)
   })
 })
 
