@@ -54,12 +54,13 @@
               {
                 "group": [
                   "**/features/*/api/**",
+                  "!**/features/maps/api/maps.ts",
                   "**/features/*/components/**",
                   "**/features/*/hooks/**",
                   "**/features/*/utils/**"
                 ],
                 "allowTypeImports": true,
-                "message": "The Node data generator can import runtime values from a feature's types/ only: the rest may load React or CSS."
+                "message": "The Node data generator can import runtime values from a feature's types/ or the map list only: the rest may load React or CSS."
               },
               {
                 "group": ["**/app", "**/app/**"],

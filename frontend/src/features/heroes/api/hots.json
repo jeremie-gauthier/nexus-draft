@@ -20,18 +20,18 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Sky Temple",
-          "Towers of Doom"
+          "alterac-pass",
+          "cursed-hollow",
+          "garden-of-terror",
+          "sky-temple",
+          "towers-of-doom"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Hanamura Temple",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "hanamura-temple",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ]
       },
       "voice": [
@@ -58,14 +58,14 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Towers of Doom"
+          "battlefield-of-eternity",
+          "towers-of-doom"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Haunted Mines",
-          "Infernal Shrines",
-          "Sky Temple"
+          "blackhearts-bay",
+          "haunted-mines",
+          "infernal-shrines",
+          "sky-temple"
         ]
       },
       "voice": [
@@ -94,14 +94,14 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Infernal Shrines"
+          "infernal-shrines"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Hanamura Temple",
-          "Haunted Mines"
+          "battlefield-of-eternity",
+          "blackhearts-bay",
+          "braxis-holdout",
+          "hanamura-temple",
+          "haunted-mines"
         ]
       },
       "voice": [
@@ -129,16 +129,16 @@
       },
       "maps": {
         "stronger": [
-          "Hanamura Temple",
-          "Tomb of the Spider Queen",
-          "Towers of Doom"
+          "hanamura-temple",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Sky Temple",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "cursed-hollow",
+          "garden-of-terror",
+          "sky-temple",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -166,13 +166,13 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Cursed Hollow",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen"
+          "battlefield-of-eternity",
+          "cursed-hollow",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": [
-          "Braxis Holdout"
+          "braxis-holdout"
         ]
       },
       "voice": [
@@ -201,15 +201,15 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Garden of Terror"
+          "alterac-pass",
+          "cursed-hollow",
+          "dragon-shire",
+          "garden-of-terror"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Tomb of the Spider Queen"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -236,14 +236,14 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Hanamura Temple"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "hanamura-temple"
         ],
         "weaker": [
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Towers of Doom"
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom"
         ]
       },
       "voice": [
@@ -275,12 +275,12 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Battlefield of Eternity"
+          "battlefield-of-eternity"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Garden of Terror"
+          "braxis-holdout",
+          "dragon-shire",
+          "garden-of-terror"
         ]
       },
       "voice": [
@@ -310,12 +310,12 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Warhead Junction"
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "warhead-junction"
         ],
         "weaker": [
-          "Braxis Holdout"
+          "braxis-holdout"
         ]
       },
       "voice": [
@@ -343,15 +343,15 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Hanamura Temple",
-          "Haunted Mines"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "hanamura-temple",
+          "haunted-mines"
         ],
         "weaker": [
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Warhead Junction"
+          "cursed-hollow",
+          "garden-of-terror",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -383,18 +383,18 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "alterac-pass",
+          "cursed-hollow",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Sky Temple",
-          "Warhead Junction"
+          "battlefield-of-eternity",
+          "blackhearts-bay",
+          "braxis-holdout",
+          "sky-temple",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -424,16 +424,16 @@
       },
       "maps": {
         "stronger": [
-          "Infernal Shrines",
-          "Towers of Doom"
+          "infernal-shrines",
+          "towers-of-doom"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Hanamura Temple",
-          "Haunted Mines",
-          "Sky Temple"
+          "blackhearts-bay",
+          "braxis-holdout",
+          "dragon-shire",
+          "hanamura-temple",
+          "haunted-mines",
+          "sky-temple"
         ]
       },
       "voice": [
@@ -463,14 +463,14 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Infernal Shrines",
-          "Sky Temple",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "infernal-shrines",
+          "sky-temple",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Dragon Shire"
+          "braxis-holdout",
+          "dragon-shire"
         ]
       },
       "voice": [
@@ -499,19 +499,19 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Dragon Shire",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "dragon-shire",
+          "garden-of-terror",
+          "infernal-shrines",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Hanamura Temple",
-          "Haunted Mines",
-          "Tomb of the Spider Queen"
+          "battlefield-of-eternity",
+          "blackhearts-bay",
+          "braxis-holdout",
+          "hanamura-temple",
+          "haunted-mines",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -567,17 +567,17 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Volskaya Foundry",
-          "Warhead Junction"
+          "alterac-pass",
+          "braxis-holdout",
+          "cursed-hollow",
+          "dragon-shire",
+          "garden-of-terror",
+          "infernal-shrines",
+          "sky-temple",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom",
+          "volskaya-foundry",
+          "warhead-junction"
         ],
         "weaker": []
       },
@@ -605,17 +605,17 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Hanamura Temple",
-          "Sky Temple"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "hanamura-temple",
+          "sky-temple"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Towers of Doom",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "cursed-hollow",
+          "garden-of-terror",
+          "towers-of-doom",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -643,14 +643,14 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "garden-of-terror",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Warhead Junction"
+          "battlefield-of-eternity",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -677,8 +677,8 @@
       },
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Volskaya Foundry"
+          "braxis-holdout",
+          "volskaya-foundry"
         ],
         "weaker": []
       },
@@ -707,17 +707,17 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Hanamura Temple",
-          "Haunted Mines"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "cursed-hollow",
+          "hanamura-temple",
+          "haunted-mines"
         ]
       },
       "voice": [
@@ -745,14 +745,14 @@
       },
       "maps": {
         "stronger": [
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Warhead Junction"
+          "cursed-hollow",
+          "garden-of-terror",
+          "warhead-junction"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Dragon Shire",
-          "Sky Temple"
+          "blackhearts-bay",
+          "dragon-shire",
+          "sky-temple"
         ]
       },
       "voice": [
@@ -779,18 +779,18 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Battlefield of Eternity",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen"
+          "alterac-pass",
+          "battlefield-of-eternity",
+          "cursed-hollow",
+          "garden-of-terror",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Hanamura Temple",
-          "Sky Temple",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "hanamura-temple",
+          "sky-temple",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -819,20 +819,20 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "cursed-hollow",
+          "dragon-shire",
+          "garden-of-terror",
+          "infernal-shrines",
+          "sky-temple",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom",
+          "warhead-junction"
         ],
         "weaker": [
-          "Hanamura Temple",
-          "Haunted Mines",
-          "Volskaya Foundry"
+          "hanamura-temple",
+          "haunted-mines",
+          "volskaya-foundry"
         ]
       },
       "voice": [
@@ -860,16 +860,16 @@
       },
       "maps": {
         "stronger": [
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Tomb of the Spider Queen"
+          "cursed-hollow",
+          "garden-of-terror",
+          "infernal-shrines",
+          "sky-temple",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Hanamura Temple"
+          "blackhearts-bay",
+          "braxis-holdout",
+          "hanamura-temple"
         ]
       },
       "voice": [
@@ -897,13 +897,13 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity"
+          "battlefield-of-eternity"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "braxis-holdout",
+          "dragon-shire",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ]
       },
       "voice": [
@@ -934,17 +934,17 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Braxis Holdout",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "alterac-pass",
+          "braxis-holdout",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Haunted Mines"
+          "battlefield-of-eternity",
+          "blackhearts-bay",
+          "haunted-mines"
         ]
       },
       "voice": [
@@ -972,16 +972,16 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Hanamura Temple",
-          "Towers of Doom",
-          "Warhead Junction"
+          "braxis-holdout",
+          "cursed-hollow",
+          "dragon-shire",
+          "hanamura-temple",
+          "towers-of-doom",
+          "warhead-junction"
         ],
         "weaker": [
-          "Haunted Mines",
-          "Tomb of the Spider Queen"
+          "haunted-mines",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -1009,9 +1009,9 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen"
+          "braxis-holdout",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": []
       },
@@ -1040,14 +1040,14 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "garden-of-terror",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Warhead Junction"
+          "battlefield-of-eternity",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1074,16 +1074,16 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Haunted Mines",
-          "Tomb of the Spider Queen"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "haunted-mines",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": [
-          "Alterac Pass",
-          "Blackheart's Bay",
-          "Hanamura Temple",
-          "Warhead Junction"
+          "alterac-pass",
+          "blackhearts-bay",
+          "hanamura-temple",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1113,17 +1113,17 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Braxis Holdout",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Volskaya Foundry",
-          "Warhead Junction"
+          "alterac-pass",
+          "braxis-holdout",
+          "infernal-shrines",
+          "sky-temple",
+          "volskaya-foundry",
+          "warhead-junction"
         ],
         "weaker": [
-          "Hanamura Temple",
-          "Haunted Mines",
-          "Towers of Doom"
+          "hanamura-temple",
+          "haunted-mines",
+          "towers-of-doom"
         ]
       },
       "voice": [
@@ -1150,14 +1150,14 @@
       },
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Hanamura Temple",
-          "Infernal Shrines"
+          "braxis-holdout",
+          "cursed-hollow",
+          "garden-of-terror",
+          "hanamura-temple",
+          "infernal-shrines"
         ],
         "weaker": [
-          "Tomb of the Spider Queen"
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -1186,11 +1186,11 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Sky Temple",
-          "Tomb of the Spider Queen"
+          "battlefield-of-eternity",
+          "dragon-shire",
+          "garden-of-terror",
+          "sky-temple",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": []
       },
@@ -1219,13 +1219,13 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry",
-          "Alterac Pass"
+          "braxis-holdout",
+          "dragon-shire",
+          "infernal-shrines",
+          "sky-temple",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry",
+          "alterac-pass"
         ],
         "weaker": []
       },
@@ -1255,16 +1255,16 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Infernal Shrines",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "battlefield-of-eternity",
+          "cursed-hollow",
+          "dragon-shire",
+          "infernal-shrines",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Haunted Mines",
-          "Warhead Junction"
+          "haunted-mines",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1292,17 +1292,17 @@
       },
       "maps": {
         "stronger": [
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Sky Temple",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "cursed-hollow",
+          "garden-of-terror",
+          "sky-temple",
+          "warhead-junction"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "towers-of-doom",
+          "volskaya-foundry"
         ]
       },
       "voice": [
@@ -1331,15 +1331,15 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Hanamura Temple"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "hanamura-temple"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Garden of Terror",
-          "Sky Temple",
-          "Towers of Doom"
+          "blackhearts-bay",
+          "garden-of-terror",
+          "sky-temple",
+          "towers-of-doom"
         ]
       },
       "voice": [
@@ -1368,12 +1368,12 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Haunted Mines",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen"
+          "braxis-holdout",
+          "dragon-shire",
+          "garden-of-terror",
+          "haunted-mines",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": []
       },
@@ -1404,20 +1404,20 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Blackheart's Bay",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Volskaya Foundry",
-          "Warhead Junction"
+          "alterac-pass",
+          "blackhearts-bay",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom",
+          "volskaya-foundry",
+          "warhead-junction"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Hanamura Temple",
-          "Haunted Mines"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "dragon-shire",
+          "hanamura-temple",
+          "haunted-mines"
         ]
       },
       "voice": [
@@ -1446,17 +1446,17 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "alterac-pass",
+          "braxis-holdout",
+          "dragon-shire",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1483,13 +1483,13 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Towers of Doom"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "towers-of-doom"
         ],
         "weaker": [
-          "Alterac Pass",
-          "Warhead Junction"
+          "alterac-pass",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1516,16 +1516,16 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "alterac-pass",
+          "braxis-holdout",
+          "dragon-shire",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1552,15 +1552,15 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Dragon Shire",
-          "Hanamura Temple",
-          "Sky Temple"
+          "battlefield-of-eternity",
+          "dragon-shire",
+          "hanamura-temple",
+          "sky-temple"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Haunted Mines",
-          "Tomb of the Spider Queen"
+          "braxis-holdout",
+          "haunted-mines",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -1589,17 +1589,17 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Haunted Mines",
-          "Infernal Shrines",
-          "Sky Temple"
+          "alterac-pass",
+          "blackhearts-bay",
+          "cursed-hollow",
+          "dragon-shire",
+          "garden-of-terror",
+          "haunted-mines",
+          "infernal-shrines",
+          "sky-temple"
         ],
         "weaker": [
-          "Hanamura Temple"
+          "hanamura-temple"
         ]
       },
       "voice": [
@@ -1629,16 +1629,16 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "cursed-hollow",
+          "garden-of-terror",
+          "infernal-shrines",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Sky Temple",
-          "Warhead Junction"
+          "braxis-holdout",
+          "sky-temple",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1667,20 +1667,20 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Sky Temple",
-          "Towers of Doom",
-          "Warhead Junction",
-          "Volskaya Foundry"
+          "alterac-pass",
+          "cursed-hollow",
+          "garden-of-terror",
+          "sky-temple",
+          "towers-of-doom",
+          "warhead-junction",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Tomb of the Spider Queen",
-          "Haunted Mines",
-          "Hanamura Temple"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "tomb-of-the-spider-queen",
+          "haunted-mines",
+          "hanamura-temple"
         ]
       },
       "voice": [
@@ -1707,14 +1707,14 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Dragon Shire",
-          "Hanamura Temple",
-          "Volskaya Foundry"
+          "battlefield-of-eternity",
+          "dragon-shire",
+          "hanamura-temple",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Sky Temple"
+          "blackhearts-bay",
+          "sky-temple"
         ]
       },
       "voice": [
@@ -1744,13 +1744,13 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Battlefield of Eternity",
-          "Cursed Hollow",
-          "Infernal Shrines"
+          "alterac-pass",
+          "battlefield-of-eternity",
+          "cursed-hollow",
+          "infernal-shrines"
         ],
         "weaker": [
-          "Blackheart's Bay"
+          "blackhearts-bay"
         ]
       },
       "voice": [
@@ -1778,14 +1778,14 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Hanamura Temple"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "hanamura-temple"
         ],
         "weaker": [
-          "Alterac Pass",
-          "Garden of Terror",
-          "Tomb of the Spider Queen"
+          "alterac-pass",
+          "garden-of-terror",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -1812,11 +1812,11 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Battlefield of Eternity",
-          "Cursed Hollow",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "alterac-pass",
+          "battlefield-of-eternity",
+          "cursed-hollow",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": []
       },
@@ -1845,15 +1845,15 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Sky Temple",
-          "Towers of Doom",
-          "Warhead Junction"
+          "alterac-pass",
+          "cursed-hollow",
+          "sky-temple",
+          "towers-of-doom",
+          "warhead-junction"
         ],
         "weaker": [
-          "Haunted Mines",
-          "Tomb of the Spider Queen"
+          "haunted-mines",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -1880,10 +1880,10 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity"
+          "battlefield-of-eternity"
         ],
         "weaker": [
-          "Warhead Junction"
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1911,17 +1911,17 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen"
+          "braxis-holdout",
+          "cursed-hollow",
+          "dragon-shire",
+          "garden-of-terror",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Hanamura Temple",
-          "Warhead Junction"
+          "battlefield-of-eternity",
+          "hanamura-temple",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1949,19 +1949,19 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Haunted Mines",
-          "Infernal Shrines",
-          "Towers of Doom"
+          "alterac-pass",
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "cursed-hollow",
+          "haunted-mines",
+          "infernal-shrines",
+          "towers-of-doom"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Hanamura Temple",
-          "Volskaya Foundry",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "hanamura-temple",
+          "volskaya-foundry",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -1988,14 +1988,14 @@
       },
       "maps": {
         "stronger": [
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Tomb of the Spider Queen"
+          "cursed-hollow",
+          "dragon-shire",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Sky Temple"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "sky-temple"
         ]
       },
       "voice": [
@@ -2024,19 +2024,19 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Blackheart's Bay",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "dragon-shire",
+          "garden-of-terror",
+          "infernal-shrines",
+          "sky-temple",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom",
+          "warhead-junction"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Hanamura Temple",
-          "Haunted Mines"
+          "battlefield-of-eternity",
+          "hanamura-temple",
+          "haunted-mines"
         ]
       },
       "voice": [
@@ -2064,12 +2064,12 @@
       },
       "maps": {
         "stronger": [
-          "Cursed Hollow",
-          "Sky Temple"
+          "cursed-hollow",
+          "sky-temple"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout"
+          "battlefield-of-eternity",
+          "braxis-holdout"
         ]
       },
       "voice": [
@@ -2096,17 +2096,17 @@
       },
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Hanamura Temple"
+          "braxis-holdout",
+          "cursed-hollow",
+          "hanamura-temple"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "battlefield-of-eternity",
+          "blackhearts-bay",
+          "dragon-shire",
+          "garden-of-terror",
+          "towers-of-doom",
+          "volskaya-foundry"
         ]
       },
       "voice": [
@@ -2137,14 +2137,14 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Infernal Shrines",
-          "Volskaya Foundry"
+          "alterac-pass",
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "infernal-shrines",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Warhead Junction"
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -2171,14 +2171,14 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Dragon Shire",
-          "Hanamura Temple"
+          "battlefield-of-eternity",
+          "dragon-shire",
+          "hanamura-temple"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen"
+          "braxis-holdout",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -2207,15 +2207,15 @@
       },
       "maps": {
         "stronger": [
-          "Dragon Shire",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "dragon-shire",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Sky Temple"
+          "battlefield-of-eternity",
+          "blackhearts-bay",
+          "braxis-holdout",
+          "sky-temple"
         ]
       },
       "voice": [
@@ -2243,16 +2243,16 @@
       },
       "maps": {
         "stronger": [
-          "Dragon Shire",
-          "Hanamura Temple",
-          "Warhead Junction"
+          "dragon-shire",
+          "hanamura-temple",
+          "warhead-junction"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Towers of Doom"
+          "braxis-holdout",
+          "garden-of-terror",
+          "infernal-shrines",
+          "sky-temple",
+          "towers-of-doom"
         ]
       },
       "voice": [
@@ -2281,16 +2281,16 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Tomb of the Spider Queen"
+          "braxis-holdout",
+          "garden-of-terror",
+          "infernal-shrines",
+          "sky-temple",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Hanamura Temple"
+          "battlefield-of-eternity",
+          "blackhearts-bay",
+          "hanamura-temple"
         ]
       },
       "voice": [
@@ -2317,9 +2317,9 @@
       },
       "maps": {
         "stronger": [
-          "Dragon Shire",
-          "Hanamura Temple",
-          "Tomb of the Spider Queen"
+          "dragon-shire",
+          "hanamura-temple",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": []
       },
@@ -2348,16 +2348,16 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Blackheart's Bay",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "blackhearts-bay",
+          "infernal-shrines",
+          "sky-temple",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Towers of Doom"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "towers-of-doom"
         ]
       },
       "voice": [
@@ -2384,11 +2384,11 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Dragon Shire",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Towers of Doom"
+          "battlefield-of-eternity",
+          "dragon-shire",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom"
         ],
         "weaker": []
       },
@@ -2417,18 +2417,18 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Haunted Mines",
-          "Sky Temple",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "cursed-hollow",
+          "garden-of-terror",
+          "haunted-mines",
+          "sky-temple",
+          "warhead-junction"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Hanamura Temple",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "braxis-holdout",
+          "hanamura-temple",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ]
       },
       "voice": [
@@ -2455,22 +2455,22 @@
       },
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Dragon Shire"
+          "braxis-holdout",
+          "dragon-shire"
         ],
         "weaker": [
-          "Alterac Pass",
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Hanamura Temple",
-          "Haunted Mines",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Towers of Doom",
-          "Volskaya Foundry",
-          "Warhead Junction"
+          "alterac-pass",
+          "battlefield-of-eternity",
+          "blackhearts-bay",
+          "cursed-hollow",
+          "garden-of-terror",
+          "hanamura-temple",
+          "haunted-mines",
+          "infernal-shrines",
+          "sky-temple",
+          "towers-of-doom",
+          "volskaya-foundry",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -2498,17 +2498,17 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Sky Temple",
-          "Towers of Doom"
+          "alterac-pass",
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "dragon-shire",
+          "sky-temple",
+          "towers-of-doom"
         ],
         "weaker": [
-          "Cursed Hollow",
-          "Hanamura Temple",
-          "Tomb of the Spider Queen"
+          "cursed-hollow",
+          "hanamura-temple",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -2537,17 +2537,17 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Infernal Shrines"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "infernal-shrines"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Garden of Terror",
-          "Hanamura Temple",
-          "Haunted Mines",
-          "Tomb of the Spider Queen",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "garden-of-terror",
+          "hanamura-temple",
+          "haunted-mines",
+          "tomb-of-the-spider-queen",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -2575,13 +2575,13 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Blackheart's Bay",
-          "Garden of Terror",
-          "Infernal Shrines"
+          "blackhearts-bay",
+          "garden-of-terror",
+          "infernal-shrines"
         ],
         "weaker": [
-          "Hanamura Temple",
-          "Towers of Doom"
+          "hanamura-temple",
+          "towers-of-doom"
         ]
       },
       "voice": [
@@ -2609,12 +2609,12 @@
       },
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Haunted Mines"
+          "braxis-holdout",
+          "cursed-hollow",
+          "haunted-mines"
         ],
         "weaker": [
-          "Battlefield of Eternity"
+          "battlefield-of-eternity"
         ]
       },
       "voice": [
@@ -2642,16 +2642,16 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Haunted Mines",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "alterac-pass",
+          "haunted-mines",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Hanamura Temple",
-          "Sky Temple"
+          "blackhearts-bay",
+          "hanamura-temple",
+          "sky-temple"
         ]
       },
       "voice": [
@@ -2679,16 +2679,16 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Braxis Holdout",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "braxis-holdout",
+          "garden-of-terror",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Cursed Hollow",
-          "Hanamura Temple"
+          "battlefield-of-eternity",
+          "cursed-hollow",
+          "hanamura-temple"
         ]
       },
       "voice": [
@@ -2715,18 +2715,18 @@
       },
       "maps": {
         "stronger": [
-          "Dragon Shire",
-          "Garden of Terror",
-          "Sky Temple",
-          "Tomb of the Spider Queen",
-          "Towers of Doom",
-          "Warhead Junction",
-          "Volskaya Foundry"
+          "dragon-shire",
+          "garden-of-terror",
+          "sky-temple",
+          "tomb-of-the-spider-queen",
+          "towers-of-doom",
+          "warhead-junction",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Blackheart's Bay",
-          "Braxis Holdout"
+          "battlefield-of-eternity",
+          "blackhearts-bay",
+          "braxis-holdout"
         ]
       },
       "voice": [
@@ -2753,17 +2753,17 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Infernal Shrines",
-          "Volskaya Foundry",
-          "Warhead Junction"
+          "alterac-pass",
+          "cursed-hollow",
+          "infernal-shrines",
+          "volskaya-foundry",
+          "warhead-junction"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Hanamura Temple",
-          "Haunted Mines"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "hanamura-temple",
+          "haunted-mines"
         ]
       },
       "voice": [
@@ -2790,16 +2790,16 @@
       },
       "maps": {
         "stronger": [
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Sky Temple",
-          "Towers of Doom",
-          "Volskaya Foundry",
-          "Warhead Junction"
+          "cursed-hollow",
+          "dragon-shire",
+          "sky-temple",
+          "towers-of-doom",
+          "volskaya-foundry",
+          "warhead-junction"
         ],
         "weaker": [
-          "Infernal Shrines",
-          "Tomb of the Spider Queen"
+          "infernal-shrines",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -2827,15 +2827,15 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Cursed Hollow",
-          "Infernal Shrines",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "cursed-hollow",
+          "infernal-shrines",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Blackheart's Bay",
-          "Sky Temple",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "sky-temple",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -2863,16 +2863,16 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Cursed Hollow",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Warhead Junction"
+          "alterac-pass",
+          "cursed-hollow",
+          "infernal-shrines",
+          "sky-temple",
+          "warhead-junction"
         ],
         "weaker": [
-          "Hanamura Temple",
-          "Haunted Mines",
-          "Volskaya Foundry"
+          "hanamura-temple",
+          "haunted-mines",
+          "volskaya-foundry"
         ]
       },
       "voice": [
@@ -2901,10 +2901,10 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Dragon Shire",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen"
+          "battlefield-of-eternity",
+          "dragon-shire",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": []
       },
@@ -2932,11 +2932,11 @@
       },
       "maps": {
         "stronger": [
-          "Infernal Shrines"
+          "infernal-shrines"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Warhead Junction"
+          "braxis-holdout",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -2964,14 +2964,14 @@
       },
       "maps": {
         "stronger": [
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Sky Temple",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "cursed-hollow",
+          "dragon-shire",
+          "sky-temple",
+          "warhead-junction"
         ],
         "weaker": [
-          "Tomb of the Spider Queen"
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [
@@ -2999,10 +2999,10 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Volskaya Foundry"
+          "battlefield-of-eternity",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "volskaya-foundry"
         ],
         "weaker": []
       },
@@ -3034,19 +3034,19 @@
       },
       "maps": {
         "stronger": [
-          "Blackheart's Bay",
-          "Braxis Holdout",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Hanamura Temple",
-          "Towers of Doom",
-          "Volskaya Foundry",
-          "Warhead Junction"
+          "blackhearts-bay",
+          "braxis-holdout",
+          "dragon-shire",
+          "garden-of-terror",
+          "hanamura-temple",
+          "towers-of-doom",
+          "volskaya-foundry",
+          "warhead-junction"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Infernal Shrines",
-          "Sky Temple"
+          "battlefield-of-eternity",
+          "infernal-shrines",
+          "sky-temple"
         ]
       },
       "voice": [
@@ -3076,16 +3076,16 @@
       },
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Dragon Shire",
-          "Infernal Shrines",
-          "Towers of Doom",
-          "Volskaya Foundry"
+          "alterac-pass",
+          "dragon-shire",
+          "infernal-shrines",
+          "towers-of-doom",
+          "volskaya-foundry"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Hanamura Temple",
-          "Sky Temple"
+          "battlefield-of-eternity",
+          "hanamura-temple",
+          "sky-temple"
         ]
       }
     },
@@ -3110,18 +3110,18 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Blackheart's Bay",
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Tomb of the Spider Queen"
+          "blackhearts-bay",
+          "cursed-hollow",
+          "garden-of-terror",
+          "infernal-shrines",
+          "sky-temple",
+          "tomb-of-the-spider-queen"
         ],
         "weaker": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Haunted Mines",
-          "Hanamura Temple"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "haunted-mines",
+          "hanamura-temple"
         ]
       },
       "voice": [
@@ -3149,14 +3149,14 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Dragon Shire",
-          "Infernal Shrines",
-          "Tomb of the Spider Queen",
-          "Haunted Mines"
+          "battlefield-of-eternity",
+          "dragon-shire",
+          "infernal-shrines",
+          "tomb-of-the-spider-queen",
+          "haunted-mines"
         ],
         "weaker": [
-          "Hanamura Temple"
+          "hanamura-temple"
         ]
       },
       "voice": [
@@ -3187,17 +3187,17 @@
       "waveclear": true,
       "maps": {
         "stronger": [
-          "Alterac Pass",
-          "Braxis Holdout",
-          "Cursed Hollow",
-          "Dragon Shire",
-          "Garden of Terror",
-          "Sky Temple",
-          "Towers of Doom",
-          "Warhead Junction"
+          "alterac-pass",
+          "braxis-holdout",
+          "cursed-hollow",
+          "dragon-shire",
+          "garden-of-terror",
+          "sky-temple",
+          "towers-of-doom",
+          "warhead-junction"
         ],
         "weaker": [
-          "Hanamura Temple"
+          "hanamura-temple"
         ]
       },
       "voice": [
@@ -3224,15 +3224,15 @@
       },
       "maps": {
         "stronger": [
-          "Battlefield of Eternity",
-          "Braxis Holdout",
-          "Hanamura Temple",
-          "Haunted Mines"
+          "battlefield-of-eternity",
+          "braxis-holdout",
+          "hanamura-temple",
+          "haunted-mines"
         ],
         "weaker": [
-          "Cursed Hollow",
-          "Garden of Terror",
-          "Warhead Junction"
+          "cursed-hollow",
+          "garden-of-terror",
+          "warhead-junction"
         ]
       },
       "voice": [
@@ -3261,14 +3261,14 @@
       },
       "maps": {
         "stronger": [
-          "Cursed Hollow",
-          "Infernal Shrines",
-          "Sky Temple",
-          "Towers of Doom"
+          "cursed-hollow",
+          "infernal-shrines",
+          "sky-temple",
+          "towers-of-doom"
         ],
         "weaker": [
-          "Braxis Holdout",
-          "Tomb of the Spider Queen"
+          "braxis-holdout",
+          "tomb-of-the-spider-queen"
         ]
       },
       "voice": [

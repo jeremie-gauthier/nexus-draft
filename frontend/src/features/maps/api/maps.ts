@@ -1,5 +1,6 @@
-import type { GameMap } from '../types/model'
+import type { GameMap } from '../types/model.ts'
 
+// scripts/build-data.ts loads this file under plain Node: keep it free of React, CSS and '@/' imports.
 // The 15 maps of Icy Veins' map guides, which the hero guides rate as stronger or weaker.
 export const MAPS: GameMap[] = [
   { slug: 'alterac-pass', name: 'Alterac Pass', objective: 'Prisonniers', lanes: 3 },

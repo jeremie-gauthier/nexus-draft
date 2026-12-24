@@ -185,8 +185,8 @@ describe('recommend: role variety', () => {
 describe('recommend: map', () => {
   // Around a (Ranged Assassin), on Dragon Shire, five Tanks: strong with a synergy (p), strong alone (q),
   // a synergy on a neutral map (r), S tier but weak with a synergy (w), S tier neutral alone (n), weak alone (z).
-  const strong = { stronger: ['Dragon Shire'], weaker: [] }
-  const weak = { stronger: [], weaker: ['Dragon Shire'] }
+  const strong = { stronger: ['dragon-shire'], weaker: [] }
+  const weak = { stronger: [], weaker: ['dragon-shire'] }
   const onMap = createEngine({
     heroes: [
       ranked('a', 'B', 0),
@@ -322,7 +322,7 @@ describe('options', () => {
 })
 
 describe('bans', () => {
-  const strongOn = { stronger: ['Cursed Hollow'], weaker: [] }
+  const strongOn = { stronger: ['cursed-hollow'], weaker: [] }
   const threats = createEngine({
     heroes: [
       ranked('mine', 'B', 0),
