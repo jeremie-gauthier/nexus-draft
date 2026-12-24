@@ -28,10 +28,12 @@ body {
     radial-gradient(ellipse 80% 50% at 50% -10%, #3a2a9a 0%, transparent 60%),
     radial-gradient(ellipse 60% 40% at 100% 100%, #0f3a6b 0%, transparent 70%), var(--abyss);
 }
-/* Behind the app: a giant dormant vortex, and a starfield orbiting it the other way. */
-body::before,
-body::after {
-  content: '';
+/*
+ * Behind the app: a giant dormant vortex, and a starfield orbiting it the other way.
+ * Elements of index.html, not pseudo-elements of body: animated there, they had the whole page restyled on every frame.
+ */
+.backdrop-vortex,
+.backdrop-stars {
   position: fixed;
   left: 50%;
   top: 52%;
@@ -40,14 +42,14 @@ body::after {
   pointer-events: none;
   animation: spin linear infinite;
 }
-body::before {
+.backdrop-vortex {
   width: 150vmin;
   height: 150vmin;
   opacity: 0.22;
   background: url('../images/bg-vortex.svg') center / contain no-repeat;
   animation-duration: 240s;
 }
-body::after {
+.backdrop-stars {
   width: 170vmax;
   height: 170vmax;
   opacity: 0.7;
@@ -78,8 +80,8 @@ input:focus-visible,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
+  .backdrop-vortex,
+  .backdrop-stars {
     animation: none;
   }
 }
