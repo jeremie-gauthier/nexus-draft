@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ROLES, roleIcon, WaveclearIcon, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { ROLES, roleIcon, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { engine } from '../api/recommendations'
 import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
@@ -51,7 +51,6 @@ export default function HeroPicker({
   onClose,
 }: Props) {
   const [query, setQuery] = useState('')
-  const [wavesOnly, setWavesOnly] = useState(false)
   const picked = team.filter(Boolean)
   // Not memoized: scoring 91 heroes takes well under a millisecond.
   // The enemy may still pick once your team is full: no slot is left to score for.
@@ -80,12 +79,7 @@ export default function HeroPicker({
 
   const q = query.trim().toLowerCase()
   const shown = heroes
-    .filter(
-      (h) =>
-        (!picked.includes(h.slug) || intents.includes(h.slug)) &&
-        h.name.toLowerCase().includes(q) &&
-        (!wavesOnly || h.waveclear),
-    )
+    .filter((h) => (!picked.includes(h.slug) || intents.includes(h.slug)) && h.name.toLowerCase().includes(q))
     .toSorted(
       (a, b) =>
         TIERS.indexOf(a.ranks[mode]?.tier ?? 'Z') - TIERS.indexOf(b.ranks[mode]?.tier ?? 'Z') ||
@@ -153,18 +147,10 @@ export default function HeroPicker({
             placeholder="Rechercher un héros"
             aria-label="Rechercher un héros"
           />
-          <button className="waves-filter" aria-pressed={wavesOnly} onClick={() => setWavesOnly(!wavesOnly)}>
-            <WaveclearIcon />
-            Waveclear
-          </button>
         </div>
       </div>
       <div className="body" onMouseLeave={() => onPreview(null)}>
-        {groups.length === 0 && (
-          <p className="empty">
-            {wavesOnly ? 'Aucun héros avec un bon waveclear' : 'Aucun héros'} ne correspond à « {query} ».
-          </p>
-        )}
+        {groups.length === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}
         {topBans.length > 0 && (
           <section className="reco bans">
             <h3>Bans recommandés</h3>
