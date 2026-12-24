@@ -55,6 +55,11 @@ body::after {
   animation-duration: 360s;
   animation-direction: reverse;
 }
+/* The page's two largest moving surfaces: they rest while the hero picker, its heaviest view, is open. */
+body:has(.picker-open)::before,
+body:has(.picker-open)::after {
+  animation-play-state: paused;
+}
 
 button {
   font: inherit;
