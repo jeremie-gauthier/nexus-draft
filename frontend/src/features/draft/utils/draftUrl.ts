@@ -1,4 +1,4 @@
-import { heroes, type Mode } from '@/features/heroes'
+import { heroBySlug, type Mode } from '@/features/heroes'
 import { MAPS } from '@/features/maps'
 import { TEAM_SIZE } from '../types/model'
 import { draftSteps, isOwnPick, STEP_COUNT } from './draftOrder'
@@ -16,12 +16,12 @@ export type SavedDraft = {
   slots: string[]
 }
 
-const slugs = new Set(heroes.map((h) => h.slug))
-
 /** « a..b » as exactly `size` heroes, '' for a gap. Unknown and repeated ones are gaps: the address may be typed by hand. */
 function readHeroes(text: string | null, size: number): string[] {
   const list = (text ?? '').split('.')
-  return Array.from({ length: size }, (_, i) => (slugs.has(list[i]) && list.indexOf(list[i]) === i ? list[i] : ''))
+  return Array.from({ length: size }, (_, i) =>
+    Object.hasOwn(heroBySlug, list[i]) && list.indexOf(list[i]) === i ? list[i] : '',
+  )
 }
 const writeHeroes = (list: string[]) => list.join('.').replace(/\.+$/, '')
 

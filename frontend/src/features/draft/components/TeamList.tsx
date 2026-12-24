@@ -1,4 +1,4 @@
-import { portrait, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { heroBySlug, portrait, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, hasVoiceAudio, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
@@ -22,7 +22,6 @@ type Props = {
   links: Link[]
   /** Suggested replacements per slot. */
   suggestions: Candidate[][]
-  heroBySlug: Record<string, Hero>
   /** Your turn to pick: tapping an intent confirms it. */
   confirming: boolean
   onConfirm: (slug: string) => void
@@ -39,7 +38,6 @@ export default function TeamList({
   map,
   links,
   suggestions,
-  heroBySlug,
   confirming,
   onConfirm,
   onApply,

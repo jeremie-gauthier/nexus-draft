@@ -1,5 +1,5 @@
 import { type KeyboardEvent, type ReactNode } from 'react'
-import { waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { heroBySlug, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import {
   CinematicBand,
@@ -30,7 +30,6 @@ type Props = {
   /** Suggested replacements per slot (bubbles). */
   suggestions: Candidate[][]
   preview: Preview | null
-  heroBySlug: Record<string, Hero>
   onPreview: (p: Preview | null) => void
   onApply: (slot: number, slug: string) => void
   onOpen: (slot: number) => void
@@ -188,7 +187,6 @@ export default function TeamGraph({
   links,
   suggestions,
   preview,
-  heroBySlug,
   onPreview,
   onApply,
   onOpen,

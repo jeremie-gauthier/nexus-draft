@@ -42,6 +42,7 @@ describe('the draft in the address', () => {
   it('ignores what it does not know, and repeated heroes', () => {
     const { map, first, slots } = readDraft('?map=nowhere&first=me&draft=yrel&team=jaina.nobody.jaina.uther')
     expect([map, first, slots]).toEqual([null, null, ['jaina', '', '', 'uther', '']])
+    expect(readDraft('?team=constructor.toString.__proto__.jaina').slots).toEqual(['', '', '', 'jaina', ''])
   })
 
   it('makes room in a full team for a pick it does not list', () => {
