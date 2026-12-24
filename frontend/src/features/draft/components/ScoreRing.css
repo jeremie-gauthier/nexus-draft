@@ -47,22 +47,8 @@
 .score-ring .malus .who {
   filter: grayscale(1);
 }
-.score-ring .tier {
-  color: #bdb8e8;
-}
-.score-ring .tier.t-S {
-  color: var(--gold);
-}
-.score-ring .tier.t-A {
-  color: var(--nexus);
-}
-.score-ring .malus .tier {
+.score-ring .malus .tier-gem {
   color: #ff2f5e;
-}
-.score-ring text {
-  font-family: 'Marcellus', serif;
-  fill: currentColor;
-  text-anchor: middle;
 }
 .score-ring .note circle {
   fill: currentColor;
@@ -70,11 +56,6 @@
 .score-ring .note text {
   font-family: 'Barlow Semi Condensed', sans-serif;
   font-weight: 700;
+  text-anchor: middle;
   fill: var(--abyss);
-}
-
-.score-ring-overlay {
-  position: absolute;
-  overflow: visible;
-  pointer-events: none;
 }

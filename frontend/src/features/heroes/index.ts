@@ -1,6 +1,6 @@
 export { heroes, hotsData } from './api/hots'
 export { default as RoleFrame } from './components/RoleFrame'
-export { WaveclearBadge, WaveclearIcon, WaveclearMark } from './components/WaveclearMark'
+export { WaveclearIcon, WaveclearMark } from './components/WaveclearMark'
 export { MODES } from './types/model'
 export type { Hero, HotsData, Mode, Rank } from './types/model'
 export { portrait, ROLES, roleIcon, roleKey, voiceAudio } from './utils/assets'

@@ -117,19 +117,15 @@
   text-align: center;
   font-size: 13px;
 }
-.hero-picker .chip img {
-  display: block;
+.hero-picker .chip .hero-portrait-box {
   width: 58px;
   height: 58px;
   /* Room for the score, which hangs below the portrait. */
   margin: 0 auto 10px;
-  border-radius: 50%;
-  border: 2px solid #ffffff22;
-  transition: border-color 0.15s;
 }
-.hero-picker .chip:hover img,
-.hero-picker .chip:focus-visible img {
-  border-color: var(--gold);
+/* Dozens of heroes side by side: only the graph's are adorned. */
+.hero-picker .ornaments {
+  display: none;
 }
 /* A recommended hero stands out in its role's list too. */
 .hero-picker .chip.reco .n {
@@ -138,58 +134,12 @@
 .hero-picker .chip.to-ban .n {
   color: var(--danger);
 }
-/* Its ring stands for the outline. */
-.hero-picker .chip.ringed img {
-  border: 0;
-}
-.hero-picker .chip .score-ring-overlay {
-  top: 0;
-  left: calc(50% - 29px);
-  width: 58px;
-  height: 58px;
-}
-.hero-picker .chip .share {
-  transition: stroke-width 0.15s;
-}
-.hero-picker .chip:hover .share,
-.hero-picker .chip:focus-visible .share {
-  stroke-width: 9;
-}
 .hero-picker .chip .n {
   display: block;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.hero-picker .chip .tier-seal {
-  position: absolute;
-  top: 2px;
-  right: 8px;
-}
-.hero-picker .chip .g {
-  /* Same pill as on the graph's bubbles: astride the ring, 8px below it. */
-  position: absolute;
-  top: 48px;
-  left: 50%;
-  translate: -50% 0;
-  min-width: 32px;
-  padding: 0 6px;
-  border-radius: 9px;
-  text-align: center;
-  font:
-    700 13px/18px 'Barlow Semi Condensed',
-    sans-serif;
-  color: var(--abyss);
-  background: var(--ember);
-}
-.hero-picker .chip.to-ban .g {
-  background: var(--danger);
-}
-.hero-picker .chip .g.flat {
-  background: #3a3f7a;
-  color: var(--muted);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-picker {
     animation: none;
@@ -213,11 +163,6 @@
   border-color: var(--tide);
   font-weight: 700;
 }
-/* The waveclear badge faces the tier seal, top left of the portrait. */
-.hero-picker .chip .waveclear-badge {
-  top: 1px;
-  left: 6px;
-}
 /* Bans come with their reason: one hero a line. */
 .hero-picker .bans h3 {
   color: var(--danger);
@@ -240,7 +185,7 @@
 .hero-picker .bans .chip:hover {
   background: #ffffff17;
 }
-.hero-picker .bans .chip img {
+.hero-picker .bans .chip .hero-portrait-box {
   grid-row: 1 / 3;
   align-self: center;
   margin: 0;
@@ -255,14 +200,6 @@
   font-size: 15px;
   line-height: 1.2;
   color: var(--muted);
-}
-.hero-picker .bans .chip .score-ring-overlay {
-  top: calc(50% - 29px);
-  left: 11px;
-}
-.hero-picker .bans .chip .g {
-  top: calc(50% + 19px);
-  left: 40px;
 }
 @media (max-width: 640px) {
   .hero-picker {
