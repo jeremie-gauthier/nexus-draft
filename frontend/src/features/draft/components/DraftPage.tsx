@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { heroBySlug, heroes, MODES, type Mode } from '@/features/heroes'
 import { mapArt, MapPicker } from '@/features/maps'
 import { Summon, Vortex } from '@/shared/components/nexus'
@@ -12,6 +13,7 @@ import DraftDock from './DraftDock'
 import HeroPicker from './HeroPicker'
 import Initiative from './Initiative'
 import Legend from './Legend'
+import NewDraftButton from './NewDraftButton'
 import RoleSeals from './RoleSeals'
 import ScoreDetail from './ScoreDetail'
 import TeamGraph from './TeamGraph'
@@ -28,6 +30,8 @@ export default function DraftPage() {
     map,
     pickMap,
     editMap,
+    started,
+    restart,
     ranked,
     stage,
     activeMap,
@@ -57,6 +61,7 @@ export default function DraftPage() {
   const pickerOpen = stage === 'draft' && (step !== undefined || target !== null)
   /** On a phone the picker covers the page. */
   const covered = narrow && pickerOpen
+  const title = useRef<HTMLHeadingElement>(null)
   useFocusReturn(covered)
   const scorePanel = useDropPanel('score-detail')
 
@@ -64,6 +69,16 @@ export default function DraftPage() {
   const bubbles = suggestions.map((s, i) => (order.confirmed.includes(team[i]) && ranked ? [] : s))
 
   const editInitiative = () => stepTransition(() => order.setFirst(null))
+
+  const startOver = () =>
+    stepTransition(() => {
+      restart()
+      window.scrollTo(0, 0)
+      // The button leaves with the draft it cleared.
+      title.current?.focus()
+    })
+  // Turns played in ranked stay behind Quick Match: they are cleared too.
+  const newDraft = started && <NewDraftButton confirm={order.now > 0} onRestart={startOver} />
 
   const scoreDetail = current && <ScoreDetail team={current} panel={scorePanel} compact={narrow} />
   const legend = <Legend mode={mode} compact={narrow} />
@@ -83,7 +98,10 @@ export default function DraftPage() {
       {activeMap && <div className={`scene${stage === 'draft' ? ' dim' : ''}`} data-land="map" />}
       <main inert={covered}>
         <header>
-          <h1>Nexus Draft</h1>
+          <h1 ref={title} tabIndex={-1}>
+            Nexus Draft
+          </h1>
+          {!narrow && newDraft}
           <div className="modes" role="group" aria-label="Mode de jeu">
             {Object.entries(MODES).map(([m, label]) => (
               <button key={m} aria-pressed={m === mode} onClick={() => setMode(m as Mode)}>
@@ -171,7 +189,13 @@ export default function DraftPage() {
                   </div>
                 )}
               </div>
-              {narrow && <div className="foot">{legend}</div>}
+              {narrow && (
+                <div className="foot">
+                  {/* Once the draft is over the dock offers it. */}
+                  {!(ranked && order.now < 0) && newDraft}
+                  {legend}
+                </div>
+              )}
               {ranked && (
                 <DraftDock
                   steps={order.steps}
@@ -180,6 +204,7 @@ export default function DraftPage() {
                   onPlay={startDrafting}
                   onConfirm={play}
                   onUndo={undo}
+                  onRestart={startOver}
                   compact={narrow}
                 />
               )}

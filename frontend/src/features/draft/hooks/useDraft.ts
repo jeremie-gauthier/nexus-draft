@@ -105,6 +105,17 @@ export function useDraft() {
     setMap(slug)
     setEditingMap(false)
   }
+  /** Everything goes but the mode. */
+  const restart = () => {
+    const blank = readDraft('')
+    closePicker()
+    setMap(blank.map)
+    setEditingMap(false)
+    setTeam(blank.slots)
+    order.setFirst(blank.first)
+    order.setDrafted(blank.drafted)
+    order.setPicks(blank.picks)
+  }
   const editMap = () => {
     closePicker()
     setEditingMap(true)
@@ -116,6 +127,9 @@ export function useDraft() {
     map,
     pickMap,
     editMap,
+    /** Something was entered, which a new draft would clear. */
+    started: !!map || first !== null || allSlots.some(Boolean),
+    restart,
     ranked,
     stage,
     activeMap,
