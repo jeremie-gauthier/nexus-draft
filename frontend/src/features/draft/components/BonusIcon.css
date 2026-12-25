@@ -1,0 +1,10 @@
+.bonus-icon {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+}
+.bonus-icon :is(.track, .share) {
+  display: none;
+}

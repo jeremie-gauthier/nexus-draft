@@ -3,6 +3,7 @@ import { mapArt, MapPicker } from '@/features/maps'
 import { Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
 import { useDraft } from '../hooks/useDraft'
+import { useDropPanel } from '../hooks/useDropPanel'
 import { useFocusReturn } from '../hooks/useFocusReturn'
 import { isOwnPick, stepLabel, stepTone } from '../utils/draftOrder'
 import { REQUIRED_ROLE_LABELS } from '../utils/engine'
@@ -10,7 +11,9 @@ import { stepTransition } from '../utils/stepTransition'
 import DraftDock from './DraftDock'
 import HeroPicker from './HeroPicker'
 import Initiative from './Initiative'
+import Legend from './Legend'
 import RoleSeals from './RoleSeals'
+import ScoreDetail from './ScoreDetail'
 import TeamGraph from './TeamGraph'
 import TeamList from './TeamList'
 import WaveSeal from './WaveSeal'
@@ -55,11 +58,21 @@ export default function DraftPage() {
   /** On a phone the picker covers the page. */
   const covered = narrow && pickerOpen
   useFocusReturn(covered)
+  const scorePanel = useDropPanel('score-detail')
 
   // In ranked a confirmed hero is locked: only the next pick and the intents get advice.
   const bubbles = suggestions.map((s, i) => (order.confirmed.includes(team[i]) && ranked ? [] : s))
 
   const editInitiative = () => stepTransition(() => order.setFirst(null))
+
+  const scoreDetail = current && <ScoreDetail team={current} panel={scorePanel} compact={narrow} />
+  const legend = <Legend mode={mode} compact={narrow} />
+  /** An empty Quick Match page says what it is for; the ranked steps have their own titles. */
+  const intro = !ranked && !current && (
+    <p className="intro">
+      Choisissez un premier héros. Nexus Draft note votre équipe et suggère ceux qui la complètent.
+    </p>
+  )
 
   return (
     <div
@@ -114,19 +127,14 @@ export default function DraftPage() {
           {stage === 'draft' && (
             <>
               <div className="board">
-                <p className="status">
+                <div className="status">
                   <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
                   <span className="divider" aria-hidden="true" />
                   <WaveSeal count={current?.waveclear ?? 0} />
                   {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
-                  {narrow && current && (
-                    <span className="score">
-                      <span aria-hidden="true">score</span>
-                      <span className="sr-only">score d'équipe</span>
-                      <strong>{current.score}</strong>
-                    </span>
-                  )}
-                </p>
+                  {narrow ? scoreDetail : legend}
+                </div>
+                {narrow && intro}
                 {narrow ? (
                   <TeamList
                     slots={slots}
@@ -142,22 +150,28 @@ export default function DraftPage() {
                     onRemove={(slot) => put(slot, '')}
                   />
                 ) : (
-                  <TeamGraph
-                    slots={slots}
-                    intents={intents}
-                    mode={mode}
-                    map={activeMap}
-                    score={current?.score ?? null}
-                    links={current?.links ?? []}
-                    suggestions={bubbles}
-                    preview={preview}
-                    onPreview={setPreview}
-                    onApply={apply}
-                    onOpen={openSlot}
-                    onRemove={(slot) => put(slot, '')}
-                  />
+                  <div className="graph">
+                    {intro}
+                    {scoreDetail}
+                    <TeamGraph
+                      slots={slots}
+                      intents={intents}
+                      mode={mode}
+                      map={activeMap}
+                      score={current?.score ?? null}
+                      scoreProps={scorePanel.areaProps}
+                      links={current?.links ?? []}
+                      suggestions={bubbles}
+                      preview={preview}
+                      onPreview={setPreview}
+                      onApply={apply}
+                      onOpen={openSlot}
+                      onRemove={(slot) => put(slot, '')}
+                    />
+                  </div>
                 )}
               </div>
+              {narrow && <div className="foot">{legend}</div>}
               {ranked && (
                 <DraftDock
                   steps={order.steps}
