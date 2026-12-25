@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { heroBySlug, heroes, MODES, type Mode } from '@/features/heroes'
-import { mapArt, MapPicker } from '@/features/maps'
+import { mapScene, MapPicker } from '@/features/maps'
 import { Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
 import { useDraft } from '../hooks/useDraft'
@@ -90,7 +90,7 @@ export default function DraftPage() {
   return (
     <div
       className={`app${pickerOpen ? ' picker-open' : ''}${stage === 'initiative' ? ' at-initiative' : ''}`}
-      style={activeMap ? cssVars({ '--art': `url(${mapArt(activeMap)})` }) : undefined}
+      style={activeMap ? cssVars({ '--art': `url(${mapScene(activeMap)})` }) : undefined}
     >
       {/* The chosen map becomes the place: its tile grows into it (stepTransition). */}
       {activeMap && <div className={`scene${stage === 'draft' ? ' dim' : ''}`} data-land="map" />}

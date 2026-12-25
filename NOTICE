@@ -5,7 +5,7 @@ Required Notice: Copyright 2026 Jeremie GAUTHIER
 The PolyForm Noncommercial License 1.0.0 in LICENSE applies only to original code, documentation, and content created for Nexus Draft.
 
 Third-party materials are not relicensed and are excluded from that license, including:
-- Blizzard Entertainment assets, including Heroes of the Storm characters, names, role icons, hero portraits (in-game draft portraits, obtained via the HeroesToolChest/heroes-images repository), and other game assets;
+- Blizzard Entertainment assets, including Heroes of the Storm characters, names, role icons, hero portraits and map loading screens (in-game draft portraits and loading screens, obtained via the HeroesToolChest/heroes-images repository), and other game assets;
 - Map artwork, guide content, tier lists, synergy data, and map data sourced from Icy Veins;
 - Any other third-party assets or data included in this repository, including voice recordings not created by the project author.
 

@@ -9,9 +9,11 @@ import MapPicker from './MapPicker'
 const found = (query: string) => searchMaps(query).map((m) => m.slug)
 
 describe('maps', () => {
-  it('has the art of every map in public/maps', () => {
-    const art = Object.keys(import.meta.glob('../../../../public/maps/*.jpg'))
-    const missing = MAPS.filter((m) => !art.some((path) => path.endsWith(`/${m.slug}.jpg`)))
+  it('has the art and the scene of every map in public/maps', () => {
+    const art = Object.keys(import.meta.glob('../../../../public/maps/**/*.{jpg,avif}'))
+    const missing = MAPS.flatMap((m) => [`/maps/${m.slug}.jpg`, `/maps/scenes/${m.slug}.avif`]).filter(
+      (file) => !art.some((path) => path.endsWith(file)),
+    )
     expect(missing).toEqual([])
   })
 
