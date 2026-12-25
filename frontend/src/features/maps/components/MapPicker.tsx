@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { MAPS } from '../api/maps'
 import { cssVars } from '@/shared/utils/cssVars'
 import { mapArt } from '../utils/assets'
+import { searchMaps } from '../utils/mapSearch'
 import './MapPicker.css'
 
 type Props = { current?: string; onPick: (slug: string, tile: HTMLElement) => void }
@@ -9,8 +9,7 @@ type Props = { current?: string; onPick: (slug: string, tile: HTMLElement) => vo
 /** Ranked first step: the map, picked from illustrated tiles (a grid on desktop, banners on a phone). */
 export default function MapPicker({ current, onPick }: Props) {
   const [query, setQuery] = useState('')
-  const q = query.trim().toLowerCase()
-  const shown = MAPS.filter((m) => m.name.toLowerCase().includes(q))
+  const shown = searchMaps(query)
 
   return (
     <section className="map-picker" aria-labelledby="map-picker-title">

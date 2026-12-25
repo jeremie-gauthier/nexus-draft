@@ -1,4 +1,4 @@
-import { portrait, roleIcon, RoleFrame, WaveclearMark, type Hero, type Mode } from '@/features/heroes'
+import { portrait, roleIcon, RoleFrame, roleLabel, WaveclearMark, type Hero, type Mode } from '@/features/heroes'
 import { cssVars } from '@/shared/utils/cssVars'
 import { signed } from '@/shared/utils/format'
 import type { Bonus } from '../utils/bonuses'
@@ -42,7 +42,7 @@ export function HeroPortrait({ hero, mode, score, tone, at, r }: Look & { at: [n
           {hero.waveclear && <WaveclearMark at={[x - r * 0.94, y + r * 0.34]} r={r * BADGE} />}
           {role && (
             <image href={roleIcon(role)} x={x - r * 1.19} y={y - r * 1.19} width={r * 0.8} height={r * 0.8}>
-              <title>{role}</title>
+              <title>{roleLabel(role)}</title>
             </image>
           )}
           {rank && <TierGem tier={rank.tier} at={[x + r * 0.81, y - r * 0.85]} r={r * BADGE} />}

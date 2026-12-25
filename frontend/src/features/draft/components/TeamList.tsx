@@ -1,4 +1,4 @@
-import { heroBySlug, portrait, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { heroBySlug, portrait, roleLabel, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
@@ -100,7 +100,7 @@ export default function TeamList({
                   </svg>
                   {rank && (
                     <span className="sr-only">
-                      {rank.roles[0]}, tier {rank.tier}
+                      {roleLabel(rank.roles[0])}, tier {rank.tier}
                     </span>
                   )}
                 </span>

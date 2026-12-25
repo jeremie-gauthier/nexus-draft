@@ -6,6 +6,9 @@
 .role-seals .seal {
   display: grid;
   justify-items: center;
+  /* A long name takes two lines on a small phone: the gems and the first lines stay level. */
+  align-content: start;
+  text-align: center;
   gap: 8px;
   font-size: 14px;
   line-height: 1;

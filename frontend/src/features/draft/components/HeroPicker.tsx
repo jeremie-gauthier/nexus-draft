@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ROLES, roleIcon, TIERS, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { ROLES, roleIcon, roleLabel, TIERS, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { engine } from '../api/recommendations'
 import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
@@ -88,7 +88,11 @@ export default function HeroPicker({
   const groups: { title: string; icon?: string; reco?: boolean; list: Hero[] }[] = [
     { title: 'Vos intentions', list: turn?.tone === 'ours' ? shown.filter((h) => intents.includes(h.slug)) : [] },
     { title: 'Recommandés', reco: true, list: bans ? [] : shown.filter((h) => recoSlugs.has(h.slug)) },
-    ...ROLES.map((r) => ({ title: r, icon: roleIcon(r), list: shown.filter((h) => h.ranks[mode]?.roles.includes(r)) })),
+    ...ROLES.map((r) => ({
+      title: roleLabel(r),
+      icon: roleIcon(r),
+      list: shown.filter((h) => h.ranks[mode]?.roles.includes(r)),
+    })),
     { title: 'Non classés dans ce mode', list: shown.filter((h) => !h.ranks[mode]) },
   ].filter((g) => g.list.length)
 
@@ -102,7 +106,7 @@ export default function HeroPicker({
       <button
         key={h.slug}
         className={`chip${recoSlugs.has(h.slug) ? (bans ? ' reco to-ban' : ' reco') : ''}`}
-        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}${c && !bans ? matchupLabel(c) : ''}`}
+        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.map((r) => roleLabel(r)).join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}${c && !bans ? matchupLabel(c) : ''}`}
         onMouseEnter={() => c && onPreview(c)}
         onFocus={() => c && onPreview(c)}
         onClick={() => {
