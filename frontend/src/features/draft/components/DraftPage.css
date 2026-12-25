@@ -33,7 +33,10 @@
 main {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 28px 24px 48px;
+  /* What the graph leaves free in the window: the header above it, the page's margin or the dock below. */
+  --above: 79px;
+  --below: 48px;
+  padding: 28px 24px var(--below);
   transition: margin 0.25s;
 }
 .picker-open main {
@@ -142,23 +145,29 @@ h1 {
 .board {
   container-type: inline-size;
 }
+/* The whole graph fits in the window, under the seals. */
+.team-graph {
+  --seals: 72px;
+  max-height: max(380px, calc(100dvh - var(--above) - var(--seals) - var(--below)));
+}
 /* Wide enough: the seals sit in the graph's empty top left corner. */
 @container (min-width: 860px) {
   .status {
     position: absolute;
   }
+  .team-graph {
+    --seals: 0px;
+  }
 }
-/* Ranked: the whole graph fits between the ribbon and the dock. */
+/* Ranked: the ribbon adds to the header, and the dock covers the bottom. */
 main:has(.dock) {
-  padding-bottom: 130px;
-}
-main:has(.dock) .team-graph {
-  max-height: max(380px, calc(100vh - 262px));
+  --above: 129px;
+  --below: 130px;
 }
 
 @media (max-width: 900px) {
   main:has(.dock) {
-    padding-bottom: 180px;
+    --below: 180px;
   }
   .picker-open main {
     margin-right: 0;
@@ -166,7 +175,8 @@ main:has(.dock) .team-graph {
 }
 @media (max-width: 640px) {
   main {
-    padding: 12px 16px 40px;
+    --below: 40px;
+    padding: 12px 16px var(--below);
   }
   /* The title and the modes share one line, to leave the height to the draft. */
   header {
@@ -223,7 +233,7 @@ main:has(.dock) .team-graph {
     font-size: clamp(14px, 4vw, 16px);
   }
   main:has(.dock) {
-    padding-bottom: 88px;
+    --below: 88px;
   }
 }
 /* A phone on its side: every line of height counts. */
@@ -235,7 +245,7 @@ main:has(.dock) .team-graph {
     font-size: 28px;
   }
   main:has(.dock) {
-    padding-bottom: 76px;
+    --below: 76px;
   }
 }
 
