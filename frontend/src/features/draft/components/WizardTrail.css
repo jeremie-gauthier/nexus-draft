@@ -53,9 +53,7 @@
   font-size: 14px;
 }
 .wizard-trail strong {
-  font:
-    400 19px/1.2 'Marcellus',
-    serif;
+  font: 400 19px/1.2 var(--font-title);
 }
 
 /* To come. */
@@ -71,7 +69,7 @@
   rotate: 45deg;
   border: 2px solid #8a86bd;
   border-radius: 5px;
-  background: #0d0f2ecc;
+  background: rgb(from var(--abyss) r g b / 0.8);
 }
 .wizard-trail .seal svg {
   width: 16px;
@@ -93,15 +91,16 @@
   box-shadow: 0 0 14px var(--nexus);
 }
 
-/* Done: a picture of the answer, stamped with a gold tick. */
+/* Done: a picture of the answer, stamped with a gold tick.
+   `in srgb`: rgb(from …) alone would turn the blend of two colours to Oklab, which looks different. */
 .wizard-trail .at-map.done {
   background:
-    linear-gradient(90deg, #0d0f2ee0 20%, #0d0f2e40),
+    linear-gradient(90deg, rgb(from var(--abyss) r g b / 0.88) 20%, rgb(from var(--abyss) r g b / 0.25)),
     var(--art) center / cover;
 }
 .wizard-trail .at-initiative.done {
   background:
-    linear-gradient(90deg, #0d0f2ee0 20%, #a07a2e99),
+    linear-gradient(in srgb 90deg, rgb(from var(--abyss) r g b / 0.88) 20%, #a07a2e99),
     var(--art) left / cover;
 }
 .wizard-trail .at-initiative.done strong {
@@ -109,7 +108,7 @@
 }
 .wizard-trail .at-initiative.done.them {
   background:
-    linear-gradient(90deg, #0d0f2ee0 20%, #a3244aaa),
+    linear-gradient(in srgb 90deg, rgb(from var(--abyss) r g b / 0.88) 20%, #a3244aaa),
     var(--art) right / cover;
 }
 .wizard-trail .at-initiative.done.them strong {

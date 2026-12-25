@@ -54,7 +54,7 @@
   fill: currentColor;
 }
 .score-ring .note text {
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   text-anchor: middle;
   fill: var(--abyss);

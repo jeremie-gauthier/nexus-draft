@@ -1,7 +1,7 @@
 /* The role-frame class supplies currentColor; the band reuses the graph's role palette. */
 .cinematic-band {
   position: fixed;
-  z-index: 6;
+  z-index: var(--z-band);
   left: 50%;
   bottom: 16px;
   width: min(1000px, calc(100vw - 32px));
@@ -52,9 +52,7 @@
 }
 .cinematic-band .who {
   color: currentColor;
-  font:
-    400 17px 'Marcellus',
-    serif;
+  font: 400 17px var(--font-title);
   font-variant: small-caps;
   letter-spacing: 0.04em;
 }
@@ -63,9 +61,7 @@
   max-width: 72ch;
   margin: 4px 0 0;
   color: var(--text);
-  font:
-    500 18px/1.45 'Barlow Semi Condensed',
-    sans-serif;
+  font: 500 18px/1.45 var(--font-body);
 }
 .cinematic-band.playing .said {
   max-height: 104px;
@@ -99,16 +95,14 @@
   position: relative;
   margin: 0;
   padding: 12px 16px;
-  border: 1.5px solid #d9ccff66;
+  border: 1.5px solid rgb(from var(--lilac) r g b / 0.4);
   border-radius: 14px;
-  background: #181c55f2;
+  background: rgb(from var(--panel) r g b / 0.95);
   box-shadow:
-    0 0 18px #7b5cff55,
+    0 0 18px rgb(from var(--arcane) r g b / 0.33),
     0 8px 24px #0006;
   color: var(--text);
-  font:
-    italic 500 16px/1.45 'Barlow Semi Condensed',
-    sans-serif;
+  font: italic 500 16px/1.45 var(--font-body);
   animation: speak 0.2s ease-out;
 }
 /* Tail pointing at the speaker, at --tail from the bubble's left edge; below the hero, it points up. */
@@ -143,9 +137,9 @@
 }
 @keyframes voiced {
   50% {
-    border-color: #d9ccffcc;
+    border-color: rgb(from var(--lilac) r g b / 0.8);
     box-shadow:
-      0 0 28px #7b5cffaa,
+      0 0 28px rgb(from var(--arcane) r g b / 0.67),
       0 8px 24px #0006;
   }
 }

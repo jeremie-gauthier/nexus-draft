@@ -23,7 +23,7 @@
   animation: mote 0.25s ease-in var(--d) backwards;
 }
 .summon .lilac {
-  fill: #d9ccff;
+  fill: var(--lilac);
 }
 /* The new portrait stays hidden while the nebula opens, then shines out of it. */
 .arrive {

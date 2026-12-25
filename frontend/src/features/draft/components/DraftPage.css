@@ -6,14 +6,24 @@
 .scene {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-scenery);
   background:
-    linear-gradient(180deg, #0d0f2ecc 0%, #0d0f2e80 35%, #0d0f2ee6 100%),
+    linear-gradient(
+      180deg,
+      rgb(from var(--abyss) r g b / 0.8) 0%,
+      rgb(from var(--abyss) r g b / 0.5) 35%,
+      rgb(from var(--abyss) r g b / 0.9) 100%
+    ),
     var(--art) center / cover;
 }
 .scene.dim {
   background:
-    linear-gradient(180deg, #0d0f2ee0 0%, #0d0f2ec4 40%, #0d0f2ef2 100%),
+    linear-gradient(
+      180deg,
+      rgb(from var(--abyss) r g b / 0.88) 0%,
+      rgb(from var(--abyss) r g b / 0.77) 40%,
+      rgb(from var(--abyss) r g b / 0.95) 100%
+    ),
     var(--art) center / cover;
 }
 .at-initiative main {
@@ -39,15 +49,13 @@ header {
 }
 /* Hammered gold, like the titles of the game's menus. */
 h1 {
-  font:
-    400 46px/1.1 'Marcellus',
-    serif;
+  font: 400 46px/1.1 var(--font-title);
   letter-spacing: 0.08em;
   margin: 0;
   background: linear-gradient(180deg, #fff6d2 0%, var(--gold) 45%, #a07a2e 55%, #f3d98a 100%);
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 0 #2a1d05) drop-shadow(0 0 12px #e8c46a44);
+  filter: drop-shadow(0 2px 0 #2a1d05) drop-shadow(0 0 12px rgb(from var(--gold) r g b / 0.27));
 }
 
 .modes {
@@ -55,7 +63,7 @@ h1 {
   gap: 4px;
   padding: 4px;
   background: #070920cc;
-  border: 1px solid #36d6ff33;
+  border: 1px solid rgb(from var(--nexus) r g b / 0.2);
   border-radius: 999px;
 }
 .modes button {
@@ -84,8 +92,8 @@ h1 {
     0 0 10px var(--abyss);
   background: radial-gradient(ellipse at center, #1e2470, #0b0d29);
   box-shadow:
-    inset 0 0 0 1.5px #36d6ffaa,
-    0 0 12px #36d6ff55;
+    inset 0 0 0 1.5px rgb(from var(--nexus) r g b / 0.67),
+    0 0 12px rgb(from var(--nexus) r g b / 0.33);
 }
 .modes .vx {
   position: absolute;
@@ -178,17 +186,16 @@ main:has(.dock) .team-graph {
   .status {
     position: sticky;
     top: 0;
-    /* Above the heroes' buttons that scroll under it. */
-    z-index: 6;
+    z-index: var(--z-status);
     flex-wrap: nowrap;
     justify-content: space-between;
     gap: clamp(8px, 3vw, 20px);
     align-items: center;
     margin: 14px -16px 0;
     padding: 10px 16px;
-    background: #0d0f2ecc;
+    background: rgb(from var(--abyss) r g b / 0.8);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid #36d6ff33;
+    border-bottom: 1px solid rgb(from var(--nexus) r g b / 0.2);
     box-shadow: 0 8px 20px #0006;
   }
   .status:empty {
@@ -199,15 +206,11 @@ main:has(.dock) .team-graph {
     justify-items: center;
     gap: 2px;
     min-width: 34px;
-    font:
-      600 12px/1 'Barlow Semi Condensed',
-      sans-serif;
+    font: 600 12px/1 var(--font-body);
   }
   /* Hammered gold, like the title. */
   .status .score strong {
-    font:
-      400 clamp(28px, 9.5vw, 38px) / 1 'Marcellus',
-      serif;
+    font: 400 clamp(28px, 9.5vw, 38px) / 1 var(--font-title);
     background: linear-gradient(180deg, #fff6d2 0%, var(--gold) 45%, #a07a2e 55%, #f3d98a 100%);
     background-clip: text;
     color: transparent;

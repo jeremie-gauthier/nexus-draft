@@ -1,7 +1,6 @@
 .hero-picker {
   position: fixed;
-  /* Above the sticky status bar. */
-  z-index: 10;
+  z-index: var(--z-picker);
   top: 0;
   right: 0;
   bottom: 0;
@@ -31,9 +30,7 @@
   gap: 12px;
 }
 .hero-picker h2 {
-  font:
-    400 24px 'Marcellus',
-    serif;
+  font: 400 24px var(--font-title);
   margin: 0;
 }
 .hero-picker h2.ours {
@@ -83,9 +80,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font:
-    600 17px 'Barlow Semi Condensed',
-    sans-serif;
+  font: 600 17px var(--font-body);
   margin: 18px 0 10px;
 }
 .hero-picker h3 img {

@@ -17,7 +17,7 @@
   filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 60%, transparent));
 }
 .tier-gem text {
-  font-family: 'Marcellus', serif;
+  font-family: var(--font-title);
   fill: currentColor;
   text-anchor: middle;
 }
