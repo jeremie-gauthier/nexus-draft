@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ROLES, roleIcon, TIERS, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { engine } from '../api/recommendations'
@@ -34,9 +34,6 @@ type Props = {
   onClose: () => void
 }
 
-/** Enough groups to fill the picker's first screen. */
-const FIRST_GROUPS = 3
-
 export default function HeroPicker({
   turn,
   team,
@@ -62,18 +59,19 @@ export default function HeroPicker({
   const threats = bans && Object.fromEntries(bans.all.map((b) => [b.slug, b]))
   const panel = useRef<HTMLElement>(null)
   const search = useRef<HTMLInputElement>(null)
+  const list = useRef<HTMLDivElement>(null)
   /** Ready to type; on a touch screen the keyboard would hide half the heroes, so it waits for a tap. */
   const focusSearch = () => (matchMedia('(hover: hover)').matches ? search : panel).current?.focus()
 
-  useEffect(focusSearch, [])
-
   /**
-   * The click that opens the picker paints its first groups only; the others follow, without holding the next input.
-   * Without a browser there is no click to keep fast: a static render gets every group at once.
-   * shortcut: no test covers the two steps (Vitest has no DOM), cover them once it has one.
+   * Closed, the picker stays mounted (DraftPage): each opening starts at the top with the search ready, each closing clears it.
+   * shortcut: no test covers a closing and a reopening (Vitest has no DOM), cover them once it has one.
    */
-  const [whole, setWhole] = useState(typeof document === 'undefined')
-  useEffect(() => startTransition(() => setWhole(true)), [])
+  useEffect(focusSearch, [])
+  useEffect(() => {
+    list.current?.scrollTo(0, 0)
+    return () => setQuery('')
+  }, [])
 
   useEffect(() => {
     // Capture Escape before the speech hook: the picker closes first, the band on the next press.
@@ -157,7 +155,7 @@ export default function HeroPicker({
           />
         </div>
       </div>
-      <div className="body" onMouseLeave={() => onPreview(null)}>
+      <div ref={list} className="body" onMouseLeave={() => onPreview(null)}>
         {groups.length === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}
         {topBans.length > 0 && (
           <section className="reco bans">
@@ -165,7 +163,7 @@ export default function HeroPicker({
             <div className="chips">{topBans.map(({ ban, hero }) => chip(hero, banReasons(ban)))}</div>
           </section>
         )}
-        {groups.slice(0, whole ? undefined : FIRST_GROUPS).map((g) => (
+        {groups.map((g) => (
           <section key={g.title} className={g.reco ? 'reco' : undefined}>
             <h3>
               {g.icon && <img src={g.icon} alt="" />}

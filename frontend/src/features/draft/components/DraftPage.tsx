@@ -1,3 +1,4 @@
+import { Activity } from 'react'
 import { heroBySlug, heroes, MODES, type Mode } from '@/features/heroes'
 import { mapArt, MapPicker } from '@/features/maps'
 import { Summon, Vortex } from '@/shared/components/nexus'
@@ -169,7 +170,11 @@ export default function DraftPage() {
         </div>
       </main>
 
-      {pickerOpen && (
+      {/*
+        Kept rendered while closed: React prepares it in the background, and opening it only has to show it.
+        shortcut: a click that beats that preparation renders the whole list at once, split it if such clicks prove slow.
+      */}
+      <Activity mode={pickerOpen ? 'visible' : 'hidden'}>
         <HeroPicker
           turn={
             step && {
@@ -190,7 +195,7 @@ export default function DraftPage() {
           onPick={(slug) => (step ? play(slug) : target !== null && put(target, slug))}
           onClose={closePicker}
         />
-      )}
+      </Activity>
     </div>
   )
 }
