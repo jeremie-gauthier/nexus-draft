@@ -30,6 +30,8 @@ type Props = {
   recommended: Candidate[]
   /** On your own ban: the scores shown are then the heroes' threat, not their gain for your team. */
   bans: BanAdvice | null
+  /** Narrow view: the picker covers the page and behaves as a modal dialog. */
+  modal: boolean
   onPreview: (c: Candidate | null) => void
   onPick: (slug: string) => void
   onClose: () => void
@@ -46,6 +48,7 @@ export default function HeroPicker({
   heroes,
   recommended,
   bans,
+  modal,
   onPreview,
   onPick,
   onClose,
@@ -58,13 +61,16 @@ export default function HeroPicker({
     replacing || picked.length < TEAM_SIZE ? engine.options(picked, replacing?.slug ?? null, mode, map, enemy) : []
   const bySlug = Object.fromEntries(options.map((c) => [c.slug, c]))
   const threats = bans && Object.fromEntries(bans.all.map((b) => [b.slug, b]))
-  const panel = useRef<HTMLElement>(null)
+  // A dialog role is not allowed on an <aside>.
+  const Panel = modal ? 'div' : 'aside'
+  const panel = useRef<HTMLDivElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const body = useRef<HTMLDivElement>(null)
   /** Ready to type; on a touch screen the keyboard would hide half the heroes, so it waits for a tap. */
   const focusSearch = () => (matchMedia('(hover: hover)').matches ? search : panel).current?.focus()
 
-  useEffect(focusSearch, [])
+  // Crossing the narrow width swaps the panel's tag, which drops the focus.
+  useEffect(focusSearch, [modal])
 
   useEffect(() => {
     // Capture Escape before the speech hook: the picker closes first, the band on the next press.
@@ -132,7 +138,14 @@ export default function HeroPicker({
   }
 
   return (
-    <aside ref={panel} tabIndex={-1} className="hero-picker" aria-labelledby="picker-title">
+    <Panel
+      ref={panel}
+      tabIndex={-1}
+      className="hero-picker"
+      role={modal ? 'dialog' : undefined}
+      aria-modal={modal || undefined}
+      aria-labelledby="picker-title"
+    >
       <div className="head">
         <div className="row">
           <h2 id="picker-title" className={turn?.tone}>
@@ -188,6 +201,6 @@ export default function HeroPicker({
           </section>
         ))}
       </div>
-    </aside>
+    </Panel>
   )
 }
