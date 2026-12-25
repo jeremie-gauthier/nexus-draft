@@ -242,31 +242,9 @@ export default function TeamGraph({
             // The slot position is its identity: index keys are correct here.
             // oxlint-disable-next-line react/no-array-index-key
             <g key={i} className="slot">
-              {suggestions[i].map((c, k) => {
-                const bp = bubblePos(i, k)
-                return (
-                  <g key={c.slug}>
-                    <Segment from={at} r1={R} to={bp} r2={BR} className="tether" />
-                    <Pressable
-                      label={suggestionLabel(c, hero, map)}
-                      className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
-                      onPress={() => {
-                        dismiss()
-                        onApply(i, c.slug)
-                      }}
-                      onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
-                    >
-                      <HeroPortrait
-                        hero={heroBySlug[c.slug]}
-                        mode={mode}
-                        score={{ points: c.gain, bonuses: pickBonuses(c) }}
-                        at={bp}
-                        r={BR}
-                      />
-                    </Pressable>
-                  </g>
-                )
-              })}
+              {suggestions[i].map((c, k) => (
+                <Segment key={c.slug} from={at} r1={R} to={bubblePos(i, k)} r2={BR} className="tether" />
+              ))}
 
               <Pressable
                 label={
@@ -340,6 +318,28 @@ export default function TeamGraph({
                   <path d={`M${at[0] + 43} ${at[1] + 16}l8 8m0 -8l-8 8`} />
                 </Pressable>
               )}
+
+              {/* After the hero and its actions, for the Tab order. */}
+              {suggestions[i].map((c, k) => (
+                <Pressable
+                  key={c.slug}
+                  label={suggestionLabel(c, hero, map)}
+                  className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
+                  onPress={() => {
+                    dismiss()
+                    onApply(i, c.slug)
+                  }}
+                  onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
+                >
+                  <HeroPortrait
+                    hero={heroBySlug[c.slug]}
+                    mode={mode}
+                    score={{ points: c.gain, bonuses: pickBonuses(c) }}
+                    at={bubblePos(i, k)}
+                    r={BR}
+                  />
+                </Pressable>
+              ))}
             </g>
           )
         })}
