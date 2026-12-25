@@ -170,6 +170,7 @@ export default function TeamList({
                           mode={mode}
                           score={{ points: c.gain, bonuses: pickBonuses(c) }}
                         />
+                        <span className="bubble-name">{c.name}</span>
                       </button>
                     )
                   })}
