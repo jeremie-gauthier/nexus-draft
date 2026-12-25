@@ -127,6 +127,9 @@ h1 {
 }
 
 .status {
+  /* Over the graph and, on a phone, the heroes' buttons that scroll under it: the legend drops from it. */
+  position: relative;
+  z-index: var(--z-status);
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
@@ -139,6 +142,33 @@ h1 {
   align-self: stretch;
   width: 1px;
   background: #ffffff1a;
+}
+
+/* The score's button and detail, and the greeting, are laid over the graph. */
+.graph {
+  position: relative;
+}
+.intro {
+  margin: 0;
+  color: var(--text);
+  text-align: center;
+  text-wrap: balance;
+}
+.graph .intro {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  width: 190px;
+  translate: -50% -50%;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.foot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 /* The seals and the team. */
@@ -196,7 +226,6 @@ main:has(.dock) {
   .status {
     position: sticky;
     top: 0;
-    z-index: var(--z-status);
     flex-wrap: nowrap;
     justify-content: space-between;
     gap: clamp(8px, 3vw, 20px);
@@ -216,7 +245,39 @@ main:has(.dock) {
     justify-items: center;
     gap: 2px;
     min-width: 34px;
+    position: relative;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
     font: 600 12px/1 var(--font-body);
+  }
+  /* A comfortable touch target. */
+  .status .score::before {
+    content: '';
+    position: absolute;
+    inset: -8px -10px;
+  }
+  /* Says that it opens; in the bar's margin, which has no width to spare. */
+  .status .score .word {
+    position: relative;
+  }
+  .status .score .word::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: -9px;
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+  }
+  .status .score[aria-expanded='true'] {
+    color: var(--nexus);
+  }
+  .board > .intro {
+    margin: 18px 0 4px;
   }
   /* Hammered gold, like the title. */
   .status .score strong {
@@ -234,6 +295,15 @@ main:has(.dock) {
   }
   main:has(.dock) {
     --below: 88px;
+  }
+}
+/* The graph's ring gets too small to hold a sentence. */
+@media (max-height: 640px) and (min-width: 641px) {
+  .graph .intro {
+    top: 0;
+    left: auto;
+    right: 0;
+    translate: none;
   }
 }
 /* A phone on its side: every line of height counts. */

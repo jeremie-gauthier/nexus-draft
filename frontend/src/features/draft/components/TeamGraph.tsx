@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode } from 'react'
+import { type KeyboardEvent, type ReactNode, type SVGProps } from 'react'
 import { heroBySlug, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, isSpeaking, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
@@ -18,6 +18,8 @@ type Props = {
   /** Chosen map (ranked only): labels say which heroes are strong or weak on it. */
   map: string | null
   score: number | null
+  /** The number opens the score's detail, for a mouse: its button (ScoreDetail) is beside it. */
+  scoreProps?: SVGProps<SVGGElement>
   links: Link[]
   /** Suggested replacements per slot (bubbles). */
   suggestions: Candidate[][]
@@ -198,6 +200,7 @@ export default function TeamGraph({
   mode,
   map,
   score,
+  scoreProps,
   links,
   suggestions,
   preview,
@@ -221,7 +224,8 @@ export default function TeamGraph({
         <NexusDefs />
 
         {score !== null && (
-          <g aria-hidden="true">
+          // First, so under the heroes, bubbles and bonds: it only takes the pointer where it is free.
+          <g aria-hidden="true" {...scoreProps}>
             <text className="score" x={CX} y={CY + 78}>
               {score}
             </text>
