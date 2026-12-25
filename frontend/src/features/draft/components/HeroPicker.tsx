@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { startTransition, useEffect, useRef, useState } from 'react'
 import { ROLES, roleIcon, TIERS, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { engine } from '../api/recommendations'
@@ -34,6 +34,9 @@ type Props = {
   onClose: () => void
 }
 
+/** Enough groups to fill the picker's first screen. */
+const FIRST_GROUPS = 3
+
 export default function HeroPicker({
   turn,
   team,
@@ -63,6 +66,14 @@ export default function HeroPicker({
   const focusSearch = () => (matchMedia('(hover: hover)').matches ? search : panel).current?.focus()
 
   useEffect(focusSearch, [])
+
+  /**
+   * The click that opens the picker paints its first groups only; the others follow, without holding the next input.
+   * Without a browser there is no click to keep fast: a static render gets every group at once.
+   * shortcut: no test covers the two steps (Vitest has no DOM), cover them once it has one.
+   */
+  const [whole, setWhole] = useState(typeof document === 'undefined')
+  useEffect(() => startTransition(() => setWhole(true)), [])
 
   useEffect(() => {
     // Capture Escape before the speech hook: the picker closes first, the band on the next press.
@@ -154,7 +165,7 @@ export default function HeroPicker({
             <div className="chips">{topBans.map(({ ban, hero }) => chip(hero, banReasons(ban)))}</div>
           </section>
         )}
-        {groups.map((g) => (
+        {groups.slice(0, whole ? undefined : FIRST_GROUPS).map((g) => (
           <section key={g.title} className={g.reco ? 'reco' : undefined}>
             <h3>
               {g.icon && <img src={g.icon} alt="" />}
