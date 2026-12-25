@@ -1,0 +1,2532 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nexus Draft, audit avant et après</title>
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Marcellus&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Layout: a status table first, then one section per audit point, the live site left and the local build right. */
+        --paper: #f3f2f8;
+        --card: #ffffff;
+        --ink: #1a1930;
+        --muted: #5b5876;
+        --line: #d9d6e8;
+        --accent: #4336b8;
+        --before: #6a6785;
+        --ok: #17734a;
+        --ok-bg: #dff3e8;
+        --wait: #8a5300;
+        --wait-bg: #fbecd0;
+        --idle-bg: #e7e5f2;
+        --font-title: 'Marcellus', Georgia, serif;
+        --font-body: 'Barlow', system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          color-scheme: dark;
+          --paper: #11122b;
+          --card: #1a1b3c;
+          --ink: #eceaf8;
+          --muted: #a9a6c6;
+          --line: #33345e;
+          --accent: #a99cff;
+          --before: #9a97b8;
+          --ok: #6fdba6;
+          --ok-bg: #153a2c;
+          --wait: #f2c46d;
+          --wait-bg: #40300f;
+          --idle-bg: #272850;
+        }
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --paper: #11122b;
+        --card: #1a1b3c;
+        --ink: #eceaf8;
+        --muted: #a9a6c6;
+        --line: #33345e;
+        --accent: #a99cff;
+        --before: #9a97b8;
+        --ok: #6fdba6;
+        --ok-bg: #153a2c;
+        --wait: #f2c46d;
+        --wait-bg: #40300f;
+        --idle-bg: #272850;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 16px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 17px/1.5 var(--font-body);
+      }
+      main {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 40px 24px 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-title);
+        font-weight: 400;
+        text-wrap: balance;
+        margin: 0;
+      }
+      h1 {
+        font-size: 40px;
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: 28px;
+      }
+      h3 {
+        font-size: 22px;
+        line-height: 1.25;
+      }
+      h4 {
+        margin: 0 0 6px;
+        font: 600 13px/1.3 var(--font-body);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      p {
+        margin: 0;
+        max-width: 68ch;
+      }
+      ul,
+      ol {
+        margin: 0;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-width: 72ch;
+      }
+      code {
+        font:
+          500 0.88em ui-monospace,
+          'SF Mono',
+          Menlo,
+          monospace;
+        background: var(--idle-bg);
+        padding: 1px 5px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: var(--accent);
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .intro {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .intro .lead {
+        font-size: 19px;
+        color: var(--muted);
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .decisions ol {
+        gap: 10px;
+      }
+      .decisions li::marker {
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .tablewrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 560px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: baseline;
+      }
+      th {
+        font: 600 13px/1.3 var(--font-body);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      td:first-child {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      td a {
+        text-decoration: none;
+        color: inherit;
+      }
+      td a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+      .status {
+        display: inline-block;
+        font: 600 14px/1.2 var(--font-body);
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+      .status.choix,
+      .status.partiel {
+        background: var(--wait-bg);
+        color: var(--wait);
+      }
+      .status.deja,
+      .status.invisible,
+      .status.annule {
+        background: var(--idle-bg);
+        color: var(--muted);
+      }
+      .group {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .group > .lead {
+        color: var(--muted);
+      }
+      .item {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .item > header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px 14px;
+      }
+      .item > header h3 {
+        flex: 1 1 320px;
+      }
+      .tag {
+        font: 600 15px/1 var(--font-body);
+        color: var(--accent);
+        border: 1.5px solid currentColor;
+        border-radius: 6px;
+        padding: 4px 7px;
+        font-variant-numeric: tabular-nums;
+      }
+      .text {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+        gap: 20px 40px;
+      }
+      .limits {
+        color: var(--muted);
+      }
+      .pair {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+      }
+      .sides {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+      .pair.phone .sides,
+      .pair.zoom .sides {
+        grid-template-columns: repeat(2, minmax(0, 300px));
+      }
+      .pair.tablet .sides {
+        grid-template-columns: repeat(2, minmax(0, 460px));
+      }
+      .pair.solo .shot {
+        max-width: 760px;
+      }
+      .shot {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+      .shot figcaption {
+        display: flex;
+      }
+      .side {
+        font: 600 13px/1 var(--font-body);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 5px 9px;
+        border-radius: 6px;
+        background: var(--idle-bg);
+        color: var(--before);
+      }
+      .after .side {
+        background: var(--accent);
+        color: var(--card);
+      }
+      .shot img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #0d0f2e;
+      }
+      .zoom {
+        all: unset;
+        display: block;
+        cursor: zoom-in;
+        border-radius: 8px;
+      }
+      .zoom:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .lists ol {
+        font-size: 16px;
+        background: var(--idle-bg);
+        border-radius: 8px;
+        padding: 14px 14px 14px 36px;
+      }
+      @media (max-width: 720px) {
+        main {
+          padding: 24px 16px 72px;
+          gap: 28px;
+        }
+        h1 {
+          font-size: 30px;
+        }
+        .item,
+        .panel {
+          padding: 16px;
+        }
+        .pair:not(.phone, .zoom) .sides {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      dialog {
+        border: 0;
+        padding: 0;
+        background: #0b0c22;
+        color: #eceaf8;
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+      }
+      dialog::backdrop {
+        background: #0b0c22;
+      }
+      .viewer {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .viewer .bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 10px 16px;
+        border-bottom: 1px solid #33345e;
+      }
+      .viewer .what {
+        flex: 1 1 200px;
+        font-size: 16px;
+      }
+      .viewer button {
+        font: 600 15px/1 var(--font-body);
+        color: #eceaf8;
+        background: #272850;
+        border: 1.5px solid transparent;
+        border-radius: 8px;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      .viewer button[aria-pressed='true'] {
+        background: #a99cff;
+        color: #11122b;
+      }
+      .viewer button:focus-visible {
+        outline: 3px solid #a99cff;
+        outline-offset: 2px;
+      }
+      .viewer .hint {
+        color: #a9a6c6;
+        font-size: 14px;
+      }
+      .viewer .stage {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+        place-items: center;
+        padding: 16px;
+      }
+      .viewer .stage img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="intro">
+        <h1>Nexus Draft, audit avant et après</h1>
+        <p class="lead">
+          Les vingt points des audits UI et UX. À gauche le site en ligne, à droite la version locale, mêmes adresses et
+          mêmes gestes.
+        </p>
+        <p>
+          Tout le travail est dans un dossier séparé, sur la branche <code>audit/ui-ux</code> partie de
+          <code>master</code> : 48 fichiers modifiés, 18 ajoutés et les 91 portraits remplacés, hors cette page.
+          <strong>Rien n’est commité ni poussé.</strong>
+        </p>
+      </div>
+
+      <div class="panel decisions">
+        <h2>Vos décisions</h2>
+        <ol>
+          <li><strong>Commit et push ?</strong> Tout attend votre réponse.</li>
+          <li>
+            <strong>Vocabulaire (<a href="#u6">U6</a>).</strong> « Tank » est gardé alors que le client dit « Guerrier
+            défensif ». Bruiser devient « Guerrier offensif », « Picks » devient « Choix ».
+          </li>
+          <li>
+            <strong>Alerte Lighthouse (<a href="#d7">D7</a>).</strong> Elle reste sur 9 boutons, comme en ligne.
+            Recommandation : la laisser, la gêne réelle est nulle.
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h2>Les vingt points</h2>
+        <p>15 corrigés, 2 corrigés sans effet visible, 1 partiel, 1 déjà en ligne, 1 annulé à votre demande.</p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Point</th>
+                <th>Sujet</th>
+                <th>État</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>D1</td>
+                <td><a href="#d1">Du texte de 7,5 à 10 px dans les suggestions</a></td>
+                <td><span class="status annule">Annulé à votre demande</span></td>
+              </tr>
+              <tr>
+                <td>D2</td>
+                <td><a href="#d2">La vue ne tient pas dans un écran de portable</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>D3</td>
+                <td><a href="#d3">Les suggestions n’ont pas de nom sur téléphone</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>D4</td>
+                <td><a href="#d4">Portraits en basse définition</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>D5</td>
+                <td><a href="#d5">85 couleurs écrites en dur pour 10 couleurs nommées</a></td>
+                <td><span class="status invisible">Corrigé, sans effet visible</span></td>
+              </tr>
+              <tr>
+                <td>D6</td>
+                <td><a href="#d6">L’ordre d’empilement n’est écrit nulle part</a></td>
+                <td><span class="status invisible">Corrigé, sans effet visible</span></td>
+              </tr>
+              <tr>
+                <td>D7</td>
+                <td><a href="#d7">Les boutons du graphe portent un nom qui ne contient pas leur texte</a></td>
+                <td><span class="status partiel">Partiel</span></td>
+              </tr>
+              <tr>
+                <td>D8</td>
+                <td><a href="#d8">La taille du texte ignore le réglage du navigateur</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>D9</td>
+                <td><a href="#d9">La barre du navigateur mobile reste claire</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U1</td>
+                <td><a href="#u1">On ne peut pas recommencer un draft</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U2</td>
+                <td><a href="#u2">Le sceau Tank reste éteint avec un tank dans l’équipe</a></td>
+                <td><span class="status deja">Déjà en ligne</span></td>
+              </tr>
+              <tr>
+                <td>U3</td>
+                <td><a href="#u3">Sur tablette, retirer un héros ou écouter sa voix tient du hasard</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U4</td>
+                <td><a href="#u4">Entrée ne valide pas la recherche</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U5</td>
+                <td><a href="#u5">Le score n’est jamais expliqué</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U6</td>
+                <td><a href="#u6">Français et anglais mélangés</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U7</td>
+                <td><a href="#u7">Sur téléphone, la page reste active derrière le picker plein écran</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U8</td>
+                <td><a href="#u8">Chercher un héros déjà pris répond « Aucun héros ne correspond »</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U9</td>
+                <td><a href="#u9">Un lien partagé n’a ni aperçu ni titre</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U10</td>
+                <td><a href="#u10">Sur téléphone, l’annulation est presque invisible</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+              <tr>
+                <td>U11</td>
+                <td><a href="#u11">La tabulation passe par les suggestions avant le héros</a></td>
+                <td><span class="status fait">Corrigé</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Design</h2>
+        <p class="lead">
+          Les neuf points de l’audit UI. Cliquez une capture pour l’agrandir et basculer entre les deux versions.
+        </p>
+        <section id="d1" class="item">
+          <header>
+            <span class="tag">D1</span>
+            <h3>Du texte de 7,5 à 10 px dans les suggestions</h3>
+            <span class="status annule">Annulé à votre demande</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Une version à deux grosses pastilles par suggestion a été essayée, puis retirée à votre demande.
+                </li>
+                <li>
+                  Les suggestions gardent leur dessin d’origine : toutes les pastilles, les compteurs et le gain, à la
+                  même taille qu’en ligne.
+                </li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>Le constat de l’audit reste donc entier : ces textes font 7,5 à 10 px.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair zoom">
+            <h4>Suggestions en partie rapide, agrandies 3 fois</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-bubbles-zoom"
+                  data-side="before"
+                  aria-label="Agrandir : Suggestions en partie rapide, agrandies 3 fois, en ligne"
+                >
+                  <img
+                    src="avant/desk-bubbles-zoom.webp"
+                    width="561"
+                    height="606"
+                    loading="lazy"
+                    alt="Suggestions en partie rapide, agrandies 3 fois (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-bubbles-zoom"
+                  data-side="after"
+                  aria-label="Agrandir : Suggestions en partie rapide, agrandies 3 fois, local"
+                >
+                  <img
+                    src="apres/desk-bubbles-zoom.webp"
+                    width="507"
+                    height="552"
+                    loading="lazy"
+                    alt="Suggestions en partie rapide, agrandies 3 fois (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair zoom">
+            <h4>Suggestions en classé, agrandies 3 fois</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-ranked-bubbles-zoom"
+                  data-side="before"
+                  aria-label="Agrandir : Suggestions en classé, agrandies 3 fois, en ligne"
+                >
+                  <img
+                    src="avant/desk-ranked-bubbles-zoom.webp"
+                    width="438"
+                    height="459"
+                    loading="lazy"
+                    alt="Suggestions en classé, agrandies 3 fois (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-ranked-bubbles-zoom"
+                  data-side="after"
+                  aria-label="Agrandir : Suggestions en classé, agrandies 3 fois, local"
+                >
+                  <img
+                    src="apres/desk-ranked-bubbles-zoom.webp"
+                    width="441"
+                    height="459"
+                    loading="lazy"
+                    alt="Suggestions en classé, agrandies 3 fois (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="d2" class="item">
+          <header>
+            <span class="tag">D2</span>
+            <h3>La vue ne tient pas dans un écran de portable</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  À 1280 × 800, la page en partie rapide mesure <strong>895 px en ligne, 800 px en local</strong> : plus
+                  de défilement.
+                </li>
+                <li>En classé avec le picker ouvert : <strong>869 px en ligne, 800 px en local</strong>.</li>
+                <li>
+                  La bulle la plus basse s’arrête à 644 px, la barre du draft commence à 698 px (en ligne : 709 px pour
+                  698 px, donc recouverte).
+                </li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  Le graphe rétrécit pour tenir : en classé avec le picker ouvert à 1280 × 800, le nom d’un héros fait
+                  environ 11 px.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Partie rapide, 1280 × 800</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-quick3"
+                  data-side="before"
+                  aria-label="Agrandir : Partie rapide, 1280 × 800, en ligne"
+                >
+                  <img
+                    src="avant/desk-quick3.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Partie rapide, 1280 × 800 (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-quick3"
+                  data-side="after"
+                  aria-label="Agrandir : Partie rapide, 1280 × 800, local"
+                >
+                  <img
+                    src="apres/desk-quick3.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Partie rapide, 1280 × 800 (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Classé, picker ouvert, 1280 × 800</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-ranked-mid-picker"
+                  data-side="before"
+                  aria-label="Agrandir : Classé, picker ouvert, 1280 × 800, en ligne"
+                >
+                  <img
+                    src="avant/desk-ranked-mid-picker.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Classé, picker ouvert, 1280 × 800 (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-ranked-mid-picker"
+                  data-side="after"
+                  aria-label="Agrandir : Classé, picker ouvert, 1280 × 800, local"
+                >
+                  <img
+                    src="apres/desk-ranked-mid-picker.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Classé, picker ouvert, 1280 × 800 (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="d3" class="item">
+          <header>
+            <span class="tag">D3</span>
+            <h3>Les suggestions n’ont pas de nom sur téléphone</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Chaque suggestion porte le nom du héros sous son portrait, sur trois colonnes. Le portrait garde son
+                  dessin d’origine.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair phone">
+            <h4>Partie rapide, 390 px, page entière</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-quick3"
+                  data-side="before"
+                  aria-label="Agrandir : Partie rapide, 390 px, page entière, en ligne"
+                >
+                  <img
+                    src="avant/phone-quick3.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Partie rapide, 390 px, page entière (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-quick3"
+                  data-side="after"
+                  aria-label="Agrandir : Partie rapide, 390 px, page entière, local"
+                >
+                  <img
+                    src="apres/phone-quick3.webp"
+                    width="780"
+                    height="1860"
+                    loading="lazy"
+                    alt="Partie rapide, 390 px, page entière (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="d4" class="item">
+          <header>
+            <span class="tag">D4</span>
+            <h3>Portraits en basse définition</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Les 91 portraits passent de 92 × 92 px à <strong>180 × 180 px</strong>. Ce sont les portraits de draft
+                  du jeu, recadrés au centre et posés sur le bleu de l’app.
+                </li>
+                <li>
+                  Poids des 91 : <strong>1,07 Mo en ligne, 0,40 Mo en local</strong>, pour une surface 3,8 fois plus
+                  grande.
+                </li>
+                <li>
+                  Format retenu : <strong>AVIF</strong>. Mesure sur les 91 portraits, note de ressemblance à la source
+                  sur 100 (ssimulacra2) : JPEG 825 Ko pour 72,2 (pire portrait 59,9) ; WebP 551 Ko pour 71,0 (pire 55,2)
+                  ; AVIF 403 Ko pour 71,9 (pire 65,4).
+                </li>
+                <li>
+                  À qualité au moins égale, l’AVIF pèse donc 27 % de moins que le WebP et environ deux fois moins que le
+                  JPEG.
+                </li>
+                <li>
+                  Les 15 images de cartes restent en JPEG (354 Ko) : leurs seules sources sont ces JPEG déjà compressés.
+                  Pour un rendu identique, l’AVIF pèse plus lourd (394 Ko) ; il n’allège (17 %) qu’en dégradant l’image.
+                </li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  180 px reste sous le double du plus grand affichage (132 px sur l’écran d’initiative) : net, mais
+                  encore agrandi jusqu’à 1,5 fois sur un écran Retina. Aucune source plus grande n’a le même cadrage.
+                </li>
+                <li>
+                  Le cadrage change : fond bleu uni à la place du ciel étoilé, visage un peu plus petit pour Johanna,
+                  Ragnaros, Probius, Alexstrasza et Chromie.
+                </li>
+                <li>
+                  Décodage des 91 portraits dans Chrome : 82 ms en AVIF contre 51 ms en WebP sur cette machine, soit 0,3
+                  ms de plus par portrait. Le gain est sur le téléchargement, 148 Ko de moins.
+                </li>
+                <li>L’AVIF demande Chrome 85, Firefox 93, Safari 16.4 ou Edge 121. Seul Chrome a été testé.</li>
+                <li>
+                  Les bans de la barre du draft sont des carrés arrondis : le fond uni s’y voit dans les coins, sous le
+                  filtre gris.
+                </li>
+                <li>
+                  Les mentions légales (<code>NOTICE</code>) sont à jour : les portraits ne viennent plus d’Icy Veins.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair zoom">
+            <h4>Héros du graphe, agrandis 3 fois</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-heroes-zoom"
+                  data-side="before"
+                  aria-label="Agrandir : Héros du graphe, agrandis 3 fois, en ligne"
+                >
+                  <img
+                    src="avant/desk-heroes-zoom.webp"
+                    width="1179"
+                    height="1023"
+                    loading="lazy"
+                    alt="Héros du graphe, agrandis 3 fois (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-heroes-zoom"
+                  data-side="after"
+                  aria-label="Agrandir : Héros du graphe, agrandis 3 fois, local"
+                >
+                  <img
+                    src="apres/desk-heroes-zoom.webp"
+                    width="1047"
+                    height="909"
+                    loading="lazy"
+                    alt="Héros du graphe, agrandis 3 fois (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair zoom">
+            <h4>Écran d’initiative, agrandi 3 fois</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-initiative-zoom"
+                  data-side="before"
+                  aria-label="Agrandir : Écran d’initiative, agrandi 3 fois, en ligne"
+                >
+                  <img
+                    src="avant/desk-initiative-zoom.webp"
+                    width="885"
+                    height="885"
+                    loading="lazy"
+                    alt="Écran d’initiative, agrandi 3 fois (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-initiative-zoom"
+                  data-side="after"
+                  aria-label="Agrandir : Écran d’initiative, agrandi 3 fois, local"
+                >
+                  <img
+                    src="apres/desk-initiative-zoom.webp"
+                    width="885"
+                    height="885"
+                    loading="lazy"
+                    alt="Écran d’initiative, agrandi 3 fois (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Picker ouvert, 1280 × 800</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker"
+                  data-side="before"
+                  aria-label="Agrandir : Picker ouvert, 1280 × 800, en ligne"
+                >
+                  <img
+                    src="avant/desk-picker.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Picker ouvert, 1280 × 800 (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker"
+                  data-side="after"
+                  aria-label="Agrandir : Picker ouvert, 1280 × 800, local"
+                >
+                  <img
+                    src="apres/desk-picker.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Picker ouvert, 1280 × 800 (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="d5" class="item">
+          <header>
+            <span class="tag">D5</span>
+            <h3>85 couleurs écrites en dur pour 10 couleurs nommées</h3>
+            <span class="status invisible">Corrigé, sans effet visible</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Trois variables ajoutées : <code>--lilac</code>, <code>--font-title</code>, <code>--font-body</code>.
+                  Le second gris <code>#b9b5e0</code> rejoint <code>--muted</code> sur 3 de ses 5 usages.
+                </li>
+                <li>
+                  Couleurs nommées réécrites en dur : <strong>49 avant, 0 après</strong>. Les transparences passent par
+                  <code>rgb(from var(--abyss) r g b / 0.8)</code>.
+                </li>
+                <li>Noms de polices répétés dans les CSS : <strong>29 avant, 0 après</strong>.</li>
+                <li>
+                  Preuve que rien ne bouge : 49 états comparés pixel par pixel. Écart maximal de 2 niveaux sur 255 pour
+                  46 d’entre eux, 3 sur 255 pour les 3 de l’écran d’initiative (9 à 17 pixels).
+                </li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  Seul changement visible : deux contours pointillés et un bouton de la barre du draft passent au gris
+                  <code>--muted</code>.
+                </li>
+                <li>
+                  Le mot « Intention » garde <code>#b9b5e0</code> : en <code>--muted</code>, son contraste tombe à 3,67
+                  sur la Passe d’Alterac, sous le seuil de 4,5.
+                </li>
+                <li>
+                  <code>rgb(from …)</code> demande un navigateur récent (Chrome 119, Safari 16.4, Firefox 128). Seul
+                  Chrome a été testé.
+                </li>
+                <li>
+                  Il reste 87 couleurs en dur : aucune n’est une couleur nommée (noirs et blancs translucides, teintes
+                  des dégradés, couleurs des rôles et des tiers).
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="d6" class="item">
+          <header>
+            <span class="tag">D6</span>
+            <h3>L’ordre d’empilement n’est écrit nulle part</h3>
+            <span class="status invisible">Corrigé, sans effet visible</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  L’échelle des couches est écrite une fois, du fond vers l’avant, avec une ligne d’explication par
+                  couche : décor −1, liste 4 et 5, barre des cartes 5, barre du draft 5, barre d’état 6, bandeau de voix
+                  6, panneaux 7, picker 10.
+                </li>
+                <li>
+                  <code>z-index</code> écrits en dur : <strong>25 avant, 15 après</strong>. Les 15 restants ordonnent
+                  les enfants d’un seul composant.
+                </li>
+                <li>
+                  L’ordre réel n’a pas changé : picker devant tout, bandeau devant la barre du draft, panneaux devant la
+                  barre du draft.
+                </li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  Sur bureau, la légende ouverte passe derrière le bandeau de voix quand les deux sont affichés. Sur
+                  téléphone, c’est l’inverse.
+                </li>
+                <li>
+                  Une couche sert une classe <code>.speech</code> qu’aucun composant n’utilise plus : du CSS mort,
+                  antérieur à ce travail.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="d7" class="item">
+          <header>
+            <span class="tag">D7</span>
+            <h3>Les boutons du graphe portent un nom qui ne contient pas leur texte</h3>
+            <span class="status partiel">Partiel</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  La correction prévue par l’audit est appliquée : le dessin du portrait est masqué aux lecteurs
+                  d’écran, seul le nom du bouton est lu.
+                </li>
+                <li>
+                  Elle ne suffit pas à lever l’alerte : Lighthouse signale <strong>9 boutons, comme en ligne</strong>.
+                  Sa règle compte le texte visible, masqué ou non.
+                </li>
+                <li>
+                  Ce qui reste signalé est la lettre du tier dessinée sur le bouton (« B » devant « Jaina », « A »
+                  devant « +4 »). Le nom du héros et le gain sont bien dans le nom du bouton.
+                </li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  Faire passer la règle demande de dessiner les lettres de tier autrement que comme du texte. Le
+                  bénéfice réel est nul : « cliquer Jaina » fonctionne déjà à la voix.
+                </li>
+                <li>Score Lighthouse d’accessibilité : 100 en ligne, 100 en local.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="d8" class="item">
+          <header>
+            <span class="tag">D8</span>
+            <h3>La taille du texte ignore le réglage du navigateur</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  La taille de base est exprimée en pourcentage (106,25 %, soit 17 px par défaut) au lieu de 17 px
+                  fixes.
+                </li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  Seuls les textes sans taille en pixels suivent le réglage, soit 5 à 15 textes par écran. Les autres
+                  restent fixes.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="d9" class="item">
+          <header>
+            <span class="tag">D9</span>
+            <h3>La barre du navigateur mobile reste claire</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  La page déclare sa couleur (<code>theme-color</code>, bleu nuit) : la barre du navigateur mobile prend
+                  la teinte du fond.
+                </li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>Invisible dans une capture : à voir sur un vrai téléphone après mise en ligne.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="group">
+        <h2>Parcours</h2>
+        <p class="lead">
+          Les onze points de l’audit UX. Cliquez une capture pour l’agrandir et basculer entre les deux versions.
+        </p>
+        <section id="u1" class="item">
+          <header>
+            <span class="tag">U1</span>
+            <h3>On ne peut pas recommencer un draft</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Un bouton <strong>« Nouveau draft »</strong> dans l’en-tête (sous l’équipe sur téléphone) efface tout
+                  et garde le mode.
+                </li>
+                <li>
+                  Draft en cours : il demande une confirmation en deux temps (« Tout effacer ? »), qui s’annule seule
+                  après 5 s.
+                </li>
+                <li>Draft terminé : la barre du bas le propose en bouton principal.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Draft terminé, 1280 × 800</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-ranked-done"
+                  data-side="before"
+                  aria-label="Agrandir : Draft terminé, 1280 × 800, en ligne"
+                >
+                  <img
+                    src="avant/desk-ranked-done.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Draft terminé, 1280 × 800 (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-ranked-done"
+                  data-side="after"
+                  aria-label="Agrandir : Draft terminé, 1280 × 800, local"
+                >
+                  <img
+                    src="apres/desk-ranked-done.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Draft terminé, 1280 × 800 (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Draft en cours, après un clic sur « Nouveau draft » (local)</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-new-draft-armed"
+                  data-side="before"
+                  aria-label="Agrandir : Draft en cours, après un clic sur « Nouveau draft » (local), en ligne"
+                >
+                  <img
+                    src="avant/desk-new-draft-armed.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Draft en cours, après un clic sur « Nouveau draft » (local) (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-new-draft-armed"
+                  data-side="after"
+                  aria-label="Agrandir : Draft en cours, après un clic sur « Nouveau draft » (local), local"
+                >
+                  <img
+                    src="apres/desk-new-draft-armed.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Draft en cours, après un clic sur « Nouveau draft » (local) (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair phone">
+            <h4>Draft terminé, 390 px</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-ranked-done"
+                  data-side="before"
+                  aria-label="Agrandir : Draft terminé, 390 px, en ligne"
+                >
+                  <img
+                    src="avant/phone-ranked-done.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Draft terminé, 390 px (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-ranked-done"
+                  data-side="after"
+                  aria-label="Agrandir : Draft terminé, 390 px, local"
+                >
+                  <img
+                    src="apres/phone-ranked-done.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Draft terminé, 390 px (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="u2" class="item">
+          <header>
+            <span class="tag">U2</span>
+            <h3>Le sceau Tank reste éteint avec un tank dans l’équipe</h3>
+            <span class="status deja">Déjà en ligne</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Déjà corrigé et en ligne avant ce travail (commit <code>f626c39</code>) : avec Johanna seule, le site
+                  affiche « Tank : couvert ».
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="u3" class="item">
+          <header>
+            <span class="tag">U3</span>
+            <h3>Sur tablette, retirer un héros ou écouter sa voix tient du hasard</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Sur un écran tactile, les deux boutons sont <strong>toujours visibles</strong> (en ligne : cachés tant
+                  qu’on ne survole pas).
+                </li>
+                <li>Zone tactile mesurée à 768 px : <strong>26×26 px en ligne, 46×46 px en local</strong>.</li>
+                <li>La marque de waveclear est déplacée pour leur laisser la place.</li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>À 1024 × 768 avec le picker ouvert, la zone tactile descend à 35 px environ.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair tablet">
+            <h4>Tablette tactile, 768 × 1024</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="tablet-quick3"
+                  data-side="before"
+                  aria-label="Agrandir : Tablette tactile, 768 × 1024, en ligne"
+                >
+                  <img
+                    src="avant/tablet-quick3.webp"
+                    width="1536"
+                    height="2048"
+                    loading="lazy"
+                    alt="Tablette tactile, 768 × 1024 (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="tablet-quick3"
+                  data-side="after"
+                  aria-label="Agrandir : Tablette tactile, 768 × 1024, local"
+                >
+                  <img
+                    src="apres/tablet-quick3.webp"
+                    width="1536"
+                    height="2048"
+                    loading="lazy"
+                    alt="Tablette tactile, 768 × 1024 (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair zoom">
+            <h4>Un héros, agrandi 3 fois</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="tablet-hero-zoom"
+                  data-side="before"
+                  aria-label="Agrandir : Un héros, agrandi 3 fois, en ligne"
+                >
+                  <img
+                    src="avant/tablet-hero-zoom.webp"
+                    width="642"
+                    height="642"
+                    loading="lazy"
+                    alt="Un héros, agrandi 3 fois (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="tablet-hero-zoom"
+                  data-side="after"
+                  aria-label="Agrandir : Un héros, agrandi 3 fois, local"
+                >
+                  <img
+                    src="apres/tablet-hero-zoom.webp"
+                    width="639"
+                    height="639"
+                    loading="lazy"
+                    alt="Un héros, agrandi 3 fois (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="u4" class="item">
+          <header>
+            <span class="tag">U4</span>
+            <h3>Entrée ne valide pas la recherche</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>Dès qu’on tape, le premier résultat est cerclé d’or : c’est celui qu’Entrée choisit.</li>
+                <li>
+                  Après « sonya » puis Entrée, l’adresse passe de <code>?team=jaina.johanna.malfurion</code> (en ligne,
+                  rien ne se passe) à <code>?team=jaina.johanna.malfurion.sonya</code>.
+                </li>
+                <li>
+                  Même comportement dans le choix de la carte. Un nom exact passe devant : « ana » ne propose plus
+                  qu’Ana.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Picker, « sonya » tapé</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker-typed"
+                  data-side="before"
+                  aria-label="Agrandir : Picker, « sonya » tapé, en ligne"
+                >
+                  <img
+                    src="avant/desk-picker-typed.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Picker, « sonya » tapé (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker-typed"
+                  data-side="after"
+                  aria-label="Agrandir : Picker, « sonya » tapé, local"
+                >
+                  <img
+                    src="apres/desk-picker-typed.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Picker, « sonya » tapé (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Le même, après Entrée</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker-enter"
+                  data-side="before"
+                  aria-label="Agrandir : Le même, après Entrée, en ligne"
+                >
+                  <img
+                    src="avant/desk-picker-enter.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Le même, après Entrée (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker-enter"
+                  data-side="after"
+                  aria-label="Agrandir : Le même, après Entrée, local"
+                >
+                  <img
+                    src="apres/desk-picker-enter.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Le même, après Entrée (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Choix de la carte, « val maudit » tapé</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-map-search"
+                  data-side="before"
+                  aria-label="Agrandir : Choix de la carte, « val maudit » tapé, en ligne"
+                >
+                  <img
+                    src="avant/desk-map-search.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Choix de la carte, « val maudit » tapé (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-map-search"
+                  data-side="after"
+                  aria-label="Agrandir : Choix de la carte, « val maudit » tapé, local"
+                >
+                  <img
+                    src="apres/desk-map-search.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Choix de la carte, « val maudit » tapé (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="u5" class="item">
+          <header>
+            <span class="tag">U5</span>
+            <h3>Le score n’est jamais expliqué</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  <strong>Détail du score</strong> : un bouton « Détail » sous le nombre (le score lui-même sur
+                  téléphone) ouvre la liste des parts. Leur somme égale toujours le score.
+                </li>
+                <li>
+                  <strong>Légende</strong> : un « ? » à côté des sceaux explique tiers, waveclear, synergies et
+                  pastilles.
+                </li>
+                <li><strong>Page vide</strong> : une phrase dit à quoi sert l’outil.</li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>Sur bureau, la légende ouverte recouvre la gauche du graphe.</li>
+                <li>Sur téléphone, « ? Légende » est sous l’équipe : il faut souvent défiler pour l’atteindre.</li>
+                <li>Non testé dans Safari, Firefox, ni avec un lecteur d’écran.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Draft terminé, détail du score ouvert (local)</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-score-detail"
+                  data-side="before"
+                  aria-label="Agrandir : Draft terminé, détail du score ouvert (local), en ligne"
+                >
+                  <img
+                    src="avant/desk-score-detail.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Draft terminé, détail du score ouvert (local) (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-score-detail"
+                  data-side="after"
+                  aria-label="Agrandir : Draft terminé, détail du score ouvert (local), local"
+                >
+                  <img
+                    src="apres/desk-score-detail.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Draft terminé, détail du score ouvert (local) (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Classé en cours, légende ouverte (local)</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-legend"
+                  data-side="before"
+                  aria-label="Agrandir : Classé en cours, légende ouverte (local), en ligne"
+                >
+                  <img
+                    src="avant/desk-legend.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Classé en cours, légende ouverte (local) (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-legend"
+                  data-side="after"
+                  aria-label="Agrandir : Classé en cours, légende ouverte (local), local"
+                >
+                  <img
+                    src="apres/desk-legend.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Classé en cours, légende ouverte (local) (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Page vide</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-empty"
+                  data-side="before"
+                  aria-label="Agrandir : Page vide, en ligne"
+                >
+                  <img
+                    src="avant/desk-empty.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Page vide (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button class="zoom" data-pair="desk-empty" data-side="after" aria-label="Agrandir : Page vide, local">
+                  <img src="apres/desk-empty.webp" width="2560" height="1600" loading="lazy" alt="Page vide (local)" />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair phone">
+            <h4>Téléphone, détail ouvert (local)</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-score-detail"
+                  data-side="before"
+                  aria-label="Agrandir : Téléphone, détail ouvert (local), en ligne"
+                >
+                  <img
+                    src="avant/phone-score-detail.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Téléphone, détail ouvert (local) (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-score-detail"
+                  data-side="after"
+                  aria-label="Agrandir : Téléphone, détail ouvert (local), local"
+                >
+                  <img
+                    src="apres/phone-score-detail.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Téléphone, détail ouvert (local) (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair phone">
+            <h4>Téléphone, légende ouverte (local)</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-legend"
+                  data-side="before"
+                  aria-label="Agrandir : Téléphone, légende ouverte (local), en ligne"
+                >
+                  <img
+                    src="avant/phone-legend.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Téléphone, légende ouverte (local) (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-legend"
+                  data-side="after"
+                  aria-label="Agrandir : Téléphone, légende ouverte (local), local"
+                >
+                  <img
+                    src="apres/phone-legend.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Téléphone, légende ouverte (local) (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair phone">
+            <h4>Téléphone, page vide</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-empty"
+                  data-side="before"
+                  aria-label="Agrandir : Téléphone, page vide, en ligne"
+                >
+                  <img
+                    src="avant/phone-empty.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Téléphone, page vide (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-empty"
+                  data-side="after"
+                  aria-label="Agrandir : Téléphone, page vide, local"
+                >
+                  <img
+                    src="apres/phone-empty.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Téléphone, page vide (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="u6" class="item">
+          <header>
+            <span class="tag">U6</span>
+            <h3>Français et anglais mélangés</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Les 15 cartes portent leur nom du client français, triées par ce nom. La recherche trouve aussi le nom
+                  anglais (« cursed » trouve Val maudit).
+                </li>
+                <li>
+                  Rôles en français : Tank, Guerrier offensif, Soigneur, Soutien, Assassin à distance, Assassin en
+                  mêlée.
+                </li>
+                <li>
+                  « Picks » devient « Choix ». Les répliques anglaises sont balisées comme telles pour les lecteurs
+                  d’écran.
+                </li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  À 320 px de large, « À distance » et « Waveclear 2/2 » passent sur deux lignes : la barre d’état gagne
+                  12 px.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Choix de la carte</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-map"
+                  data-side="before"
+                  aria-label="Agrandir : Choix de la carte, en ligne"
+                >
+                  <img
+                    src="avant/desk-map.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Choix de la carte (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-map"
+                  data-side="after"
+                  aria-label="Agrandir : Choix de la carte, local"
+                >
+                  <img
+                    src="apres/desk-map.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Choix de la carte (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Classé en cours : sceaux et barre du draft</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-ranked-mid"
+                  data-side="before"
+                  aria-label="Agrandir : Classé en cours : sceaux et barre du draft, en ligne"
+                >
+                  <img
+                    src="avant/desk-ranked-mid.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Classé en cours : sceaux et barre du draft (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-ranked-mid"
+                  data-side="after"
+                  aria-label="Agrandir : Classé en cours : sceaux et barre du draft, local"
+                >
+                  <img
+                    src="apres/desk-ranked-mid.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Classé en cours : sceaux et barre du draft (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Picker : noms des rôles</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker"
+                  data-side="before"
+                  aria-label="Agrandir : Picker : noms des rôles, en ligne"
+                >
+                  <img
+                    src="avant/desk-picker.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Picker : noms des rôles (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker"
+                  data-side="after"
+                  aria-label="Agrandir : Picker : noms des rôles, local"
+                >
+                  <img
+                    src="apres/desk-picker.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Picker : noms des rôles (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair phone">
+            <h4>Choix de la carte, 390 px</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-map"
+                  data-side="before"
+                  aria-label="Agrandir : Choix de la carte, 390 px, en ligne"
+                >
+                  <img
+                    src="avant/phone-map.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Choix de la carte, 390 px (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-map"
+                  data-side="after"
+                  aria-label="Agrandir : Choix de la carte, 390 px, local"
+                >
+                  <img
+                    src="apres/phone-map.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Choix de la carte, 390 px (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="u7" class="item">
+          <header>
+            <span class="tag">U7</span>
+            <h3>Sur téléphone, la page reste active derrière le picker plein écran</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Picker ouvert, la page derrière est neutralisée :
+                  <strong>19 commandes atteignables en ligne, 0 en local</strong>.
+                </li>
+                <li>Le picker s’annonce comme une fenêtre modale (rôle « dialog », aucun en ligne).</li>
+                <li>À la fermeture, le focus revient sur le bouton qui l’avait ouvert.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair phone">
+            <h4>Picker plein écran, 390 px</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-picker"
+                  data-side="before"
+                  aria-label="Agrandir : Picker plein écran, 390 px, en ligne"
+                >
+                  <img
+                    src="avant/phone-picker.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Picker plein écran, 390 px (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-picker"
+                  data-side="after"
+                  aria-label="Agrandir : Picker plein écran, 390 px, local"
+                >
+                  <img
+                    src="apres/phone-picker.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Picker plein écran, 390 px (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="u8" class="item">
+          <header>
+            <span class="tag">U8</span>
+            <h3>Chercher un héros déjà pris répond « Aucun héros ne correspond »</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Le picker dit où est le héros : « Johanna est déjà dans votre équipe. », « … dans l’équipe adverse. »
+                  ou « … fait partie des héros bannis. »
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Picker, « johanna » tapé alors qu’elle est dans l’équipe</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker-taken"
+                  data-side="before"
+                  aria-label="Agrandir : Picker, « johanna » tapé alors qu’elle est dans l’équipe, en ligne"
+                >
+                  <img
+                    src="avant/desk-picker-taken.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Picker, « johanna » tapé alors qu’elle est dans l’équipe (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-picker-taken"
+                  data-side="after"
+                  aria-label="Agrandir : Picker, « johanna » tapé alors qu’elle est dans l’équipe, local"
+                >
+                  <img
+                    src="apres/desk-picker-taken.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Picker, « johanna » tapé alors qu’elle est dans l’équipe (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="u9" class="item">
+          <header>
+            <span class="tag">U9</span>
+            <h3>Un lien partagé n’a ni aperçu ni titre</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  Titre : « Nexus Draft — Aide au draft pour Heroes of the Storm », avec une description de 147
+                  caractères.
+                </li>
+                <li>Image d’aperçu de 1200 × 630 pour Discord, Slack et les réseaux.</li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  L’aperçu ne se teste qu’une fois en ligne. Un draft partagé garde l’aperçu général, pas celui de son
+                  équipe.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair solo">
+            <h4>Image d’aperçu d’un lien partagé (local)</h4>
+            <figure class="shot">
+              <img
+                src="og-image.jpg"
+                width="1200"
+                height="630"
+                loading="lazy"
+                alt="Image d’aperçu : le titre Nexus Draft sur le fond étoilé"
+              />
+            </figure>
+          </div>
+        </section>
+        <section id="u10" class="item">
+          <header>
+            <span class="tag">U10</span>
+            <h3>Sur téléphone, l’annulation est presque invisible</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>Le dernier portrait joué porte le mot « Annuler » en clair, en plus de la flèche.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair zoom">
+            <h4>Barre du draft, 390 px, agrandie 3 fois</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-dock-zoom"
+                  data-side="before"
+                  aria-label="Agrandir : Barre du draft, 390 px, agrandie 3 fois, en ligne"
+                >
+                  <img
+                    src="avant/phone-dock-zoom.webp"
+                    width="1170"
+                    height="243"
+                    loading="lazy"
+                    alt="Barre du draft, 390 px, agrandie 3 fois (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-dock-zoom"
+                  data-side="after"
+                  aria-label="Agrandir : Barre du draft, 390 px, agrandie 3 fois, local"
+                >
+                  <img
+                    src="apres/phone-dock-zoom.webp"
+                    width="1170"
+                    height="243"
+                    loading="lazy"
+                    alt="Barre du draft, 390 px, agrandie 3 fois (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+          <div class="pair phone">
+            <h4>Classé en cours, 390 px</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-ranked-mid"
+                  data-side="before"
+                  aria-label="Agrandir : Classé en cours, 390 px, en ligne"
+                >
+                  <img
+                    src="avant/phone-ranked-mid.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Classé en cours, 390 px (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="phone-ranked-mid"
+                  data-side="after"
+                  aria-label="Agrandir : Classé en cours, 390 px, local"
+                >
+                  <img
+                    src="apres/phone-ranked-mid.webp"
+                    width="780"
+                    height="1688"
+                    loading="lazy"
+                    alt="Classé en cours, 390 px (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section id="u11" class="item">
+          <header>
+            <span class="tag">U11</span>
+            <h3>La tabulation passe par les suggestions avant le héros</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>Ordre au clavier : le héros, sa voix, son retrait, puis ses suggestions.</li>
+                <li>Ci-dessous, les arrêts de Tab sur Malfurion, dans l’ordre.</li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  Effet de bord traité : les suggestions passaient devant les noms longs. Le nom est plafonné et son
+                  premier mot remonte en onglet (« Les » / « Vikings perdus »).
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pair lists">
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <ol>
+                  <li>Remplacer Malfurion par Deckard Cain, gain +4</li>
+                  <li>Remplacer Malfurion par Maiev, gain +2, bon waveclear</li>
+                  <li>Remplacer Malfurion par Rexxar, gain +2</li>
+                  <li>Changer Malfurion</li>
+                  <li>Écouter Malfurion</li>
+                  <li>Retirer Malfurion</li>
+                </ol>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <ol>
+                  <li>Changer Malfurion</li>
+                  <li>Écouter Malfurion</li>
+                  <li>Retirer Malfurion</li>
+                  <li>Remplacer Malfurion par Deckard Cain, gain +4</li>
+                  <li>Remplacer Malfurion par Maiev, gain +2, bon waveclear</li>
+                  <li>Remplacer Malfurion par Rexxar, gain +2</li>
+                </ol>
+              </figure>
+            </div>
+          </div>
+          <div class="pair desk">
+            <h4>Nom long : Les Vikings perdus</h4>
+            <div class="sides">
+              <figure class="shot before">
+                <figcaption><span class="side">En ligne</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-vikings"
+                  data-side="before"
+                  aria-label="Agrandir : Nom long : Les Vikings perdus, en ligne"
+                >
+                  <img
+                    src="avant/desk-vikings.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Nom long : Les Vikings perdus (en ligne)"
+                  />
+                </button>
+              </figure>
+              <figure class="shot after">
+                <figcaption><span class="side">Local</span></figcaption>
+                <button
+                  class="zoom"
+                  data-pair="desk-vikings"
+                  data-side="after"
+                  aria-label="Agrandir : Nom long : Les Vikings perdus, local"
+                >
+                  <img
+                    src="apres/desk-vikings.webp"
+                    width="2560"
+                    height="1600"
+                    loading="lazy"
+                    alt="Nom long : Les Vikings perdus (local)"
+                  />
+                </button>
+              </figure>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="group">
+        <h2>Hors audit</h2>
+        <p class="lead">Demandé en cours de revue.</p>
+        <section id="x1" class="item">
+          <header>
+            <span class="tag">X1</span>
+            <h3>L’adresse à partager</h3>
+            <span class="status fait">Corrigé</span>
+          </header>
+          <div class="text">
+            <div>
+              <h4>Ce qui change</h4>
+              <ul>
+                <li>
+                  En partie rapide, l’adresse ne porte plus que l’équipe : <code>?team=jaina.johanna.malfurion</code>.
+                  La copier suffit à partager la composition.
+                </li>
+                <li>
+                  Cliquer « Partie rapide » depuis un draft classé vide l’adresse du reste. En ligne :
+                  <code
+                    >?map=cursed-hollow&amp;first=us&amp;draft=yrel.mei.hogger…&amp;team=johanna.jaina.malfurion</code
+                  >. En local : <code>?team=johanna.jaina.malfurion</code>.
+                </li>
+                <li>« Nouveau draft » : adresse vide en partie rapide, <code>?mode=ranked</code> en classé.</li>
+              </ul>
+            </div>
+            <div class="limits">
+              <h4>Limites connues</h4>
+              <ul>
+                <li>
+                  <code>?mode=ranked</code> reste après un nouveau draft en classé : sans lui, recharger la page
+                  repasserait en partie rapide.
+                </li>
+                <li>
+                  Le draft classé reste en mémoire tant que la page est ouverte : recliquer « Classée » le retrouve,
+                  adresse comprise. Après un rechargement en partie rapide, il est perdu.
+                </li>
+                <li>Les paramètres qui ne viennent pas de l’app (<code>?utm=…</code>) sont gardés.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="panel">
+        <h2>Vérifications</h2>
+        <div class="text">
+          <div>
+            <h4>Vérifié</h4>
+            <ul>
+              <li><code>npm run check</code> passe en entier : types, lint, format, 190 tests sur 190.</li>
+              <li>
+                <code>npm run build</code> réussit. Les captures « Local » de cette page sont prises sur ce build.
+              </li>
+              <li>
+                Lighthouse accessibilité, bureau, équipe de trois héros : 100 en ligne, 100 en local (relancé après les
+                nouveaux portraits).
+              </li>
+              <li>Les données des héros (<code>hots.json</code>) sont identiques.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Non vérifié</h4>
+            <ul>
+              <li>Safari et Firefox : tout a été mesuré dans Chrome.</li>
+              <li>Un vrai téléphone, un lecteur d’écran, la commande vocale.</li>
+              <li>
+                L’aperçu d’un lien partagé et la couleur de la barre mobile, visibles seulement une fois en ligne.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4>Vu en chemin, non traité car hors audit</h4>
+            <ul>
+              <li>
+                Écran d’initiative : les étincelles continuent de bouger quand le système demande moins d’animations.
+              </li>
+              <li>Le ruban des étapes déborde à 641 px de large.</li>
+              <li>
+                Fusion, portraits : <code>perf/audit-p2-p4</code> a ré-encodé les 91 anciens JPEG, supprimés ici. Il
+                faudra garder la suppression, 91 fois.
+              </li>
+              <li>
+                Fusion : la branche <code>perf/audit-p2-p4</code> touche aussi <code>HeroPicker.tsx</code>,
+                <code>HeroPicker.css</code> et <code>DraftPage.tsx</code>. Il y aura des conflits à résoudre.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <dialog id="viewer" aria-label="Capture agrandie">
+      <div class="viewer">
+        <div class="bar">
+          <span class="what" id="viewer-what"></span>
+          <button type="button" id="viewer-before" aria-pressed="false">En ligne</button>
+          <button type="button" id="viewer-after" aria-pressed="false">Local</button>
+          <span class="hint">Flèches gauche et droite pour basculer</span>
+          <button type="button" id="viewer-close">Fermer</button>
+        </div>
+        <div class="stage"><img id="viewer-img" alt="" /></div>
+      </div>
+    </dialog>
+
+    <script>
+      const viewer = document.getElementById('viewer')
+      const img = document.getElementById('viewer-img')
+      const buttons = {
+        before: document.getElementById('viewer-before'),
+        after: document.getElementById('viewer-after'),
+      }
+      let pair = null
+
+      const show = (side) => {
+        const source = document.querySelector('.zoom[data-pair="' + pair + '"][data-side="' + side + '"] img')
+        img.src = source.src
+        img.alt = source.alt
+        for (const s in buttons) buttons[s].setAttribute('aria-pressed', String(s === side))
+        viewer.dataset.side = side
+      }
+      document.addEventListener('click', (e) => {
+        const zoom = e.target.closest('.zoom')
+        if (!zoom) return
+        pair = zoom.dataset.pair
+        document.getElementById('viewer-what').textContent = zoom.closest('.pair').querySelector('h4').textContent
+        show(zoom.dataset.side)
+        viewer.showModal()
+      })
+      for (const side in buttons) buttons[side].addEventListener('click', () => show(side))
+      document.getElementById('viewer-close').addEventListener('click', () => viewer.close())
+      viewer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show('before')
+        if (e.key === 'ArrowRight') show('after')
+      })
+      img.addEventListener('click', () => show(viewer.dataset.side === 'before' ? 'after' : 'before'))
+    </script>
+  </body>
+</html>
