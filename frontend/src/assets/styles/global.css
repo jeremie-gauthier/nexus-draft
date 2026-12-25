@@ -35,7 +35,8 @@
 
   color-scheme: dark;
   color: var(--text);
-  font: 500 17px/1.5 var(--font-body);
+  /* 17px by default; a percentage follows the browser's font size setting. */
+  font: 500 106.25%/1.5 var(--font-body);
 }
 
 * {
