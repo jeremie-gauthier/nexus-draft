@@ -170,6 +170,15 @@ function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mod
   )
 }
 
+/** The diamond under a hero's voice or remove icon, in its touch area: 44 px once the graph is reduced to a tablet. */
+const ActionDiamond = ({ at: [x, y] }: { at: Point }) => (
+  <>
+    {/* Lower than the diamond, to leave the top half of the portrait to the hero. */}
+    <rect className="touch-area" x={x - 32} y={y - 19} width={64} height={64} />
+    <rect className="diamond" x={x - 13} y={y - 13} width={26} height={26} rx={3} transform={`rotate(45 ${x} ${y})`} />
+  </>
+)
+
 export default function TeamGraph({
   slots,
   intents,
@@ -304,19 +313,13 @@ export default function TeamGraph({
 
               {hero && hasImmersiveText(hero) && !ghost && (
                 <Pressable
+                  key={`voice ${hero.slug}`}
                   label={voiceLabel(hero, listening)}
                   pressed={listening}
                   className={`voice${listening ? ' playing' : ''}`}
                   onPress={() => toggle(i)}
                 >
-                  <rect
-                    x={at[0] - 60}
-                    y={at[1] + 7}
-                    width={26}
-                    height={26}
-                    rx={3}
-                    transform={`rotate(45 ${at[0] - 47} ${at[1] + 20})`}
-                  />
+                  <ActionDiamond at={[at[0] - 47, at[1] + 20]} />
                   <VoiceIcon className="voice-icon" x={at[0] - 57} y={at[1] + 10} size={20} />
                 </Pressable>
               )}
@@ -324,6 +327,7 @@ export default function TeamGraph({
               {/* Voice and remove are siblings of the portrait, shown while it is hovered or focused. */}
               {hero && !ghost && (
                 <Pressable
+                  key={`remove ${hero.slug}`}
                   label={removeLabel(hero)}
                   className="remove"
                   onPress={() => {
@@ -332,14 +336,7 @@ export default function TeamGraph({
                   }}
                 >
                   {/* Same diamond as the tier gem, mirrored at the bottom-right. */}
-                  <rect
-                    x={at[0] + 34}
-                    y={at[1] + 7}
-                    width={26}
-                    height={26}
-                    rx={3}
-                    transform={`rotate(45 ${at[0] + 47} ${at[1] + 20})`}
-                  />
+                  <ActionDiamond at={[at[0] + 47, at[1] + 20]} />
                   <path d={`M${at[0] + 43} ${at[1] + 16}l8 8m0 -8l-8 8`} />
                 </Pressable>
               )}
