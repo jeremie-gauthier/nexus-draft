@@ -31,7 +31,7 @@
   height: 45px;
   margin: -6.5px 0;
   mask: var(--diamond);
-  background: #d9ccff44;
+  background: rgb(from var(--lilac) r g b / 0.27);
   transition: background 0.3s;
 }
 .wave-seal.full .gem {
@@ -47,7 +47,8 @@
 .wave-seal .water {
   position: absolute;
   inset: auto 0 0;
-  background: linear-gradient(180deg, #a9ecffdd, #4fb6e0dd);
+  /* `in srgb`: see WizardTrail.css. */
+  background: linear-gradient(in srgb 180deg, rgb(from var(--tide) r g b / 0.87), #4fb6e0dd);
   transition: height 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 /* The water's surface: a wave line drifting sideways. */
@@ -69,7 +70,7 @@
   position: absolute;
   inset: 0;
   margin: auto;
-  color: #d9ccff66;
+  color: rgb(from var(--lilac) r g b / 0.4);
 }
 .wave-seal.half .waveclear-icon {
   color: #fff;

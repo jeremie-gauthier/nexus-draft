@@ -17,7 +17,7 @@
   height: 32px;
   rotate: 45deg;
   border-radius: 5px;
-  border: 2px solid #d9ccff44;
+  border: 2px solid rgb(from var(--lilac) r g b / 0.27);
   background: var(--abyss);
   transition:
     background 0.3s,
@@ -28,7 +28,7 @@
   width: 22px;
   height: 22px;
   rotate: -45deg;
-  background: #d9ccff44;
+  background: rgb(from var(--lilac) r g b / 0.27);
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
