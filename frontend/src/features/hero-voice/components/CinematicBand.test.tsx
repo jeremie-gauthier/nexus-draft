@@ -21,10 +21,13 @@ describe('CinematicBand', () => {
     expect(render()).toContain('Imperius')
   })
   it('shows the speaking hero portrait', () => {
-    expect(render()).toContain('/heroes/imperius.jpg')
+    expect(render()).toContain('/heroes/imperius.avif')
   })
   it('uses the hero role colour', () => {
     expect(render()).toContain('role-frame tank')
+  })
+  it('reads only the line as English', () => {
+    expect(render().match(/<[^>]*lang="en"[^>]*>/g)).toEqual(['<p class="said" lang="en">'])
   })
   it('splits the line into words', () => {
     expect(render().match(/class="word"/g)).toHaveLength(3)

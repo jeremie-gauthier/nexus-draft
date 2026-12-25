@@ -14,12 +14,16 @@
 }
 
 .team-graph .score {
-  font:
-    400 220px 'Marcellus',
-    serif;
+  font: 400 220px var(--font-title);
   fill: var(--text);
   opacity: 0.22;
   text-anchor: middle;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+.team-graph .score:hover {
+  opacity: 0.32;
 }
 
 .team-graph .edge {
@@ -70,7 +74,7 @@
   opacity: 0.6;
 }
 .team-graph .hero.ghost .frame {
-  stroke: #d9ccff;
+  stroke: var(--lilac);
   stroke-width: 2.5;
   stroke-dasharray: 3 7;
   stroke-linecap: round;
@@ -88,13 +92,12 @@
 }
 .team-graph .hero.intent .name-pill {
   fill: var(--abyss);
-  stroke: #b9b5e0;
+  stroke: var(--muted);
   stroke-dasharray: 5 4;
 }
 .team-graph .intent-label {
-  font:
-    500 15px 'Barlow Semi Condensed',
-    sans-serif;
+  font: 500 15px var(--font-body);
+  /* Lighter than --muted, which is too dark over the brightest maps. */
   fill: #b9b5e0;
   text-anchor: middle;
 }
@@ -102,9 +105,7 @@
   display: none;
 }
 .team-graph .hero .name {
-  font:
-    400 17px 'Marcellus',
-    serif;
+  font: 400 17px var(--font-title);
   fill: var(--text);
   text-anchor: middle;
 }
@@ -155,12 +156,33 @@
   visibility: visible;
   transition-delay: 0s;
 }
-.team-graph .voice > rect,
-.team-graph .remove > rect {
+.team-graph .touch-area {
+  display: none;
+  fill: transparent;
+}
+/* No hover to reveal them. */
+@media (hover: none) {
+  .team-graph .voice,
+  .team-graph .remove {
+    opacity: 1;
+    visibility: visible;
+    /* Along with the portrait: .arrive's timing (Summon.css). */
+    animation: glow-in 0.25s ease-out 0.1s backwards;
+  }
+  .team-graph .touch-area {
+    display: inline;
+  }
+  /* The voice button now always covers its place, (-0.94r, 0.34r) in HeroPortrait: up to (0, -0.93r), between the role and the tier. */
+  .team-graph .hero .waveclear-mark {
+    transform: translate(calc(var(--r) * 0.94px), calc(var(--r) * -1.27px));
+  }
+}
+.team-graph .voice > .diamond,
+.team-graph .remove > .diamond {
   fill: var(--panel);
   stroke: var(--arcane);
   stroke-width: 1.5;
-  filter: drop-shadow(0 0 5px #7b5cff55);
+  filter: drop-shadow(0 0 5px rgb(from var(--arcane) r g b / 0.33));
   transition:
     fill 0.15s,
     stroke 0.15s;
@@ -171,15 +193,15 @@
 .team-graph .voice.playing {
   color: var(--abyss);
 }
-.team-graph .voice.playing > rect {
+.team-graph .voice.playing > .diamond {
   fill: var(--arcane);
 }
 .team-graph .voice-icon {
   pointer-events: none;
 }
-.team-graph .remove > rect {
+.team-graph .remove > .diamond {
   stroke: var(--danger);
-  filter: drop-shadow(0 0 5px #ff6b8b55);
+  filter: drop-shadow(0 0 5px rgb(from var(--danger) r g b / 0.33));
 }
 .team-graph .remove > path {
   fill: none;
@@ -187,12 +209,12 @@
   stroke-width: 2;
   stroke-linecap: round;
 }
-.team-graph .voice:hover > rect,
-.team-graph .voice:focus-visible > rect {
+.team-graph .voice:hover > .diamond,
+.team-graph .voice:focus-visible > .diamond {
   stroke: var(--text);
 }
-.team-graph .remove:hover > rect,
-.team-graph .remove:focus-visible > rect {
+.team-graph .remove:hover > .diamond,
+.team-graph .remove:focus-visible > .diamond {
   stroke-width: 2.5;
 }
 
@@ -213,7 +235,7 @@
   filter: drop-shadow(0 0 4px var(--nexus));
 }
 .team-graph .stream .lilac {
-  fill: #d9ccff;
+  fill: var(--lilac);
 }
 /* Bonds start forming at 0.2 s, while the new portrait is still shining in. */
 .team-graph .stream circle {

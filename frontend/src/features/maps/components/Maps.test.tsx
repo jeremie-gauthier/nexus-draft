@@ -2,8 +2,11 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { hotsData, type Hero } from '@/features/heroes'
 import { MAPS } from '../api/maps'
+import { searchMaps } from '../utils/mapSearch'
 import { mapVerdict } from '../utils/verdict'
 import MapPicker from './MapPicker'
+
+const found = (query: string) => searchMaps(query).map((m) => m.slug)
 
 describe('maps', () => {
   it('has the art of every map in public/maps', () => {
@@ -19,10 +22,19 @@ describe('maps', () => {
     expect(html).toContain('Chevalier dragon')
   })
 
+  it('finds a map by its French or English name, whatever the accents and the case', () => {
+    expect(found('VAL')).toEqual(['cursed-hollow'])
+    expect(found('cursed')).toEqual(['cursed-hollow'])
+    expect(found('comte')).toEqual(['dragon-shire'])
+    expect(found('cœur')).toEqual(['blackhearts-bay'])
+    expect(found('coeur noir')).toEqual(['blackhearts-bay'])
+    expect(found('')).toHaveLength(MAPS.length)
+  })
+
   it('marks the map in play among the tiles', () => {
     const html = renderToStaticMarkup(<MapPicker current="sky-temple" onPick={() => {}} />)
     expect(html.match(/aria-current="true"/g)).toHaveLength(1)
-    expect(html).toMatch(/aria-current="true"[^>]*>Sky Temple/)
+    expect(html).toMatch(/aria-current="true"[^>]*>Temple céleste/)
   })
 })
 
@@ -41,17 +53,6 @@ describe('map verdicts', () => {
     expect(mapVerdict(hero, 'cursed-hollow')).toBeNull()
     expect(mapVerdict(hero, null)).toBeNull()
     expect(mapVerdict({ ...hero, maps: undefined } as Hero, 'dragon-shire')).toBeNull()
-  })
-
-  it('does not depend on the display name of the map', () => {
-    const map = MAPS.find((m) => m.slug === 'dragon-shire')!
-    const { name } = map
-    map.name = 'Comté du dragon'
-    try {
-      expect(mapVerdict(hero, 'dragon-shire')).toBe('strong')
-    } finally {
-      map.name = name
-    }
   })
 
   it('knows every map the hero guides name', () => {

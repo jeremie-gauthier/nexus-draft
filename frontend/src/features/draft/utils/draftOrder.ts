@@ -12,9 +12,9 @@ export const STEP_COUNT = ORDER.length
 
 export const PHASES = [
   { title: 'Bans', from: 0, to: 4 },
-  { title: 'Picks', from: 4, to: 9 },
+  { title: 'Choix', from: 4, to: 9 },
   { title: 'Bans', from: 9, to: 11 },
-  { title: 'Picks', from: 11, to: 16 },
+  { title: 'Choix', from: 11, to: 16 },
 ]
 
 /**

@@ -20,7 +20,7 @@
   fill: #3a3f7a;
 }
 .hero-portrait .points text {
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   fill: var(--abyss);
   text-anchor: middle;
@@ -47,7 +47,7 @@
   filter: saturate(0.35);
 }
 .hero-portrait.intent .frame {
-  stroke: #b9b5e0;
+  stroke: var(--muted);
   stroke-width: 2.5;
   stroke-dasharray: 9 7;
   filter: none;

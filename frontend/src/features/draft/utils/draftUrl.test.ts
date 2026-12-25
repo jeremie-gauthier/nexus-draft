@@ -39,6 +39,15 @@ describe('the draft in the address', () => {
     expect(writeDraft('', readDraft(''))).toBe('')
   })
 
+  it('holds only the team in Quick Match, a ranked draft staying out of it', () => {
+    expect(writeDraft(START, { ...draft, mode: 'quick_match' })).toBe('?team=johanna.jaina')
+    expect(writeDraft('?team=johanna.jaina', draft)).toBe(START)
+  })
+
+  it('holds only the mode for a new draft', () => {
+    expect(writeDraft(START, { ...readDraft(''), mode: 'ranked' })).toBe('?mode=ranked')
+  })
+
   it('ignores what it does not know, and repeated heroes', () => {
     const { map, first, slots } = readDraft('?map=nowhere&first=me&draft=yrel&team=jaina.nobody.jaina.uther')
     expect([map, first, slots]).toEqual([null, null, ['jaina', '', '', 'uther', '']])

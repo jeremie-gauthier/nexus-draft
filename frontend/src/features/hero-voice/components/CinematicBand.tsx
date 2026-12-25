@@ -61,7 +61,7 @@ export default function CinematicBand({ hero, role, text, audio, playing, onClos
       <img className="medal" src={portrait(hero.slug)} alt="" />
       <div>
         <div className="who">{hero.name}</div>
-        <p className="said">
+        <p className="said" lang="en">
           <span className="sr-only">{text}</span>
           {words.map((word) => (
             <span key={word.start} className="word" aria-hidden="true">

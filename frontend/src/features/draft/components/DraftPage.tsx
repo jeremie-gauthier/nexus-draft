@@ -1,15 +1,21 @@
+import { useRef } from 'react'
 import { heroBySlug, heroes, MODES, type Mode } from '@/features/heroes'
 import { mapArt, MapPicker } from '@/features/maps'
 import { Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
 import { useDraft } from '../hooks/useDraft'
+import { useDropPanel } from '../hooks/useDropPanel'
+import { useFocusReturn } from '../hooks/useFocusReturn'
 import { isOwnPick, stepLabel, stepTone } from '../utils/draftOrder'
 import { REQUIRED_ROLE_LABELS } from '../utils/engine'
 import { stepTransition } from '../utils/stepTransition'
 import DraftDock from './DraftDock'
 import HeroPicker from './HeroPicker'
 import Initiative from './Initiative'
+import Legend from './Legend'
+import NewDraftButton from './NewDraftButton'
 import RoleSeals from './RoleSeals'
+import ScoreDetail from './ScoreDetail'
 import TeamGraph from './TeamGraph'
 import TeamList from './TeamList'
 import WaveSeal from './WaveSeal'
@@ -24,6 +30,8 @@ export default function DraftPage() {
     map,
     pickMap,
     editMap,
+    started,
+    restart,
     ranked,
     stage,
     activeMap,
@@ -51,11 +59,35 @@ export default function DraftPage() {
   } = useDraft()
 
   const pickerOpen = stage === 'draft' && (step !== undefined || target !== null)
+  /** On a phone the picker covers the page. */
+  const covered = narrow && pickerOpen
+  const title = useRef<HTMLHeadingElement>(null)
+  useFocusReturn(covered)
+  const scorePanel = useDropPanel('score-detail')
 
   // In ranked a confirmed hero is locked: only the next pick and the intents get advice.
   const bubbles = suggestions.map((s, i) => (order.confirmed.includes(team[i]) && ranked ? [] : s))
 
   const editInitiative = () => stepTransition(() => order.setFirst(null))
+
+  const startOver = () =>
+    stepTransition(() => {
+      restart()
+      window.scrollTo(0, 0)
+      // The button leaves with the draft it cleared.
+      title.current?.focus()
+    })
+  // Turns played in ranked stay behind Quick Match: they are cleared too.
+  const newDraft = started && <NewDraftButton confirm={order.now > 0} onRestart={startOver} />
+
+  const scoreDetail = current && <ScoreDetail team={current} panel={scorePanel} compact={narrow} />
+  const legend = <Legend mode={mode} compact={narrow} />
+  /** An empty Quick Match page says what it is for; the ranked steps have their own titles. */
+  const intro = !ranked && !current && (
+    <p className="intro">
+      Choisissez un premier héros. Nexus Draft note votre équipe et suggère ceux qui la complètent.
+    </p>
+  )
 
   return (
     <div
@@ -64,9 +96,12 @@ export default function DraftPage() {
     >
       {/* The chosen map becomes the place: its tile grows into it (stepTransition). */}
       {activeMap && <div className={`scene${stage === 'draft' ? ' dim' : ''}`} data-land="map" />}
-      <main>
+      <main inert={covered}>
         <header>
-          <h1>Nexus Draft</h1>
+          <h1 ref={title} tabIndex={-1}>
+            Nexus Draft
+          </h1>
+          {!narrow && newDraft}
           <div className="modes" role="group" aria-label="Mode de jeu">
             {Object.entries(MODES).map(([m, label]) => (
               <button key={m} aria-pressed={m === mode} onClick={() => setMode(m as Mode)}>
@@ -110,19 +145,14 @@ export default function DraftPage() {
           {stage === 'draft' && (
             <>
               <div className="board">
-                <p className="status">
+                <div className="status">
                   <RoleSeals missing={current?.missing_roles ?? REQUIRED_ROLE_LABELS} />
                   <span className="divider" aria-hidden="true" />
                   <WaveSeal count={current?.waveclear ?? 0} />
                   {/* On a phone the score joins the sticky status bar; the graph shows it at its centre. */}
-                  {narrow && current && (
-                    <span className="score">
-                      <span aria-hidden="true">score</span>
-                      <span className="sr-only">score d'équipe</span>
-                      <strong>{current.score}</strong>
-                    </span>
-                  )}
-                </p>
+                  {narrow ? scoreDetail : legend}
+                </div>
+                {narrow && intro}
                 {narrow ? (
                   <TeamList
                     slots={slots}
@@ -138,22 +168,34 @@ export default function DraftPage() {
                     onRemove={(slot) => put(slot, '')}
                   />
                 ) : (
-                  <TeamGraph
-                    slots={slots}
-                    intents={intents}
-                    mode={mode}
-                    map={activeMap}
-                    score={current?.score ?? null}
-                    links={current?.links ?? []}
-                    suggestions={bubbles}
-                    preview={preview}
-                    onPreview={setPreview}
-                    onApply={apply}
-                    onOpen={openSlot}
-                    onRemove={(slot) => put(slot, '')}
-                  />
+                  <div className="graph">
+                    {intro}
+                    {scoreDetail}
+                    <TeamGraph
+                      slots={slots}
+                      intents={intents}
+                      mode={mode}
+                      map={activeMap}
+                      score={current?.score ?? null}
+                      scoreProps={scorePanel.areaProps}
+                      links={current?.links ?? []}
+                      suggestions={bubbles}
+                      preview={preview}
+                      onPreview={setPreview}
+                      onApply={apply}
+                      onOpen={openSlot}
+                      onRemove={(slot) => put(slot, '')}
+                    />
+                  </div>
                 )}
               </div>
+              {narrow && (
+                <div className="foot">
+                  {/* Once the draft is over the dock offers it. */}
+                  {!(ranked && order.now < 0) && newDraft}
+                  {legend}
+                </div>
+              )}
               {ranked && (
                 <DraftDock
                   steps={order.steps}
@@ -162,6 +204,7 @@ export default function DraftPage() {
                   onPlay={startDrafting}
                   onConfirm={play}
                   onUndo={undo}
+                  onRestart={startOver}
                   compact={narrow}
                 />
               )}
@@ -187,6 +230,7 @@ export default function DraftPage() {
           heroes={heroes.filter((h) => !taken.includes(h.slug))}
           recommended={target === null ? [] : suggestions[target]}
           bans={bans}
+          modal={narrow}
           onPreview={(c) => setPreview(c && target !== null ? { slot: target, candidate: c } : null)}
           onPick={(slug) => (step ? play(slug) : target !== null && put(target, slug))}
           onClose={closePicker}

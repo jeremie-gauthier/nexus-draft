@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode } from 'react'
+import { type KeyboardEvent, type ReactNode, type SVGProps } from 'react'
 import { heroBySlug, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, isSpeaking, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
@@ -18,6 +18,8 @@ type Props = {
   /** Chosen map (ranked only): labels say which heroes are strong or weak on it. */
   map: string | null
   score: number | null
+  /** The number opens the score's detail, for a mouse: its button (ScoreDetail) is beside it. */
+  scoreProps?: SVGProps<SVGGElement>
   links: Link[]
   /** Suggested replacements per slot (bubbles). */
   suggestions: Candidate[][]
@@ -155,20 +157,42 @@ function Pressable({ label, description, pressed, className, onPress, onHover, o
   )
 }
 
+/** The widest name pill that clears the badges of the neighbouring bubbles, and the longest name it holds on one line. */
+const PILL_MAX = 128,
+  LINE_MAX = 12
+
 /** A picked (or previewed) hero: its portrait over a name pill. */
 function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mode; intent?: boolean }) {
   const [x, y] = at
-  const pill = Math.max(72, hero.name.length * 9 + 26)
+  // Too long: the first word gets its own small pill above, clear of the waveclear, voice and remove marks.
+  const lines = hero.name.length > LINE_MAX ? hero.name.split(/ (.*)/, 2) : [hero.name]
   return (
     <>
       <HeroPortrait hero={hero} mode={mode} tone={intent ? 'intent' : undefined} at={at} r={R} />
-      <rect className="name-pill" x={x - pill / 2} y={y + R - 14} width={pill} height={26} rx={13} />
-      <text className="name" x={x} y={y + R + 5}>
-        {hero.name}
-      </text>
+      {lines.map((line, i) => {
+        const width = Math.min(PILL_MAX, Math.max(lines.length > 1 ? 0 : 72, line.length * 9 + 26))
+        const bottom = y + R + 12 - (lines.length - 1 - i) * 20
+        return (
+          <g key={line}>
+            <rect className="name-pill" x={x - width / 2} y={bottom - 26} width={width} height={26} rx={13} />
+            <text className="name" x={x} y={bottom - 7}>
+              {line}
+            </text>
+          </g>
+        )
+      })}
     </>
   )
 }
+
+/** The diamond under a hero's voice or remove icon, in its touch area: 44 px once the graph is reduced to a tablet. */
+const ActionDiamond = ({ at: [x, y] }: { at: Point }) => (
+  <>
+    {/* Lower than the diamond, to leave the top half of the portrait to the hero. */}
+    <rect className="touch-area" x={x - 32} y={y - 19} width={64} height={64} />
+    <rect className="diamond" x={x - 13} y={y - 13} width={26} height={26} rx={3} transform={`rotate(45 ${x} ${y})`} />
+  </>
+)
 
 export default function TeamGraph({
   slots,
@@ -176,6 +200,7 @@ export default function TeamGraph({
   mode,
   map,
   score,
+  scoreProps,
   links,
   suggestions,
   preview,
@@ -199,7 +224,8 @@ export default function TeamGraph({
         <NexusDefs />
 
         {score !== null && (
-          <g aria-hidden="true">
+          // First, so under the heroes, bubbles and bonds: it only takes the pointer where it is free.
+          <g aria-hidden="true" {...scoreProps}>
             <text className="score" x={CX} y={CY + 78}>
               {score}
             </text>
@@ -233,31 +259,9 @@ export default function TeamGraph({
             // The slot position is its identity: index keys are correct here.
             // oxlint-disable-next-line react/no-array-index-key
             <g key={i} className="slot">
-              {suggestions[i].map((c, k) => {
-                const bp = bubblePos(i, k)
-                return (
-                  <g key={c.slug}>
-                    <Segment from={at} r1={R} to={bp} r2={BR} className="tether" />
-                    <Pressable
-                      label={suggestionLabel(c, hero, map)}
-                      className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
-                      onPress={() => {
-                        dismiss()
-                        onApply(i, c.slug)
-                      }}
-                      onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
-                    >
-                      <HeroPortrait
-                        hero={heroBySlug[c.slug]}
-                        mode={mode}
-                        score={{ points: c.gain, bonuses: pickBonuses(c) }}
-                        at={bp}
-                        r={BR}
-                      />
-                    </Pressable>
-                  </g>
-                )
-              })}
+              {suggestions[i].map((c, k) => (
+                <Segment key={c.slug} from={at} r1={R} to={bubblePos(i, k)} r2={BR} className="tether" />
+              ))}
 
               <Pressable
                 label={
@@ -304,19 +308,13 @@ export default function TeamGraph({
 
               {hero && hasImmersiveText(hero) && !ghost && (
                 <Pressable
+                  key={`voice ${hero.slug}`}
                   label={voiceLabel(hero, listening)}
                   pressed={listening}
                   className={`voice${listening ? ' playing' : ''}`}
                   onPress={() => toggle(i)}
                 >
-                  <rect
-                    x={at[0] - 60}
-                    y={at[1] + 7}
-                    width={26}
-                    height={26}
-                    rx={3}
-                    transform={`rotate(45 ${at[0] - 47} ${at[1] + 20})`}
-                  />
+                  <ActionDiamond at={[at[0] - 47, at[1] + 20]} />
                   <VoiceIcon className="voice-icon" x={at[0] - 57} y={at[1] + 10} size={20} />
                 </Pressable>
               )}
@@ -324,6 +322,7 @@ export default function TeamGraph({
               {/* Voice and remove are siblings of the portrait, shown while it is hovered or focused. */}
               {hero && !ghost && (
                 <Pressable
+                  key={`remove ${hero.slug}`}
                   label={removeLabel(hero)}
                   className="remove"
                   onPress={() => {
@@ -332,17 +331,32 @@ export default function TeamGraph({
                   }}
                 >
                   {/* Same diamond as the tier gem, mirrored at the bottom-right. */}
-                  <rect
-                    x={at[0] + 34}
-                    y={at[1] + 7}
-                    width={26}
-                    height={26}
-                    rx={3}
-                    transform={`rotate(45 ${at[0] + 47} ${at[1] + 20})`}
-                  />
+                  <ActionDiamond at={[at[0] + 47, at[1] + 20]} />
                   <path d={`M${at[0] + 43} ${at[1] + 16}l8 8m0 -8l-8 8`} />
                 </Pressable>
               )}
+
+              {/* After the hero and its actions, for the Tab order. */}
+              {suggestions[i].map((c, k) => (
+                <Pressable
+                  key={c.slug}
+                  label={suggestionLabel(c, hero, map)}
+                  className={`bubble${ghost?.slug === c.slug ? ' active' : ''}`}
+                  onPress={() => {
+                    dismiss()
+                    onApply(i, c.slug)
+                  }}
+                  onHover={(on) => onPreview(on ? { slot: i, candidate: c } : null)}
+                >
+                  <HeroPortrait
+                    hero={heroBySlug[c.slug]}
+                    mode={mode}
+                    score={{ points: c.gain, bonuses: pickBonuses(c) }}
+                    at={bubblePos(i, k)}
+                    r={BR}
+                  />
+                </Pressable>
+              ))}
             </g>
           )
         })}

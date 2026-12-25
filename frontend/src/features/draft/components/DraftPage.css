@@ -6,14 +6,24 @@
 .scene {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-scenery);
   background:
-    linear-gradient(180deg, #0d0f2ecc 0%, #0d0f2e80 35%, #0d0f2ee6 100%),
+    linear-gradient(
+      180deg,
+      rgb(from var(--abyss) r g b / 0.8) 0%,
+      rgb(from var(--abyss) r g b / 0.5) 35%,
+      rgb(from var(--abyss) r g b / 0.9) 100%
+    ),
     var(--art) center / cover;
 }
 .scene.dim {
   background:
-    linear-gradient(180deg, #0d0f2ee0 0%, #0d0f2ec4 40%, #0d0f2ef2 100%),
+    linear-gradient(
+      180deg,
+      rgb(from var(--abyss) r g b / 0.88) 0%,
+      rgb(from var(--abyss) r g b / 0.77) 40%,
+      rgb(from var(--abyss) r g b / 0.95) 100%
+    ),
     var(--art) center / cover;
 }
 .at-initiative main {
@@ -23,7 +33,10 @@
 main {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 28px 24px 48px;
+  /* What the graph leaves free in the window: the header above it, the page's margin or the dock below. */
+  --above: 79px;
+  --below: 48px;
+  padding: 28px 24px var(--below);
   transition: margin 0.25s;
 }
 .picker-open main {
@@ -39,15 +52,30 @@ header {
 }
 /* Hammered gold, like the titles of the game's menus. */
 h1 {
-  font:
-    400 46px/1.1 'Marcellus',
-    serif;
+  font: 400 46px/1.1 var(--font-title);
   letter-spacing: 0.08em;
   margin: 0;
   background: linear-gradient(180deg, #fff6d2 0%, var(--gold) 45%, #a07a2e 55%, #f3d98a 100%);
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 0 #2a1d05) drop-shadow(0 0 12px #e8c46a44);
+  filter: drop-shadow(0 2px 0 #2a1d05) drop-shadow(0 0 12px rgb(from var(--gold) r g b / 0.27));
+}
+
+/* Title, "Nouveau draft" and modes on one line, beside the open picker too. */
+header {
+  container-type: inline-size;
+}
+@container (max-width: 700px) {
+  h1 {
+    font-size: 28px;
+  }
+}
+/* Only focused by script, once the draft is cleared: nothing to act on. */
+h1:focus {
+  outline: none;
+}
+header .new-draft {
+  margin-left: auto;
 }
 
 .modes {
@@ -55,7 +83,7 @@ h1 {
   gap: 4px;
   padding: 4px;
   background: #070920cc;
-  border: 1px solid #36d6ff33;
+  border: 1px solid rgb(from var(--nexus) r g b / 0.2);
   border-radius: 999px;
 }
 .modes button {
@@ -84,8 +112,8 @@ h1 {
     0 0 10px var(--abyss);
   background: radial-gradient(ellipse at center, #1e2470, #0b0d29);
   box-shadow:
-    inset 0 0 0 1.5px #36d6ffaa,
-    0 0 12px #36d6ff55;
+    inset 0 0 0 1.5px rgb(from var(--nexus) r g b / 0.67),
+    0 0 12px rgb(from var(--nexus) r g b / 0.33);
 }
 .modes .vx {
   position: absolute;
@@ -116,6 +144,9 @@ h1 {
 }
 
 .status {
+  /* Over the graph and, on a phone, the heroes' buttons that scroll under it: the legend drops from it. */
+  position: relative;
+  z-index: var(--z-status);
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
@@ -130,27 +161,63 @@ h1 {
   background: #ffffff1a;
 }
 
+/* The score's button and detail, and the greeting, are laid over the graph. */
+.graph {
+  position: relative;
+}
+.intro {
+  margin: 0;
+  color: var(--text);
+  text-align: center;
+  text-wrap: balance;
+}
+.graph .intro {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  width: 190px;
+  translate: -50% -50%;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.foot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.foot .new-draft {
+  margin: 0;
+}
+
 /* The seals and the team. */
 .board {
   container-type: inline-size;
+}
+/* The whole graph fits in the window, under the seals. */
+.team-graph {
+  --seals: 72px;
+  max-height: max(380px, calc(100dvh - var(--above) - var(--seals) - var(--below)));
 }
 /* Wide enough: the seals sit in the graph's empty top left corner. */
 @container (min-width: 860px) {
   .status {
     position: absolute;
   }
+  .team-graph {
+    --seals: 0px;
+  }
 }
-/* Ranked: the whole graph fits between the ribbon and the dock. */
+/* Ranked: the ribbon adds to the header, and the dock covers the bottom. */
 main:has(.dock) {
-  padding-bottom: 130px;
-}
-main:has(.dock) .team-graph {
-  max-height: max(380px, calc(100vh - 262px));
+  --above: 129px;
+  --below: 130px;
 }
 
 @media (max-width: 900px) {
   main:has(.dock) {
-    padding-bottom: 180px;
+    --below: 180px;
   }
   .picker-open main {
     margin-right: 0;
@@ -158,7 +225,8 @@ main:has(.dock) .team-graph {
 }
 @media (max-width: 640px) {
   main {
-    padding: 12px 16px 40px;
+    --below: 40px;
+    padding: 12px 16px var(--below);
   }
   /* The title and the modes share one line, to leave the height to the draft. */
   header {
@@ -178,17 +246,15 @@ main:has(.dock) .team-graph {
   .status {
     position: sticky;
     top: 0;
-    /* Above the heroes' buttons that scroll under it. */
-    z-index: 6;
     flex-wrap: nowrap;
     justify-content: space-between;
     gap: clamp(8px, 3vw, 20px);
     align-items: center;
     margin: 14px -16px 0;
     padding: 10px 16px;
-    background: #0d0f2ecc;
+    background: rgb(from var(--abyss) r g b / 0.8);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid #36d6ff33;
+    border-bottom: 1px solid rgb(from var(--nexus) r g b / 0.2);
     box-shadow: 0 8px 20px #0006;
   }
   .status:empty {
@@ -199,15 +265,43 @@ main:has(.dock) .team-graph {
     justify-items: center;
     gap: 2px;
     min-width: 34px;
-    font:
-      600 12px/1 'Barlow Semi Condensed',
-      sans-serif;
+    position: relative;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    font: 600 12px/1 var(--font-body);
+  }
+  /* A comfortable touch target. */
+  .status .score::before {
+    content: '';
+    position: absolute;
+    inset: -8px -10px;
+  }
+  /* Says that it opens; in the bar's margin, which has no width to spare. */
+  .status .score .word {
+    position: relative;
+  }
+  .status .score .word::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: -9px;
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+  }
+  .status .score[aria-expanded='true'] {
+    color: var(--nexus);
+  }
+  .board > .intro {
+    margin: 18px 0 4px;
   }
   /* Hammered gold, like the title. */
   .status .score strong {
-    font:
-      400 clamp(28px, 9.5vw, 38px) / 1 'Marcellus',
-      serif;
+    font: 400 clamp(28px, 9.5vw, 38px) / 1 var(--font-title);
     background: linear-gradient(180deg, #fff6d2 0%, var(--gold) 45%, #a07a2e 55%, #f3d98a 100%);
     background-clip: text;
     color: transparent;
@@ -220,7 +314,16 @@ main:has(.dock) .team-graph {
     font-size: clamp(14px, 4vw, 16px);
   }
   main:has(.dock) {
-    padding-bottom: 88px;
+    --below: 88px;
+  }
+}
+/* The graph's ring gets too small to hold a sentence. */
+@media (max-height: 640px) and (min-width: 641px) {
+  .graph .intro {
+    top: 0;
+    left: auto;
+    right: 0;
+    translate: none;
   }
 }
 /* A phone on its side: every line of height counts. */
@@ -232,7 +335,7 @@ main:has(.dock) .team-graph {
     font-size: 28px;
   }
   main:has(.dock) {
-    padding-bottom: 76px;
+    --below: 76px;
   }
 }
 

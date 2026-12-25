@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { ROLES, roleIcon, TIERS, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { ROLES, roleIcon, roleLabel, TIERS, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { engine } from '../api/recommendations'
 import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
 import { banReasons } from '../utils/banReasons'
-import { searchHeroes } from '../utils/heroSearch'
+import { isSearch, searchHeroes } from '../utils/heroSearch'
 import { matchupLabel } from '../utils/matchupLabel'
 import type { Tone } from '../utils/draftOrder'
 import { banBonuses, pickBonuses } from '../utils/bonuses'
+import { whereTaken } from '../utils/whereTaken'
 import { HeroPortraitBox } from './HeroPortrait'
 import './HeroPicker.css'
 
@@ -29,6 +30,8 @@ type Props = {
   recommended: Candidate[]
   /** On your own ban: the scores shown are then the heroes' threat, not their gain for your team. */
   bans: BanAdvice | null
+  /** Narrow view: the picker covers the page and behaves as a modal dialog. */
+  modal: boolean
   onPreview: (c: Candidate | null) => void
   onPick: (slug: string) => void
   onClose: () => void
@@ -45,6 +48,7 @@ export default function HeroPicker({
   heroes,
   recommended,
   bans,
+  modal,
   onPreview,
   onPick,
   onClose,
@@ -57,12 +61,16 @@ export default function HeroPicker({
     replacing || picked.length < TEAM_SIZE ? engine.options(picked, replacing?.slug ?? null, mode, map, enemy) : []
   const bySlug = Object.fromEntries(options.map((c) => [c.slug, c]))
   const threats = bans && Object.fromEntries(bans.all.map((b) => [b.slug, b]))
-  const panel = useRef<HTMLElement>(null)
+  // A dialog role is not allowed on an <aside>.
+  const Panel = modal ? 'div' : 'aside'
+  const panel = useRef<HTMLDivElement>(null)
   const search = useRef<HTMLInputElement>(null)
+  const body = useRef<HTMLDivElement>(null)
   /** Ready to type; on a touch screen the keyboard would hide half the heroes, so it waits for a tap. */
   const focusSearch = () => (matchMedia('(hover: hover)').matches ? search : panel).current?.focus()
 
-  useEffect(focusSearch, [])
+  // Crossing the narrow width swaps the panel's tag, which drops the focus.
+  useEffect(focusSearch, [modal])
 
   useEffect(() => {
     // Capture Escape before the speech hook: the picker closes first, the band on the next press.
@@ -79,6 +87,7 @@ export default function HeroPicker({
   /** -1 for a hero unranked in this mode. */
   const tierIndex = (h: Hero) => TIERS.findIndex((t) => t === h.ranks[mode]?.tier)
   const found = searchHeroes(query)
+  const searching = isSearch(query)
   const shown = heroes
     .filter((h) => (!picked.includes(h.slug) || intents.includes(h.slug)) && found.has(h.slug))
     .toSorted((a, b) => tierIndex(a) - tierIndex(b) || a.name.localeCompare(b.name))
@@ -88,7 +97,11 @@ export default function HeroPicker({
   const groups: { title: string; icon?: string; reco?: boolean; list: Hero[] }[] = [
     { title: 'Vos intentions', list: turn?.tone === 'ours' ? shown.filter((h) => intents.includes(h.slug)) : [] },
     { title: 'Recommandés', reco: true, list: bans ? [] : shown.filter((h) => recoSlugs.has(h.slug)) },
-    ...ROLES.map((r) => ({ title: r, icon: roleIcon(r), list: shown.filter((h) => h.ranks[mode]?.roles.includes(r)) })),
+    ...ROLES.map((r) => ({
+      title: roleLabel(r),
+      icon: roleIcon(r),
+      list: shown.filter((h) => h.ranks[mode]?.roles.includes(r)),
+    })),
     { title: 'Non classés dans ce mode', list: shown.filter((h) => !h.ranks[mode]) },
   ].filter((g) => g.list.length)
 
@@ -102,7 +115,7 @@ export default function HeroPicker({
       <button
         key={h.slug}
         className={`chip${recoSlugs.has(h.slug) ? (bans ? ' reco to-ban' : ' reco') : ''}`}
-        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}${c && !bans ? matchupLabel(c) : ''}`}
+        title={`${h.name}${h.ranks[mode] ? `, ${h.ranks[mode].roles.map((r) => roleLabel(r)).join(', ')}` : ''}${verdictLabel(verdict)}${waveclearLabel(h)}${c && !bans ? matchupLabel(c) : ''}`}
         onMouseEnter={() => c && onPreview(c)}
         onFocus={() => c && onPreview(c)}
         onClick={() => {
@@ -125,7 +138,14 @@ export default function HeroPicker({
   }
 
   return (
-    <aside ref={panel} tabIndex={-1} className="hero-picker" aria-labelledby="picker-title">
+    <Panel
+      ref={panel}
+      tabIndex={-1}
+      className="hero-picker"
+      role={modal ? 'dialog' : undefined}
+      aria-modal={modal || undefined}
+      aria-labelledby="picker-title"
+    >
       <div className="head">
         <div className="row">
           <h2 id="picker-title" className={turn?.tone}>
@@ -135,19 +155,36 @@ export default function HeroPicker({
             ×
           </button>
         </div>
-        <div className="search">
+        <form
+          className="search"
+          onSubmit={(e) => {
+            e.preventDefault()
+            // Enter picks the first hero shown, once something is typed: a stray one must not play a turn.
+            if (searching) body.current?.querySelector<HTMLElement>('.chip')?.click()
+          }}
+        >
           <input
             ref={search}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              // A list scrolled down would hide the hero Enter picks.
+              body.current?.scrollTo(0, 0)
+            }}
             placeholder="Rechercher un héros"
             aria-label="Rechercher un héros"
           />
-        </div>
+        </form>
       </div>
-      <div className="body" onMouseLeave={() => onPreview(null)}>
-        {groups.length === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}
+      <div ref={body} className={`body${searching ? ' searching' : ''}`} onMouseLeave={() => onPreview(null)}>
+        {found.size === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}
+        {shown.length === 0 &&
+          [...found].map((slug) => (
+            <p key={slug} className="empty">
+              {whereTaken(slug, picked, enemy)}
+            </p>
+          ))}
         {topBans.length > 0 && (
           <section className="reco bans">
             <h3>Bans recommandés</h3>
@@ -164,6 +201,6 @@ export default function HeroPicker({
           </section>
         ))}
       </div>
-    </aside>
+    </Panel>
   )
 }

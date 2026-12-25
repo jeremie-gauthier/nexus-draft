@@ -10,11 +10,35 @@
   --danger: #ff6b8b;
   /* Waveclear: sea spray, told apart from Tank blue and A-tier cyan by the waves' shape. */
   --tide: #a9ecff;
+  --lilac: #d9ccff;
+
+  --font-title: 'Marcellus', serif;
+  --font-body: 'Barlow Semi Condensed', sans-serif;
+
+  /* The app's layers, from back to front. On a tie, the later one in the page is in front. */
+  /* The dormant vortex, the ranked map's art and the stars: behind everything. */
+  --z-scenery: -1;
+  /* Phone, a hero's speech bubble: over the rows of the team. */
+  --z-list-speech: 4;
+  /* Phone, a hero's voice and remove buttons: over its speech bubble. */
+  --z-list-actions: 5;
+  /* Phone, the map search: sticks over the tiles. */
+  --z-map-bar: 5;
+  /* The ranked turns at the bottom: over the team and its buttons. */
+  --z-dock: 5;
+  /* The seals and the score: over the graph and, on a phone, the team that scrolls under them. */
+  --z-status: 6;
+  /* The voice's subtitles: over the dock, and over the status bar and what drops from it. */
+  --z-band: 6;
+  /* The score's detail and the legend: over the dock. Those inside the status bar stay at its level, under the band. */
+  --z-drop-panel: 7;
+  /* The hero picker: over everything. */
+  --z-picker: 10;
+
   color-scheme: dark;
   color: var(--text);
-  font:
-    500 17px/1.5 'Barlow Semi Condensed',
-    sans-serif;
+  /* 17px by default; a percentage follows the browser's font size setting. */
+  font: 500 106.25%/1.5 var(--font-body);
 }
 
 * {
@@ -36,7 +60,7 @@ body::after {
   left: 50%;
   top: 52%;
   translate: -50% -50%;
-  z-index: -1;
+  z-index: var(--z-scenery);
   pointer-events: none;
   animation: spin linear infinite;
 }

@@ -5,9 +5,7 @@
 }
 .initiative h2 {
   margin: 0;
-  font:
-    400 32px/1.2 'Marcellus',
-    serif;
+  font: 400 32px/1.2 var(--font-title);
   color: var(--gold);
 }
 .initiative p {
@@ -101,9 +99,9 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, #0d0f2ef2 4%, transparent 45%),
+    linear-gradient(0deg, rgb(from var(--abyss) r g b / 0.95) 4%, transparent 45%),
     radial-gradient(ellipse 38% 75% at 50% 50%, color-mix(in srgb, var(--side) 65%, transparent), transparent),
-    linear-gradient(calc(var(--dir) * -90deg), transparent 60%, #0d0f2eb3);
+    linear-gradient(calc(var(--dir) * -90deg), transparent 60%, rgb(from var(--abyss) r g b / 0.7));
 }
 .shore .rays {
   position: absolute;
@@ -143,7 +141,7 @@
   border-radius: 50%;
   border: 3px solid var(--side);
   box-shadow:
-    0 0 0 5px #0d0f2ecc,
+    0 0 0 5px rgb(from var(--abyss) r g b / 0.8),
     0 0 0 6px var(--side),
     0 0 46px color-mix(in srgb, var(--side) 70%, transparent);
 }
@@ -170,9 +168,7 @@
   left: 0;
   right: 0;
   translate: calc(var(--dir) * 27%) 0;
-  font:
-    400 clamp(34px, 4.4vw, 68px) / 1 'Marcellus',
-    serif;
+  font: 400 clamp(34px, 4.4vw, 68px) / 1 var(--font-title);
   color: var(--side);
   text-shadow:
     0 2px 14px #000,
@@ -305,7 +301,7 @@
   .shore::after {
     background:
       radial-gradient(ellipse 90% 34% at 50% 50%, color-mix(in srgb, var(--side) 60%, transparent), transparent),
-      linear-gradient(calc(90deg - var(--dir) * 90deg), #0d0f2ee6, transparent 45%);
+      linear-gradient(calc(90deg - var(--dir) * 90deg), rgb(from var(--abyss) r g b / 0.9), transparent 45%);
   }
   .shore .wedge {
     --size: 76px;

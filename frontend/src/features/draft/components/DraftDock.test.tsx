@@ -14,6 +14,7 @@ const dock = (now: number, intent: string | null = null, compact = false) => {
       onPlay={() => {}}
       onConfirm={() => {}}
       onUndo={() => {}}
+      onRestart={() => {}}
       compact={compact}
     />,
   )
@@ -41,6 +42,13 @@ describe('DraftDock', () => {
     expect(html.match(/Annuler/g)).toHaveLength(1)
     expect(dock(0, null, true)).not.toContain('Annuler')
     expect(dock(-1, null, true)).toContain('Annuler')
+  })
+
+  it('offers a new draft once this one is over', () => {
+    for (const compact of [false, true]) {
+      expect(dock(-1, null, compact)).toContain('Nouveau draft')
+      expect(dock(5, null, compact)).not.toContain('Nouveau draft')
+    }
   })
 
   it('has nothing to undo before the first turn', () => {

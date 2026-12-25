@@ -50,14 +50,13 @@
 }
 .team-list .name {
   display: block;
-  font:
-    400 20px/1.2 'Marcellus',
-    serif;
+  font: 400 20px/1.2 var(--font-title);
 }
 .team-list .hero.empty .name {
   color: var(--nexus);
 }
 .team-list .intent-label {
+  /* Lighter than --muted, which is too dark over the brightest maps. */
   color: #b9b5e0;
 }
 /* Your turn: the intent waits for a tap. */
@@ -100,7 +99,7 @@
 .team-list .voice,
 .team-list .remove {
   position: relative;
-  z-index: 5;
+  z-index: var(--z-list-actions);
   flex: none;
   display: grid;
   place-items: center;
@@ -123,11 +122,11 @@
   border: 1.5px solid var(--arcane);
   border-radius: 4px;
   background: var(--panel);
-  box-shadow: 0 0 8px #7b5cff44;
+  box-shadow: 0 0 8px rgb(from var(--arcane) r g b / 0.27);
 }
 .team-list .remove::before {
   border-color: var(--danger);
-  box-shadow: 0 0 8px #ff6b8b44;
+  box-shadow: 0 0 8px rgb(from var(--danger) r g b / 0.27);
 }
 .team-list .voice svg,
 .team-list .remove span {
@@ -151,24 +150,37 @@
 
 .team-list .suggestions {
   grid-column: 1 / -1;
-  display: flex;
-  /* The rings' badges reach past the portraits. */
-  gap: 26px;
-  padding: 6px 0 0 84px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  /* Lined up with the hero's name, unless the names under the portraits need the room. */
+  padding: 6px 0 0 clamp(0px, 100vw - 320px, 70px);
 }
 .team-list .bubble {
-  position: relative;
-  width: 50px;
-  height: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   padding: 0;
   background: none;
   border: 0;
+}
+.team-list .bubble .hero-portrait-box {
+  flex: none;
+  width: 50px;
+  height: 50px;
+}
+.team-list .bubble-name {
+  max-width: 100%;
+  font-size: 16px;
+  line-height: 1.15;
+  overflow-wrap: break-word;
 }
 .team-list .speech {
   position: absolute;
   top: calc(100% - 10px);
   left: 0;
   right: 0;
-  z-index: 4;
+  z-index: var(--z-list-speech);
   --tail: 38px;
 }

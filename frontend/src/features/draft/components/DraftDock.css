@@ -1,8 +1,7 @@
 /* The ranked draft's turns, in a bar at the bottom of the window. */
 .dock {
   position: fixed;
-  /* Under the hero picker and the voice subtitles. */
-  z-index: 5;
+  z-index: var(--z-dock);
   inset: auto 0 0;
   display: flex;
   align-items: center;
@@ -10,7 +9,7 @@
   gap: 28px;
   padding: 10px 24px 14px;
   background: #0b0d29e6;
-  border-top: 1px solid #36d6ff33;
+  border-top: 1px solid rgb(from var(--nexus) r g b / 0.2);
   backdrop-filter: blur(10px);
 }
 .dock .reel {
@@ -28,16 +27,15 @@
 }
 .dock h3 {
   margin: 0 0 6px;
-  font:
-    600 14px 'Barlow Semi Condensed',
-    sans-serif;
+  font: 600 14px var(--font-body);
   color: var(--muted);
 }
 .dock .turns {
   display: flex;
   gap: 6px;
 }
-.dock .spot {
+.dock .spot,
+.dock .restart {
   --side: var(--gold);
   position: relative;
   flex: none;
@@ -70,7 +68,8 @@
   border-color: transparent;
   background: none;
 }
-.dock .spot.now {
+.dock .spot.now,
+.dock .restart {
   border: 2px solid var(--side);
 }
 
@@ -84,9 +83,7 @@
   --side: var(--gold);
   height: 46px;
   padding: 0 28px;
-  font:
-    400 20px 'Marcellus',
-    serif;
+  font: 400 20px var(--font-title);
   color: #fff;
   background: color-mix(in srgb, var(--side) 22%, var(--abyss));
   border: 1.5px solid var(--side);
@@ -96,7 +93,7 @@
   --side: var(--danger);
 }
 .dock .play.ban {
-  --side: #b9b5e0;
+  --side: var(--muted);
 }
 .dock .play:hover {
   box-shadow: 0 0 18px color-mix(in srgb, var(--side) 55%, transparent);
@@ -152,7 +149,7 @@
 .drafted-disc.enemy {
   box-shadow:
     0 0 0 2px var(--danger),
-    0 0 10px #ff6b8b66;
+    0 0 10px rgb(from var(--danger) r g b / 0.4);
 }
 .drafted-disc.ours {
   box-shadow: 0 0 0 2px var(--gold);
@@ -213,7 +210,8 @@
   padding: 6px 12px 4px;
   scrollbar-width: none;
 }
-.dock.compact .spot {
+.dock.compact .spot,
+.dock.compact .restart {
   width: 44px;
   height: 44px;
 }
@@ -221,14 +219,13 @@
   width: 38px;
   height: 38px;
 }
-/* The current turn opens up to say what to do. */
-.dock.compact .now {
+/* The current turn opens up to say what to do; once the draft is over, a new one takes its place. */
+.dock.compact .now,
+.dock.compact .restart {
   width: auto;
   padding: 0 18px;
   border-radius: 22px;
-  font:
-    400 18px 'Marcellus',
-    serif;
+  font: 400 18px var(--font-title);
   color: #fff;
   background: color-mix(in srgb, var(--side) 25%, var(--abyss));
 }
@@ -237,6 +234,18 @@
 }
 .dock .last {
   color: var(--text);
+}
+/* Over the portrait's foot: the bar keeps its height. */
+.dock .last .word {
+  position: absolute;
+  z-index: 1;
+  bottom: -4px;
+  left: 50%;
+  translate: -50%;
+  padding: 0 4px;
+  font: 600 12px/15px var(--font-body);
+  background: var(--panel);
+  border-radius: 5px;
 }
 /* The way back, pinned to the last turn played. */
 .dock .last .back {

@@ -1,0 +1,111 @@
+.legend-open {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font: 400 18px/1 var(--font-title);
+  color: var(--text);
+  background: #070920cc;
+  border: 1px solid rgb(from var(--nexus) r g b / 0.33);
+  border-radius: 50%;
+}
+.legend-open:hover,
+.legend-open[aria-expanded='true'] {
+  border-color: var(--nexus);
+}
+@media (hover: none) {
+  .legend-open::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+}
+
+#legend {
+  top: calc(100% + 10px);
+  left: 0;
+  width: 350px;
+  max-height: calc(100dvh - var(--above) - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#legend ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#legend li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#legend .picture {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+}
+/* Their glow reaches past their box. */
+#legend .picture svg {
+  overflow: visible;
+}
+#legend .tiers {
+  width: 60px;
+}
+#legend .hero-portrait-box {
+  width: 42px;
+  height: 42px;
+  margin: 4px 0;
+}
+#legend .links {
+  margin: 0;
+}
+#legend h3 {
+  margin: 16px 0 8px;
+  padding-top: 12px;
+  font: 400 17px/1.2 var(--font-title);
+  color: var(--ember);
+  border-top: 1px solid #ffffff1a;
+}
+#legend .reasons {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+#legend .reasons li {
+  gap: 8px;
+}
+#legend p {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+/* The ring's own red (ScoreRing.css). */
+#legend .malus {
+  color: #ff2f5e;
+}
+
+/* Phone: under the team, where there is room to name it. */
+@media (max-width: 640px) {
+  .legend-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    min-height: 44px;
+    padding: 0 18px;
+    font: 500 17px var(--font-body);
+    border-color: rgb(from var(--nexus) r g b / 0.2);
+    border-radius: 999px;
+  }
+  #legend {
+    top: auto;
+    bottom: calc(100% + 10px);
+    width: 100%;
+    max-height: 65dvh;
+  }
+}
