@@ -235,6 +235,18 @@
 .dock .last {
   color: var(--text);
 }
+/* Over the portrait's foot: the bar keeps its height. */
+.dock .last .word {
+  position: absolute;
+  z-index: 1;
+  bottom: -4px;
+  left: 50%;
+  translate: -50%;
+  padding: 0 4px;
+  font: 600 12px/15px var(--font-body);
+  background: var(--panel);
+  border-radius: 5px;
+}
 /* The way back, pinned to the last turn played. */
 .dock .last .back {
   position: absolute;
