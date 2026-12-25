@@ -54,19 +54,23 @@ export function readDraft(search: string): SavedDraft {
 /** `search` with the draft in it; its other parameters stay. */
 export function writeDraft(search: string, { mode, map, first, drafted, picks, slots }: SavedDraft): string {
   const params = new URLSearchParams(search)
-  const turns = first === null ? [] : draftSteps(first, picks, drafted).map((s) => s.slug)
+  // Quick Match has no map and no turns: its address is the team alone, whatever a ranked draft left behind.
+  const ranked = mode === 'ranked'
+  const side = ranked ? first : null
+  const turns = side === null ? [] : draftSteps(side, picks, drafted).map((s) => s.slug)
   const team = writeHeroes(slots)
   const values = {
-    mode: mode === 'ranked' ? 'ranked' : '',
-    map,
-    first: first === null ? '' : first ? 'us' : 'them',
+    mode: ranked ? 'ranked' : '',
+    map: ranked ? map : '',
+    first: side === null ? '' : side ? 'us' : 'them',
     draft: writeHeroes(turns),
     // Left out when the picks alone tell it.
     team: turns.length && team === writeHeroes(seat(Array(TEAM_SIZE).fill(''), picks)) ? '' : team,
   }
+  // Rewritten in this order, after the other parameters: a mode that comes back does not land behind the team.
   for (const [key, value] of Object.entries(values)) {
-    if (value) params.set(key, value)
-    else params.delete(key)
+    params.delete(key)
+    if (value) params.append(key, value)
   }
   return params.size ? `?${params}` : ''
 }
