@@ -121,6 +121,12 @@
 .hero-picker .ornaments {
   display: none;
 }
+/* The hero Enter picks: the first shown, as soon as something is typed. */
+.hero-picker .searching section:first-of-type .chip:first-child {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
 /* A recommended hero stands out in its role's list too. */
 .hero-picker .chip.reco .n {
   color: var(--ember);
