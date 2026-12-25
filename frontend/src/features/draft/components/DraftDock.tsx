@@ -69,7 +69,8 @@ export default function DraftDock({ steps, now, intent, onPlay, onConfirm, onUnd
     if (compact && i === last && hero)
       return (
         <button key={i} className={`${shape} last`} onClick={onUndo}>
-          <span className="sr-only">Annuler : </span>
+          <span className="word">Annuler</span>
+          <span className="sr-only"> : </span>
           {disc}
           <svg className="back" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M6 3 3 6l3 3M3 6h6a3.5 3.5 0 0 1 0 7H7" />
