@@ -8,6 +8,7 @@ import { isSearch, searchHeroes } from '../utils/heroSearch'
 import { matchupLabel } from '../utils/matchupLabel'
 import type { Tone } from '../utils/draftOrder'
 import { banBonuses, pickBonuses } from '../utils/bonuses'
+import { whereTaken } from '../utils/whereTaken'
 import { HeroPortraitBox } from './HeroPortrait'
 import './HeroPicker.css'
 
@@ -164,7 +165,13 @@ export default function HeroPicker({
         </form>
       </div>
       <div ref={body} className={`body${searching ? ' searching' : ''}`} onMouseLeave={() => onPreview(null)}>
-        {groups.length === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}
+        {found.size === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}
+        {shown.length === 0 &&
+          [...found].map((slug) => (
+            <p key={slug} className="empty">
+              {whereTaken(slug, picked, enemy)}
+            </p>
+          ))}
         {topBans.length > 0 && (
           <section className="reco bans">
             <h3>Bans recommandés</h3>
