@@ -155,17 +155,30 @@ function Pressable({ label, description, pressed, className, onPress, onHover, o
   )
 }
 
+/** The widest name pill that clears the badges of the neighbouring bubbles, and the longest name it holds on one line. */
+const PILL_MAX = 128,
+  LINE_MAX = 12
+
 /** A picked (or previewed) hero: its portrait over a name pill. */
 function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mode; intent?: boolean }) {
   const [x, y] = at
-  const pill = Math.max(72, hero.name.length * 9 + 26)
+  // Too long: the first word gets its own small pill above, clear of the waveclear, voice and remove marks.
+  const lines = hero.name.length > LINE_MAX ? hero.name.split(/ (.*)/, 2) : [hero.name]
   return (
     <>
       <HeroPortrait hero={hero} mode={mode} tone={intent ? 'intent' : undefined} at={at} r={R} />
-      <rect className="name-pill" x={x - pill / 2} y={y + R - 14} width={pill} height={26} rx={13} />
-      <text className="name" x={x} y={y + R + 5}>
-        {hero.name}
-      </text>
+      {lines.map((line, i) => {
+        const width = Math.min(PILL_MAX, Math.max(lines.length > 1 ? 0 : 72, line.length * 9 + 26))
+        const bottom = y + R + 12 - (lines.length - 1 - i) * 20
+        return (
+          <g key={line}>
+            <rect className="name-pill" x={x - width / 2} y={bottom - 26} width={width} height={26} rx={13} />
+            <text className="name" x={x} y={bottom - 7}>
+              {line}
+            </text>
+          </g>
+        )
+      })}
     </>
   )
 }
