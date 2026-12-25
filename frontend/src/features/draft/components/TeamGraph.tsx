@@ -18,7 +18,7 @@ type Props = {
   /** Chosen map (ranked only): labels say which heroes are strong or weak on it. */
   map: string | null
   score: number | null
-  /** The number opens the score's detail, for a mouse: its button (ScoreDetail) is beside it. */
+  /** The number opens the score's detail (ScoreDetail), hovered or pressed. */
   scoreProps?: SVGProps<SVGGElement>
   links: Link[]
   /** Suggested replacements per slot (bubbles). */

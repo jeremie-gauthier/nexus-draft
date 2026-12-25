@@ -66,7 +66,7 @@ export function useDropPanel(id: string) {
     toggle,
     /** For the opener and the panel, when a hover is enough to show it. */
     hoverProps,
-    /** For a decoration that opens it too, for a mouse, besides the button. */
+    /** For a decoration that opens it too, hovered or pressed: it is no button, a keyboard does not reach it. */
     areaProps: { 'data-opens': id, onClick: toggle, ...hoverProps },
   }
 }

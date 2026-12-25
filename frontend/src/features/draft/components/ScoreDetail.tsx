@@ -9,7 +9,7 @@ import './ScoreDetail.css'
 type Props = {
   team: Recommendation
   panel: DropPanel
-  /** Phone: the button is the score itself. On the graph, a mark under the big number. */
+  /** Phone: the button is the score itself. On the graph the big number opens it (TeamGraph's scoreProps). */
   compact: boolean
 }
 
@@ -17,25 +17,19 @@ type Props = {
 export default function ScoreDetail({ team, panel, compact }: Props) {
   return (
     <>
-      <button
-        className={compact ? 'score' : 'score-mark'}
-        aria-expanded={panel.shown}
-        aria-controls={panel.id}
-        onClick={panel.toggle}
-        onFocus={(e) => e.currentTarget.matches(':focus-visible') && panel.open()}
-        {...panel.hoverProps}
-      >
-        {compact ? (
-          <>
-            <span className="word">score</span> <strong>{team.score}</strong>
-            <span className="sr-only">, détail</span>
-          </>
-        ) : (
-          <>
-            Détail<span className="sr-only"> du score : {team.score}</span>
-          </>
-        )}
-      </button>
+      {compact && (
+        <button
+          className="score"
+          aria-expanded={panel.shown}
+          aria-controls={panel.id}
+          onClick={panel.toggle}
+          onFocus={(e) => e.currentTarget.matches(':focus-visible') && panel.open()}
+          {...panel.hoverProps}
+        >
+          <span className="word">score</span> <strong>{team.score}</strong>
+          <span className="sr-only">, détail</span>
+        </button>
+      )}
       {panel.shown && (
         <div id={panel.id} className="drop-panel score-detail" {...panel.hoverProps}>
           <h2>Score {team.score}</h2>

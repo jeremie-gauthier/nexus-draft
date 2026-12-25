@@ -161,7 +161,7 @@ header .new-draft {
   background: #ffffff1a;
 }
 
-/* The score's button and detail, and the greeting, are laid over the graph. */
+/* The score's detail and the greeting are laid over the graph. */
 .graph {
   position: relative;
 }
