@@ -150,8 +150,29 @@
   visibility: visible;
   transition-delay: 0s;
 }
-.team-graph .voice > rect,
-.team-graph .remove > rect {
+.team-graph .touch-area {
+  display: none;
+  fill: transparent;
+}
+/* No hover to reveal them. */
+@media (hover: none) {
+  .team-graph .voice,
+  .team-graph .remove {
+    opacity: 1;
+    visibility: visible;
+    /* Along with the portrait: .arrive's timing (Summon.css). */
+    animation: glow-in 0.25s ease-out 0.1s backwards;
+  }
+  .team-graph .touch-area {
+    display: inline;
+  }
+  /* The voice button now always covers its place, (-0.94r, 0.34r) in HeroPortrait: up to (0, -0.93r), between the role and the tier. */
+  .team-graph .hero .waveclear-mark {
+    transform: translate(calc(var(--r) * 0.94px), calc(var(--r) * -1.27px));
+  }
+}
+.team-graph .voice > .diamond,
+.team-graph .remove > .diamond {
   fill: var(--panel);
   stroke: var(--arcane);
   stroke-width: 1.5;
@@ -166,13 +187,13 @@
 .team-graph .voice.playing {
   color: var(--abyss);
 }
-.team-graph .voice.playing > rect {
+.team-graph .voice.playing > .diamond {
   fill: var(--arcane);
 }
 .team-graph .voice-icon {
   pointer-events: none;
 }
-.team-graph .remove > rect {
+.team-graph .remove > .diamond {
   stroke: var(--danger);
   filter: drop-shadow(0 0 5px rgb(from var(--danger) r g b / 0.33));
 }
@@ -182,12 +203,12 @@
   stroke-width: 2;
   stroke-linecap: round;
 }
-.team-graph .voice:hover > rect,
-.team-graph .voice:focus-visible > rect {
+.team-graph .voice:hover > .diamond,
+.team-graph .voice:focus-visible > .diamond {
   stroke: var(--text);
 }
-.team-graph .remove:hover > rect,
-.team-graph .remove:focus-visible > rect {
+.team-graph .remove:hover > .diamond,
+.team-graph .remove:focus-visible > .diamond {
   stroke-width: 2.5;
 }
 
