@@ -4,7 +4,7 @@ import { mapVerdict, verdictLabel } from '@/features/maps'
 import { engine } from '../api/recommendations'
 import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
 import { banReasons } from '../utils/banReasons'
-import { searchHeroes } from '../utils/heroSearch'
+import { isSearch, searchHeroes } from '../utils/heroSearch'
 import { matchupLabel } from '../utils/matchupLabel'
 import type { Tone } from '../utils/draftOrder'
 import { banBonuses, pickBonuses } from '../utils/bonuses'
@@ -59,6 +59,7 @@ export default function HeroPicker({
   const threats = bans && Object.fromEntries(bans.all.map((b) => [b.slug, b]))
   const panel = useRef<HTMLElement>(null)
   const search = useRef<HTMLInputElement>(null)
+  const body = useRef<HTMLDivElement>(null)
   /** Ready to type; on a touch screen the keyboard would hide half the heroes, so it waits for a tap. */
   const focusSearch = () => (matchMedia('(hover: hover)').matches ? search : panel).current?.focus()
 
@@ -79,6 +80,7 @@ export default function HeroPicker({
   /** -1 for a hero unranked in this mode. */
   const tierIndex = (h: Hero) => TIERS.findIndex((t) => t === h.ranks[mode]?.tier)
   const found = searchHeroes(query)
+  const searching = isSearch(query)
   const shown = heroes
     .filter((h) => (!picked.includes(h.slug) || intents.includes(h.slug)) && found.has(h.slug))
     .toSorted((a, b) => tierIndex(a) - tierIndex(b) || a.name.localeCompare(b.name))
@@ -139,18 +141,29 @@ export default function HeroPicker({
             ×
           </button>
         </div>
-        <div className="search">
+        <form
+          className="search"
+          onSubmit={(e) => {
+            e.preventDefault()
+            // Enter picks the first hero shown, once something is typed: a stray one must not play a turn.
+            if (searching) body.current?.querySelector<HTMLElement>('.chip')?.click()
+          }}
+        >
           <input
             ref={search}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              // A list scrolled down would hide the hero Enter picks.
+              body.current?.scrollTo(0, 0)
+            }}
             placeholder="Rechercher un héros"
             aria-label="Rechercher un héros"
           />
-        </div>
+        </form>
       </div>
-      <div className="body" onMouseLeave={() => onPreview(null)}>
+      <div ref={body} className={`body${searching ? ' searching' : ''}`} onMouseLeave={() => onPreview(null)}>
         {groups.length === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}
         {topBans.length > 0 && (
           <section className="reco bans">

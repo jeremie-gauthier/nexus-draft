@@ -51,6 +51,8 @@
 .map-tile[aria-current='true'] {
   border: 2px solid var(--gold);
 }
+/* While searching, the first tile is the one Enter picks. */
+.searching .map-tile:first-child,
 .map-tile:hover,
 .map-tile:focus-visible {
   border-color: var(--gold);
@@ -71,6 +73,7 @@
     transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
     filter 0.4s;
 }
+.searching .map-tile:first-child::before,
 .map-tile:hover::before,
 .map-tile:focus-visible::before {
   filter: none;
@@ -121,6 +124,7 @@
   .map-tile::before {
     transition: none;
   }
+  .searching .map-tile:first-child::before,
   .map-tile:hover::before,
   .map-tile:focus-visible::before {
     transform: none;

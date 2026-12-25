@@ -1,18 +1,16 @@
 import { heroes, type Hero } from '@/features/heroes'
+import { joined, words } from '@/shared/utils/searchText'
 
-/** Lowercase words, without accents nor punctuation: « E.T.C. » reads « etc ». */
-const words = (text: string) =>
-  text
-    .normalize('NFD')
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, '')
-    .split(' ')
+/** A hero's French and English names. */
+const fullNames = ({ name, name_en = name }: Hero) => [name, name_en]
 
-/** A hero's French and English names, each read from any of its words: « marteau » reaches « Sgt. Marteau ». */
-const names = ({ name, name_en }: Hero) =>
-  [name, name_en ?? ''].flatMap((n) => words(n).map((_, i, all) => all.slice(i).join('')))
+/** Those names, each read from any of its words: « marteau » reaches « Sgt. Marteau ». */
+const names = (hero: Hero) => fullNames(hero).flatMap((n) => words(n).map((_, i, all) => all.slice(i).join('')))
 
-const INDEX = heroes.map((h) => ({ slug: h.slug, names: names(h) }))
+const INDEX = heroes.map((h) => ({ slug: h.slug, full: fullNames(h).map(joined), names: names(h) }))
+
+/** Whether there is anything to search for: spaces or punctuation alone match every hero. */
+export const isSearch = (text: string) => joined(text) !== ''
 
 /** Fewest typos (letter added, missing, wrong, or two swapped) that turn `query` into the start of `name`. */
 function typos(query: string, name: string) {
@@ -36,13 +34,16 @@ function typos(query: string, name: string) {
 const forgiven = (length: number) => (length < 4 ? 0 : length < 7 ? 1 : 2)
 
 /**
- * The slugs a search finds: the names containing it or, when there are none, the closest ones.
+ * The slugs a search finds: the hero so named, else the names containing it, else the closest ones.
  * Looks through every hero, so that a banned one's name does not turn up its neighbours instead.
  */
 export function searchHeroes(text: string): Set<string> {
-  const query = words(text).join('')
-  const exact = INDEX.filter((h) => h.names.some((n) => n.includes(query)))
-  if (exact.length) return new Set(exact.map((h) => h.slug))
+  const query = joined(text)
+  // « ana » is Ana, not Sylvanas: Enter picks the first hero found.
+  const named = INDEX.filter((h) => h.full.includes(query))
+  if (named.length) return new Set(named.map((h) => h.slug))
+  const containing = INDEX.filter((h) => h.names.some((n) => n.includes(query)))
+  if (containing.length) return new Set(containing.map((h) => h.slug))
   const close = INDEX.map((h) => ({ slug: h.slug, typos: Math.min(...h.names.map((n) => typos(query, n))) }))
   const best = Math.min(forgiven(query.length), ...close.map((h) => h.typos))
   return new Set(close.filter((h) => h.typos === best).map((h) => h.slug))
