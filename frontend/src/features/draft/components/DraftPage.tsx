@@ -3,6 +3,7 @@ import { mapArt, MapPicker } from '@/features/maps'
 import { Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
 import { useDraft } from '../hooks/useDraft'
+import { useFocusReturn } from '../hooks/useFocusReturn'
 import { isOwnPick, stepLabel, stepTone } from '../utils/draftOrder'
 import { REQUIRED_ROLE_LABELS } from '../utils/engine'
 import { stepTransition } from '../utils/stepTransition'
@@ -51,6 +52,9 @@ export default function DraftPage() {
   } = useDraft()
 
   const pickerOpen = stage === 'draft' && (step !== undefined || target !== null)
+  /** On a phone the picker covers the page. */
+  const covered = narrow && pickerOpen
+  useFocusReturn(covered)
 
   // In ranked a confirmed hero is locked: only the next pick and the intents get advice.
   const bubbles = suggestions.map((s, i) => (order.confirmed.includes(team[i]) && ranked ? [] : s))
@@ -64,7 +68,7 @@ export default function DraftPage() {
     >
       {/* The chosen map becomes the place: its tile grows into it (stepTransition). */}
       {activeMap && <div className={`scene${stage === 'draft' ? ' dim' : ''}`} data-land="map" />}
-      <main>
+      <main inert={covered}>
         <header>
           <h1>Nexus Draft</h1>
           <div className="modes" role="group" aria-label="Mode de jeu">
@@ -187,6 +191,7 @@ export default function DraftPage() {
           heroes={heroes.filter((h) => !taken.includes(h.slug))}
           recommended={target === null ? [] : suggestions[target]}
           bans={bans}
+          modal={narrow}
           onPreview={(c) => setPreview(c && target !== null ? { slot: target, candidate: c } : null)}
           onPick={(slug) => (step ? play(slug) : target !== null && put(target, slug))}
           onClose={closePicker}

@@ -185,6 +185,8 @@
 }
 @media (max-width: 640px) {
   .hero-picker {
+    /* Modal: a strip of the page left visible would be dead to the touch. */
+    width: 100%;
     border-left: 0;
   }
   .hero-picker .head {

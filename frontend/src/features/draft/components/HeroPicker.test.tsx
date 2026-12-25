@@ -6,7 +6,7 @@ import type { Tone } from '../utils/draftOrder'
 import HeroPicker from './HeroPicker'
 
 const team = ['jaina', 'uther', 'raynor', 'muradin', 'thrall']
-const picker = (tone: Tone, intents: string[], bans: BanAdvice | null = null) =>
+const picker = (tone: Tone, intents: string[], bans: BanAdvice | null = null, modal = false) =>
   renderToStaticMarkup(
     <HeroPicker
       turn={{ label: 'Le tour', tone }}
@@ -19,6 +19,7 @@ const picker = (tone: Tone, intents: string[], bans: BanAdvice | null = null) =>
       heroes={heroes.filter((h) => h.slug !== 'blaze')}
       recommended={[]}
       bans={bans}
+      modal={modal}
       onPreview={() => {}}
       onPick={() => {}}
       onClose={() => {}}
@@ -54,4 +55,13 @@ it('suggests bans with their reasons, scored as threats', () => {
   expect(html).toContain('Contre Jaina et Uther, avec Blaze, fort sur la carte')
   expect(html).toContain('+7')
   expect(picker('ban', [])).not.toContain('Bans recommandés')
+})
+
+it('is a named modal dialog only when it covers the page', () => {
+  expect(picker('ours', [], null, true)).toMatch(
+    /<div[^>]* role="dialog" aria-modal="true" aria-labelledby="picker-title"/,
+  )
+  expect(picker('ours', [], null, true)).not.toContain('<aside')
+  expect(picker('ours', [])).toMatch(/<aside[^>]* aria-labelledby="picker-title"/)
+  expect(picker('ours', [])).not.toMatch(/role="dialog"|aria-modal/)
 })

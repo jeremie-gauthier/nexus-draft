@@ -71,7 +71,7 @@ export default function DraftDock({ steps, now, intent, onPlay, onConfirm, onUnd
   }
 
   return (
-    <section className={compact ? 'dock compact' : 'dock'} aria-label="Ordre du draft">
+    <section className={compact ? 'dock compact' : 'dock'} tabIndex={-1} aria-label="Ordre du draft">
       <div className="reel" ref={reel}>
         {PHASES.map((p) => (
           <div key={p.from}>
