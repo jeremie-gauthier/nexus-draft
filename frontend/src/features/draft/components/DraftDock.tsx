@@ -43,7 +43,8 @@ export default function DraftDock({ steps, now, intent, onPlay, onConfirm, onUnd
     if (i === now)
       return (
         <button
-          key={i}
+          // Not its index: once played, the button would turn into the one that undoes it, focus included.
+          key="now"
           className={`${shape} now`}
           onClick={onPlay}
           aria-label={`${compact ? `${cellLabel(step)} : ` : ''}${stepLabel(step)}, étape ${i + 1}`}
