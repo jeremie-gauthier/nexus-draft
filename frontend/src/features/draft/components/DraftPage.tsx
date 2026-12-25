@@ -82,11 +82,9 @@ export default function DraftPage() {
 
   const scoreDetail = current && <ScoreDetail team={current} panel={scorePanel} compact={narrow} />
   const legend = <Legend mode={mode} compact={narrow} />
-  /** An empty Quick Match page says what it is for; the ranked steps have their own titles. */
+  /** An empty Quick Match page says how to start; the ranked steps have their own titles. */
   const intro = !ranked && !current && (
-    <p className="intro">
-      Choisissez un premier héros. Nexus Draft note votre équipe et suggère ceux qui la complètent.
-    </p>
+    <p className="intro">Cliquez sur un emplacement pour choisir votre premier héros.</p>
   )
 
   return (
