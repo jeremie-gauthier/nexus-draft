@@ -17,13 +17,16 @@ type Look = {
   tone?: 'ban' | 'intent'
 }
 
-/** Every hero's portrait, on the graph, in the mobile list and in the picker. Sizes follow `r`. */
+/**
+ * Every hero's portrait, on the graph, in the mobile list and in the picker. Sizes follow `r`.
+ * Decorative: the views' labels say it in words.
+ */
 export function HeroPortrait({ hero, mode, score, tone, at, r }: Look & { at: [number, number]; r: number }) {
   const [x, y] = at
   const rank = hero.ranks[mode]
   const role = rank?.roles[0]
   return (
-    <g className={`hero-portrait${tone ? ` ${tone}` : ''}`} style={cssVars({ '--r': r })}>
+    <g className={`hero-portrait${tone ? ` ${tone}` : ''}`} style={cssVars({ '--r': r })} aria-hidden="true">
       <circle className="back" cx={x} cy={y} r={r} />
       <image className="portrait" href={portrait(hero.slug)} x={x - r} y={y - r} width={2 * r} height={2 * r} />
       {score ? (
@@ -52,7 +55,7 @@ export function HeroPortrait({ hero, mode, score, tone, at, r }: Look & { at: [n
   )
 }
 
-/** The same portrait among HTML: its box is the portrait, the badges reach past it. Decorative: the view says it in words. */
+/** The same portrait among HTML: its box is the portrait, the badges reach past it. */
 export const HeroPortraitBox = (look: Look) => (
   <svg className="hero-portrait-box" viewBox="-52 -52 104 104" aria-hidden="true">
     <HeroPortrait {...look} at={[0, 0]} r={52} />
