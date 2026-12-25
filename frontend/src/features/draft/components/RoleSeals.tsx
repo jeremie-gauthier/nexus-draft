@@ -1,8 +1,6 @@
-import { roleIcon, roleKey } from '@/features/heroes'
+import { roleIcon, roleKey, roleLabel } from '@/features/heroes'
 import { REQUIRED_ROLES } from '../utils/engine'
 import './RoleSeals.css'
-
-const SHORT: Record<string, string> = { 'Offlaner/Bruiser': 'Bruiser', 'Ranged Assassin': 'Ranged' }
 
 /** The required roles as tier-like gems: set when the team covers them, an empty socket when missing. */
 export default function RoleSeals({ missing }: { missing: string[] }) {
@@ -16,14 +14,14 @@ export default function RoleSeals({ missing }: { missing: string[] }) {
             key={label}
             className={`seal role-frame ${roleKey(role)}${on ? ' on' : ''}`}
             role="img"
-            aria-label={`${label} : ${on ? 'couvert' : 'manquant'}`}
-            title={label}
+            aria-label={`${roleLabel(role)} : ${on ? 'couvert' : 'manquant'}`}
+            title={roleLabel(role)}
           >
             {/* The PNG is used as a mask so the icon takes the seal's colour. */}
             <span className="gem">
               <span className="icon" style={{ maskImage: `url(${roleIcon(role)})` }} />
             </span>
-            {SHORT[label] ?? label}
+            {roleLabel(role, true)}
           </span>
         )
       })}

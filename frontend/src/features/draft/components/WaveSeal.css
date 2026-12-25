@@ -2,6 +2,7 @@
 .wave-seal {
   display: grid;
   justify-items: center;
+  text-align: center;
   gap: 8px;
   font-size: 14px;
   line-height: 1;

@@ -22,7 +22,7 @@ describe('WizardTrail', () => {
   it('tells the done steps from the current one and those to come', () => {
     expect(count(trail('map', null, null, -1), 'À venir')).toBe(2)
     const html = trail('initiative', 'cursed-hollow', null, -1)
-    expect(html).toContain('Cursed Hollow')
+    expect(html).toContain('Val maudit')
     expect([count(html, '(fait)'), count(html, 'À choisir'), count(html, 'À venir')]).toEqual([1, 1, 1])
     // The map can be changed during the draft: the segment then only keeps its place.
     expect(trail('map', 'cursed-hollow', false, 6)).toContain('7 sur 16')

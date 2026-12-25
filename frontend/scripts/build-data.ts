@@ -31,7 +31,7 @@ const guides = readdirSync(new URL('heroes/', root))
 const slugByName = new Map(guides.map((g) => [g.name, g.slug]))
 
 const mapSlugs = new Set(MAPS.map((m) => m.slug))
-/** A slug is the map's English name, as scraped: matching on it leaves GameMap.name free to be translated. */
+/** The guides name the maps in English, and a map's slug is its English name: GameMap.name is the French one. */
 const toMapSlugs = (hero: string, names: string[]) =>
   names.map((name) => {
     const slug = name.toLowerCase().replace(/['’]/g, '').replaceAll(' ', '-')

@@ -26,6 +26,9 @@ describe('CinematicBand', () => {
   it('uses the hero role colour', () => {
     expect(render()).toContain('role-frame tank')
   })
+  it('reads only the line as English', () => {
+    expect(render().match(/<[^>]*lang="en"[^>]*>/g)).toEqual(['<p class="said" lang="en">'])
+  })
   it('splits the line into words', () => {
     expect(render().match(/class="word"/g)).toHaveLength(3)
   })
