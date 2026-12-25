@@ -79,6 +79,16 @@
 .hero-picker .empty {
   color: var(--muted);
 }
+/*
+ * A group out of sight is neither laid out nor painted before it scrolls into view: 400px stands for its height until then.
+ * Its padding, which the margin cancels, is room for what it would clip: the outline of a focused hero.
+ */
+.hero-picker section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 400px;
+  margin: 0 -8px -8px;
+  padding: 0 8px 8px;
+}
 .hero-picker h3 {
   display: flex;
   align-items: center;
