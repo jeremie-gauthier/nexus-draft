@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { ROLES, roleIcon, roleLabel, TIERS, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { portrait, ROLES, roleIcon, roleLabel, TIERS, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { engine } from '../api/recommendations'
 import { TEAM_SIZE, type BanAdvice, type Candidate } from '../types/model'
 import { banReasons } from '../utils/banReasons'
 import { isSearch, searchHeroes } from '../utils/heroSearch'
 import { matchupLabel } from '../utils/matchupLabel'
+import { removeLabel } from '../utils/slotLabels'
 import type { Tone } from '../utils/draftOrder'
 import { banBonuses, pickBonuses } from '../utils/bonuses'
 import { whereTaken } from '../utils/whereTaken'
@@ -34,6 +35,8 @@ type Props = {
   modal: boolean
   onPreview: (c: Candidate | null) => void
   onPick: (slug: string) => void
+  /** Frees the slot of the hero being changed. */
+  onRemove: () => void
   onClose: () => void
 }
 
@@ -51,6 +54,7 @@ export default function HeroPicker({
   modal,
   onPreview,
   onPick,
+  onRemove,
   onClose,
 }: Props) {
   const [query, setQuery] = useState('')
@@ -179,6 +183,21 @@ export default function HeroPicker({
         </form>
       </div>
       <div ref={body} className={`body${searching ? ' searching' : ''}`} onMouseLeave={() => onPreview(null)}>
+        {/* Not on a draft's turn, which fills a slot; nor in a search, whose first hero Enter picks. */}
+        {replacing && !turn && !searching && (
+          <button
+            className="leave"
+            onClick={onRemove}
+            onMouseEnter={() => onPreview(null)}
+            onFocus={() => onPreview(null)}
+          >
+            <img src={portrait(replacing.slug)} alt="" />
+            <span>
+              <b>{removeLabel(replacing)}</b>
+              <small>L'emplacement redevient libre</small>
+            </span>
+          </button>
+        )}
         {found.size === 0 && <p className="empty">Aucun héros ne correspond à « {query} ».</p>}
         {shown.length === 0 &&
           [...found].map((slug) => (

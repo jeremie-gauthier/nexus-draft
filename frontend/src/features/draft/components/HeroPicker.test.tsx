@@ -1,19 +1,25 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
-import { heroes } from '@/features/heroes'
+import { heroBySlug, heroes, type Hero } from '@/features/heroes'
 import type { BanAdvice } from '../types/model'
 import type { Tone } from '../utils/draftOrder'
 import HeroPicker from './HeroPicker'
 
 const team = ['jaina', 'uther', 'raynor', 'muradin', 'thrall']
-const picker = (tone: Tone, intents: string[], bans: BanAdvice | null = null, modal = false) =>
+const picker = (
+  tone: Tone | null,
+  intents: string[],
+  bans: BanAdvice | null = null,
+  modal = false,
+  replacing: Hero | null = null,
+) =>
   renderToStaticMarkup(
     <HeroPicker
-      turn={{ label: 'Le tour', tone }}
+      turn={tone ? { label: 'Le tour', tone } : undefined}
       team={team}
       enemy={[]}
       intents={intents}
-      replacing={null}
+      replacing={replacing}
       mode="ranked"
       map="cursed-hollow"
       heroes={heroes.filter((h) => h.slug !== 'blaze')}
@@ -22,6 +28,7 @@ const picker = (tone: Tone, intents: string[], bans: BanAdvice | null = null, mo
       modal={modal}
       onPreview={() => {}}
       onPick={() => {}}
+      onRemove={() => {}}
       onClose={() => {}}
     />,
   )
@@ -64,4 +71,11 @@ it('is a named modal dialog only when it covers the page', () => {
   expect(picker('ours', [], null, true)).not.toContain('<aside')
   expect(picker('ours', [])).toMatch(/<aside[^>]* aria-labelledby="picker-title"/)
   expect(picker('ours', [])).not.toMatch(/role="dialog"|aria-modal/)
+})
+
+it('offers to free the slot of the hero being changed, but not on a draft turn', () => {
+  const jaina = heroBySlug.jaina
+  expect(picker(null, [], null, false, jaina)).toContain('Retirer Jaina')
+  expect(picker('ours', [], null, false, jaina)).not.toContain('Retirer Jaina')
+  expect(picker(null, [])).not.toContain('Retirer')
 })

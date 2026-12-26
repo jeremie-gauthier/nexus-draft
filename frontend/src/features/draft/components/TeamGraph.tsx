@@ -6,7 +6,7 @@ import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
 import type { Candidate, Link, Preview } from '../types/model'
 import { pickBonuses } from '../utils/bonuses'
-import { removeLabel, suggestionLabel, voiceHint } from '../utils/slotLabels'
+import { suggestionLabel, voiceHint } from '../utils/slotLabels'
 import { HeroPortrait } from './HeroPortrait'
 import './TeamGraph.css'
 
@@ -27,7 +27,6 @@ type Props = {
   onPreview: (p: Preview | null) => void
   onApply: (slot: number, slug: string) => void
   onOpen: (slot: number) => void
-  onRemove: (slot: number) => void
 }
 
 type Point = [number, number]
@@ -164,7 +163,7 @@ const PILL_MAX = 128,
 /** A picked (or previewed) hero: its portrait over a name pill. */
 function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mode; intent?: boolean }) {
   const [x, y] = at
-  // Too long: the first word gets its own small pill above, clear of the waveclear and remove marks.
+  // Too long: the first word gets its own small pill above, clear of the waveclear mark.
   const lines = hero.name.length > LINE_MAX ? hero.name.split(/ (.*)/, 2) : [hero.name]
   return (
     <>
@@ -185,15 +184,6 @@ function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mod
   )
 }
 
-/** The diamond under a hero's remove icon, in its touch area: 44 px once the graph is reduced to a tablet. */
-const ActionDiamond = ({ at: [x, y] }: { at: Point }) => (
-  <>
-    {/* Lower than the diamond, to leave the top half of the portrait to the hero. */}
-    <rect className="touch-area" x={x - 32} y={y - 19} width={64} height={64} />
-    <rect className="diamond" x={x - 13} y={y - 13} width={26} height={26} rx={3} transform={`rotate(45 ${x} ${y})`} />
-  </>
-)
-
 export default function TeamGraph({
   slots,
   intents,
@@ -207,7 +197,6 @@ export default function TeamGraph({
   onPreview,
   onApply,
   onOpen,
-  onRemove,
 }: Props) {
   const slotOf = (slug: string) => slots.findIndex((h) => h?.slug === slug)
   const rank = (slug: string) => heroBySlug[slug]?.ranks[mode]
@@ -304,23 +293,6 @@ export default function TeamGraph({
 
               {/* An intent is only summoned once confirmed. */}
               {hero && !intent && <Summon key={hero.slug} at={at} r={R} />}
-
-              {/* A sibling of the portrait, shown while it is hovered or focused. */}
-              {hero && !ghost && (
-                <Pressable
-                  key={`remove ${hero.slug}`}
-                  label={removeLabel(hero)}
-                  className="remove"
-                  onPress={() => {
-                    dismiss()
-                    onRemove(i)
-                  }}
-                >
-                  {/* Same diamond as the tier gem, mirrored at the bottom-right. */}
-                  <ActionDiamond at={[at[0] + 47, at[1] + 20]} />
-                  <path d={`M${at[0] + 43} ${at[1] + 16}l8 8m0 -8l-8 8`} />
-                </Pressable>
-              )}
 
               {/* After the hero and its actions, for the Tab order. */}
               {suggestions[i].map((c, k) => (

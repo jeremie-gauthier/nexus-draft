@@ -143,57 +143,6 @@
 .team-graph .hero.empty:focus-visible .name {
   fill: var(--text);
 }
-/* An explicit remove action, revealed by the portrait rather than by a long press. */
-.team-graph .remove {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.15s,
-    visibility 0s linear 0.25s;
-}
-.team-graph
-  .slot:is(:has(.hero .portrait:hover), :has(.hero:focus-visible), :has(.remove:hover), :has(.remove:focus-visible))
-  .remove {
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0s;
-}
-.team-graph .touch-area {
-  display: none;
-  fill: transparent;
-}
-/* No hover to reveal it. */
-@media (hover: none) {
-  .team-graph .remove {
-    opacity: 1;
-    visibility: visible;
-    /* Along with the portrait: .arrive's timing (Summon.css). */
-    animation: glow-in 0.25s ease-out 0.1s backwards;
-  }
-  .team-graph .touch-area {
-    display: inline;
-  }
-}
-.team-graph .remove > .diamond {
-  fill: var(--panel);
-  stroke: var(--danger);
-  stroke-width: 1.5;
-  filter: drop-shadow(0 0 5px rgb(from var(--danger) r g b / 0.33));
-  transition:
-    fill 0.15s,
-    stroke 0.15s;
-}
-.team-graph .remove > path {
-  fill: none;
-  stroke: var(--danger);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.team-graph .remove:hover > .diamond,
-.team-graph .remove:focus-visible > .diamond {
-  stroke-width: 2.5;
-}
-
 /* Bond effects: they play once on mount and end invisible, so their resting state is hidden. */
 .team-graph .stream {
   pointer-events: none;
@@ -278,11 +227,6 @@
 @media (prefers-reduced-motion: reduce) {
   .team-graph * {
     transition: none !important;
-  }
-  .team-graph .slot:hover .remove,
-  .team-graph .slot:focus-within .remove {
-    opacity: 1;
-    visibility: visible;
   }
   .team-graph .stream {
     display: none;

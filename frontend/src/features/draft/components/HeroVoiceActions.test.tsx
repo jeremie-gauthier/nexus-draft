@@ -30,7 +30,6 @@ const renderGraph = (currentHero: Hero = hero) =>
       onPreview={noop}
       onApply={noop}
       onOpen={noop}
-      onRemove={noop}
     />,
   )
 
@@ -52,11 +51,10 @@ const renderList = (currentHero: Hero = hero) =>
   )
 
 describe('Hero voice actions', () => {
-  it('shows the remove action, and no voice button', () => {
-    for (const html of [renderGraph(), renderList()]) {
-      expect(html).toContain('aria-label="Retirer Malfurion"')
-      expect(html).not.toContain('Écouter Malfurion')
-    }
+  it('shows no voice button, and the remove action on the list only: the graph leaves it to the picker', () => {
+    for (const html of [renderGraph(), renderList()]) expect(html).not.toContain('Écouter Malfurion')
+    expect(renderList()).toContain('aria-label="Retirer Malfurion"')
+    expect(renderGraph()).not.toContain('Retirer Malfurion')
   })
 
   it('tells the key that plays or reads the hero', () => {

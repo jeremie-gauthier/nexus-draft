@@ -149,6 +149,57 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Leaving the slot empty is a choice too: first in the list, on a plate as a ban's. */
+.hero-picker .leave {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 14px;
+  padding: 0 16px 0 8px;
+  text-align: left;
+  background: #ffffff0a;
+  border: 0;
+  border-radius: 29px 12px 12px 29px;
+}
+.hero-picker .leave:hover {
+  background: rgb(from var(--danger) r g b / 0.22);
+}
+/* The hero going: its portrait, dimmed and struck through. */
+.hero-picker .leave img {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.6);
+  box-shadow: 0 0 0 1.5px rgb(from var(--danger) r g b / 0.7);
+}
+.hero-picker .leave::after {
+  content: '';
+  position: absolute;
+  /* The portrait's diagonal: 42px across, centred on it. */
+  left: 28px;
+  top: calc(50% - 21px);
+  width: 2px;
+  height: 42px;
+  rotate: 45deg;
+  background: var(--danger);
+}
+.hero-picker .leave b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.hero-picker .leave small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--muted);
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-picker {
     animation: none;

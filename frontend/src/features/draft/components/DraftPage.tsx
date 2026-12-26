@@ -192,7 +192,6 @@ export default function DraftPage() {
                       onPreview={setPreview}
                       onApply={apply}
                       onOpen={openSlot}
-                      onRemove={(slot) => put(slot, '')}
                     />
                   </div>
                 )}
@@ -241,6 +240,7 @@ export default function DraftPage() {
           modal={narrow}
           onPreview={(c) => setPreview(c && target !== null ? { slot: target, candidate: c } : null)}
           onPick={(slug) => (step ? play(slug) : target !== null && put(target, slug))}
+          onRemove={() => target !== null && put(target, '')}
           onClose={closePicker}
         />
       )}
