@@ -68,9 +68,11 @@ export default function DraftPage() {
   // The map step already shows its field; the initiative has none.
   useSearchShortcut(() => {
     if (stage !== 'draft') return
-    // In ranked the picker of the turn to play, even over one opened on a slot; none once the draft is over.
-    if (ranked) return void (!step && order.now >= 0 && startDrafting())
-    if (!pickerOpen) openSlot(Math.max(team.indexOf(''), 0))
+    // Pressed again, it closes the picker.
+    if (pickerOpen) return closePicker()
+    // In ranked the picker of the turn to play; none once the draft is over.
+    if (ranked) return void (order.now >= 0 && startDrafting())
+    openSlot(Math.max(team.indexOf(''), 0))
   })
 
   // In ranked a confirmed hero is locked: only the next pick and the intents get advice.
