@@ -70,8 +70,7 @@
       },
       "voice": [
         "Hm. I confess my waveclear is terrible; clearing minions is beneath your Highlord. My gift is displacing enemies while silencing them. So I require Assassins with decent waveclear and good damage to follow my combo and finish what I start, such as Jaina or Raynor. Even a primate can be of use. E.T.C. and Garrosh are also decent servants: their displacement and crowd control are good for following my combo, or for setting it up. Serve me well, and you may yet climb the Chain of Ascension."
-      ],
-      "audio": true
+      ]
     },
     {
       "slug": "alexstrasza",
@@ -1231,8 +1230,7 @@
       },
       "voice": [
         "Like most ranged assassins, I am at my most terrible behind a sturdy frontline... fools who stand between me and the blades and give me reliable peel. And bring me a support, disciple, to keep my Health topped-off, for I shall spend it freely to Life Tap for Mana. Serve me well, and their souls are ours."
-      ],
-      "audio": true
+      ]
     },
     {
       "slug": "hanzo",
@@ -1344,8 +1342,7 @@
       },
       "voice": [
         "My legs are not swift, mortal; that is my one flaw, and I will not hear it spoken twice. So let Jaina or Fenix slow the vermin, and I will close the gap with Celestial Charge. Better still, let Mal'Ganis or E.T.C. hold them in place: my Charge must land, and a sleeping or stunned wretch is a guaranteed hit. And know this: as a tank I offer little peel, so I require another resistant Hero beside me in the frontline, a Yrel or a Blaze, to cover what I disdain to guard."
-      ],
-      "audio": true
+      ]
     },
     {
       "slug": "jaina",
@@ -1379,8 +1376,7 @@
       },
       "voice": [
         "My magic leans heavily on skillshots, friend, so I fight best beside any Hero who can land reliable crowd control on our kill target; hold them still and I'll follow up before they can blink. I'm also rather frail, so I need others to peel for me. Tanks usually meet both needs, though other Hero types can too. I freeze them, you keep them off me. Sound good?"
-      ],
-      "audio": true
+      ]
     },
     {
       "slug": "johanna",
@@ -1755,8 +1751,7 @@
       },
       "voice": [
         "Hah! My damage lives and dies by skillshots, so naturally I adore any Hero who can land reliable crowd control on a kill target, then I follow up and finish the demonstration. I'm also rather frail, I admit it, so I need someone to peel for me. Tanks usually handle both jobs, but other Hero types can too. Hold them still and keep them off me; I'll do the rest."
-      ],
-      "audio": true
+      ]
     },
     {
       "slug": "lt-morales",
@@ -2000,8 +1995,7 @@
       },
       "voice": [
         "My Innervate restores the strength of any friend who leans heavily on cooldowns or Mana; let them draw upon the wilds through me. And when an ally brings their own reliable crowd control, my Entangling Roots shall follow swiftly, binding the foe for nature's wrath to finish."
-      ],
-      "audio": true
+      ]
     },
     {
       "slug": "malthael",
@@ -2220,8 +2214,7 @@
       },
       "voice": [
         "The spirits counsel me well: I do not walk into battle alone. Bring a Marksman, such as Sylvanas, so our damage stays steady while my Abilities rest on cooldown. Bring a Tank with crowd control, such as Mal'Ganis... when he holds them still, my Zombie Wall rises to seal their fate. Some Healers also feast on my Wall once it spawns, adding crowd control of their own, as Auriel does with Detainment Strike. Trapped, cursed, finished. <laugh>"
-      ],
-      "audio": true
+      ]
     },
     {
       "slug": "nova",
@@ -3053,8 +3046,7 @@
         "When I take up the Taunt Build, I want allies who strike the moment my challenge ends. Crowd control to follow up: Malfurion can land a Root just a moment before my Taunt is going to expire. Burst damage to finish: Jaina gets full damage from her Blizzard while they are held. I bind them. You break them. Stand together.",
         "My Colossus Smash Build serves a team that has crowd control but lacks burst damage to follow up. Your allies pin the foe; I deliver the burst they lack. I bring down the blade.",
         "With the Twin Blades Build, I need help to stick on my target, usually from the Tank. Johanna serves well: she can Slow and Stun enemy Heroes nearby, and they will not slip away from me. Press forward."
-      ],
-      "audio": true
+      ]
     },
     {
       "slug": "xalatath",

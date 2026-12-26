@@ -4,3 +4,5 @@ data/quotes/
 # Local secrets written by `elevenlabs onboard`
 /.env
 scripts/clone_voices.py
+# Voice recordings stay local
+frontend/public/voices/
