@@ -54,6 +54,16 @@
   stroke-width: 1;
   opacity: 0.35;
 }
+/* A suggestion's badges wait for the pointer or the focus: at rest, its ring and its score say enough. Without hover, they stay. */
+@media (hover: hover) {
+  .team-graph .bubble .badge {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .team-graph .bubble:is(:hover, :focus-visible, .active) .badge {
+    opacity: 1;
+  }
+}
 
 /* Team slots */
 /* While the recorded voice plays, only the portrait breathes, as in mockup G. */
