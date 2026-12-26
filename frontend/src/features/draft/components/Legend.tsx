@@ -81,6 +81,11 @@ export default function Legend({ mode, compact }: { mode: Mode; compact: boolean
             >
               Bon waveclear : il nettoie les vagues
             </Row>
+            {!compact && (
+              <Row picture={<HeroPortraitBox hero={HERO} mode={mode} brings={REASONS.map((r) => r.bonus)} />}>
+                Contour d'un héros choisi : ce qu'il apporte à l'équipe, comme pour une suggestion
+              </Row>
+            )}
             <Row picture={<Bond compact={compact} />}>Synergie : l'un aide l'autre</Row>
             <Row picture={<Bond compact={compact} mutual />}>Synergie réciproque : ils s'entraident</Row>
             {ranked && (

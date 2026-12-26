@@ -13,6 +13,10 @@ type Look = {
   mode: Mode
   /** A hero on offer: its outline and pill tell its score. Without one, they tell its role, tier and waveclear. */
   score?: Score | null
+  /** A picked hero's part in the team's score, on the graph: the ring and badges of a hero on offer, without the pill. */
+  brings?: Bonus[]
+  /** On the graph the name pill carries the role's icon: none by the portrait. */
+  named?: boolean
   /** `ban`: scored as a threat to ban. `intent`: placed ahead of its turn, still to be confirmed. */
   tone?: 'ban' | 'intent'
 }
@@ -21,7 +25,16 @@ type Look = {
  * Every hero's portrait, on the graph, in the mobile list and in the picker. Sizes follow `r`.
  * Decorative: the views' labels say it in words.
  */
-export function HeroPortrait({ hero, mode, score, tone, at, r }: Look & { at: [number, number]; r: number }) {
+export function HeroPortrait({
+  hero,
+  mode,
+  score,
+  brings,
+  named,
+  tone,
+  at,
+  r,
+}: Look & { at: [number, number]; r: number }) {
   const [x, y] = at
   const rank = hero.ranks[mode]
   const role = rank?.roles[0]
@@ -39,11 +52,13 @@ export function HeroPortrait({ hero, mode, score, tone, at, r }: Look & { at: [n
             </text>
           </g>
         </>
+      ) : brings ? (
+        <ScoreRing bonuses={brings} at={at} r={r} />
       ) : (
         <>
           <RoleFrame role={role} at={at} r={r} />
           {hero.waveclear && <WaveclearMark at={[x - r * 0.94, y + r * 0.34]} r={r * BADGE} />}
-          {role && (
+          {role && !named && (
             <image href={roleIcon(role)} x={x - r * 1.19} y={y - r * 1.19} width={r * 0.8} height={r * 0.8}>
               <title>{roleLabel(role)}</title>
             </image>

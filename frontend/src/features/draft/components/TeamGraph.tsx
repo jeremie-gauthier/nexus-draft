@@ -1,11 +1,11 @@
 import { type KeyboardEvent, type ReactNode, type SVGProps } from 'react'
-import { heroBySlug, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
+import { heroBySlug, roleIcon, roleLabel, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
 import { CinematicBand, hasImmersiveText, isSpeaking, useHeroSpeaker } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
 import type { Candidate, Link, Preview } from '../types/model'
-import { pickBonuses } from '../utils/bonuses'
+import { pickBonuses, type Bonus } from '../utils/bonuses'
 import { suggestionLabel, voiceHint } from '../utils/slotLabels'
 import { HeroPortrait } from './HeroPortrait'
 import './TeamGraph.css'
@@ -21,6 +21,8 @@ type Props = {
   /** The number opens the score's detail (ScoreDetail), hovered or pressed. */
   scoreProps?: SVGProps<SVGGElement>
   links: Link[]
+  /** What each hero brings to the team, by slug: a picked hero's outline tells it. */
+  brought: Record<string, Candidate | undefined>
   /** Suggested replacements per slot (bubbles). */
   suggestions: Candidate[][]
   preview: Preview | null
@@ -156,25 +158,53 @@ function Pressable({ label, description, pressed, className, onPress, onHover, o
   )
 }
 
-/** The widest name pill that clears the badges of the neighbouring bubbles, and the longest name it holds on one line. */
+/** The widest name that clears the badges of the neighbouring bubbles, the longest it holds on one line, and the room its role's icon takes. */
 const PILL_MAX = 128,
-  LINE_MAX = 12
+  LINE_MAX = 12,
+  ROLE_ROOM = 22
+
+/** A hero's name on the graph, one pill per line: the last one carries its role's icon. */
+function namePills(hero: Hero, mode: Mode) {
+  const role = hero.ranks[mode]?.roles[0]
+  // Too long: the first word gets its own small pill above.
+  const lines = hero.name.length > LINE_MAX ? hero.name.split(/ (.*)/, 2) : [hero.name]
+  return lines.map((line, i) => {
+    const icon = i === lines.length - 1 ? role : undefined
+    const width = Math.min(PILL_MAX, Math.max(lines.length > 1 ? 0 : 72, line.length * 9 + 26))
+    return { line, icon, width: width + (icon ? ROLE_ROOM : 0), rise: (lines.length - 1 - i) * 20 }
+  })
+}
 
 /** A picked (or previewed) hero: its portrait over a name pill. */
-function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mode; intent?: boolean }) {
+function HeroDisc({
+  at,
+  hero,
+  mode,
+  intent,
+  brings,
+}: {
+  at: Point
+  hero: Hero
+  mode: Mode
+  intent?: boolean
+  brings?: Bonus[]
+}) {
   const [x, y] = at
-  // Too long: the first word gets its own small pill above, clear of the waveclear mark.
-  const lines = hero.name.length > LINE_MAX ? hero.name.split(/ (.*)/, 2) : [hero.name]
   return (
     <>
-      <HeroPortrait hero={hero} mode={mode} tone={intent ? 'intent' : undefined} at={at} r={R} />
-      {lines.map((line, i) => {
-        const width = Math.min(PILL_MAX, Math.max(lines.length > 1 ? 0 : 72, line.length * 9 + 26))
-        const bottom = y + R + 12 - (lines.length - 1 - i) * 20
+      <HeroPortrait hero={hero} mode={mode} tone={intent ? 'intent' : undefined} brings={brings} named at={at} r={R} />
+      {namePills(hero, mode).map(({ line, icon, width, rise }) => {
+        const bottom = y + R + 12 - rise
         return (
           <g key={line}>
             <rect className="name-pill" x={x - width / 2} y={bottom - 26} width={width} height={26} rx={13} />
-            <text className="name" x={x} y={bottom - 7}>
+            {icon && (
+              <image href={roleIcon(icon)} x={x - width / 2 + 7} y={bottom - 23} width={20} height={20}>
+                <title>{roleLabel(icon)}</title>
+              </image>
+            )}
+            {/* Centred in what the icon leaves. */}
+            <text className="name" x={x + (icon ? ROLE_ROOM / 2 - 1 : 0)} y={bottom - 7}>
               {line}
             </text>
           </g>
@@ -192,6 +222,7 @@ export default function TeamGraph({
   score,
   scoreProps,
   links,
+  brought,
   suggestions,
   preview,
   onPreview,
@@ -243,6 +274,8 @@ export default function TeamGraph({
           const ghost = preview?.slot === i ? preview.candidate : null
           const intent = !!hero && intents.includes(hero.slug)
           const talking = !ghost && isSpeaking(voiced, speaking, hero)
+          // An intent keeps its sketched frame: it is not in the team yet.
+          const candidate = hero && !intent ? brought[hero.slug] : undefined
           return (
             // The slot position is its identity: index keys are correct here.
             // oxlint-disable-next-line react/no-array-index-key
@@ -270,7 +303,13 @@ export default function TeamGraph({
                 {/* Keyed and only hidden under a preview, so the arrival plays once per hero, not after each hover. */}
                 {hero && (
                   <g key={hero.slug} className={`arrive${ghost ? ' hidden' : ''}`}>
-                    <HeroDisc at={at} hero={hero} mode={mode} intent={intent && !ghost} />
+                    <HeroDisc
+                      at={at}
+                      hero={hero}
+                      mode={mode}
+                      intent={intent && !ghost}
+                      brings={candidate && pickBonuses(candidate)}
+                    />
                     {intent && (
                       <text className="intent-label" x={at[0]} y={at[1] - R - 16}>
                         Intention

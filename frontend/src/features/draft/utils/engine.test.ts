@@ -58,6 +58,20 @@ const swap = (r: Recommendation, slug: string) => r.swaps.find((s) => s.replace 
 const slugs = (r: Recommendation, slug: string | null) =>
   r.swaps.find((s) => s.replace === slug)!.candidates.map((c) => c.slug)
 
+describe('contributions', () => {
+  it('tells what the team would lose without each hero', () => {
+    const brought = engine.contributions(['a', 'b', 's'], 'quick_match')
+    // a and b share a mutual synergy; s only brings its S tier. All three are Ranged Assassins: none is alone to cover the role.
+    expect(Object.values(brought).map((c) => [c?.slug, c?.synergy_gain, c?.tier_gain, c?.role_gain, c?.gain])).toEqual([
+      ['a', 2, 0, 0, 2],
+      ['b', 2, 0, 0, 2],
+      ['s', 0, 2, 0, 2],
+    ])
+    // Alone, a hero is the one covering its role.
+    expect(engine.contributions(['h'], 'quick_match').h?.role_gain).toBe(2)
+  })
+})
+
 describe('recommend', () => {
   it('scores synergy and tier', () => {
     const r = qm(['a', 'b', 's'])

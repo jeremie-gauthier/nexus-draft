@@ -52,6 +52,7 @@ export default function DraftPage() {
     setPreview,
     narrow,
     current,
+    brought,
     slots,
     suggestions,
     put,
@@ -187,6 +188,7 @@ export default function DraftPage() {
                       score={current?.score ?? null}
                       scoreProps={scorePanel.areaProps}
                       links={current?.links ?? []}
+                      brought={brought}
                       suggestions={bubbles}
                       preview={preview}
                       onPreview={setPreview}

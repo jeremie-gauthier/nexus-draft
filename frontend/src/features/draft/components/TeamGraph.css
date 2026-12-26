@@ -54,15 +54,23 @@
   stroke-width: 1;
   opacity: 0.35;
 }
-/* A suggestion's badges wait for the pointer or the focus: at rest, its ring and its score say enough. Without hover, they stay. */
+/* A ring's badges wait for the pointer or the focus: at rest, the ring says enough. Without hover, they stay. */
 @media (hover: hover) {
-  .team-graph .bubble .badge {
+  .team-graph :is(.bubble, .hero) .badge {
     opacity: 0;
     transition: opacity 0.15s;
   }
-  .team-graph .bubble:is(:hover, :focus-visible, .active) .badge {
+  .team-graph .bubble:is(:hover, :focus-visible, .active) .badge,
+  .team-graph .hero:is(:hover, :focus-visible) .badge {
     opacity: 1;
   }
+}
+/* A picked hero's ring shows where nothing scores, and glows as a role's frame does. */
+.team-graph .hero .score-ring .track {
+  stroke: #3a3f7a;
+}
+.team-graph .hero .score-ring .share {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 55%, transparent));
 }
 
 /* Team slots */

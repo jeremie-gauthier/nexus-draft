@@ -50,6 +50,11 @@ export function useDraft() {
       teamKey ? engine.recommend(teamKey.split(','), mode, activeMap, takenKey.split(','), enemyKey.split(',')) : null,
     [teamKey, mode, activeMap, takenKey, enemyKey],
   )
+  /** What each hero brings to the team: its outline on the graph. */
+  const brought = useMemo(
+    () => (teamKey ? engine.contributions(teamKey.split(','), mode, activeMap, enemyKey.split(',')) : {}),
+    [teamKey, mode, activeMap, enemyKey],
+  )
   const slots = team.map((slug) => heroBySlug[slug] ?? null)
   const suggestions = slotSuggestions(team, current?.swaps ?? [])
 
@@ -149,6 +154,7 @@ export function useDraft() {
     setPreview,
     narrow,
     current,
+    brought,
     slots,
     suggestions,
     put,

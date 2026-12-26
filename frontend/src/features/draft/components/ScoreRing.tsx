@@ -87,7 +87,7 @@ function shares(bonuses: Bonus[]) {
 const tone = ({ kind, points }: Bonus) => `k-${kind}${points < 0 ? ' malus' : ''}`
 
 /**
- * A suggestion's outline, split between what makes its score: each bonus takes the share its points weigh.
+ * A hero's outline, split between what makes its score: each bonus takes the share its points weigh.
  * Decorative: the views' labels say it in words.
  */
 export function ScoreRing({ bonuses, at, r }: { bonuses: Bonus[]; at: Point; r: number }) {

@@ -258,6 +258,20 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
     return candidates(team, replace, mode, map, enemy)
   }
 
+  /** What each hero of the team brings to it, by slug: its gain over the same team without it. */
+  function contributions(team: string[], mode: Mode, map: string | null = null, enemy: string[] = []) {
+    validate(team)
+    const brought = (slug: string) =>
+      candidates(
+        team.filter((s) => s !== slug),
+        null,
+        mode,
+        map,
+        enemy,
+      ).find((c) => c.slug === slug)
+    return Object.fromEntries(team.map((slug) => [slug, brought(slug)]))
+  }
+
   /** The same rules in every mode: only the map and the enemy picks, when known, change the result. `taken` heroes are never suggested. */
   function recommend(
     team: string[],
@@ -361,7 +375,7 @@ export function createEngine({ heroes, synergies, counters }: HotsData) {
     return { all, top }
   }
 
-  return { options, recommend, bans }
+  return { options, contributions, recommend, bans }
 }
 
 export type Engine = ReturnType<typeof createEngine>
