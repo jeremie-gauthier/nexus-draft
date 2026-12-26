@@ -31,6 +31,7 @@ export default function MapPicker({ current, onPick }: Props) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher une carte"
             aria-label="Rechercher une carte"
+            aria-keyshortcuts="Meta+K Control+K"
           />
         </form>
       </div>

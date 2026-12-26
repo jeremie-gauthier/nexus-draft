@@ -6,6 +6,7 @@ import { cssVars } from '@/shared/utils/cssVars'
 import { useDraft } from '../hooks/useDraft'
 import { useDropPanel } from '../hooks/useDropPanel'
 import { useFocusReturn } from '../hooks/useFocusReturn'
+import { useSearchShortcut } from '../hooks/useSearchShortcut'
 import { isOwnPick, stepLabel, stepTone } from '../utils/draftOrder'
 import { REQUIRED_ROLE_LABELS } from '../utils/engine'
 import { stepTransition } from '../utils/stepTransition'
@@ -64,6 +65,13 @@ export default function DraftPage() {
   const title = useRef<HTMLHeadingElement>(null)
   useFocusReturn(covered)
   const scorePanel = useDropPanel('score-detail')
+  // The map step already shows its field; the initiative has none.
+  useSearchShortcut(() => {
+    if (stage !== 'draft') return
+    // In ranked the picker of the turn to play, even over one opened on a slot; none once the draft is over.
+    if (ranked) return void (!step && order.now >= 0 && startDrafting())
+    if (!pickerOpen) openSlot(Math.max(team.indexOf(''), 0))
+  })
 
   // In ranked a confirmed hero is locked: only the next pick and the intents get advice.
   const bubbles = suggestions.map((s, i) => (order.confirmed.includes(team[i]) && ranked ? [] : s))

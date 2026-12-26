@@ -174,6 +174,7 @@ export default function HeroPicker({
             }}
             placeholder="Rechercher un héros"
             aria-label="Rechercher un héros"
+            aria-keyshortcuts="Meta+K Control+K"
           />
         </form>
       </div>
