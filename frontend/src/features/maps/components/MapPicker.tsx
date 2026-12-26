@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cssVars } from '@/shared/utils/cssVars'
 import { joined } from '@/shared/utils/searchText'
 import { mapArt } from '../utils/assets'
@@ -11,6 +11,11 @@ type Props = { current?: string; onPick: (slug: string, tile: HTMLElement) => vo
 export default function MapPicker({ current, onPick }: Props) {
   const [query, setQuery] = useState('')
   const tiles = useRef<HTMLDivElement>(null)
+  const search = useRef<HTMLInputElement>(null)
+  // Ready to type; on a touch screen the keyboard would hide the maps, so it waits for a tap.
+  useEffect(() => {
+    if (matchMedia('(hover: hover)').matches) search.current?.focus()
+  }, [])
   const q = joined(query)
   const shown = searchMaps(query)
 
@@ -26,6 +31,7 @@ export default function MapPicker({ current, onPick }: Props) {
           }}
         >
           <input
+            ref={search}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
