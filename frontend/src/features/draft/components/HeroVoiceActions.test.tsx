@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import type { Hero } from '@/features/heroes'
-import type { Candidate } from '../types/model'
+import type { Candidate, Preview } from '../types/model'
 import TeamGraph from './TeamGraph'
 import TeamList from './TeamList'
 
@@ -36,7 +36,11 @@ const candidate = (slug: string): Candidate => ({
   fears: [],
 })
 
-const renderGraph = (currentHero: Hero = hero, brought: Record<string, Candidate> = {}) =>
+const renderGraph = (
+  currentHero: Hero = hero,
+  brought: Record<string, Candidate> = {},
+  preview: Preview | null = null,
+) =>
   renderToStaticMarkup(
     <TeamGraph
       slots={[currentHero, null, null, null, null]}
@@ -47,7 +51,7 @@ const renderGraph = (currentHero: Hero = hero, brought: Record<string, Candidate
       links={[]}
       brought={brought}
       suggestions={suggestions}
-      preview={null}
+      preview={preview}
       onPreview={noop}
       onApply={noop}
       onOpen={noop}
@@ -98,6 +102,13 @@ describe('Team graph portraits', () => {
     expect(html.match(/class="badge"/g)).toHaveLength(2)
     expect(html).not.toContain('role-frame')
     expect(html).toContain('<title>Soigneur</title>')
+  })
+
+  it('draws a previewed hero as it would be once picked', () => {
+    const jaina = candidate('jaina')
+    const html = renderGraph(hero, { malfurion: candidate('malfurion'), jaina }, { slot: 1, candidate: jaina })
+    expect(html.match(/class="share /g)).toHaveLength(4)
+    expect(html).not.toContain('role-frame')
   })
 
   it('keeps the role frame of a hero the engine has not weighed', () => {

@@ -21,7 +21,7 @@ type Props = {
   /** The number opens the score's detail (ScoreDetail), hovered or pressed. */
   scoreProps?: SVGProps<SVGGElement>
   links: Link[]
-  /** What each hero brings to the team, by slug: a picked hero's outline tells it. */
+  /** What each hero brings to the team, by slug: a picked hero's outline tells it, and the previewed one's as if it were picked. */
   brought: Record<string, Candidate | undefined>
   /** Suggested replacements per slot (bubbles). */
   suggestions: Candidate[][]
@@ -232,6 +232,7 @@ export default function TeamGraph({
   const slotOf = (slug: string) => slots.findIndex((h) => h?.slug === slug)
   const rank = (slug: string) => heroBySlug[slug]?.ranks[mode]
   const leaving = preview && slots[preview.slot]?.slug
+  const brings = (slug: string) => brought[slug] && pickBonuses(brought[slug])
   const { hero: speaking, line, playing: voiced, audio, toggle, dismiss } = useHeroSpeaker(slots)
 
   return (
@@ -274,8 +275,6 @@ export default function TeamGraph({
           const ghost = preview?.slot === i ? preview.candidate : null
           const intent = !!hero && intents.includes(hero.slug)
           const talking = !ghost && isSpeaking(voiced, speaking, hero)
-          // An intent keeps its sketched frame: it is not in the team yet.
-          const candidate = hero && !intent ? brought[hero.slug] : undefined
           return (
             // The slot position is its identity: index keys are correct here.
             // oxlint-disable-next-line react/no-array-index-key
@@ -308,7 +307,8 @@ export default function TeamGraph({
                       hero={hero}
                       mode={mode}
                       intent={intent && !ghost}
-                      brings={candidate && pickBonuses(candidate)}
+                      // An intent keeps its sketched frame: it is not in the team yet.
+                      brings={intent ? undefined : brings(hero.slug)}
                     />
                     {intent && (
                       <text className="intent-label" x={at[0]} y={at[1] - R - 16}>
@@ -318,7 +318,7 @@ export default function TeamGraph({
                   </g>
                 )}
                 {ghost ? (
-                  <HeroDisc at={at} hero={heroBySlug[ghost.slug]} mode={mode} />
+                  <HeroDisc at={at} hero={heroBySlug[ghost.slug]} mode={mode} brings={brings(ghost.slug)} />
                 ) : hero ? null : (
                   <>
                     <Vortex at={at} r={R} />

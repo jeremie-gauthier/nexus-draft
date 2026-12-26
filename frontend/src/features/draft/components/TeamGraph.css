@@ -87,19 +87,11 @@
     transform: scale(1.045);
   }
 }
-/* The frame itself depends on the hero's role (RoleFrame.css); a preview is a translucent apparition in a turning ring of lilac motes. */
+/* A preview is a translucent apparition, in the outline it would keep once picked. */
 .team-graph .hero.ghost image {
   opacity: 0.6;
 }
-.team-graph .hero.ghost .frame {
-  stroke: var(--lilac);
-  stroke-width: 2.5;
-  stroke-dasharray: 3 7;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px #b9a6ff);
-  animation: march 3s linear infinite;
-}
-/* -60 is a whole number of both dash patterns (10 and 12), so the loop is seamless. */
+/* -60 is a whole number of the dash pattern (12), so the loop is seamless. */
 @keyframes march {
   to {
     stroke-dashoffset: -60;
@@ -118,9 +110,6 @@
   /* Lighter than --muted, which is too dark over the brightest maps. */
   fill: #b9b5e0;
   text-anchor: middle;
-}
-.team-graph .hero.ghost .ornaments {
-  display: none;
 }
 .team-graph .hero .name {
   font: 400 17px var(--font-title);
@@ -240,7 +229,6 @@
     display: none;
   }
   .team-graph .preview-edge,
-  .team-graph .hero.ghost .frame,
   .team-graph .hero.speaking .portrait {
     animation: none;
   }

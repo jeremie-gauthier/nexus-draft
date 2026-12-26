@@ -55,6 +55,18 @@ export function useDraft() {
     () => (teamKey ? engine.contributions(teamKey.split(','), mode, activeMap, enemyKey.split(',')) : {}),
     [teamKey, mode, activeMap, enemyKey],
   )
+  /** The previewed hero as it would be once picked: its gain over the team without the hero it replaces. */
+  const previewed =
+    preview &&
+    engine
+      .options(
+        team.filter((slug, i) => slug && i !== preview.slot),
+        null,
+        mode,
+        activeMap,
+        enemy,
+      )
+      .find((c) => c.slug === preview.candidate.slug)
   const slots = team.map((slug) => heroBySlug[slug] ?? null)
   const suggestions = slotSuggestions(team, current?.swaps ?? [])
 
@@ -154,7 +166,7 @@ export function useDraft() {
     setPreview,
     narrow,
     current,
-    brought,
+    brought: previewed ? { ...brought, [previewed.slug]: previewed } : brought,
     slots,
     suggestions,
     put,
