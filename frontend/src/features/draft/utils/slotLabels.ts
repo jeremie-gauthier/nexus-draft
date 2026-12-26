@@ -18,7 +18,4 @@ export const suggestionLabel = (c: Candidate, replaced: Hero | null, map: string
 export const voiceHint = (hero: Hero | null) =>
   hero && hasImmersiveText(hero) ? `Appuyer sur E pour ${hasVoiceAudio(hero) ? 'écouter' : 'lire'}` : undefined
 
-export const voiceLabel = (hero: Hero, listening: boolean) =>
-  listening ? `Arrêter ${hero.name}` : `${hasVoiceAudio(hero) ? 'Écouter' : 'Lire'} ${hero.name}`
-
 export const removeLabel = (hero: Hero) => `Retirer ${hero.name}`

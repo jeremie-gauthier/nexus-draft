@@ -133,8 +133,7 @@
 .team-graph .hero.empty:focus-visible .name {
   fill: var(--text);
 }
-/* Explicit voice and remove actions, revealed by the portrait rather than by a long press. */
-.team-graph .voice,
+/* An explicit remove action, revealed by the portrait rather than by a long press. */
 .team-graph .remove {
   opacity: 0;
   visibility: hidden;
@@ -143,15 +142,8 @@
     visibility 0s linear 0.25s;
 }
 .team-graph
-  .slot:is(
-    :has(.hero .portrait:hover),
-    :has(.hero:focus-visible),
-    :has(.voice:hover),
-    :has(.voice:focus-visible),
-    :has(.remove:hover),
-    :has(.remove:focus-visible)
-  )
-  :is(.voice, .remove) {
+  .slot:is(:has(.hero .portrait:hover), :has(.hero:focus-visible), :has(.remove:hover), :has(.remove:focus-visible))
+  .remove {
   opacity: 1;
   visibility: visible;
   transition-delay: 0s;
@@ -160,9 +152,8 @@
   display: none;
   fill: transparent;
 }
-/* No hover to reveal them. */
+/* No hover to reveal it. */
 @media (hover: none) {
-  .team-graph .voice,
   .team-graph .remove {
     opacity: 1;
     visibility: visible;
@@ -172,46 +163,21 @@
   .team-graph .touch-area {
     display: inline;
   }
-  /* The voice button now always covers its place, (-0.94r, 0.34r) in HeroPortrait: up to (0, -0.93r), between the role and the tier. */
-  .team-graph .hero .waveclear-mark {
-    transform: translate(calc(var(--r) * 0.94px), calc(var(--r) * -1.27px));
-  }
 }
-.team-graph .voice > .diamond,
 .team-graph .remove > .diamond {
   fill: var(--panel);
-  stroke: var(--arcane);
+  stroke: var(--danger);
   stroke-width: 1.5;
-  filter: drop-shadow(0 0 5px rgb(from var(--arcane) r g b / 0.33));
+  filter: drop-shadow(0 0 5px rgb(from var(--danger) r g b / 0.33));
   transition:
     fill 0.15s,
     stroke 0.15s;
-}
-.team-graph .voice {
-  color: var(--text);
-}
-.team-graph .voice.playing {
-  color: var(--abyss);
-}
-.team-graph .voice.playing > .diamond {
-  fill: var(--arcane);
-}
-.team-graph .voice-icon {
-  pointer-events: none;
-}
-.team-graph .remove > .diamond {
-  stroke: var(--danger);
-  filter: drop-shadow(0 0 5px rgb(from var(--danger) r g b / 0.33));
 }
 .team-graph .remove > path {
   fill: none;
   stroke: var(--danger);
   stroke-width: 2;
   stroke-linecap: round;
-}
-.team-graph .voice:hover > .diamond,
-.team-graph .voice:focus-visible > .diamond {
-  stroke: var(--text);
 }
 .team-graph .remove:hover > .diamond,
 .team-graph .remove:focus-visible > .diamond {
@@ -303,8 +269,8 @@
   .team-graph * {
     transition: none !important;
   }
-  .team-graph .slot:hover :is(.voice, .remove),
-  .team-graph .slot:focus-within :is(.voice, .remove) {
+  .team-graph .slot:hover .remove,
+  .team-graph .slot:focus-within .remove {
     opacity: 1;
     visibility: visible;
   }

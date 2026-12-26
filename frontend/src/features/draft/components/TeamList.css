@@ -88,7 +88,7 @@
   box-shadow: 0 0 9px var(--nexus);
 }
 
-/* Actions sit at the row's right edge, with voice immediately left of remove. */
+/* Remove sits at the row's right edge. */
 .team-list .actions {
   grid-column: 2;
   grid-row: 1;
@@ -96,7 +96,6 @@
   align-items: center;
   margin-right: 8px;
 }
-.team-list .voice,
 .team-list .remove {
   position: relative;
   z-index: var(--z-list-actions);
@@ -108,27 +107,18 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--text);
-}
-.team-list .remove {
   color: var(--danger);
 }
-.team-list .voice::before,
 .team-list .remove::before {
   content: '';
   position: absolute;
   inset: 7px;
   rotate: 45deg;
-  border: 1.5px solid var(--arcane);
+  border: 1.5px solid var(--danger);
   border-radius: 4px;
   background: var(--panel);
-  box-shadow: 0 0 8px rgb(from var(--arcane) r g b / 0.27);
-}
-.team-list .remove::before {
-  border-color: var(--danger);
   box-shadow: 0 0 8px rgb(from var(--danger) r g b / 0.27);
 }
-.team-list .voice svg,
 .team-list .remove span {
   position: relative;
   z-index: 1;
@@ -137,15 +127,6 @@
 .team-list .remove span {
   font-size: 22px;
   line-height: 1;
-}
-.team-list .voice.playing {
-  color: var(--abyss);
-}
-.team-list .voice.playing::before {
-  background: var(--arcane);
-}
-.team-list .voice:active::before {
-  border-color: var(--text);
 }
 
 .team-list .suggestions {

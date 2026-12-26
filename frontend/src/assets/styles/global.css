@@ -20,7 +20,7 @@
   --z-scenery: -1;
   /* Phone, a hero's speech bubble: over the rows of the team. */
   --z-list-speech: 4;
-  /* Phone, a hero's voice and remove buttons: over its speech bubble. */
+  /* Phone, a hero's remove button: over its speech bubble. */
   --z-list-actions: 5;
   /* Phone, the map search: sticks over the tiles. */
   --z-map-bar: 5;

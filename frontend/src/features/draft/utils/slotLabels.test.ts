@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { heroBySlug, hotsData, type Hero } from '@/features/heroes'
 import type { Candidate } from '../types/model'
-import { removeLabel, suggestionLabel, voiceHint, voiceLabel } from './slotLabels'
+import { removeLabel, suggestionLabel, voiceHint } from './slotLabels'
 
 const { jaina, illidan, valla } = heroBySlug
 // Picked by property: the guides may re-rate any hero.
@@ -29,12 +29,6 @@ it('gives the voice shortcut only to a hero with a text', () => {
   expect(voiceHint(written)).toBe('Appuyer sur E pour lire')
   expect(voiceHint(silent)).toBeUndefined()
   expect(voiceHint(null)).toBeUndefined()
-})
-
-it('names what the voice button does', () => {
-  expect(voiceLabel(recorded, false)).toBe('Écouter Jaina')
-  expect(voiceLabel(written, false)).toBe('Lire Jaina')
-  expect(voiceLabel(recorded, true)).toBe('Arrêter Jaina')
 })
 
 it('names the hero to remove', () => {

@@ -1,12 +1,12 @@
 import { type KeyboardEvent, type ReactNode, type SVGProps } from 'react'
 import { heroBySlug, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
-import { CinematicBand, hasImmersiveText, isSpeaking, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
+import { CinematicBand, hasImmersiveText, isSpeaking, useHeroSpeaker } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import { cssVars } from '@/shared/utils/cssVars'
 import type { Candidate, Link, Preview } from '../types/model'
 import { pickBonuses } from '../utils/bonuses'
-import { removeLabel, suggestionLabel, voiceHint, voiceLabel } from '../utils/slotLabels'
+import { removeLabel, suggestionLabel, voiceHint } from '../utils/slotLabels'
 import { HeroPortrait } from './HeroPortrait'
 import './TeamGraph.css'
 
@@ -164,7 +164,7 @@ const PILL_MAX = 128,
 /** A picked (or previewed) hero: its portrait over a name pill. */
 function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mode; intent?: boolean }) {
   const [x, y] = at
-  // Too long: the first word gets its own small pill above, clear of the waveclear, voice and remove marks.
+  // Too long: the first word gets its own small pill above, clear of the waveclear and remove marks.
   const lines = hero.name.length > LINE_MAX ? hero.name.split(/ (.*)/, 2) : [hero.name]
   return (
     <>
@@ -185,7 +185,7 @@ function HeroDisc({ at, hero, mode, intent }: { at: Point; hero: Hero; mode: Mod
   )
 }
 
-/** The diamond under a hero's voice or remove icon, in its touch area: 44 px once the graph is reduced to a tablet. */
+/** The diamond under a hero's remove icon, in its touch area: 44 px once the graph is reduced to a tablet. */
 const ActionDiamond = ({ at: [x, y] }: { at: Point }) => (
   <>
     {/* Lower than the diamond, to leave the top half of the portrait to the hero. */}
@@ -254,7 +254,6 @@ export default function TeamGraph({
           const ghost = preview?.slot === i ? preview.candidate : null
           const intent = !!hero && intents.includes(hero.slug)
           const talking = !ghost && isSpeaking(voiced, speaking, hero)
-          const listening = !ghost && !!hero && speaking?.slug === hero.slug
           return (
             // The slot position is its identity: index keys are correct here.
             // oxlint-disable-next-line react/no-array-index-key
@@ -306,20 +305,7 @@ export default function TeamGraph({
               {/* An intent is only summoned once confirmed. */}
               {hero && !intent && <Summon key={hero.slug} at={at} r={R} />}
 
-              {hero && hasImmersiveText(hero) && !ghost && (
-                <Pressable
-                  key={`voice ${hero.slug}`}
-                  label={voiceLabel(hero, listening)}
-                  pressed={listening}
-                  className={`voice${listening ? ' playing' : ''}`}
-                  onPress={() => toggle(i)}
-                >
-                  <ActionDiamond at={[at[0] - 47, at[1] + 20]} />
-                  <VoiceIcon className="voice-icon" x={at[0] - 57} y={at[1] + 10} size={20} />
-                </Pressable>
-              )}
-
-              {/* Voice and remove are siblings of the portrait, shown while it is hovered or focused. */}
+              {/* A sibling of the portrait, shown while it is hovered or focused. */}
               {hero && !ghost && (
                 <Pressable
                   key={`remove ${hero.slug}`}

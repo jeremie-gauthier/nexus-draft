@@ -1,10 +1,10 @@
 import { heroBySlug, portrait, roleLabel, waveclearLabel, type Hero, type Mode } from '@/features/heroes'
 import { mapVerdict, verdictLabel } from '@/features/maps'
-import { CinematicBand, hasImmersiveText, useHeroSpeaker, VoiceIcon } from '@/features/hero-voice'
+import { CinematicBand, hasImmersiveText, useHeroSpeaker } from '@/features/hero-voice'
 import { NexusDefs, Summon, Vortex } from '@/shared/components/nexus'
 import type { Candidate, Link } from '../types/model'
 import { pickBonuses } from '../utils/bonuses'
-import { removeLabel, suggestionLabel, voiceHint, voiceLabel } from '../utils/slotLabels'
+import { removeLabel, suggestionLabel, voiceHint } from '../utils/slotLabels'
 import { HeroPortrait, HeroPortraitBox } from './HeroPortrait'
 import './TeamList.css'
 
@@ -58,7 +58,6 @@ export default function TeamList({
       <ol>
         {slots.map((hero, i) => {
           const rank = hero?.ranks[mode]
-          const listening = !!hero && speaking?.slug === hero.slug
           const intent = !!hero && intents.includes(hero.slug)
           const partners = hero ? partnersOf(hero.slug) : []
           const verdict = mapVerdict(hero ?? undefined, map)
@@ -128,17 +127,6 @@ export default function TeamList({
 
               {hero && (
                 <div className="actions">
-                  {hasImmersiveText(hero) && (
-                    <button
-                      className={`voice${listening ? ' playing' : ''}`}
-                      aria-label={voiceLabel(hero, listening)}
-                      aria-pressed={listening}
-                      onClick={() => toggle(i)}
-                    >
-                      <VoiceIcon size={18} />
-                    </button>
-                  )}
-
                   <button
                     className="remove"
                     aria-label={removeLabel(hero)}

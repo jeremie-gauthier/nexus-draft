@@ -1,28 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import type { Hero } from '@/features/heroes'
 import TeamGraph from './TeamGraph'
 import TeamList from './TeamList'
-
-const speakerState = vi.hoisted(() => ({ active: false }))
-
-vi.mock('@/features/hero-voice', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/features/hero-voice')>()
-  return {
-    ...actual,
-    useHeroSpeaker: () => ({
-      speaker: speakerState.active ? 0 : null,
-      hero: speakerState.active
-        ? { slug: 'malfurion', name: 'Malfurion', map_score: 0, ranks: {}, audio: true, voice: ['Recorded line'] }
-        : null,
-      line: null,
-      playing: speakerState.active,
-      audio: null,
-      toggle: () => {},
-      dismiss: () => {},
-    }),
-  }
-})
 
 const hero: Hero = {
   slug: 'malfurion',
@@ -72,47 +52,21 @@ const renderList = (currentHero: Hero = hero) =>
   )
 
 describe('Hero voice actions', () => {
-  beforeEach(() => {
-    speakerState.active = false
-  })
-
-  it('shows explicit graph actions without the long-press UI', () => {
-    const html = renderGraph()
-    expect(html).toContain('aria-label="Écouter Malfurion"')
-    expect(html).toContain('aria-label="Retirer Malfurion"')
-    expect(html).toContain('voice-icon')
-    expect(html).not.toContain('Maintenir 550 ms')
-    expect(html).not.toContain('hold-ring')
-  })
-
-  it('shows the same explicit actions in the mobile list', () => {
-    const html = renderList()
-    expect(html).toContain('aria-label="Écouter Malfurion"')
-    expect(html).toContain('aria-label="Retirer Malfurion"')
-    expect(html).toContain('voice-icon')
-    expect(html).not.toContain('Maintenir 550 ms')
-    expect(html).not.toContain('hold-ring')
-  })
-
-  it('marks the voice action as pressed while the hero is speaking', () => {
-    speakerState.active = true
+  it('shows the remove action, and no voice button', () => {
     for (const html of [renderGraph(), renderList()]) {
-      expect(html).toContain('aria-label="Arrêter Malfurion"')
-      expect(html).toContain('aria-pressed="true"')
+      expect(html).toContain('aria-label="Retirer Malfurion"')
+      expect(html).not.toContain('Écouter Malfurion')
     }
   })
 
-  it('shows a read action when immersive text has no audio', () => {
-    for (const html of [renderGraph(textOnlyHero), renderList(textOnlyHero)]) {
-      expect(html).toContain('aria-label="Lire Malfurion"')
-      expect(html).toContain('voice-icon')
-    }
+  it('tells the key that plays or reads the hero', () => {
+    for (const html of [renderGraph(), renderList()]) expect(html).toContain('Appuyer sur E pour écouter')
+    for (const html of [renderGraph(textOnlyHero), renderList(textOnlyHero)])
+      expect(html).toContain('Appuyer sur E pour lire')
   })
 
-  it('hides the action when the hero has no immersive text', () => {
+  it('tells no key when the hero has no immersive text', () => {
     const silentHero = { ...textOnlyHero, voice: undefined }
-    for (const html of [renderGraph(silentHero), renderList(silentHero)]) {
-      expect(html).not.toContain('voice-icon')
-    }
+    for (const html of [renderGraph(silentHero), renderList(silentHero)]) expect(html).not.toContain('Appuyer sur E')
   })
 })
